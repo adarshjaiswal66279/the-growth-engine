@@ -2887,3 +2887,106 @@ html,body{height:auto!important;min-height:100%!important;overflow-x:clip!import
   .app > .sidebar::before { animation: none !important; will-change:auto; }
 }
 </style>
+
+
+<style id="tge-cosmic-sidebar-sky">
+.app > .sidebar { position:relative !important; isolation:isolate !important; }
+.app > .sidebar > .tge-cosmic-scene {
+  position:absolute !important; inset:0 !important; z-index:0 !important;
+  display:block !important; overflow:hidden !important; pointer-events:none !important;
+  opacity:.96;
+  background:
+    radial-gradient(ellipse at 18% 22%, rgba(75,190,255,.085), transparent 36%),
+    radial-gradient(ellipse at 82% 68%, rgba(151,112,255,.09), transparent 40%);
+}
+.tge-cosmic-stars { position:absolute; inset:0; }
+.tge-cosmic-star {
+  position:absolute; display:block; width:var(--star-size,2px); height:var(--star-size,2px);
+  border-radius:50%; background:#c9f4ff;
+  box-shadow:0 0 5px rgba(92,218,255,.7);
+  opacity:var(--star-opacity,.55);
+  animation:tgeStarTwinkle var(--twinkle-time,3.5s) ease-in-out var(--twinkle-delay,0s) infinite alternate;
+}
+.tge-cosmic-moon {
+  position:absolute; width:31px; height:31px; top:23%; right:17%;
+  border-radius:50%;
+  background:radial-gradient(circle at 32% 28%, #f4f5ff 0%, #b7c7ef 40%, #7484b9 72%, #596a9b 100%);
+  box-shadow:0 0 12px rgba(175,198,255,.28),0 0 32px rgba(110,151,255,.13);
+  animation:tgeMoonDrift 19s ease-in-out infinite;
+}
+.tge-cosmic-moon::after {
+  content:""; position:absolute; width:29px; height:29px; top:-5px; left:10px;
+  border-radius:50%; background:#0b172c;
+  box-shadow:inset 3px 0 5px rgba(117,149,216,.08);
+}
+.tge-cosmic-saturn {
+  position:absolute; width:35px; height:35px; top:53%; left:16%;
+  border-radius:50%;
+  background:radial-gradient(circle at 32% 27%, #e5d8ff 0%, #a795d8 34%, #7564b4 68%, #3c3d76 100%);
+  box-shadow:0 0 16px rgba(159,126,255,.25);
+  animation:tgeSaturnFloat 23s ease-in-out infinite;
+}
+.tge-cosmic-saturn::before {
+  content:""; position:absolute; width:53px; height:17px; left:-10px; top:9px;
+  border:2px solid rgba(104,218,255,.82); border-left-color:rgba(179,147,255,.8);
+  border-right-color:rgba(179,147,255,.45); border-radius:50%;
+  transform:rotate(-24deg); box-shadow:0 0 7px rgba(83,211,255,.2);
+}
+.tge-cosmic-saturn::after {
+  content:""; position:absolute; width:35px; height:12px; left:0; top:13px;
+  border-radius:50%; background:linear-gradient(90deg,rgba(104,218,255,.3),rgba(180,151,255,.52));
+  transform:rotate(-24deg); opacity:.6;
+}
+.tge-cosmic-comet {
+  position:absolute; width:72px; height:1px; top:39%; left:-90px;
+  transform:rotate(-28deg);
+  background:linear-gradient(90deg,transparent,rgba(83,215,255,.12),rgba(147,232,255,.95));
+  box-shadow:0 0 7px rgba(83,215,255,.55);
+  animation:tgeCometPass 11s linear 2s infinite;
+}
+.tge-cosmic-comet::after {
+  content:""; position:absolute; right:-2px; top:-2px; width:5px; height:5px;
+  border-radius:50%; background:#e3fbff; box-shadow:0 0 10px 3px rgba(83,215,255,.65);
+}
+@keyframes tgeStarTwinkle { from{opacity:.2;transform:scale(.7)} to{opacity:1;transform:scale(1.35)} }
+@keyframes tgeMoonDrift { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-9px,13px)} }
+@keyframes tgeSaturnFloat { 0%,100%{transform:translate(0,0) rotate(-8deg)} 50%{transform:translate(12px,-11px) rotate(8deg)} }
+@keyframes tgeCometPass { 0%,12%{left:-90px;opacity:0} 17%{opacity:1} 42%{left:115%;opacity:.9} 43%,100%{left:115%;opacity:0} }
+.app > .sidebar > .tge-cosmic-scene { color:inherit; }
+@media (prefers-reduced-motion:reduce) {
+ .tge-cosmic-star,.tge-cosmic-moon,.tge-cosmic-saturn,.tge-cosmic-comet { animation:none !important; }
+}
+</style>
+<script id="tge-cosmic-sidebar-sky-script">
+(function(){
+  function addCosmicSky(){
+    var sidebar=document.querySelector('.app > .sidebar');
+    if(!sidebar || sidebar.querySelector('.tge-cosmic-scene')) return;
+    var scene=document.createElement('div');
+    scene.className='tge-cosmic-scene';
+    scene.setAttribute('aria-hidden','true');
+    var stars=document.createElement('div');
+    stars.className='tge-cosmic-stars';
+    var seed=82417;
+    function rand(){ seed=(seed*16807)%2147483647; return (seed-1)/2147483646; }
+    for(var i=0;i<64;i++){
+      var star=document.createElement('i');
+      star.className='tge-cosmic-star';
+      star.style.left=(3+rand()*94)+'%';
+      star.style.top=(2+rand()*95)+'%';
+      star.style.setProperty('--star-size',(rand()>.88?3:1+rand()*1.2)+'px');
+      star.style.setProperty('--star-opacity',(0.25+rand()*.6).toFixed(2));
+      star.style.setProperty('--twinkle-time',(2.2+rand()*4.5).toFixed(2)+'s');
+      star.style.setProperty('--twinkle-delay',(-rand()*6).toFixed(2)+'s');
+      stars.appendChild(star);
+    }
+    scene.appendChild(stars);
+    var moon=document.createElement('span'); moon.className='tge-cosmic-moon'; scene.appendChild(moon);
+    var saturn=document.createElement('span'); saturn.className='tge-cosmic-saturn'; scene.appendChild(saturn);
+    var comet=document.createElement('span'); comet.className='tge-cosmic-comet'; scene.appendChild(comet);
+    sidebar.insertBefore(scene,sidebar.firstChild);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',addCosmicSky,{once:true});
+  else addCosmicSky();
+})();
+</script>
