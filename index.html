@@ -1203,12 +1203,12 @@ body{overflow-x:hidden}
           <div class="task-list-tabs" id="taskListTabs" aria-label="Task lists"></div>
           <details class="task-create-details" id="taskCreateDetails" open><summary><span>＋ Create a task</span><small>Task · Reminder · List</small></summary>
             <div class="task-create-body">
-              <div class="planner-field"><label for="plannerTaskInput">What is to be done?</label><div class="task-entry-line"><input id="plannerTaskInput" type="text" maxlength="120" placeholder="Enter task here..."><button type="button" class="task-mic-btn" id="taskVoiceBtn" title="Voice input" aria-label="Add task by voice">🎙</button></div></div>
-              <label class="task-batch-toggle"><input type="checkbox" id="taskBatchMode"><span>Add multiple tasks (one per line)</span></label>
-              <div class="planner-field task-batch-field" id="taskBatchField" hidden><label for="taskBatchInput">One task per line</label><textarea id="taskBatchInput" rows="4" placeholder="Read one chapter&#10;Practice Excel&#10;Go to gym"></textarea><p class="planner-muted">Each new line becomes a separate task. Example: one activity per line, then choose the date and list for the batch.</p></div>
-              
               <div class="planner-field"><label for="plannerTaskCategory">Category</label><div class="task-entry-line"><select id="plannerTaskCategory"><option>Study</option><option>Practice</option><option>Gym</option><option>Money</option><option>Personal</option><option>Shopping</option><option>Wishlist</option><option>Work</option><option>Break</option></select><button type="button" id="nexoraAddTaskCategory" class="task-mic-btn" title="Add a category" aria-label="Add category">＋</button></div></div>
-<div id="nexoraTaskExtraFields" class="nexora-task-extra"><div class="planner-field" id="nexoraTaskSubjectField"><label for="nexoraTaskSubject">Subject</label><div class="task-entry-line"><select id="nexoraTaskSubject"><option value="">Choose subject</option><option>Business Law</option><option>Accounts</option><option>Economics</option><option>Mathematics</option><option>English</option></select><button type="button" id="nexoraAddTaskSubject" class="task-mic-btn" title="Add a subject">＋</button></div></div><div class="planner-field" id="nexoraTaskChapterField"><label for="nexoraTaskChapter">Chapter / topic</label><input id="nexoraTaskChapter" maxlength="140" placeholder="e.g. Free consent — Section 14"></div><div class="planner-field nexora-task-wide" id="nexoraTaskDescriptionField"><label for="nexoraTaskDescription">Description</label><textarea id="nexoraTaskDescription" rows="2" maxlength="800" placeholder="Add a short note or goal (optional)"></textarea></div><div class="planner-field nexora-task-wide" id="nexoraPracticeDescriptionField" hidden><label for="nexoraPracticeDescription">What will you practise?</label><textarea id="nexoraPracticeDescription" rows="2" maxlength="800" placeholder="e.g. Solve 20 questions"></textarea></div></div>
+              <div class="planner-field"><div class="task-entry-line"><input id="plannerTaskInput" type="text" maxlength="120" placeholder="Task name"><button type="button" class="task-mic-btn" id="taskVoiceBtn" title="Voice input" aria-label="Add task by voice">🎙</button></div></div>
+              <div id="nexoraTaskExtraFields" class="nexora-task-extra">
+                <div class="planner-field nexora-task-wide" id="nexoraTaskDescriptionField"><label for="nexoraTaskDescription">Description</label><textarea id="nexoraTaskDescription" rows="2" maxlength="800" placeholder="Add details (optional)"></textarea></div>
+                <div hidden><div id="nexoraTaskSubjectField"><select id="nexoraTaskSubject"><option value="">Choose subject</option></select></div><div id="nexoraTaskChapterField"><input id="nexoraTaskChapter"></div><div id="nexoraPracticeDescriptionField"><textarea id="nexoraPracticeDescription"></textarea></div></div>
+              </div>
               <div class="planner-field"><label for="plannerTaskDue">Notification / due date</label><div class="task-date-row"><input id="plannerTaskDue" type="date" aria-label="Task date"><input id="plannerTaskTime" type="time" aria-label="Reminder time"><button type="button" id="clearTaskDate" class="task-clear-date">Not set</button></div><p class="planner-muted">Reminder time is optional. Keep the website open for in-page alerts.</p></div>
               <div class="planner-actions" style="justify-content:flex-start"><button class="btn btn-primary" id="addPlannerTask" type="button">✓ Create task</button><button class="btn btn-light" id="clearDoneTasks" type="button">Clear finished</button></div>
             </div>
@@ -2198,7 +2198,6 @@ ${verify||'Check the original source, date, supporting data and alternative pers
   }
   $('plannerTaskDue').value=today();
   $('clearTaskDate').addEventListener('click',()=>{$('plannerTaskDue').value='';$('plannerTaskTime').value='';});
-  $('taskBatchMode').addEventListener('change',()=>{$('taskBatchField').hidden=!$('taskBatchMode').checked;$('plannerTaskInput').placeholder=$('taskBatchMode').checked?'Optional title (or add tasks below)':'Enter task here...'});
   $('taskVoiceBtn').addEventListener('click',()=>{
     const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
     if(!Speech){showMsg('Voice input is not supported in this browser. You can type your task instead.');return}
@@ -2216,16 +2215,15 @@ ${verify||'Check the original source, date, supporting data and alternative pers
   });
   $('plannerTaskSearch').addEventListener('input',renderTasks);
   $('addPlannerTask').addEventListener('click',()=>{
-    const batch=$('taskBatchMode').checked;
-    const titles=batch?$('taskBatchInput').value.split('\n').map(x=>x.trim()).filter(Boolean):[$('plannerTaskInput').value.trim()];
-    if(!titles.length||!titles[0]){showMsg('Write a task first.');return}
+    const title=$('plannerTaskInput').value.trim();
+    if(!title){showMsg('Write a task first.');return}
     const due=$('plannerTaskDue').value,time=$('plannerTaskTime').value,category=$('plannerTaskCategory').value,editId=$('addPlannerTask').dataset.editId;
-    if(editId&&!batch){const task=data.tasks.find(t=>t.id===editId);if(task){task.title=titles[0];task.category=category;task.due=due;task.time=time;delete $('addPlannerTask').dataset.editId;$('addPlannerTask').textContent='✓ Create task'}}
-    else titles.forEach(title=>data.tasks.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),title,category,due,time,done:false,subject:category.toLowerCase()==='study'&&!batch?$('nexoraTaskSubject').value:'',chapter:category.toLowerCase()==='study'&&!batch?$('nexoraTaskChapter').value.trim():'',description:!batch?(category.toLowerCase()==='study'?$('nexoraTaskDescription').value.trim():category.toLowerCase()==='practice'?$('nexoraPracticeDescription').value.trim():''):''}));
-    $('plannerTaskInput').value='';$('taskBatchInput').value='';$('nexoraTaskChapter').value='';$('nexoraTaskDescription').value='';$('nexoraPracticeDescription').value='';$('nexoraTaskSubject').value='';$('taskBatchMode').checked=false;$('taskBatchField').hidden=true;$('plannerTaskInput').placeholder='Enter task here...';save();renderTasks();renderStudentGrowth();showCalendar();showMsg(batch?'Tasks added to your list.':'Task saved to your planner.');
+    if(editId){const task=data.tasks.find(t=>t.id===editId);if(task){task.title=title;task.category=category;task.due=due;task.time=time;task.description=$('nexoraTaskDescription').value.trim();delete $('addPlannerTask').dataset.editId;$('addPlannerTask').textContent='✓ Create task'}}
+    else data.tasks.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),title,category,due,time,done:false,subject:'',chapter:'',description:$('nexoraTaskDescription').value.trim()});
+    $('plannerTaskInput').value='';$('nexoraTaskChapter').value='';$('nexoraTaskDescription').value='';$('nexoraPracticeDescription').value='';$('nexoraTaskSubject').value='';save();renderTasks();renderStudentGrowth();showCalendar();showMsg('Task saved to your planner.');
     if(due&&time){showMsg('Task saved. Keep this page open for its reminder.')}
   });
-  $('plannerTaskInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('taskBatchMode').checked){e.preventDefault();$('addPlannerTask').click()}});
+  $('plannerTaskInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('addPlannerTask').click()}});
   $('clearDoneTasks').addEventListener('click',()=>{data.tasks=data.tasks.filter(t=>!t.done);save();renderTasks();showMsg('Finished tasks cleared.')});
 
   function renderAlarms(){const list=$('alarmList');const upcoming=data.alarms.filter(a=>!a.done).sort((a,b)=>(a.date+' '+a.time).localeCompare(b.date+' '+b.time));if(!upcoming.length){list.innerHTML='<div class="planner-empty">No reminders set yet.</div>';return}list.innerHTML=upcoming.map(a=>`<div class="planner-item"><div style="font-size:19px">⏰</div><div class="planner-item-copy"><strong>${safe(a.label)}</strong><small>${safe(a.date)} · ${safe(a.time)}</small></div><button class="planner-delete" data-alarm-delete="${safe(a.id)}" aria-label="Delete reminder">✕</button></div>`).join('');list.querySelectorAll('[data-alarm-delete]').forEach(b=>b.addEventListener('click',()=>{data.alarms=data.alarms.filter(a=>a.id!==b.dataset.alarmDelete);save();renderAlarms()}))}
@@ -2849,7 +2847,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 function categories(){const p=read(PLANNER,{});return [...new Set(['Study','Practice','Gym','Money','Personal','Shopping','Wishlist','Work','Break',...(Array.isArray(p.customCategories)?p.customCategories:[]),...read(CATS,[])])]}
 function refreshCategory(){const el=$('plannerTaskCategory');if(!el)return;const v=el.value,opts=categories();el.innerHTML=opts.map(x=>'<option>'+esc(x)+'</option>').join('');el.value=opts.includes(v)?v:'Study'}
 function refreshSubjects(){const el=$('nexoraTaskSubject');if(!el)return;const v=el.value,opts=[...new Set(['','Business Law','Accounts','Economics','Mathematics','English',...read(SUB,[])])];el.innerHTML=opts.map(x=>'<option value="'+esc(x)+'">'+esc(x||'Choose subject')+'</option>').join('');el.value=opts.includes(v)?v:''}
-function categoryChange(){const cat=$('plannerTaskCategory').value,study=cat.toLowerCase()==='study',practice=cat.toLowerCase()==='practice';$('nexoraTaskSubjectField').hidden=!study;$('nexoraTaskChapterField').hidden=!study;$('nexoraTaskDescriptionField').hidden=!study;$('nexoraPracticeDescriptionField').hidden=!practice}
+function categoryChange(){const desc=$('nexoraTaskDescriptionField');if(desc)desc.hidden=false;$('nexoraTaskSubjectField').hidden=true;$('nexoraTaskChapterField').hidden=true;$('nexoraPracticeDescriptionField').hidden=true}
 function addCategory(){const v=prompt('Enter a new task category (e.g. Reading, G, Business):');if(!v||!v.trim())return;const name=v.trim().slice(0,50),list=read(CATS,[]);if(!list.some(x=>x.toLowerCase()===name.toLowerCase()))list.push(name);localStorage.setItem(CATS,JSON.stringify(list));const p=read(PLANNER,{});p.customCategories=Array.isArray(p.customCategories)?p.customCategories:[];if(!p.customCategories.some(x=>x.toLowerCase()===name.toLowerCase()))p.customCategories.push(name);localStorage.setItem(PLANNER,JSON.stringify(p));refreshCategory();$('plannerTaskCategory').value=name;categoryChange()}
 function addSubject(){const v=prompt('Enter a subject name:');if(!v||!v.trim())return;const name=v.trim().slice(0,90),list=read(SUB,[]);if(!list.some(x=>x.toLowerCase()===name.toLowerCase()))list.push(name);localStorage.setItem(SUB,JSON.stringify(list));refreshSubjects();$('nexoraTaskSubject').value=name}
 function showCompletion(t){document.querySelector('.nexora-completion-backdrop')?.remove();const modal=document.createElement('div');modal.className='nexora-completion-backdrop';const choices=[{key:'revision',icon:'✦',name:'Revise',desc:'Schedule a revision session'},{key:'practice',icon:'⌁',name:'Practice',desc:'Solve questions and practise'},{key:'homework',icon:'▤',name:'Homework',desc:'Add homework with instructions'},{key:'revise-practice',icon:'⟳',name:'Revise + Practice',desc:'Create both revision and practice'},{key:'none',icon:'○',name:'None of them',desc:'Finish without adding follow-ups'}];modal.innerHTML='<section class="nexora-completion-modal nexora-follow-modal" role="dialog" aria-modal="true" aria-label="Choose study follow-ups"><div class="nexora-modal-kicker">SESSION COMPLETE</div><h2>What do you want to do next?</h2><p>Mark all the things you need. Each selected option opens its own details.</p><div class="nexora-follow-choice-grid">'+choices.map(c=>'<label class="nexora-follow-choice" data-choice="'+c.key+'"><input type="checkbox" value="'+c.key+'" class="nexora-follow-check"><span class="nexora-choice-icon">'+c.icon+'</span><span class="nexora-choice-copy"><strong>'+c.name+'</strong><small>'+c.desc+'</small></span><span class="nexora-choice-mark">✓</span></label>').join('')+'</div><div class="nexora-follow-panels">'+['revision','practice','homework'].map(kind=>{const label=kind==='revision'?'Revision':kind==='practice'?'Practice':'Homework';return '<section class="nexora-follow-panel" data-panel="'+kind+'" hidden><div class="nexora-follow-panel-heading"><span>'+(kind==='revision'?'✦':kind==='practice'?'⌁':'▤')+'</span><div><strong>'+label+' details</strong><small>Saved to your planner automatically</small></div></div><div class="nexora-modal-form-grid"><div><label for="follow-'+kind+'-date">Due date</label><input id="follow-'+kind+'-date" data-field="date" type="date" value="'+today()+'"></div><div><label for="follow-'+kind+'-category">Course / exam</label><select id="follow-'+kind+'-category" data-field="category"><option>College / Semester</option><option>CA Foundation</option><option>CA Intermediate</option><option>Remedial</option><option>School / Course</option><option>Skills / Self-learning</option><option>Other</option></select></div><div class="nexora-modal-wide"><label for="follow-'+kind+'-subject">Subject</label><input id="follow-'+kind+'-subject" data-field="subject" value="'+esc(t.subject||'')+'" placeholder="Subject name"></div><div class="nexora-modal-wide"><label for="follow-'+kind+'-title">Topic / task title</label><input id="follow-'+kind+'-title" data-field="title" value="'+esc(t.chapter||t.title||'')+'" maxlength="140" placeholder="'+(kind==='revision'?'Topic to revise':kind==='practice'?'What will you practise?':'Homework to complete')+'"></div><div class="nexora-modal-wide"><label for="follow-'+kind+'-description">Description / instructions</label><textarea id="follow-'+kind+'-description" data-field="description" rows="2" maxlength="800" placeholder="Add details, questions or instructions"></textarea></div>'+(kind==='revision'?'<div class="nexora-modal-wide"><label for="follow-'+kind+'-outcome">How much did you understand?</label><select id="follow-'+kind+'-outcome" data-field="outcome"><option value="">Choose one (optional)</option><option>Fully understood</option><option>Mostly understood</option><option>Need some revision</option><option>Need more help</option></select></div>':'')+'</div></section>'}).join('')+'</div><div class="nexora-modal-actions"><button type="button" data-nexora-cancel>Cancel</button><button type="button" class="nexora-modal-save" data-nexora-save>Save selected</button></div></section>';document.body.appendChild(modal);const checks=[...modal.querySelectorAll('.nexora-follow-check')];function sync(){let selected=checks.filter(c=>c.checked).map(c=>c.value);if(selected.includes('none')&&selected.length>1){checks.forEach(c=>c.checked=c.value==='none');selected=['none']}if(selected.includes('revise-practice')){modal.querySelector('[data-panel="revision"]').hidden=false;modal.querySelector('[data-panel="practice"]').hidden=false}else{modal.querySelector('[data-panel="revision"]').hidden=!selected.includes('revision');modal.querySelector('[data-panel="practice"]').hidden=!selected.includes('practice')}modal.querySelector('[data-panel="homework"]').hidden=!selected.includes('homework');modal.querySelectorAll('.nexora-follow-choice').forEach(card=>card.classList.toggle('is-selected',card.querySelector('input').checked));modal.querySelector('.nexora-follow-panels').hidden=!selected.length||selected.includes('none')}checks.forEach(c=>c.addEventListener('change',sync));modal.querySelector('[data-nexora-cancel]').onclick=()=>modal.remove();modal.addEventListener('click',e=>{if(e.target===modal)modal.remove()});modal.querySelector('[data-nexora-save]').onclick=()=>{const selected=checks.filter(c=>c.checked).map(c=>c.value);if(!selected.length){modal.querySelector('.nexora-follow-choice').focus();return}if(selected.includes('none')){modal.remove();return}const kinds=[...new Set(selected.includes('revise-practice')?[...selected.filter(x=>x!=='revise-practice'),'revision','practice']:selected)],planner=read(PLANNER,{}),ri=read(RI,{});planner.tasks=Array.isArray(planner.tasks)?planner.tasks:[];ri.topics=Array.isArray(ri.topics)?ri.topics:[];ri.plannerItems=Array.isArray(ri.plannerItems)?ri.plannerItems:[];const stamp=new Date().toISOString();kinds.forEach(kind=>{const panel=modal.querySelector('[data-panel="'+kind+'"]'),field=n=>panel.querySelector('[data-field="'+n+'"]')?.value||'',date=field('date')||today(),category=field('category')||'Other',subject=field('subject').trim()||'General',title=field('title').trim()||t.chapter||t.title,description=field('description').trim(),outcome=field('outcome'),id='follow-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7),taskTitle=(kind==='revision'?'Revise: ':kind==='homework'?'Homework: ':'Practice: ')+title;if(kind==='revision'){ri.topics.unshift({id,category,subject,title,description,studied:today(),notes:outcome||description,intervals:[0,4,8,15,30],confidence:outcome==='Fully understood'?5:outcome==='Mostly understood'?4:outcome==='Need some revision'?2:3,sessions:0,stage:0,lastReviewed:null,lastInterval:null,nextDate:date,revisionCompleted:false,createdAt:stamp,updatedAt:stamp,source:'planner-completion'});planner.tasks.unshift({id:'revision-'+id,title:taskTitle,category:'Revision Intelligence',due:date,time:'',done:false,sourceRevisionId:id})}else{ri.plannerItems.unshift({id,type:kind,category,subject,title,description,outcome:'',date,createdAt:stamp,plannerTaskTitle:taskTitle});planner.tasks.unshift({id,title:taskTitle,category:kind==='homework'?'Homework':'Practice',due:date,time:'',done:false,sourceFollowUpId:id})}});localStorage.setItem(PLANNER,JSON.stringify(planner));localStorage.setItem(RI,JSON.stringify(ri));modal.remove();if(typeof window.renderTasks==='function')window.renderTasks();document.querySelector('[data-page="revision"]')?.dispatchEvent(new Event('click',{bubbles:true}));setTimeout(()=>document.getElementById('nexoraHomeworkList')?.closest('#nexoraLinkedRecordsPanel')?.scrollIntoView({behavior:'smooth',block:'nearest'}),180)};sync();}
@@ -3769,14 +3767,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 
 <style id="tge-streak-celebration">
-/* Small, focused celebration for a completed task and the 70% daily target. */
-#studentMissionTasks .student-mission-task.is-done{border-color:#39d98a!important;background:linear-gradient(100deg,rgba(28,190,112,.15),rgba(28,190,112,.035))!important}
-#studentMissionTasks .student-mission-task.is-done::after{content:"🚩";font-size:15px;align-self:center;margin-left:7px;filter:drop-shadow(0 0 7px #36df8a55)}
-#studentStreakCount.tge-streak-pop{display:inline-block;animation:tgeStreakPop .72s cubic-bezier(.18,.82,.24,1.25)}
-.student-streak-card.tge-fireworks{isolation:isolate}
-.tge-firework-burst{position:absolute;left:48%;top:34%;width:4px;height:4px;border-radius:50%;pointer-events:none;z-index:5;animation:tgeFireworkBurst .9s ease-out forwards;box-shadow:0 0 6px currentColor}
-@keyframes tgeFireworkBurst{0%{opacity:1;transform:translate(0,0) scale(.7)}75%{opacity:1}100%{opacity:0;transform:translate(var(--fx),var(--fy)) scale(.15)}}
-@keyframes tgeStreakPop{0%{transform:translateY(0) scale(1);filter:brightness(1)}35%{transform:translateY(-13px) scale(1.28);filter:brightness(1.8);text-shadow:0 0 22px #ffd37d}68%{transform:translateY(3px) scale(.94)}100%{transform:translateY(0) scale(1);filter:brightness(1)}}
+/* Focused celebration: green completion flag + four vivid fireworks and a clear streak count rise. */
+#studentMissionTasks .student-mission-task.is-done{border-color:#39d98a!important;background:linear-gradient(100deg,rgba(28,190,112,.18),rgba(28,190,112,.045))!important}
+#studentMissionTasks .student-mission-task.is-done::after{content:"🚩";font-size:15px;align-self:center;margin-left:7px;filter:drop-shadow(0 0 7px #36df8a66)}
+#studentStreakCount.tge-streak-pop{display:inline-block;animation:tgeStreakPop 2.65s cubic-bezier(.18,.82,.24,1.15) both;position:relative;z-index:6}
+.student-streak-card.tge-fireworks{isolation:isolate;overflow:visible}
+.tge-firework-burst{position:absolute;left:50%;top:36%;width:5px;height:5px;border-radius:50%;pointer-events:none;z-index:5;animation:tgeFireworkBurst 1.35s ease-out forwards;box-shadow:0 0 9px 2px currentColor}
+@keyframes tgeFireworkBurst{0%{opacity:1;transform:translate(0,0) scale(.5)}18%{opacity:1;transform:translate(calc(var(--fx)*.18),calc(var(--fy)*.18)) scale(1.45)}72%{opacity:1}100%{opacity:0;transform:translate(var(--fx),var(--fy)) scale(.1)}}
+@keyframes tgeStreakPop{0%{transform:translateY(0) scale(1);filter:brightness(1);text-shadow:none}16%{transform:translateY(-30px) scale(1.48);filter:brightness(2);text-shadow:0 0 30px #ffd37d,0 0 55px #73e4ff}36%{transform:translateY(-23px) scale(1.35);text-shadow:0 0 24px #ffd37d}57%{transform:translateY(5px) scale(.94)}72%{transform:translateY(-8px) scale(1.12);text-shadow:0 0 18px #c4a0ff}88%{transform:translateY(2px) scale(.98)}100%{transform:translateY(0) scale(1);filter:brightness(1);text-shadow:none}}
 @media(prefers-reduced-motion:reduce){.tge-firework-burst,#studentStreakCount.tge-streak-pop{animation:none!important}}
 </style>
 <script id="tge-streak-celebration">
@@ -3788,19 +3786,24 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     var m=el&&el.textContent.match(/(\d+)\s*\/\s*(\d+)/);
     return m&&+m[2]>0?{done:+m[1],total:+m[2],pct:+m[1]/+m[2]*100}:null;
   }
-  function burst(){
+  function burstAt(card,offset,colors){
+    for(var i=0;i<24;i++){
+      var p=document.createElement('i'),a=(Math.PI*2*i/24)+(Math.random()-.5)*.24,d=48+Math.random()*88;
+      p.className='tge-firework-burst';p.style.left=offset+'%';p.style.top=(28+Math.random()*20)+'%';p.style.color=colors[i%colors.length];
+      p.style.setProperty('--fx',Math.cos(a)*d+'px');p.style.setProperty('--fy',Math.sin(a)*d+'px');
+      p.style.animationDelay=(Math.random()*160)+'ms';card.appendChild(p);
+      setTimeout(function(node){node.remove()},1650,p);
+    }
+  }
+  function celebrate(){
     var card=document.querySelector('.student-streak-card');
     if(!card)return;
     card.classList.add('tge-fireworks');
-    var colors=['#ffd37d','#ff7b7b','#7cefc6','#73e4ff','#c4a0ff','#ffffff'];
-    for(var i=0;i<30;i++){
-      var p=document.createElement('i'),a=(Math.PI*2*i/30)+(Math.random()-.5)*.22,d=35+Math.random()*70;
-      p.className='tge-firework-burst';p.style.color=colors[i%colors.length];
-      p.style.setProperty('--fx',Math.cos(a)*d+'px');p.style.setProperty('--fy',Math.sin(a)*d+'px');
-      p.style.animationDelay=(Math.random()*100)+'ms';card.appendChild(p);
-      setTimeout(function(node){node.remove()},1150,p);
-    }
-    setTimeout(function(){card.classList.remove('tge-fireworks')},1200);
+    var colors=['#ff4d6d','#ffb703','#7bffb2','#48dbfb','#b967ff','#ffffff','#ff7b00'];
+    burstAt(card,25,colors);setTimeout(function(){burstAt(card,50,colors)},180);setTimeout(function(){burstAt(card,76,colors)},360);setTimeout(function(){burstAt(card,50,colors)},560);
+    setTimeout(function(){card.classList.remove('tge-fireworks')},2400);
+    var number=document.getElementById('studentStreakCount');
+    if(number){number.classList.remove('tge-streak-pop');void number.offsetWidth;number.classList.add('tge-streak-pop');setTimeout(function(){number.classList.remove('tge-streak-pop')},2750)}
   }
   document.addEventListener('change',function(e){
     var cb=e.target.closest&&e.target.closest('#studentMissionTasks [data-mission-task]');
@@ -3809,10 +3812,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     setTimeout(function(){
       var after=score();
       if(!before||!after||before.pct>=70||after.pct<70)return;
-      burst();
-      var number=document.getElementById('studentStreakCount');
-      if(number){number.classList.remove('tge-streak-pop');void number.offsetWidth;number.classList.add('tge-streak-pop');setTimeout(function(){number.classList.remove('tge-streak-pop')},850)}
+      celebrate();
     },120);
   },true);
 })();
 </script>
+
+<style id="tge-task-form-polish">
+#page-productivity #taskCreateDetails .task-create-body>.planner-field:first-child{margin-top:0}
+#page-productivity #plannerTaskInput{min-width:0}
+#page-productivity #nexoraTaskExtraFields{display:block}
+#page-productivity #nexoraTaskDescriptionField{display:block!important}
+</style>
