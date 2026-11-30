@@ -3351,8 +3351,7 @@ html,body{height:auto!important;min-height:100%!important;overflow-x:clip!import
     reset.addEventListener('click',function(){
       overlay.classList.remove('intention-active');
       display.hidden=true;
-      input.value='';
-      try{localStorage.removeItem(KEY)}catch(e){}
+      try{input.value=localStorage.getItem(KEY)||''}catch(e){input.value=''}
     });
     const close=document.getElementById('closeFocusMode');
     if(close)close.addEventListener('click',function(){
