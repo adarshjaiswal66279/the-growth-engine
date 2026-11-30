@@ -2558,6 +2558,52 @@ body{min-width:0!important}
  .app .sidebar .nav-btn{flex:0 0 auto!important}
 }
 </style>
+
+<style id="tge-blank-workspace-rescue">
+/* Ensure the existing active workspace page remains visible and can use the available area. */
+.app>main{flex:1 1 0!important;min-width:0!important;width:auto!important;max-width:none!important;min-height:100vh!important;overflow:visible!important}
+.app>main>.page.active{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;width:100%!important;max-width:none!important;min-height:1px!important}
+.app>main>.page.active>*{visibility:visible}
+#page-dashboard.page.active{display:block!important}
+</style>
+<script id="tge-blank-workspace-rescue-script">
+(function(){
+  function restoreWorkspace(){
+    var app=document.querySelector('.app');
+    var sidebar=app&&app.querySelector(':scope > .sidebar');
+    var main=app&&app.querySelector(':scope > main');
+    if(!app||!sidebar||!main)return;
+    var mobile=window.matchMedia('(max-width:760px)').matches;
+    app.style.setProperty('display','flex','important');
+    app.style.setProperty('flex-direction',mobile?'column':'row','important');
+    app.style.setProperty('width','100%','important');
+    app.style.setProperty('min-width','0','important');
+    sidebar.style.setProperty('flex',mobile?'0 0 auto':'0 0 260px','important');
+    sidebar.style.setProperty('width',mobile?'100%':'260px','important');
+    main.style.setProperty('display','block','important');
+    main.style.setProperty('flex',mobile?'1 1 auto':'1 1 0','important');
+    main.style.setProperty('width',mobile?'100%':'auto','important');
+    main.style.setProperty('min-width','0','important');
+    var pages=main.querySelectorAll('.page');
+    var active=main.querySelector('.page.active');
+    if(!active&&pages.length){active=pages[0];active.classList.add('active');}
+    pages.forEach(function(page){
+      if(page===active){
+        page.style.setProperty('display','block','important');
+        page.style.setProperty('visibility','visible','important');
+        page.style.setProperty('opacity','1','important');
+      }else{
+        page.style.removeProperty('display');
+        page.style.removeProperty('visibility');
+        page.style.removeProperty('opacity');
+      }
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',restoreWorkspace,{once:true});
+  else restoreWorkspace();
+  window.addEventListener('resize',restoreWorkspace,{passive:true});
+})();
+</script>
 </body>
 </html>
 
