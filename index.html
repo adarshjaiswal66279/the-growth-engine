@@ -3862,8 +3862,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <button id="nexoraCloudLauncher" type="button" aria-expanded="false">☁️ Cloud Sync</button>
 <section id="nexoraCloudPanel" aria-label="NEXORA cloud sync">
   <h3>☁️ NEXORA Cloud Sync</h3>
-  <p id="nexoraCloudIntro">Sign in with Google to sync this browser's saved app data to your private account.</p>
+  <p id="nexoraCloudIntro">You can use NEXORA without an account. Sign in with Google only if you want cloud sync.</p>
   <div id="nexoraCloudSignedOut">
+    <button id="nexoraUseWithoutLogin" class="secondary" type="button">Continue without login</button>
     <button id="nexoraGoogleSignIn" type="button">Continue with Google</button>
     <p class="ncs-note">Google login is the recommended free sign-in option. If it is not enabled in Firebase yet, follow the setup instructions.</p>
     <details><summary style="cursor:pointer;margin:10px 0">Other sign-in options</summary>
@@ -3998,6 +3999,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     auth=firebase.auth();db=firebase.firestore();
   }catch(e){say('Firebase setup error: '+(e.message||e));return;}
   launcher.addEventListener('click',function(){var open=panel.style.display!=='block';panel.style.display=open?'block':'none';launcher.setAttribute('aria-expanded',String(open));});
+  $('nexoraUseWithoutLogin').addEventListener('click',function(){
+    panel.style.display='none';
+    launcher.setAttribute('aria-expanded','false');
+    say('NEXORA is ready without login. Data stays on this device until you sign in for cloud sync.');
+  });
   $('nexoraGoogleSignIn').addEventListener('click',async function(){
     try{
       $('nexoraGoogleSignIn').disabled=true;
