@@ -3949,11 +3949,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     say('Checking cloud data and preserving this device’s saved data…');
     try{
       var ref=db.collection('users').doc(currentUid).collection('appData');
+      var localBefore=snapshotLocal();
       var snap=await ref.get();
       var cloudKeys={};
       snap.forEach(function(doc){var d=doc.data();if(d&&typeof d.key==='string'&&typeof d.value==='string'){cloudKeys[d.key]=d.value;lastValues[d.key]=d.value;}});
       remoteApply=true;
-      try{Object.keys(cloudKeys).forEach(function(k){if(!isInternalKey(k)&&localStorage.getItem(k)!==cloudKeys[k])nativeSet.call(localStorage,k,cloudKeys[k]);});}
+      try{Object.keys(cloudKeys).forEach(function(k){if(isInternalKey(k))return;if(Object.prototype.hasOwnProperty.call(localBefore,k)){nativeSet.call(localStorage,k,localBefore[k]);}else{nativeSet.call(localStorage,k,cloudKeys[k]);}});}
       finally{remoteApply=false;}
       await syncLocal();
       startListener();
