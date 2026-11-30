@@ -885,7 +885,17 @@ main{padding-bottom:calc(36px + var(--ge-safe-bottom))}
         <div class="panel"><div class="panel-heading"><div><h2>Your next step</h2><p>Based on your saved activity</p></div><span>✦</span></div><div class="focus-card"><div class="eyebrow tag">PERSONALISED SUGGESTION</div><h3 id="nextStepTitle">Save your first practice answer</h3><p id="nextStepText" style="margin-top:7px">Your saved answers will help identify what to practise next.</p><div class="focus-actions" style="margin-top:13px"><button class="btn btn-dark btn-small" id="nextStepAction" data-goto="practice">Take the next step →</button></div></div><div class="strength-list" style="margin-top:14px"><div class="strength-row"><span class="strength-label">Interview preparation</span><div class="strength-track"><span id="interviewProgressBar" style="width:0%"></span></div><span class="strength-num" id="interviewProgressLabel">0 saved</span></div><div class="strength-row"><span class="strength-label">Skill development</span><div class="strength-track"><span id="skillProgressBar" style="width:0%"></span></div><span class="strength-num" id="skillProgressLabel">0 goals</span></div></div></div>
       </div>
       <div class="panel upcoming-agenda-panel" style="margin-bottom:20px"><div class="panel-heading"><div><h2>Upcoming tasks & reminders</h2><p>Live from your Focus & Planner entries in this browser.</p></div><button class="btn btn-light btn-small" data-goto="productivity">Open planner →</button></div><div class="upcoming-agenda-list" id="upcomingAgendaList"><div class="empty-state">Loading your planner items…</div></div></div>
-      <div class="overview-simple panel overview-quest">
+      <div class="panel daily-reflection-panel" style="margin:0 0 20px">
+        <div class="panel-heading"><div><h2>Daily reflection</h2><p>Turn today's experience into tomorrow's progress.</p></div><span class="eyebrow" id="reflectionStreak">0 DAY STREAK</span></div>
+        <div class="reflection-prompts">
+          <label class="reflection-field"><span>✦ What did I learn today?</span><textarea id="reflectionLearned" rows="2" maxlength="600" placeholder="One useful idea, lesson or skill…"></textarea></label>
+          <label class="reflection-field"><span>↗ What can I improve?</span><textarea id="reflectionImprove" rows="2" maxlength="600" placeholder="One thing I can do a little better…"></textarea></label>
+          <label class="reflection-field"><span>◎ What is tomorrow's priority?</span><textarea id="reflectionPriority" rows="2" maxlength="600" placeholder="The most important next step…"></textarea></label>
+        </div>
+        <div class="reflection-footer"><div><strong id="reflectionEntryCount">0 reflections saved</strong><p id="reflectionSaveStatus" class="performance-footnote">Your reflection stays in this browser.</p></div><button class="btn btn-primary btn-small" id="saveDailyReflection" type="button">Save today's reflection →</button></div>
+        <div class="reflection-history" id="reflectionHistory"></div>
+      </div>
+      <div class="overview-simple panel overview-quest">      <div class="overview-simple panel overview-quest">
         <div class="quest-glow" aria-hidden="true"></div>
         <div class="overview-simple-head quest-heading">
           <div><div class="eyebrow"><span class="live-dot"></span> YOUR PERSONAL GROWTH HUB</div><h2>Pick a mission. Make progress.</h2><p>Your dashboard, your next move. Choose a quick challenge or jump into a tool.</p></div>
@@ -2052,6 +2062,18 @@ ${verify||'Check the original source, date, supporting data and alternative pers
   .agenda-kind{flex:0 0 auto;font-size:9px;font-weight:850;letter-spacing:.7px;color:var(--blue);background:var(--blue-soft);border-radius:7px;padding:5px 7px}
   .agenda-item-copy{display:grid;gap:4px;min-width:0}.agenda-item-copy strong{font-size:12px;overflow-wrap:anywhere}.agenda-item-copy small{font-size:10px;color:var(--muted)}
   @media(max-width:760px){.upcoming-agenda-list{grid-template-columns:minmax(0,1fr)}}
+  /* Daily reflection styling follows the existing Growth Engine components. */
+  .reflection-prompts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .reflection-field{display:grid;gap:8px;font-size:12px;font-weight:750;color:var(--ink)}
+  .reflection-field textarea{width:100%;min-height:76px;resize:vertical;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:var(--paper);color:var(--ink);font:inherit;font-weight:450;line-height:1.5}
+  .reflection-field textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
+  .reflection-field textarea::placeholder{color:var(--muted)}
+  .reflection-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px}
+  .reflection-footer>div{min-width:0}.reflection-footer strong{font-size:12px}.reflection-footer p{margin-top:4px}
+  .reflection-history{margin-top:12px}.reflection-history-heading{font-size:9px;letter-spacing:1px;color:var(--muted);font-weight:850;margin-bottom:7px}
+  .reflection-history-item{display:flex;gap:12px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line);font-size:11px}
+  .reflection-history-item strong{flex:0 0 95px;color:var(--muted)}.reflection-history-item span{overflow-wrap:anywhere}
+  @media(max-width:760px){.reflection-prompts{grid-template-columns:minmax(0,1fr)}.reflection-footer{align-items:stretch;flex-direction:column}.reflection-footer .btn{width:100%}}
 </style>
 
 <script>
@@ -2063,5 +2085,37 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
   });
 }
 </script>
-</body>
+
+<script>
+/* Daily Reflection: a private, browser-local learning habit. */
+(function(){
+ const $=id=>document.getElementById(id),KEY='growthEngineDailyReflectionV1';
+ const dayKey=d=>{d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+ const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+ let entries=[];try{const raw=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(raw))entries=raw.filter(x=>x&&typeof x.date==='string')}catch(e){}
+ function streak(){const days=new Set(entries.map(x=>x.date));let n=0,d=new Date();d.setHours(12,0,0,0);while(days.has(dayKey(d))){n++;d.setDate(d.getDate()-1)}return n}
+ function render(){
+   const today=dayKey(),entry=entries.find(x=>x.date===today);
+   $('reflectionLearned').value=entry?.learned||'';
+   $('reflectionImprove').value=entry?.improve||'';
+   $('reflectionPriority').value=entry?.priority||'';
+   $('reflectionStreak').textContent=streak()+' DAY STREAK';
+   $('reflectionEntryCount').textContent=entries.length+' reflection'+(entries.length===1?'':'s')+' saved';
+   $('reflectionSaveStatus').textContent=entry?'Today’s reflection saved · '+new Date(entry.updatedAt||entry.date).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'Your reflection stays in this browser.';
+   const recent=entries.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3);
+   $('reflectionHistory').innerHTML=recent.length?'<div class="reflection-history-heading">RECENT REFLECTIONS</div>'+recent.map(x=>'<div class="reflection-history-item"><strong>'+esc(new Date(x.date+'T12:00:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))+'</strong><span>'+esc(x.priority||x.learned||x.improve||'Reflection saved')+'</span></div>').join(''):'<p class="performance-footnote">Your first saved reflection will appear here.</p>';
+ }
+ $('saveDailyReflection').addEventListener('click',()=>{
+   const learned=$('reflectionLearned').value.trim(),improve=$('reflectionImprove').value.trim(),priority=$('reflectionPriority').value.trim();
+   if(!learned&&!improve&&!priority){$('reflectionSaveStatus').textContent='Add at least one thought before saving.';return}
+   const date=dayKey(),existing=entries.find(x=>x.date===date),item={date,learned,improve,priority,updatedAt:new Date().toISOString()};
+   if(existing)Object.assign(existing,item);else entries.push(item);
+   entries.sort((a,b)=>b.date.localeCompare(a.date));
+   try{localStorage.setItem(KEY,JSON.stringify(entries));render();$('reflectionSaveStatus').textContent='Saved just now · Your next step is recorded.'}
+   catch(e){$('reflectionSaveStatus').textContent='Could not save. Check your browser storage settings.'}
+ });
+ render();
+})();
+</script>
+</body></body>
 </html>
