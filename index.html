@@ -1866,5 +1866,54 @@ ${verify||'Check the original source, date, supporting data and alternative pers
 })();
 </script>
 
+
+<style>
+/* FUTURISTIC STAT CARDS — Growth Engine */
+#page-dashboard .stat-grid .stat{
+  --stat-accent:#55dfff;
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:20px 21px;min-height:142px;border-radius:19px;
+  color:#eef6ff;
+  background:linear-gradient(135deg,rgba(13,25,45,.98),rgba(9,17,32,.98) 60%,rgba(17,29,51,.98));
+  border:1px solid color-mix(in srgb,var(--stat-accent) 34%,#22334c);
+  box-shadow:inset 0 1px rgba(255,255,255,.055),0 9px 26px rgba(0,0,0,.18),0 0 18px color-mix(in srgb,var(--stat-accent) 7%,transparent);
+  transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease;
+}
+#page-dashboard .stat-grid .stat:nth-child(1){--stat-accent:#ffb45e}
+#page-dashboard .stat-grid .stat:nth-child(2){--stat-accent:#45dfff}
+#page-dashboard .stat-grid .stat:nth-child(3){--stat-accent:#b38aff}
+#page-dashboard .stat-grid .stat:nth-child(4){--stat-accent:#46e9b0}
+#page-dashboard .stat-grid .stat:before{
+  content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--stat-accent) 17%,transparent),transparent 57%),linear-gradient(115deg,transparent 25%,rgba(255,255,255,.045) 48%,transparent 70%);
+  background-size:auto,230% 100%;background-position:0 0,140% 0;
+  transition:background-position .55s ease,opacity .3s ease;opacity:.9;
+}
+#page-dashboard .stat-grid .stat:after{
+  content:"";position:absolute;left:18px;right:18px;bottom:0;height:2px;border-radius:99px;
+  background:linear-gradient(90deg,transparent,var(--stat-accent),transparent);
+  opacity:.7;filter:drop-shadow(0 0 5px var(--stat-accent));
+}
+#page-dashboard .stat-grid .stat:hover{
+  transform:translateY(-5px);border-color:color-mix(in srgb,var(--stat-accent) 75%,white);
+  box-shadow:inset 0 1px rgba(255,255,255,.09),0 15px 34px rgba(0,0,0,.28),0 0 24px color-mix(in srgb,var(--stat-accent) 15%,transparent);
+}
+#page-dashboard .stat-grid .stat:hover:before{background-position:0 0,-35% 0}
+#page-dashboard .stat-grid .stat-top{color:#9eafc8;letter-spacing:.2px;font-size:11px}
+#page-dashboard .stat-grid .stat-icon{
+  width:38px;height:38px;border-radius:12px;font-size:17px;
+  color:var(--stat-accent);background:color-mix(in srgb,var(--stat-accent) 12%,#101e33);
+  border:1px solid color-mix(in srgb,var(--stat-accent) 27%,transparent);
+  box-shadow:0 0 18px color-mix(in srgb,var(--stat-accent) 12%,transparent);
+}
+#page-dashboard .stat-grid .stat-value{
+  color:#f4f8ff;font-size:30px;letter-spacing:-1.1px;margin-top:12px;
+  text-shadow:0 0 22px color-mix(in srgb,var(--stat-accent) 12%,transparent);
+}
+#page-dashboard .stat-grid .stat-caption{color:#8fa3bf;font-size:11px;margin-top:5px}
+@media(prefers-reduced-motion:reduce){#page-dashboard .stat-grid .stat,#page-dashboard .stat-grid .stat:before{transition:none!important}}
+@media(max-width:680px){#page-dashboard .stat-grid .stat{padding:16px;min-height:126px}#page-dashboard .stat-grid .stat-value{font-size:26px}}
+</style>
+
 </body>
 </html>
