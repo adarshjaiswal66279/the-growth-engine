@@ -775,6 +775,55 @@ hr{border:0;border-top:1px solid var(--line)}
 }
 </style>
 
+
+<meta name="theme-color" content="#081321" />
+<meta name="description" content="The Growth Engine — your personal productivity, communication and self-improvement dashboard." />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="icon" href="./icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="./icon.svg" />
+<style id="growth-engine-mobile-pwa">
+/* Mobile PWA refinements — additive; existing sections and behaviour remain unchanged. */
+:root{color-scheme:dark light;--ge-safe-bottom:env(safe-area-inset-bottom,0px)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:14px}
+body{overscroll-behavior-y:contain;-webkit-tap-highlight-color:transparent}
+button,a,input,textarea,select{touch-action:manipulation}
+button,.btn,.nav-btn,.pill,.learned-toggle,.day-tile{min-height:40px}
+input,textarea,select{font-size:16px;max-width:100%}
+img,svg,video,canvas{max-width:100%}
+main{padding-bottom:calc(36px + var(--ge-safe-bottom))}
+@media(max-width:760px){
+ .topbar{align-items:flex-start;flex-wrap:wrap;gap:10px}
+ .top-actions{min-width:0;max-width:100%;flex-wrap:wrap}
+ .page-heading{gap:12px}
+ .page-heading>button,.page-heading .btn{max-width:100%;white-space:normal}
+ .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .content-grid,.practice-layout,.journal-layout{grid-template-columns:minmax(0,1fr)!important}
+ .section-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .panel{min-width:0;overflow-wrap:anywhere}
+ .sidebar nav,.sidebar .nav{max-width:100%;min-width:0}
+ .sidebar nav{scrollbar-width:thin}
+ .sidebar .nav-btn{flex-shrink:0}
+ .answer-compare-grid{grid-template-columns:minmax(0,1fr)!important}
+ .field input,.field textarea,.field select,.answer-panel textarea{min-width:0}
+ .engine-hero{grid-template-columns:minmax(0,1fr)}
+ .engine-visual{max-width:100%;overflow:visible}
+ .phrase-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .day-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:420px){
+ main{padding-left:11px;padding-right:11px}
+ .section-grid,.phrase-grid{grid-template-columns:minmax(0,1fr)}
+ .stat-grid{gap:8px}
+ .stat-grid .stat{padding:13px;min-height:112px}
+ .stat-grid .stat-value{font-size:24px}
+ .panel{padding:14px}
+ .engine-hero{padding-left:15px;padding-right:15px}
+ .engine-visual{transform:scale(.88);transform-origin:top center;margin-bottom:-28px}
+ .voice-controls .btn,.answer-actions .btn,.feedback-actions .btn{flex:1 1 auto}
+ .live-news-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -1915,5 +1964,14 @@ ${verify||'Check the original source, date, supporting data and alternative pers
 @media(max-width:680px){#page-dashboard .stat-grid .stat{padding:16px;min-height:126px}#page-dashboard .stat-grid .stat-value{font-size:26px}}
 </style>
 
+<script>
+// Register the PWA worker only on the secure GitHub Pages origin.
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js', { scope: './' })
+      .catch((error) => console.warn('Growth Engine offline support could not start:', error));
+  });
+}
+</script>
 </body>
 </html>
