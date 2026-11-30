@@ -1,6 +1,11 @@
 name: Refresh Career Opportunity Feed
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/update_opportunities.py'
+      - '.github/workflows/refresh-opportunities.yml'
   schedule:
     - cron: "17 */6 * * *"
   workflow_dispatch:
