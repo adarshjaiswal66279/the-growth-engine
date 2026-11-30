@@ -2751,7 +2751,7 @@ html,body{height:auto!important;min-height:100%!important;overflow-x:clip!import
   const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const uid=()=>('ri-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8));
   const parseIntervals=v=>String(v||'').split(/[,;\s]+/).map(Number).filter(n=>Number.isFinite(n)&&n>=0&&n<=3650).slice(0,30);
-  let topics=[],history=[],testSessions=[];
+  let topics=[],history=[],testSessions=[],defaults=[1,4,8,15,30,60],historyOpen=false;
   try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');topics=Array.isArray(d.topics)?d.topics:[];history=Array.isArray(d.history)?d.history:[];testSessions=Array.isArray(d.testSessions)?d.testSessions:[]}catch(e){}
   try{const p=JSON.parse(localStorage.getItem(PREF)||'null');if(Array.isArray(p)&&p.length)defaults=p}catch(e){}
   const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify({topics,history,testSessions,updatedAt:new Date().toISOString()}))}catch(e){toast('Storage is full. Export your backup and remove large notes.')}};
