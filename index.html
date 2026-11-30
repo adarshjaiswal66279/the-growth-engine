@@ -2221,7 +2221,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
    if(!response.ok)throw new Error('Feed unavailable');
    const data=await response.json();
    if(!Array.isArray(data.jobs))throw new Error('Invalid feed');
-   liveJobs=data.jobs.filter(j=>j&&j.title&&j.url&&String(j.url).startsWith('https://')&&String(j.location||'').toLowerCase().includes('india')).map(j=>({...j,cost:'both',desc:j.desc||'Open the source listing to confirm eligibility and application status.',source:j.source||data.source||'Public jobs feed',tag:j.tag||'Availability unverified'}));
+   liveJobs=data.jobs.filter(j=>j&&j.title&&j.url&&String(j.url).startsWith('https://')&&(String(j.location||'').toLowerCase().includes('india')||String(j.location||'').toLowerCase()==='anywhere')).map(j=>({...j,cost:'both',desc:j.desc||'Open the source listing to confirm eligibility and application status.',source:j.source||data.source||'Public jobs feed',tag:j.tag||'Availability unverified'}));
    feedMeta=data;
    renderOpportunityCards();
   }catch(error){feedMeta=null;liveJobs=[];renderOpportunityCards();}
