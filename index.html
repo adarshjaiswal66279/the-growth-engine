@@ -847,7 +847,7 @@ body{overflow-x:hidden}
 <body>
 <div class="app">
   <aside class="sidebar">
-    <div class="brand"><div class="brand-mark" aria-label="The Growth Engine logo"><svg viewBox="0 0 64 64" role="img" aria-label="Upward growth arrow over bars"><defs><linearGradient id="growthLogoGradient" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8a63ff"/><stop offset="1" stop-color="#36e5ff"/></linearGradient></defs><path d="M8 50 L8 42 L18 42 L18 50 Z M24 50 L24 32 L34 32 L34 50 Z M40 50 L40 22 L50 22 L50 50 Z" fill="url(#growthLogoGradient)" opacity=".9"/><path d="M7 37 C17 34 23 29 31 25 S45 17 55 8" fill="none" stroke="url(#growthLogoGradient)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M43 9 L56 7 L54 20" fill="none" stroke="#36e5ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="brand-name">The Growth Engine</div><div class="brand-credit">Created by Adarsh</div></div></div>
+    <div class="brand"><div class="brand-mark" aria-label="The Growth Engine logo"><svg viewBox="0 0 64 64" role="img" aria-label="Upward growth arrow over bars"><defs><linearGradient id="growthLogoGradient" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8a63ff"/><stop offset="1" stop-color="#36e5ff"/></linearGradient></defs><path d="M8 50 L8 42 L18 42 L18 50 Z M24 50 L24 32 L34 32 L34 50 Z M40 50 L40 22 L50 22 L50 50 Z" fill="url(#growthLogoGradient)" opacity=".9"/><path d="M7 37 C17 34 23 29 31 25 S45 17 55 8" fill="none" stroke="url(#growthLogoGradient)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M43 9 L56 7 L54 20" fill="none" stroke="#36e5ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="brand-name">The Growth Engine</div><div class="brand-credit">Crafted by Adarsh</div></div></div>
     <div>
       <div class="nav-label">Your workspace</div>
       <nav class="nav" aria-label="Main navigation">
@@ -2988,5 +2988,89 @@ html,body{height:auto!important;min-height:100%!important;overflow-x:clip!import
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',addCosmicSky,{once:true});
   else addCosmicSky();
+})();
+</script>
+
+
+<style id="tge-sidebar-polish">
+/* Clearer workspace labels and a gentle interactive blue ripple. */
+.app > .sidebar .nav-label {
+  color:#a9bdd9 !important;
+  font-size:10px !important;
+  font-weight:850 !important;
+  letter-spacing:1.8px !important;
+}
+.app > .sidebar .nav-btn {
+  font-size:12px !important;
+  font-weight:750 !important;
+  color:#c0cee2 !important;
+}
+.app > .sidebar .nav-btn .ico {
+  font-size:17px !important;
+  min-width:21px !important;
+  width:21px !important;
+  height:21px !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  flex:0 0 21px !important;
+  transition:transform .28s ease,filter .28s ease,color .28s ease;
+}
+.app > .sidebar .nav-btn.active .ico {
+  transform:scale(1.12);
+  color:#79e4ff !important;
+  filter:drop-shadow(0 0 6px rgba(77,211,255,.65));
+}
+.app > .sidebar .nav-btn.tge-ripple { overflow:hidden !important; }
+.app > .sidebar .nav-btn .tge-click-wave {
+  position:absolute; pointer-events:none; width:16px; height:16px;
+  border-radius:50%; left:var(--wave-x,50%); top:var(--wave-y,50%);
+  transform:translate(-50%,-50%) scale(.1);
+  border:1px solid rgba(88,213,255,.75);
+  background:radial-gradient(circle,rgba(72,203,255,.22),rgba(72,203,255,.04) 58%,transparent 72%);
+  box-shadow:0 0 14px rgba(64,194,255,.2);
+  animation:tgeNavClickWave .72s ease-out forwards;
+}
+@keyframes tgeNavClickWave {
+  0%{opacity:.95;transform:translate(-50%,-50%) scale(.1)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(8.5)}
+}
+.app > .sidebar .nav-btn.active {
+  box-shadow:inset 0 0 0 1px rgba(83,207,255,.16),0 0 16px rgba(56,160,255,.075) !important;
+}
+.app > .sidebar .streak-card {
+  padding:12px 13px !important;
+  border-radius:13px !important;
+}
+.app > .sidebar .streak-top { font-size:9px !important; letter-spacing:1.5px !important; }
+.app > .sidebar .streak-count { font-size:24px !important; line-height:1.1 !important; margin:5px 0 4px !important; }
+.app > .sidebar .streak-copy { font-size:10px !important; line-height:1.45 !important; }
+.app > .sidebar .streak-card .mini-progress { margin-top:8px !important; }
+@media (prefers-reduced-motion:reduce) {
+ .app > .sidebar .nav-btn .tge-click-wave { animation:none !important; display:none !important; }
+}
+</style>
+<script id="tge-sidebar-polish-script">
+(function(){
+  function bindNavRipple(){
+    document.querySelectorAll('.app > .sidebar .nav-btn').forEach(function(btn){
+      if(btn.dataset.tgeRippleBound==='1') return;
+      btn.dataset.tgeRippleBound='1';
+      btn.addEventListener('click',function(ev){
+        var rect=btn.getBoundingClientRect();
+        var x=ev.clientX ? ev.clientX-rect.left : rect.width/2;
+        var y=ev.clientY ? ev.clientY-rect.top : rect.height/2;
+        var wave=document.createElement('span');
+        wave.className='tge-click-wave';
+        wave.style.setProperty('--wave-x',x+'px');
+        wave.style.setProperty('--wave-y',y+'px');
+        btn.appendChild(wave);
+        wave.addEventListener('animationend',function(){wave.remove();},{once:true});
+        setTimeout(function(){if(wave.isConnected)wave.remove();},900);
+      });
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindNavRipple,{once:true});
+  else bindNavRipple();
 })();
 </script>
