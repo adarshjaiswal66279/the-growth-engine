@@ -872,7 +872,7 @@ body{overflow-x:hidden}
     </div>
   </aside>
   <main>
-    <div class="topbar"><div class="section-identity"><div class="section-identity-mark">✦</div><div class="section-identity-copy"><div class="section-identity-kicker">THE GROWTH ENGINE <span>／ WORKSPACE SYSTEM</span></div><div class="breadcrumb" id="breadcrumb">OVERVIEW</div></div></div><div class="top-actions"></div><div class="date-pill" id="todayDate">Today</div><button class="btn btn-light btn-small" id="exportBtn" title="Download a backup of your progress">↧ Backup</button><div class="avatar" title="Adarsh">AJ</div></div>
+    <div class="topbar"><div class="section-identity"><div class="section-identity-mark">✦</div><div class="section-identity-copy"><div class="section-identity-kicker">THE GROWTH ENGINE <span>／ COMMAND CENTER</span></div><div class="breadcrumb" id="breadcrumb">OVERVIEW</div></div></div><div class="top-actions"></div><div class="date-pill" id="todayDate">Today</div><button class="btn btn-light btn-small" id="exportBtn" title="Download a backup of your progress">↧ Backup</button><div class="avatar" title="Adarsh">AJ</div></div>
 
     <section class="page active" id="page-dashboard">
       <div class="hero engine-hero">
@@ -3142,5 +3142,52 @@ html,body{height:auto!important;min-height:100%!important;overflow-x:clip!import
   #page-dashboard .engine-hero:after { animation:none !important; }
   #page-dashboard .stat-grid .stat,#page-dashboard .stat-grid .stat-icon,
   #page-dashboard .growth-insights-grid .panel,#page-dashboard .engine-hero-actions .btn { transition:none !important; }
+}
+</style>
+
+
+<style id="tge-command-center-top-motion">
+/* Slow, subtle motion in the existing top header; keep the original theme and layout. */
+.topbar { isolation:isolate; overflow:hidden; }
+.topbar:before {
+  background:linear-gradient(110deg,transparent 0%,rgba(93,221,255,.015) 28%,rgba(93,221,255,.10) 48%,rgba(165,140,255,.065) 56%,transparent 76%) !important;
+  background-size:220% 100% !important;
+  animation:tgeTopAuroraSweep 16s ease-in-out infinite !important;
+}
+.topbar:after {
+  transform-origin:center;
+  animation:tgeTopOrbitDrift 28s linear infinite !important;
+}
+.section-identity-mark {
+  position:relative; overflow:hidden;
+  animation:tgeIdentityBreath 7s ease-in-out infinite;
+}
+.section-identity-mark:after {
+  content:"";position:absolute;inset:-60%;
+  background:linear-gradient(115deg,transparent 42%,rgba(120,232,255,.24) 50%,transparent 58%);
+  transform:translateX(-70%) rotate(12deg);
+  animation:tgeMarkLightSweep 9s ease-in-out infinite;
+  pointer-events:none;
+}
+.section-identity-kicker span { color:#9baed0 !important; }
+@keyframes tgeTopAuroraSweep {
+  0%,100% { background-position:120% 0; opacity:.45; }
+  50% { background-position:-20% 0; opacity:1; }
+}
+@keyframes tgeTopOrbitDrift {
+  from { transform:rotate(0deg) scale(1); }
+  to { transform:rotate(360deg) scale(1); }
+}
+@keyframes tgeIdentityBreath {
+  0%,100% { box-shadow:0 0 16px rgba(65,210,255,.09),inset 0 1px 0 rgba(255,255,255,.08); }
+  50% { box-shadow:0 0 25px rgba(65,210,255,.2),0 0 34px rgba(165,140,255,.08),inset 0 1px 0 rgba(255,255,255,.1); }
+}
+@keyframes tgeMarkLightSweep {
+  0%,72%,100% { transform:translateX(-70%) rotate(12deg); opacity:0; }
+  82% { opacity:1; }
+  92% { transform:translateX(70%) rotate(12deg); opacity:0; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .topbar:before,.topbar:after,.section-identity-mark,.section-identity-mark:after { animation:none !important; }
 }
 </style>
