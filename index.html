@@ -1779,7 +1779,7 @@ Begin the session now: greet Adarsh and ask him one natural opening question. Wa
   });
 
   function setMode(mode,options={}){
-    if(!modes[mode])mode='english';if(micIsActive)stopMic(true);if('speechSynthesis' in window)window.speechSynthesis.cancel();currentMode=mode;
+    if(!modes[mode])mode='english';if(micIsActive)stopMic(true);if('speechSynthesis' in window)window.speechSynthesis.cancel();currentMode=mode;latestPolishedDraft='';
     const pool=challengesFor(mode);
     if(pool.length){
       const chosen=options.challenge||selectChallenge(mode,Boolean(options.random));activeChallenge=chosen;
