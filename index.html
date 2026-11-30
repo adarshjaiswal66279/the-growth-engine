@@ -3845,7 +3845,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 
 <!-- NEXORA_FIREBASE_CLOUD_SYNC_V1 -->
-<!-- Firebase compat SDK for phone authentication and per-user Firestore sync -->
+<!-- Firebase compat SDK for Google/phone authentication and per-user Firestore sync -->
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -3862,14 +3862,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <button id="nexoraCloudLauncher" type="button" aria-expanded="false">☁️ Cloud Sync</button>
 <section id="nexoraCloudPanel" aria-label="NEXORA cloud sync">
   <h3>☁️ NEXORA Cloud Sync</h3>
-  <p id="nexoraCloudIntro">Sign in with your mobile number to sync this browser's saved app data to your private account.</p>
+  <p id="nexoraCloudIntro">Sign in with Google to sync this browser's saved app data to your private account.</p>
   <div id="nexoraCloudSignedOut">
+    <button id="nexoraGoogleSignIn" type="button">Continue with Google</button>
+    <p class="ncs-note">Google login is the recommended free sign-in option. If it is not enabled in Firebase yet, follow the setup instructions.</p>
+    <details><summary style="cursor:pointer;margin:10px 0">Other sign-in options</summary>
     <label for="nexoraCloudPhone">Mobile number (with country code)</label>
     <input id="nexoraCloudPhone" type="tel" autocomplete="tel" placeholder="+91 9876543210">
     <div id="nexoraRecaptcha"></div>
     <button id="nexoraSendOtp" type="button">Send OTP</button>
     <button id="nexoraAnonymousSignIn" class="secondary" type="button">Continue without SMS (test)</button>
-    <p class="ncs-note">Temporary anonymous account for testing. It is not linked to your phone number and may not be recoverable on another device.</p>
+    <p class="ncs-note">Temporary anonymous account for testing only. It is not linked to your phone number or Google account.</p>
+    </details>
     <div id="nexoraOtpArea" hidden>
       <label for="nexoraCloudOtp">OTP received by SMS</label>
       <input id="nexoraCloudOtp" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="Enter 6-digit OTP">
@@ -3994,6 +3998,21 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     auth=firebase.auth();db=firebase.firestore();
   }catch(e){say('Firebase setup error: '+(e.message||e));return;}
   launcher.addEventListener('click',function(){var open=panel.style.display!=='block';panel.style.display=open?'block':'none';launcher.setAttribute('aria-expanded',String(open));});
+  $('nexoraGoogleSignIn').addEventListener('click',async function(){
+    try{
+      $('nexoraGoogleSignIn').disabled=true;
+      say('Opening Google sign-in…');
+      var provider=new firebase.auth.GoogleAuthProvider();
+      provider.setCustomParameters({prompt:'select_account'});
+      var result=await auth.signInWithPopup(provider);
+      await connectUser(result.user);
+    }catch(e){
+      var code=e&&e.code?e.code:'';
+      if(code==='auth/operation-not-allowed')say('Google sign-in is not enabled yet. In Firebase Console, Authentication → Sign-in method → Google → Enable → Save.');
+      else if(code==='auth/unauthorized-domain')say('This website domain is not authorized. In Firebase Console → Authentication → Settings → Authorized domains, add adarshjaiswal66279.github.io.');
+      else say('Google sign-in failed: '+(e.message||e));
+    }finally{$('nexoraGoogleSignIn').disabled=false;}
+  });
   $('nexoraAnonymousSignIn').addEventListener('click',async function(){
     try{
       $('nexoraAnonymousSignIn').disabled=true;
