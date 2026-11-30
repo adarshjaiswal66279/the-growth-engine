@@ -1269,6 +1269,7 @@ main{padding-bottom:calc(36px + var(--ge-safe-bottom))}
         <div class="panel-heading"><div><div class="eyebrow" style="color:#83e9a8">PICK A MOOD · PRESS PLAY</div><h2 style="margin-top:5px">What’s the vibe?</h2><p>Choose a mood below or search the library. Your selection opens in the player — no complicated setup.</p></div><span style="font-size:26px;color:#1ed760">♫</span></div>
         <div class="music-quick-row"><button class="btn music-quick" data-music-id="chill">☁️ Chill</button><button class="btn music-quick" data-music-id="focus">🧠 Focus</button><button class="btn music-quick" data-music-id="gym">⚡ Gym</button><button class="btn music-quick" data-music-id="bollywood">🎬 Hindi hits</button><button class="btn music-quick" data-music-id="punjabi">🎧 Punjabi</button><button class="btn music-quick" data-music-id="romantic">💚 Romantic</button></div>
         <div class="field" style="margin-bottom:12px"><label for="musicLibrarySearch">Find a playlist or mood</label><input id="musicLibrarySearch" type="search" placeholder="Try motivation, gym, Hindi, Punjabi, focus, trending…" autocomplete="off"></div>
+        <div id="musicCollectionFilters" style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px"><button type="button" class="btn music-collection-filter" data-music-collection="all">✨ All collections</button><button type="button" class="btn music-collection-filter" data-music-collection="study">📚 Study & Exams</button><button type="button" class="btn music-collection-filter" data-music-collection="lofi-night">🌙 Lo-fi & Night</button><button type="button" class="btn music-collection-filter" data-music-collection="instrumental">🎹 Instrumentals</button><button type="button" class="btn music-collection-filter" data-music-collection="motivation">🚀 Motivation</button><button type="button" class="btn music-collection-filter" data-music-collection="mood">💙 Mood & Emotions</button><button type="button" class="btn music-collection-filter" data-music-collection="energy">⚡ Energy & Gym</button><button type="button" class="btn music-collection-filter" data-music-collection="india">🇮🇳 Indian Music</button><button type="button" class="btn music-collection-filter" data-music-collection="world">🌍 Global & Genres</button></div>
         <div id="musicLibraryGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"></div>
       </div>
       <div class="content-grid" style="grid-template-columns:minmax(0,1.4fr) minmax(260px,.8fr);align-items:start">
@@ -1436,12 +1437,32 @@ main{padding-bottom:calc(36px + var(--ge-safe-bottom))}
     {id:'happy',title:'Feel-Good Classics',desc:'Familiar feel-good songs and bright energy',mood:'happy feel good classics positive upbeat',url:'https://open.spotify.com/playlist/37i9dQZF1DX3rxVfibe1L0'},
     {id:'indiepop',title:'Indie Pop',desc:'Fresh independent pop sounds',mood:'indie pop new artists alternative',url:'https://open.spotify.com/playlist/37i9dQZF1DXd8cOUiye1o2'}
   ];
+  const musicCollections = [
+{id:'study',label:'📚 Study & Exams',terms:['Exam Focus','Deep Work Instrumentals','Study With Me','No Lyrics Focus','Classical Concentration','Brown Noise for Study','Rainy Library','Long Mock Exam']},
+{id:'lofi-night',label:'🌙 Lo-fi & Night',terms:['Lo-fi Night','Midnight Lo-fi','Rainy Night Beats','Late Night Coding','Chillhop After Dark','Dreamy Lo-fi','Night Drive Chill','Sleepy Beats']},
+{id:'instrumental',label:'🎹 Instrumentals',terms:['Sad Piano Instrumental','Emotional Piano','Cinematic Instrumental','Peaceful Piano','Ambient Focus','Guitar Instrumental','Orchestral Motivation','Melancholic Instrumentals']},
+{id:'motivation',label:'🚀 Motivation',terms:['Epic Motivation','Discipline & Mindset','Cinematic Rise','Winning Mindset','Main Character Energy','Comeback Motivation','Powerful Instrumentals','Confidence Boost']},
+{id:'mood',label:'💙 Mood & Emotions',terms:['Sad Hindi Songs','Heartbreak Instrumental','Healing Music','Calm Your Mind','Feel Better Mix','Emotional Soundtracks','Peaceful Evening','Soft Romantic']},
+{id:'energy',label:'⚡ Energy & Gym',terms:['Gym Motivation','Beast Mode Workout','High Energy EDM','Punjabi Workout','Running Music','Power Training','Upbeat Pop','Pre Workout Hype']},
+{id:'india',label:'🇮🇳 Indian Music',terms:['Hindi Hits','Bollywood Classics','Punjabi Hits','Indie Hindi','Hindi Lo-fi','Indian Instrumental','Tamil Hits','Telugu Hits']},
+{id:'world',label:'🌍 Global & Genres',terms:['Global Top Hits','Jazz Café','R&B Night','Acoustic Chill','Rock Classics','Anime Soundtracks','Video Game Music','Classical Essentials']}
+];
+let activeMusicCollection='all';
+const expandedMusicItems=musicCollections.flatMap(c=>c.terms.map((term,i)=>({id:'search-'+c.id+'-'+i,title:term,desc:'Explore matching music on Spotify',mood:(term+' '+c.label).toLowerCase(),searchOnly:true,collection:c.id,url:'https://open.spotify.com/search/'+encodeURIComponent(term)})));
+
   const musicGrid=document.getElementById('musicLibraryGrid');
   const musicSearch=document.getElementById('musicLibrarySearch');
   const musicPlayer=document.getElementById('spotifyPlayer');
   function musicLoad(item){if(!item)return;musicPlayer.src=item.url.replace('open.spotify.com/','open.spotify.com/embed/')+'?utm_source=generator';document.getElementById('musicNowTitle').textContent=item.title;document.getElementById('musicNowDescription').textContent=item.desc;try{localStorage.setItem('adarshGrowthLabMusicId',item.id)}catch(e){};musicGrid.querySelectorAll('[data-music-id]').forEach(b=>{const active=b.dataset.musicId===item.id;b.style.borderColor=active?'#1ed760':'';b.style.boxShadow=active?'0 0 0 1px #1ed760 inset':'';});}
-  function musicRender(){const q=musicSearch.value.trim().toLowerCase();const items=musicLibrary.filter(x=>(x.title+' '+x.desc+' '+x.mood).toLowerCase().includes(q));musicGrid.innerHTML=items.map(x=>`<button type="button" class="btn btn-light" data-music-id="${x.id}" style="text-align:left;white-space:normal;min-height:72px;display:flex;flex-direction:column;align-items:flex-start;gap:4px"><strong>${x.title}</strong><span style="font-size:11px;opacity:.75;font-weight:400">${x.desc}</span></button>`).join('')||'<p style="color:var(--muted);font-size:12px">No matching playlist option. Try another mood.</p>';musicGrid.querySelectorAll('[data-music-id]').forEach(b=>b.addEventListener('click',()=>musicLoad(musicLibrary.find(x=>x.id===b.dataset.musicId))));}
+  function musicRender(){
+    const q=musicSearch.value.trim().toLowerCase();
+    const allItems=[...musicLibrary,...expandedMusicItems];
+    const items=allItems.filter(x=>(activeMusicCollection==='all'||x.collection===activeMusicCollection)&&(x.title+' '+x.desc+' '+x.mood).toLowerCase().includes(q));
+    musicGrid.innerHTML=items.map(x=>'<button type="button" class="btn btn-light" data-music-id="'+x.id+'" style="text-align:left;white-space:normal;min-height:72px;display:flex;flex-direction:column;align-items:flex-start;gap:4px"><strong>'+x.title+'</strong><span style="font-size:11px;opacity:.75;font-weight:400">'+x.desc+'</span>'+(x.searchOnly?'<span style="font-size:10px;color:#1ed760">↗ Open Spotify search</span>':'')+'</button>').join('')||'<p style="color:var(--muted);font-size:12px">No matching music. Try another keyword or collection.</p>';
+    musicGrid.querySelectorAll('[data-music-id]').forEach(b=>b.addEventListener('click',()=>{const item=allItems.find(x=>x.id===b.dataset.musicId);if(item&&item.searchOnly){window.open(item.url,'_blank','noopener,noreferrer');document.getElementById('musicNowTitle').textContent=item.title;document.getElementById('musicNowDescription').textContent='Spotify search opened in a new tab. Choose a playlist there to listen.';}else musicLoad(item)}));
+  }
   musicRender();
+  document.querySelectorAll('[data-music-collection]').forEach(b=>b.addEventListener('click',()=>{activeMusicCollection=b.dataset.musicCollection;document.querySelectorAll('[data-music-collection]').forEach(x=>{x.style.borderColor=x===b?'#1ed760':'';x.style.boxShadow=x===b?'0 0 0 1px #1ed760 inset':''});musicRender()}));
   musicSearch.addEventListener('input',musicRender);
   document.querySelectorAll('.music-quick').forEach(b=>b.addEventListener('click',()=>musicLoad(musicLibrary.find(x=>x.id===b.dataset.musicId))));
   document.getElementById('musicResetBtn').addEventListener('click',()=>musicLoad(musicLibrary.find(x=>x.id==='india')));
@@ -2501,3 +2522,5 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
 
 
 
+
+<style id="tge-expanded-music-library">#page-music #musicCollectionFilters .music-collection-filter{border-radius:999px;padding:8px 12px;font-size:11px;background:rgba(30,215,96,.055);border:1px solid rgba(30,215,96,.2);color:var(--ink);white-space:normal}#page-music #musicCollectionFilters .music-collection-filter:hover{border-color:#1ed760;background:rgba(30,215,96,.12)}#page-music #musicLibraryGrid button{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}#page-music #musicLibraryGrid button:hover{transform:translateY(-2px)}@media(prefers-reduced-motion:reduce){#page-music #musicLibraryGrid button{transition:none!important}#page-music #musicLibraryGrid button:hover{transform:none}}</style>
