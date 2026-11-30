@@ -2856,3 +2856,34 @@ html,body{height:auto!important;min-height:100%!important;overflow-x:clip!import
   }
 }
 </style>
+
+
+<style id="tge-sidebar-orbital-ring">
+/* A distinct orbital scanner arc inside the existing sidebar circle. */
+.app > .sidebar::before {
+  border-color: transparent !important;
+  background: conic-gradient(
+    from 0deg,
+    rgba(79,213,255,0) 0deg,
+    rgba(79,213,255,0) 218deg,
+    rgba(79,213,255,.12) 252deg,
+    rgba(79,213,255,.95) 292deg,
+    rgba(165,125,255,.95) 326deg,
+    rgba(79,213,255,.08) 350deg,
+    rgba(79,213,255,0) 360deg
+  ) !important;
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px)) !important;
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px)) !important;
+  animation: tgeSidebarOrbitalArc 28s linear infinite !important;
+  filter: drop-shadow(0 0 5px rgba(79,213,255,.38));
+  will-change: transform, opacity, filter;
+}
+@keyframes tgeSidebarOrbitalArc {
+  0% { transform: rotate(0deg) scale(.96); opacity:.68; filter:drop-shadow(0 0 4px rgba(79,213,255,.32)); }
+  50% { transform: rotate(180deg) scale(1.045); opacity:1; filter:drop-shadow(0 0 11px rgba(79,213,255,.7)); }
+  100% { transform: rotate(360deg) scale(.96); opacity:.68; filter:drop-shadow(0 0 4px rgba(79,213,255,.32)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app > .sidebar::before { animation: none !important; will-change:auto; }
+}
+</style>
