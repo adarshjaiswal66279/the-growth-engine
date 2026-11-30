@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "source": "Jobicy public remote jobs API",
-  "scope": "India-eligible remote roles only",
-  "generatedAt": null,
-  "windowNote": "Waiting for the first scheduled feed refresh.",
+  "scope": "India-located remote roles only",
+  "generatedAt": "2026-11-30T02:19:09+00:00",
+  "windowNote": "Closed listings confirmed by the source status endpoint are removed. Unknown or unavailable status is labelled unverified, not falsely marked closed.",
   "jobCount": 0,
   "jobs": []
 }
