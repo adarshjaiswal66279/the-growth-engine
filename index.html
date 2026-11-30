@@ -3907,6 +3907,25 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   function keyId(key){return encodeURIComponent(key).replace(/\./g,'%2E');}
   function dataRef(key){return db.collection('users').doc(currentUid).collection('appData').doc(keyId(key));}
   function isInternalKey(key){return key.indexOf('__nexoraCloud')===0;}
+  function mergeCloudValue(key,localValue,cloudValue){
+    if(key!=='growthEngineFocusPlannerV1')return localValue;
+    try{
+      var localData=JSON.parse(localValue||'{}'),cloudData=JSON.parse(cloudValue||'{}');
+      if(!localData||typeof localData!=='object'||!cloudData||typeof cloudData!=='object')return localValue;
+      var merged=Object.assign({},cloudData,localData);
+      ['tasks','alarms'].forEach(function(field){
+        var cloudItems=Array.isArray(cloudData[field])?cloudData[field]:[];
+        var localItems=Array.isArray(localData[field])?localData[field]:[];
+        var byId={};
+        cloudItems.forEach(function(item,index){var id=item&&item.id!=null?String(item.id):'__cloud_'+field+'_'+index;byId[id]=item;});
+        localItems.forEach(function(item,index){var id=item&&item.id!=null?String(item.id):'__local_'+field+'_'+index;byId[id]=item;});
+        merged[field]=Object.keys(byId).map(function(id){return byId[id];});
+      });
+      if(cloudData.events||localData.events)merged.events=Object.assign({},cloudData.events||{},localData.events||{});
+      if(Array.isArray(cloudData.customCategories)||Array.isArray(localData.customCategories))merged.customCategories=Array.from(new Set([...(cloudData.customCategories||[]),...(localData.customCategories||[])]));
+      return JSON.stringify(merged);
+    }catch(e){return localValue;}
+  }
   function snapshotLocal(){var out={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&!isInternalKey(k))out[k]=localStorage.getItem(k);}return out;}
   async function writeKey(key,value){
     if(!currentUid||remoteApply||isInternalKey(key))return;
@@ -3956,7 +3975,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       var cloudKeys={};
       snap.forEach(function(doc){var d=doc.data();if(d&&typeof d.key==='string'&&typeof d.value==='string'){cloudKeys[d.key]=d.value;lastValues[d.key]=d.value;}});
       remoteApply=true;
-      try{Object.keys(cloudKeys).forEach(function(k){if(isInternalKey(k))return;if(Object.prototype.hasOwnProperty.call(localBefore,k)){nativeSet.call(localStorage,k,localBefore[k]);}else{nativeSet.call(localStorage,k,cloudKeys[k]);}});}
+      try{Object.keys(cloudKeys).forEach(function(k){if(isInternalKey(k))return;if(Object.prototype.hasOwnProperty.call(localBefore,k)){nativeSet.call(localStorage,k,mergeCloudValue(k,localBefore[k],cloudKeys[k]));}else{nativeSet.call(localStorage,k,cloudKeys[k]);}});}
       finally{remoteApply=false;}
       await syncLocal();
       startListener();
