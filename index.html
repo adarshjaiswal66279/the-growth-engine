@@ -3842,3 +3842,163 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 #page-productivity #nexoraTaskExtraFields{display:block}
 #page-productivity #nexoraTaskDescriptionField{display:block!important}
 </style>
+
+
+<!-- NEXORA_FIREBASE_CLOUD_SYNC_V1 -->
+<!-- Firebase compat SDK for phone authentication and per-user Firestore sync -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<style id="nexora-cloud-sync-styles">
+#nexoraCloudLauncher{position:fixed;right:18px;bottom:18px;z-index:99998;border:1px solid #6c7cff;background:#151c35;color:#fff;border-radius:999px;padding:12px 16px;font:600 13px system-ui;box-shadow:0 8px 30px #0005;cursor:pointer}
+#nexoraCloudPanel{position:fixed;right:18px;bottom:76px;z-index:99999;width:min(360px,calc(100vw - 28px));max-height:80vh;overflow:auto;background:#10182c;color:#f6f7ff;border:1px solid #354366;border-radius:18px;padding:18px;box-shadow:0 18px 60px #0008;font:14px/1.45 system-ui;display:none}
+#nexoraCloudPanel h3{margin:0 0 8px;font-size:18px}#nexoraCloudPanel p{color:#c1c9df;margin:7px 0 12px}
+#nexoraCloudPanel input{width:100%;box-sizing:border-box;margin:6px 0;padding:11px;border-radius:9px;border:1px solid #475575;background:#0b1223;color:#fff;font:14px system-ui}
+#nexoraCloudPanel button{border:0;border-radius:9px;padding:10px 12px;margin:5px 4px 5px 0;background:#7185ff;color:#fff;font-weight:650;cursor:pointer}
+#nexoraCloudPanel button.secondary{background:#28344f}#nexoraCloudStatus{font-size:12px;color:#b9c9ff;white-space:pre-wrap}
+#nexoraCloudPanel .ncs-note{font-size:11px;color:#aeb8d0}
+@media(max-width:480px){#nexoraCloudLauncher{right:10px;bottom:10px}#nexoraCloudPanel{right:10px;bottom:65px}}
+</style>
+<button id="nexoraCloudLauncher" type="button" aria-expanded="false">☁️ Cloud Sync</button>
+<section id="nexoraCloudPanel" aria-label="NEXORA cloud sync">
+  <h3>☁️ NEXORA Cloud Sync</h3>
+  <p id="nexoraCloudIntro">Sign in with your mobile number to sync this browser's saved app data to your private account.</p>
+  <div id="nexoraCloudSignedOut">
+    <label for="nexoraCloudPhone">Mobile number (with country code)</label>
+    <input id="nexoraCloudPhone" type="tel" autocomplete="tel" placeholder="+91 9876543210">
+    <div id="nexoraRecaptcha"></div>
+    <button id="nexoraSendOtp" type="button">Send OTP</button>
+    <div id="nexoraOtpArea" hidden>
+      <label for="nexoraCloudOtp">OTP received by SMS</label>
+      <input id="nexoraCloudOtp" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="Enter 6-digit OTP">
+      <button id="nexoraVerifyOtp" type="button">Verify &amp; Sync</button>
+    </div>
+  </div>
+  <div id="nexoraCloudSignedIn" hidden>
+    <p id="nexoraCloudUser"></p>
+    <button id="nexoraCloudSyncNow" type="button">Sync now</button>
+    <button id="nexoraCloudSignOut" class="secondary" type="button">Sign out</button>
+  </div>
+  <p id="nexoraCloudStatus" role="status">Cloud sync is not connected yet.</p>
+  <p class="ncs-note">Your app data is stored under your signed-in Firebase user. SMS limits or charges may apply. Keep your phone number private.</p>
+</section>
+<script id="nexora-cloud-sync-script">
+(function(){
+  'use strict';
+  if(window.__nexoraCloudSyncV1)return;
+  window.__nexoraCloudSyncV1=true;
+  var config={
+    apiKey:"AIzaSyDMNUyIC9AcX5YIG8U1xZejunlCGTvmvo1",
+    authDomain:"nexora-growth-engine.firebaseapp.com",
+    projectId:"nexora-growth-engine",
+    storageBucket:"nexora-growth-engine.firebasestorage.app",
+    messagingSenderId:"635423266370",
+    appId:"1:635423266370:web:2411027ee68fc5e52f3fdb",
+    measurementId:"G-VZN0PGPL04"
+  };
+  var $=function(id){return document.getElementById(id);};
+  var panel=$('nexoraCloudPanel'), launcher=$('nexoraCloudLauncher'), status=$('nexoraCloudStatus');
+  var auth=null, db=null, confirmation=null, verifier=null, currentUid=null, remoteApply=false, listener=null, lastValues={};
+  var nativeSet=Storage.prototype.setItem, nativeRemove=Storage.prototype.removeItem;
+  var syncTimer=null, initialized=false;
+  function say(msg){if(status)status.textContent=msg;}
+  function keyId(key){return encodeURIComponent(key).replace(/\./g,'%2E');}
+  function dataRef(key){return db.collection('users').doc(currentUid).collection('appData').doc(keyId(key));}
+  function isInternalKey(key){return key.indexOf('__nexoraCloud')===0;}
+  function snapshotLocal(){var out={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&!isInternalKey(k))out[k]=localStorage.getItem(k);}return out;}
+  async function writeKey(key,value){
+    if(!currentUid||remoteApply||isInternalKey(key))return;
+    if(value===null){await dataRef(key).delete();delete lastValues[key];return;}
+    if(lastValues[key]===value)return;
+    await dataRef(key).set({key:key,value:value,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+    lastValues[key]=value;
+  }
+  async function syncLocal(){
+    if(!currentUid||remoteApply)return;
+    var local=snapshotLocal(), keys=Object.keys(local);
+    for(var i=0;i<keys.length;i++){
+      var k=keys[i];
+      try{await writeKey(k,local[k]);}catch(e){say('Some data could not sync: '+(e.message||e));return;}
+    }
+    say('Sync complete · '+keys.length+' saved items/sections checked.');
+  }
+  function scheduleSync(){
+    if(!currentUid||remoteApply)return;
+    clearTimeout(syncTimer);
+    syncTimer=setTimeout(function(){syncLocal().catch(function(e){say('Sync error: '+(e.message||e));});},900);
+  }
+  function startListener(){
+    if(listener){listener();listener=null;}
+    if(!currentUid)return;
+    listener=db.collection('users').doc(currentUid).collection('appData').onSnapshot(function(snapshot){
+      remoteApply=true;
+      try{
+        snapshot.forEach(function(doc){
+          var d=doc.data();if(!d||typeof d.key!=='string'||typeof d.value!=='string'||isInternalKey(d.key))return;
+          if(localStorage.getItem(d.key)!==d.value)nativeSet.call(localStorage,d.key,d.value);
+          lastValues[d.key]=d.value;
+        });
+      }finally{remoteApply=false;}
+      syncLocal().catch(function(e){say('Sync error: '+(e.message||e));});
+    },function(e){say('Cloud listener error: '+(e.message||e));});
+  }
+  async function connectUser(user){
+    currentUid=user.uid;lastValues={};
+    $('nexoraCloudSignedOut').hidden=true;$('nexoraCloudSignedIn').hidden=false;
+    $('nexoraCloudUser').textContent='Signed in: '+(user.phoneNumber||'your mobile account');
+    say('Checking cloud data and preserving this device’s saved data…');
+    try{
+      var ref=db.collection('users').doc(currentUid).collection('appData');
+      var snap=await ref.get();
+      var cloudKeys={};
+      snap.forEach(function(doc){var d=doc.data();if(d&&typeof d.key==='string'&&typeof d.value==='string'){cloudKeys[d.key]=d.value;lastValues[d.key]=d.value;}});
+      remoteApply=true;
+      try{Object.keys(cloudKeys).forEach(function(k){if(!isInternalKey(k)&&localStorage.getItem(k)!==cloudKeys[k])nativeSet.call(localStorage,k,cloudKeys[k]);});}
+      finally{remoteApply=false;}
+      await syncLocal();
+      startListener();
+      say('Connected. Existing local data was kept; cloud data has been merged. Changes will sync automatically.');
+    }catch(e){say('Could not load cloud data: '+(e.message||e));}
+  }
+  function showUser(user){
+    if(user){connectUser(user);return;}
+    currentUid=null;lastValues={};if(listener){listener();listener=null;}
+    $('nexoraCloudSignedOut').hidden=false;$('nexoraCloudSignedIn').hidden=true;
+    say('Signed out. This device’s local data remains on this device.');
+  }
+  try{
+    if(!window.firebase||!firebase.initializeApp){say('Firebase SDK did not load. Check your internet connection and refresh.');return;}
+    if(!firebase.apps.length)firebase.initializeApp(config);
+    auth=firebase.auth();db=firebase.firestore();
+  }catch(e){say('Firebase setup error: '+(e.message||e));return;}
+  launcher.addEventListener('click',function(){var open=panel.style.display!=='block';panel.style.display=open?'block':'none';launcher.setAttribute('aria-expanded',String(open));});
+  $('nexoraSendOtp').addEventListener('click',async function(){
+    var phone=$('nexoraCloudPhone').value.trim();
+    if(!/^\+[1-9]\d{7,14}$/.test(phone)){say('Enter your number with country code, e.g. +919876543210.');return;}
+    try{
+      $('nexoraSendOtp').disabled=true;say('Preparing secure verification…');
+      if(!verifier)verifier=new firebase.auth.RecaptchaVerifier('nexoraRecaptcha',{size:'normal'});
+      await verifier.render();
+      confirmation=await auth.signInWithPhoneNumber(phone,verifier);
+      $('nexoraOtpArea').hidden=false;say('OTP sent. Enter the code from SMS.');
+    }catch(e){say('Could not send OTP: '+(e.message||e));if(verifier){try{verifier.clear();}catch(_){ }verifier=null;}}
+    finally{$('nexoraSendOtp').disabled=false;}
+  });
+  $('nexoraVerifyOtp').addEventListener('click',async function(){
+    var otp=$('nexoraCloudOtp').value.trim();
+    if(!confirmation||!otp){say('First request an OTP, then enter it here.');return;}
+    try{ $('nexoraVerifyOtp').disabled=true; var result=await confirmation.confirm(otp); await connectUser(result.user); }
+    catch(e){say('Verification failed: '+(e.message||e));}
+    finally{$('nexoraVerifyOtp').disabled=false;}
+  });
+  $('nexoraCloudSyncNow').addEventListener('click',function(){syncLocal().catch(function(e){say('Sync error: '+(e.message||e));});});
+  $('nexoraCloudSignOut').addEventListener('click',function(){auth.signOut().catch(function(e){say('Sign out error: '+(e.message||e));});});
+  Storage.prototype.setItem=function(key,value){nativeSet.call(this,key,value);if(this===localStorage&&!remoteApply)scheduleSync();};
+  Storage.prototype.removeItem=function(key){nativeRemove.call(this,key);if(this===localStorage&&!remoteApply&&currentUid){try{dataRef(String(key)).delete().catch(function(e){say('Delete sync error: '+(e.message||e));});delete lastValues[String(key)];}catch(_){}}};
+  window.addEventListener('storage',function(e){if(e.storageArea===localStorage&&currentUid&&!remoteApply){if(e.key===null){say('Local data was cleared in another tab; cloud copy was not deleted automatically.');}else if(e.newValue===null){dataRef(e.key).delete().catch(function(){});}else{scheduleSync();}}});
+  setInterval(function(){if(currentUid&&!remoteApply)syncLocal().catch(function(){});},12000);
+  auth.onAuthStateChanged(showUser);
+  initialized=true;
+})();
+</script>
+
