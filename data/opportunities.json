@@ -1,9 +1,33 @@
 {
   "schemaVersion": 1,
   "source": "Jobicy public remote jobs API",
-  "scope": "India-located remote roles only",
-  "generatedAt": "2026-11-30T02:19:09+00:00",
+  "scope": "India-located roles and globally unrestricted remote roles; worldwide eligibility must be verified",
+  "generatedAt": "2026-11-30T02:19:51+00:00",
   "windowNote": "Closed listings confirmed by the source status endpoint are removed. Unknown or unavailable status is labelled unverified, not falsely marked closed.",
-  "jobCount": 0,
-  "jobs": []
+  "jobCount": 1,
+  "jobs": [
+    {
+      "id": "151889",
+      "type": "jobs",
+      "cost": "all",
+      "title": "Cloud Support Engineer",
+      "company": "Canonical",
+      "desc": "Canonical is a leading provider of open source software and operating systems to the global enterprise and technology markets. Our platform, Ubuntu, is very widely used in breakthrough enterprise initiatives such as public cloud, data science, AI, engineering innovation and IoT. Our customers include the world's leading public cloud and silicon providers, and industry leaders&hellip;",
+      "source": "Jobicy",
+      "tag": "Worldwide remote · active on last check",
+      "url": "https://jobicy.com/jobs/151889-cloud-support-engineer-2",
+      "location": "Anywhere",
+      "employmentType": "Full-Time",
+      "level": "Any",
+      "date": "2026-11-29T03:01:03+00:00",
+      "salaryMin": null,
+      "salaryMax": null,
+      "salaryCurrency": "",
+      "salaryPeriod": "",
+      "tags": [
+        "Technical Support"
+      ],
+      "availability": "active"
+    }
+  ]
 }
