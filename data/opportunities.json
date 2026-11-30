@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "source": "Jobicy public remote jobs API",
   "scope": "India-located roles and globally unrestricted remote roles; worldwide eligibility must be verified",
-  "generatedAt": "2026-11-30T13:40:34+00:00",
+  "generatedAt": "2026-11-30T19:24:48+00:00",
   "windowNote": "Closed listings confirmed by the source status endpoint are removed. Unknown or unavailable status is labelled unverified, not falsely marked closed.",
   "jobCount": 1,
   "jobs": [
