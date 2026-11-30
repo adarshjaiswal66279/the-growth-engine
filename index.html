@@ -857,7 +857,7 @@ main{padding-bottom:calc(36px + var(--ge-safe-bottom))}
     </div>
   </aside>
   <main>
-    <div class="topbar"><div class="section-identity"><div class="section-identity-mark">✦</div><div class="section-identity-copy"><div class="section-identity-kicker">THE GROWTH ENGINE <span>／ WORKSPACE SYSTEM</span></div><div class="breadcrumb" id="breadcrumb">OVERVIEW</div></div></div><div class="top-actions"><div class="daily-limit-widget" id="dailyLimitWidget" title="Maximum active website use: 60 minutes per day"><div class="daily-limit-copy"><span class="daily-limit-label">DAILY SCREEN BUDGET</span><span class="daily-limit-time" id="dailyLimitTime">60:00 left</span><div class="daily-limit-track"><span id="dailyLimitBar"></span></div></div></div><div class="date-pill" id="todayDate">Today</div><button class="btn btn-light btn-small" id="exportBtn" title="Download a backup of your progress">↧ Backup</button><div class="avatar" title="Adarsh">AJ</div></div></div>
+    <div class="topbar"><div class="section-identity"><div class="section-identity-mark">✦</div><div class="section-identity-copy"><div class="section-identity-kicker">THE GROWTH ENGINE <span>／ WORKSPACE SYSTEM</span></div><div class="breadcrumb" id="breadcrumb">OVERVIEW</div></div></div><div class="top-actions"></div><div class="date-pill" id="todayDate">Today</div><button class="btn btn-light btn-small" id="exportBtn" title="Download a backup of your progress">↧ Backup</button><div class="avatar" title="Adarsh">AJ</div></div></div>
 
     <section class="page active" id="page-dashboard">
       <div class="hero engine-hero">
@@ -1296,10 +1296,6 @@ main{padding-bottom:calc(36px + var(--ge-safe-bottom))}
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<div class="time-limit-overlay" id="timeLimitOverlay" role="dialog" aria-modal="true" aria-labelledby="timeLimitTitle">
-  <div class="time-limit-card"><div class="limit-icon">⏳</div><div class="eyebrow">DAILY LIMIT REACHED</div><h2 id="timeLimitTitle">Your hour is complete.</h2><p>You set a one-hour limit for The Growth Engine. Stop here for today so your personal development time stays focused and does not take over your day.</p><div class="limit-next-step"><strong>Make the next hour count offline:</strong><ul><li>Practise one answer aloud for 5 minutes.</li><li>Write down one thing to improve tomorrow.</li><li>Close this tab and return tomorrow with a clear goal.</li></ul></div><p>Your remaining time resets tomorrow. Your saved progress stays in this browser.</p><button class="btn btn-primary" id="closeLimitOverlay">I’ll stop for today</button></div>
-</div>
 
 <script>
 (function(){
@@ -1956,21 +1952,7 @@ ${verify||'Check the original source, date, supporting data and alternative pers
   document.getElementById('importFile').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const x=JSON.parse(reader.result);const imported=x.state||x;if(!imported||!Array.isArray(imported.practices)||!Array.isArray(imported.mistakes))throw new Error('Invalid backup');state={...freshState(),...imported};persist();renderAll();showToast('Backup imported successfully.')}catch(err){showToast('That file does not look like a valid Growth Lab backup.')}e.target.value=''};reader.readAsText(file)});
   document.getElementById('resetBtn').addEventListener('click',()=>{if(confirm('This will permanently clear the progress saved in this browser. Download a backup first if you want to keep it. Continue?')){state=freshState();persist();renderAll();showToast('Local progress has been reset.')}});
 
-  // One-hour daily active-use budget. Usage persists across refreshes and counts only while this tab is visible.
-  const DAILY_LIMIT_SECONDS = 60 * 60;
-  const DAILY_LIMIT_KEY = 'adarshGrowthLabDailyUsageV1';
-  let dailyUsage = {day:'', seconds:0, locked:false};
-  function localDayKey(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-  function loadDailyUsage(){try{const x=JSON.parse(localStorage.getItem(DAILY_LIMIT_KEY)||'{}');if(x.day===localDayKey())dailyUsage={day:x.day,seconds:Math.min(DAILY_LIMIT_SECONDS,Math.max(0,Number(x.seconds)||0)),locked:!!x.locked};else dailyUsage={day:localDayKey(),seconds:0,locked:false}}catch(e){dailyUsage={day:localDayKey(),seconds:0,locked:false}}}
-  function saveDailyUsage(){try{localStorage.setItem(DAILY_LIMIT_KEY,JSON.stringify(dailyUsage))}catch(e){}}
-  function fmtRemaining(sec){sec=Math.max(0,Math.ceil(sec));return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}
-  function renderDailyUsage(){const left=Math.max(0,DAILY_LIMIT_SECONDS-dailyUsage.seconds);const time=document.getElementById('dailyLimitTime');const bar=document.getElementById('dailyLimitBar');const widget=document.getElementById('dailyLimitWidget');if(time)time.textContent=fmtRemaining(left)+(left===0?' left':' left');if(bar)bar.style.width=(left/DAILY_LIMIT_SECONDS*100)+'%';if(widget)widget.classList.toggle('warn',left<=15*60&&left>5*60),widget.classList.toggle('urgent',left<=5*60);if(left<=0){dailyUsage.locked=true;saveDailyUsage();document.getElementById('timeLimitOverlay')?.classList.add('show');document.querySelector('.app')?.setAttribute('inert','');}}
-  function resetDailyUsageIfNewDay(){if(dailyUsage.day!==localDayKey()){dailyUsage={day:localDayKey(),seconds:0,locked:false};saveDailyUsage();document.querySelector('.app')?.removeAttribute('inert');document.getElementById('timeLimitOverlay')?.classList.remove('show')}}
-  loadDailyUsage();
-  document.getElementById('closeLimitOverlay')?.addEventListener('click',()=>{showToast('Good work setting a boundary. Your timer resets tomorrow.');document.getElementById('timeLimitOverlay')?.classList.add('show')});
-  renderDailyUsage();
-  setInterval(()=>{resetDailyUsageIfNewDay();if(!dailyUsage.locked&&!document.hidden){dailyUsage.seconds=Math.min(DAILY_LIMIT_SECONDS,dailyUsage.seconds+1);if(dailyUsage.seconds===15*60||dailyUsage.seconds===30*60||dailyUsage.seconds===45*60||dailyUsage.seconds===55*60){showToast(Math.floor(dailyUsage.seconds/60)+' minutes used today. Check your goal and finish one useful task.')}saveDailyUsage();renderDailyUsage()}},1000);
-  document.addEventListener('visibilitychange',()=>{saveDailyUsage();renderDailyUsage()});window.addEventListener('pagehide',saveDailyUsage);
+  // Daily usage limit removed: no one-hour lockout or usage tracking.
 
   // Communication gym: prompts, speaking timer, optional browser speech recognition, self-review and local history.
   const talkPrompts={
