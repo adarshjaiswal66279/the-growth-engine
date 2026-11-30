@@ -2062,7 +2062,7 @@ ${verify||'Check the original source, date, supporting data and alternative pers
   function closeFocusMode(){$('focusModeOverlay').classList.remove('open');$('focusModeOverlay').setAttribute('aria-hidden','true');document.body.style.overflow=''}
   $('openFocusMode').addEventListener('click',openFocusMode);$('closeFocusMode').addEventListener('click',closeFocusMode);$('studentStartFocus').addEventListener('click',()=>{if(timerPhase!=='focus'){timerPhase='focus';timerTotal=1500;timerRemaining=1500;$('focusPhase').textContent='FOCUS SESSION';renderTimer()}openFocusMode();startTimer()});
   $('focusModeStart').addEventListener('click',startTimer);$('focusModePause').addEventListener('click',()=>$('focusPause').click());$('focusModeReset').addEventListener('click',resetTimer);
-  $('focusIntention').value=localStorage.getItem('tgeFocusIntentionV1')||'';$('focusIntention').addEventListener('change',()=>{try{localStorage.setItem('tgeFocusIntentionV1',$('focusIntention').value.trim())}catch(e){} });document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('focusModeOverlay').classList.contains('open'))closeFocusMode()});
+  $('focusIntention').value=localStorage.getItem('tgeFocusIntentionV1')||'';document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('focusModeOverlay').classList.contains('open'))closeFocusMode()});
   function finishTimer(){clearInterval(timerInterval);timerInterval=null;timerRunning=false;$('focusStart').disabled=false;$('focusPause').disabled=true;$('timerStatusChip').textContent='COMPLETE';if(timerPhase==='focus'){const log=todayGrowth();log.focus=true;log.focusSessions=(log.focusSessions||0)+1;data.studentGrowth.focusSessions=(data.studentGrowth.focusSessions||0)+1;save();renderStudentGrowth()}sound('timer',null,true);showMsg(timerPhase==='break'?'Break complete — ready to focus again.':'Focus session complete — take a short break.');if(timerPhase==='focus'){timerPhase='break';timerTotal=window.__tgeNextBreakSeconds||300;timerRemaining=timerTotal;$('focusPhase').textContent='BREAK TIME';$('timerStatusChip').textContent='BREAK READY'}else{timerPhase='focus';timerTotal=1500;timerRemaining=timerTotal;$('focusPhase').textContent='FOCUS SESSION';$('timerStatusChip').textContent='READY'}renderTimer()}
   function renderTimer(){const angle=timerTotal?360*(1-timerRemaining/timerTotal):0;const running=timerRunning;const dialCard=$('focusDial')?.closest('.planner-card');if(dialCard)dialCard.classList.toggle('is-timer-running',running);$('focusModeOverlay')?.classList.toggle('is-timer-running',running);$('focusTime').textContent=fmt(timerRemaining);$('focusDial').style.setProperty('--timer-angle',angle+'deg');$('focusStart').textContent=timerRunning?'● Running':timerRemaining<timerTotal?'▶ Resume':'▶ Start';$('focusPause').disabled=!timerRunning;$('focusModeClock').textContent=fmt(timerRemaining);$('focusModePhase').textContent=timerPhase==='break'?'BREAK TIME':'FOCUS SESSION';$('focusModeProgress').style.width=angle+'%';$('focusModeStart').textContent=timerRunning?'● Running':timerRemaining<timerTotal?'▶ Resume':'▶ Start';$('focusModePause').disabled=!timerRunning;$('timerStatusChip').textContent=timerRunning?'RUNNING':timerRemaining<timerTotal?'PAUSED':timerPhase==='break'?'BREAK READY':'READY';document.title=timerRunning?fmt(timerRemaining)+' · Focus & Planner':'The Growth Engine';}
   function stopTimer(){if(timerInterval)clearInterval(timerInterval);timerInterval=null;timerRunning=false}
@@ -3309,25 +3309,56 @@ html,body{height:auto!important;min-height:100%!important;overflow-x:clip!import
     const reset=document.getElementById('focusModeReset');
     if(!overlay||!input||!display||!start||!reset||overlay.dataset.intentionDisplayReady)return;
     overlay.dataset.intentionDisplayReady='1';
-    function sync(){
+    const KEY='tgeFocusIntentionV1';
+    function showSaved(){
+      let saved='';
+      try{saved=localStorage.getItem(KEY)||''}catch(e){}
+      display.textContent=saved;
+      display.hidden=!saved;
+      overlay.classList.toggle('intention-active',!!saved);
+      input.value=saved;
+    }
+    function saveIntention(){
       const value=input.value.trim();
+      try{
+        if(value)localStorage.setItem(KEY,value);
+        else localStorage.removeItem(KEY);
+      }catch(e){}
       display.textContent=value;
       display.hidden=!value;
-      overlay.classList.toggle('intention-active',!display.hidden);
+      overlay.classList.toggle('intention-active',!!value);
+      input.value=value;
+      input.blur();
     }
-    input.addEventListener('input',sync);
-    start.addEventListener('click',function(){sync();});
+    // Enter is the only way to save a newly typed intention.
+    input.addEventListener('keydown',function(e){
+      if(e.key==='Enter'){
+        e.preventDefault();
+        saveIntention();
+      }else if(e.key==='Backspace'){
+        // Backspace intentionally clears the complete draft and any saved intention.
+        e.preventDefault();
+        input.value='';
+        display.textContent='';
+        display.hidden=true;
+        overlay.classList.remove('intention-active');
+        try{localStorage.removeItem(KEY)}catch(err){}
+      }
+    });
+    // Do not autosave or reveal the presentation text while the user is still typing.
+    input.addEventListener('input',function(){});
+    start.addEventListener('click',showSaved);
     reset.addEventListener('click',function(){
       overlay.classList.remove('intention-active');
       display.hidden=true;
+      input.value='';
+      try{localStorage.removeItem(KEY)}catch(e){}
     });
-    sync();
-    // Keep the intention visible in presentation mode when a saved intention exists.
-    if(input.value.trim() && overlay.classList.contains('open') && start.dataset.focusStarted==='1')sync();
-    start.addEventListener('click',function(){start.dataset.focusStarted='1';});
-    reset.addEventListener('click',function(){start.dataset.focusStarted='0';});
     const close=document.getElementById('closeFocusMode');
-    if(close)close.addEventListener('click',function(){overlay.classList.remove('intention-active');display.hidden=true;});
+    if(close)close.addEventListener('click',function(){
+      showSaved();
+    });
+    showSaved();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
