@@ -1269,6 +1269,7 @@ main{padding-bottom:calc(36px + var(--ge-safe-bottom))}
         <div class="panel-heading"><div><div class="eyebrow" style="color:#83e9a8">PICK A MOOD · PRESS PLAY</div><h2 style="margin-top:5px">What’s the vibe?</h2><p>Choose a mood below or search the library. Your selection opens in the player — no complicated setup.</p></div><span style="font-size:26px;color:#1ed760">♫</span></div>
         <div class="music-quick-row"><button class="btn music-quick" data-music-id="chill">☁️ Chill</button><button class="btn music-quick" data-music-id="focus">🧠 Focus</button><button class="btn music-quick" data-music-id="gym">⚡ Gym</button><button class="btn music-quick" data-music-id="bollywood">🎬 Hindi hits</button><button class="btn music-quick" data-music-id="punjabi">🎧 Punjabi</button><button class="btn music-quick" data-music-id="romantic">💚 Romantic</button></div>
         <div class="field" style="margin-bottom:12px"><label for="musicLibrarySearch">Find a playlist or mood</label><input id="musicLibrarySearch" type="search" placeholder="Try motivation, gym, Hindi, Punjabi, focus, trending…" autocomplete="off"></div>
+        <div id="musicResultCount" class="music-result-count">Choose a vibe · max 10 mixes shown</div>
         <div id="musicCollectionFilters" style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px"><button type="button" class="btn music-collection-filter" data-music-collection="all">✨ All collections</button><button type="button" class="btn music-collection-filter" data-music-collection="study">📚 Study & Exams</button><button type="button" class="btn music-collection-filter" data-music-collection="lofi-night">🌙 Lo-fi & Night</button><button type="button" class="btn music-collection-filter" data-music-collection="instrumental">🎹 Instrumentals</button><button type="button" class="btn music-collection-filter" data-music-collection="motivation">🚀 Motivation</button><button type="button" class="btn music-collection-filter" data-music-collection="mood">💙 Mood & Emotions</button><button type="button" class="btn music-collection-filter" data-music-collection="energy">⚡ Energy & Gym</button><button type="button" class="btn music-collection-filter" data-music-collection="india">🇮🇳 Indian Music</button><button type="button" class="btn music-collection-filter" data-music-collection="world">🌍 Global & Genres</button></div>
         <div id="musicLibraryGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"></div>
       </div>
@@ -1448,18 +1449,22 @@ main{padding-bottom:calc(36px + var(--ge-safe-bottom))}
 {id:'world',label:'🌍 Global & Genres',terms:['Global Top Hits','Jazz Café','R&B Night','Acoustic Chill','Rock Classics','Anime Soundtracks','Video Game Music','Classical Essentials']}
 ];
 let activeMusicCollection='all';
-const expandedMusicItems=musicCollections.flatMap(c=>c.terms.map((term,i)=>({id:'search-'+c.id+'-'+i,title:term,desc:'Explore matching music on Spotify',mood:(term+' '+c.label).toLowerCase(),searchOnly:true,collection:c.id,url:'https://open.spotify.com/search/'+encodeURIComponent(term)})));
+const collectionPlaylistIds={study:'focus', 'lofi-night':'lofi', instrumental:'instrumental', motivation:'motivation', mood:'mood', energy:'gym', india:'india', world:'global'};
+const expandedMusicItems=musicCollections.flatMap(c=>c.terms.map((term,i)=>{const base=musicLibrary.find(x=>x.id===collectionPlaylistIds[c.id])||musicLibrary[0];return {id:'search-'+c.id+'-'+i,title:term,desc:c.label.replace(/^\\S+\\s*/, '')+' mix · Spotify playlist',mood:(term+' '+c.label).toLowerCase(),searchOnly:true,collection:c.id,url:base.url};}));
 
   const musicGrid=document.getElementById('musicLibraryGrid');
   const musicSearch=document.getElementById('musicLibrarySearch');
   const musicPlayer=document.getElementById('spotifyPlayer');
-  function musicLoad(item){if(!item)return;musicPlayer.src=item.url.replace('open.spotify.com/','open.spotify.com/embed/')+'?utm_source=generator';document.getElementById('musicNowTitle').textContent=item.title;document.getElementById('musicNowDescription').textContent=item.desc;try{localStorage.setItem('adarshGrowthLabMusicId',item.id)}catch(e){};musicGrid.querySelectorAll('[data-music-id]').forEach(b=>{const active=b.dataset.musicId===item.id;b.style.borderColor=active?'#1ed760':'';b.style.boxShadow=active?'0 0 0 1px #1ed760 inset':'';});}
+  function musicLoad(item){if(!item)return;musicPlayer.src=item.url.replace('open.spotify.com/','open.spotify.com/embed/')+'?utm_source=generator';document.getElementById('musicNowTitle').textContent=item.title;document.getElementById('musicNowTitle').dataset.musicId=item.id;document.getElementById('page-music').classList.add('music-vibe-active');document.getElementById('musicNowDescription').textContent=item.desc;try{localStorage.setItem('adarshGrowthLabMusicId',item.id)}catch(e){};musicGrid.querySelectorAll('[data-music-id]').forEach(b=>{const active=b.dataset.musicId===item.id;b.style.borderColor=active?'#1ed760':'';b.style.boxShadow=active?'0 0 0 1px #1ed760 inset':'';});}
   function musicRender(){
     const q=musicSearch.value.trim().toLowerCase();
     const allItems=[...musicLibrary,...expandedMusicItems];
-    const items=allItems.filter(x=>(activeMusicCollection==='all'||x.collection===activeMusicCollection)&&(x.title+' '+x.desc+' '+x.mood).toLowerCase().includes(q));
-    musicGrid.innerHTML=items.map(x=>'<button type="button" class="btn btn-light" data-music-id="'+x.id+'" style="text-align:left;white-space:normal;min-height:72px;display:flex;flex-direction:column;align-items:flex-start;gap:4px"><strong>'+x.title+'</strong><span style="font-size:11px;opacity:.75;font-weight:400">'+x.desc+'</span>'+(x.searchOnly?'<span style="font-size:10px;color:#1ed760">↗ Open Spotify search</span>':'')+'</button>').join('')||'<p style="color:var(--muted);font-size:12px">No matching music. Try another keyword or collection.</p>';
-    musicGrid.querySelectorAll('[data-music-id]').forEach(b=>b.addEventListener('click',()=>{const item=allItems.find(x=>x.id===b.dataset.musicId);if(item&&item.searchOnly){window.open(item.url,'_blank','noopener,noreferrer');document.getElementById('musicNowTitle').textContent=item.title;document.getElementById('musicNowDescription').textContent='Spotify search opened in a new tab. Choose a playlist there to listen.';}else musicLoad(item)}));
+    let items=allItems.filter(x=>(activeMusicCollection==='all'||x.collection===activeMusicCollection)&&(x.title+' '+x.desc+' '+x.mood).toLowerCase().includes(q));
+    if(!q && activeMusicCollection==='all') items=musicLibrary;
+    items=items.slice(0,10);
+    musicGrid.innerHTML=items.map((x,i)=>'<button type="button" class="music-album-card'+(x.id===document.getElementById('musicNowTitle').dataset.musicId?' is-playing':'')+'" data-music-id="'+x.id+'" style="--album-index:'+i+'"><span class="music-album-art art-'+(i%8)+'"><span class="album-orbit"></span><span class="album-orbit orbit-b"></span><span class="album-glyph">'+(['♫','☾','✦','〰','◉','✧','♬','∞'][i%8])+'</span><span class="album-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span class="music-album-copy"><strong>'+x.title+'</strong><small>'+x.desc+'</small><em>▶ PLAY MIX</em></span></button>').join('')||'<p style="color:var(--muted);font-size:12px;grid-column:1/-1">No matching mix. Try a different mood or category.</p>';
+    const count=document.getElementById('musicResultCount');if(count)count.textContent=items.length+' mixes shown · max 10 at a time';
+    musicGrid.querySelectorAll('[data-music-id]').forEach(b=>b.addEventListener('click',()=>{const item=allItems.find(x=>x.id===b.dataset.musicId);if(item&&item.searchOnly){musicLoad({...item,desc:item.desc+' · Opened in the embedded player'});}else musicLoad(item);document.getElementById('page-music').classList.add('music-vibe-active');}));
   }
   musicRender();
   document.querySelectorAll('[data-music-collection]').forEach(b=>b.addEventListener('click',()=>{activeMusicCollection=b.dataset.musicCollection;document.querySelectorAll('[data-music-collection]').forEach(x=>{x.style.borderColor=x===b?'#1ed760':'';x.style.boxShadow=x===b?'0 0 0 1px #1ed760 inset':''});musicRender()}));
@@ -2475,6 +2480,46 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
 @media(max-width:620px){#page-productivity .planner-hero{padding-right:18px;padding-bottom:155px;min-height:0}#page-productivity .planner-time-visual{width:138px;right:calc(50% - 69px);top:auto;bottom:8px;transform:none}#page-productivity .time-visual-caption{font-size:7px}#page-productivity .planner-hero:after{right:15%;top:25%;width:70%;height:150%}}
 @media(prefers-reduced-motion:reduce){#page-productivity .planner-time-visual *,#page-productivity .planner-hero:after{animation:none!important}}
 </style>
+
+<style id="tge-music-album-visual-upgrade">
+#page-music .panel-heading p{max-width:650px}
+#page-music #musicCollectionFilters{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:7px!important;padding:2px 1px 9px;scrollbar-width:thin;scroll-snap-type:x proximity}
+#page-music #musicCollectionFilters .music-collection-filter{flex:0 0 auto;border-radius:999px;padding:8px 12px;font-size:11px;background:rgba(30,215,96,.06);border:1px solid rgba(30,215,96,.2);color:var(--ink);white-space:nowrap;scroll-snap-align:start}
+#page-music #musicLibraryGrid{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:10px!important}
+#page-music .music-result-count{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 9px}
+#page-music .music-album-card{padding:8px!important;min-width:0;border:1px solid rgba(80,160,130,.23);border-radius:15px;background:linear-gradient(160deg,rgba(20,45,38,.98),rgba(13,24,33,.98));color:#f2fff7;text-align:left;display:flex;flex-direction:column;gap:9px;cursor:pointer;overflow:hidden;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;animation:musicCardIn .45s both;animation-delay:calc(var(--album-index)*35ms)}
+#page-music .music-album-card:hover{transform:translateY(-3px);border-color:#1ed760;box-shadow:0 8px 25px #1ed76018}
+#page-music .music-album-card.is-playing{border-color:#55f0a1;box-shadow:0 0 0 1px #1ed76055,0 0 24px #1ed76020}
+#page-music .music-album-art{aspect-ratio:1;position:relative;display:grid;place-items:center;overflow:hidden;border-radius:10px;background:radial-gradient(circle at 30% 25%,#7cead5,#1e826c 22%,#143d50 55%,#10182c 100%)}
+#page-music .music-album-art:before{content:"";position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent,rgba(255,255,255,.22),transparent 38%);animation:musicCoverSpin 16s linear infinite}
+#page-music .music-album-art.art-1{background:radial-gradient(circle at 65% 28%,#d6b4ff,#6449a1 27%,#25204f 60%,#101426)}
+#page-music .music-album-art.art-2{background:radial-gradient(circle at 35% 25%,#ffe4a1,#b85d73 26%,#4b254f 60%,#101426)}
+#page-music .music-album-art.art-3{background:radial-gradient(circle at 50% 20%,#9eeeff,#2865b6 30%,#25204f 65%,#101426)}
+#page-music .music-album-art.art-4{background:radial-gradient(circle at 25% 30%,#ffb6c8,#a63e68 25%,#3d1e4c 62%,#101426)}
+#page-music .music-album-art.art-5{background:radial-gradient(circle at 60% 25%,#fff2a0,#b77c26 24%,#4c3b24 58%,#101426)}
+#page-music .music-album-art.art-6{background:radial-gradient(circle at 35% 30%,#b9ffc5,#278c66 26%,#174b4c 58%,#101426)}
+#page-music .music-album-art.art-7{background:radial-gradient(circle at 60% 25%,#d0c6ff,#5550a7 28%,#25204f 60%,#101426)}
+#page-music .album-orbit{position:absolute;width:76%;height:35%;border:1px solid #d6fff8aa;border-radius:50%;transform:rotate(-32deg);animation:musicOrbit 13s linear infinite}
+#page-music .album-orbit.orbit-b{width:48%;height:88%;transform:rotate(42deg);border-color:#b3a5ff88;animation:musicOrbitReverse 19s linear infinite}
+#page-music .album-glyph{font-size:clamp(22px,3vw,38px);font-weight:800;color:#fff;text-shadow:0 0 22px #b2fff9;z-index:1}
+#page-music .album-bars{position:absolute;bottom:8px;left:8px;right:8px;height:22px;display:flex;align-items:center;justify-content:center;gap:3px;opacity:.8}
+#page-music .album-bars i{display:block;width:3px;height:25%;border-radius:3px;background:#d9fff7;animation:musicEqualize .8s ease-in-out infinite alternate}
+#page-music .album-bars i:nth-child(2n){animation-delay:-.35s}#page-music .album-bars i:nth-child(3n){animation-delay:-.6s}
+#page-music .music-album-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+#page-music .music-album-copy strong{font-size:11px;line-height:1.35;overflow-wrap:anywhere}
+#page-music .music-album-copy small{font-size:9px;line-height:1.35;color:#b1c9c0;min-height:25px}
+#page-music .music-album-copy em{font-style:normal;font-size:8px;letter-spacing:.08em;color:#7ef2ad;font-weight:800;margin-top:3px}
+#page-music.music-vibe-active .music-vibe-visual span{animation-duration:.42s!important;filter:drop-shadow(0 0 7px #1ed760)}
+#page-music.music-vibe-active .music-player-panel{box-shadow:0 0 0 1px #1ed76035,0 0 35px #1ed76012}
+@keyframes musicEqualize{from{height:18%}to{height:100%}}
+@keyframes musicOrbit{to{rotate:360deg}}@keyframes musicOrbitReverse{to{rotate:-360deg}}
+@keyframes musicCoverSpin{to{rotate:360deg}}
+@keyframes musicCardIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:1000px){#page-music #musicLibraryGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:560px){#page-music #musicLibraryGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}#page-music .music-album-card{padding:7px!important}#page-music .music-album-copy strong{font-size:10px}#page-music .music-album-art{border-radius:8px}}
+@media(prefers-reduced-motion:reduce){#page-music .music-album-card,#page-music .music-album-art:before,#page-music .album-orbit,#page-music .album-bars i{animation:none!important;transition:none!important}}
+</style>
+
 </body>
 </html>
 
