@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#102847"/><stop offset=".55" stop-color="#111a35"/><stop offset="1" stop-color="#24164a"/></linearGradient>
+    <linearGradient id="line" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#58e3ff"/><stop offset=".55" stop-color="#8d9bff"/><stop offset="1" stop-color="#c59cff"/></linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="24" y="24" width="464" height="464" rx="94" fill="none" stroke="#64dfff" stroke-opacity=".25" stroke-width="3"/>
+  <circle cx="256" cy="240" r="154" fill="none" stroke="#58dfff" stroke-opacity=".12" stroke-width="3"/>
+  <circle cx="256" cy="240" r="119" fill="none" stroke="#b18cff" stroke-opacity=".22" stroke-width="3" stroke-dasharray="12 15"/>
+  <path d="M112 300 L194 218 L249 266 L365 139" fill="none" stroke="url(#line)" stroke-width="27" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+  <path d="M313 139 H365 V191" fill="none" stroke="#78eaff" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M114 351 H398" stroke="#5bdaff" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/>
+  <text x="256" y="412" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="35" font-weight="800" letter-spacing="5" fill="#f3f7ff">GROW</text>
+</svg>
