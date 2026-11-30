@@ -3494,3 +3494,46 @@ html,body{height:auto!important;min-height:100%!important;overflow-x:clip!import
 
 </style>
 
+
+<style>
+/* NEXORA COSMIC FOCUS ORBITS v1 */
+#focusModeOverlay{isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#152e50 0%,#091426 46%,#040711 100%)}
+#focusModeOverlay:before,#focusModeOverlay:after{content:"";position:absolute;inset:-20%;pointer-events:none;z-index:-1}
+#focusModeOverlay:before{background-image:radial-gradient(1px 1px at 8% 18%,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 23% 66%,#8eeaff 99%,transparent),radial-gradient(1px 1px at 41% 28%,#fff 99%,transparent),radial-gradient(2px 2px at 73% 16%,#b4a9ff 99%,transparent),radial-gradient(1px 1px at 87% 58%,#fff 99%,transparent),radial-gradient(1px 1px at 64% 83%,#8eeaff 99%,transparent),radial-gradient(1px 1px at 15% 89%,#fff 99%,transparent),radial-gradient(1px 1px at 92% 31%,#fff 99%,transparent);background-size:360px 290px;opacity:.65;animation:geStarDrift 90s linear infinite}
+#focusModeOverlay:after{background:radial-gradient(ellipse at 18% 28%,#4e58b51a,transparent 35%),radial-gradient(ellipse at 82% 68%,#31c9e61b,transparent 34%);animation:geNebulaFloat 24s ease-in-out infinite alternate}
+@keyframes geStarDrift{to{transform:translate3d(30px,-24px,0)}}
+@keyframes geNebulaFloat{to{transform:translate3d(-12px,9px,0) scale(1.04)}}
+#focusModeOverlay .focus-mode-content{position:relative;z-index:1}
+.ge-cosmic-stage{position:relative;width:min(410px,88vw);height:clamp(225px,38vh,320px);margin:10px auto 0;display:grid;place-items:center;isolation:isolate}
+.ge-cosmic-stage .focus-mode-clock{position:relative;z-index:5;margin:0;padding:12px 0;letter-spacing:-4px;font-size:clamp(58px,13vw,94px);text-shadow:0 0 18px #57d7ff30,0 0 48px #6578ff26}
+.ge-orbit{position:absolute;left:50%;top:50%;border:1px solid #8bdfff20;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.ge-orbit-1{width:44%;height:44%;border-color:#78e7ff30}
+.ge-orbit-2{width:70%;height:70%;border-color:#8e9dff28}
+.ge-orbit-3{width:96%;height:96%;border-color:#70caff1b}
+.ge-orbit-planet{position:absolute;left:50%;top:50%;width:100%;height:100%;border-radius:50%;animation:geOrbitSpin var(--orbit-speed,24s) linear infinite;will-change:transform}
+.ge-orbit-planet:before{content:"";position:absolute;left:50%;top:0;width:var(--planet-size,8px);height:var(--planet-size,8px);border-radius:50%;background:var(--planet-color,#7deaff);transform:translate(-50%,-50%);box-shadow:0 0 8px var(--planet-color,#7deaff),0 0 18px color-mix(in srgb,var(--planet-color,#7deaff) 45%,transparent)}
+.ge-orbit-planet.p1{--orbit-speed:17s;--planet-size:7px;--planet-color:#70e8ff}
+.ge-orbit-planet.p2{--orbit-speed:29s;--planet-size:10px;--planet-color:#a9a0ff;animation-direction:reverse}
+.ge-orbit-planet.p3{--orbit-speed:39s;--planet-size:5px;--planet-color:#a5ffe0}
+.ge-cosmic-core{position:absolute;width:23%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 30%,#b7f7ff 0%,#54b8e7 18%,#3b4fa0 48%,#151c46 72%,#080e22 100%);box-shadow:0 0 24px #4bd7ff26,0 0 65px #6872ff17;opacity:.22;z-index:0;animation:geCorePulse 7s ease-in-out infinite alternate}
+.ge-cosmic-star{position:absolute;width:3px;height:3px;border-radius:50%;background:#e6fbff;box-shadow:0 0 8px #7deaff;animation:geTwinkle 3.6s ease-in-out infinite alternate}
+.ge-cosmic-star.s1{left:13%;top:24%}.ge-cosmic-star.s2{right:12%;top:31%;animation-delay:1.1s}.ge-cosmic-star.s3{left:24%;bottom:17%;animation-delay:2s}.ge-cosmic-star.s4{right:26%;bottom:13%;animation-delay:.6s}
+@keyframes geOrbitSpin{to{transform:rotate(360deg)}}
+@keyframes geTwinkle{from{opacity:.18;transform:scale(.7)}to{opacity:1;transform:scale(1.45)}}
+@keyframes geCorePulse{to{opacity:.42;transform:scale(1.07)}}
+@media(prefers-reduced-motion:reduce){#focusModeOverlay:before,#focusModeOverlay:after,.ge-orbit-planet,.ge-cosmic-star,.ge-cosmic-core{animation:none!important}}
+@media(max-width:650px){.ge-cosmic-stage{height:clamp(205px,32vh,265px);width:min(350px,88vw)}.ge-orbit-3{width:92%;height:92%}}
+</style>
+<script>
+(function(){
+ const overlay=document.getElementById('focusModeOverlay');
+ const clock=document.getElementById('focusModeClock');
+ if(!overlay||!clock||clock.closest('.ge-cosmic-stage'))return;
+ const stage=document.createElement('div');stage.className='ge-cosmic-stage';stage.setAttribute('aria-label','Slowly orbiting planets and twinkling stars');
+ const core=document.createElement('div');core.className='ge-cosmic-core';stage.appendChild(core);
+ ['ge-orbit-1','ge-orbit-2','ge-orbit-3'].forEach(c=>{const r=document.createElement('div');r.className='ge-orbit '+c;stage.appendChild(r)});
+ [{c:'p1',ring:'ge-orbit-1'},{c:'p2',ring:'ge-orbit-2'},{c:'p3',ring:'ge-orbit-3'}].forEach(p=>{const orbit=document.createElement('div');orbit.className='ge-orbit-planet '+p.c;orbit.style.width=p.ring==='ge-orbit-1'?'44%':p.ring==='ge-orbit-2'?'70%':'96%';orbit.style.height=orbit.style.width;stage.appendChild(orbit)});
+ ['s1','s2','s3','s4'].forEach(c=>{const star=document.createElement('span');star.className='ge-cosmic-star '+c;stage.appendChild(star)});
+ clock.parentNode.insertBefore(stage,clock);stage.appendChild(clock);
+})();
+</script>
