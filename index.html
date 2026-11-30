@@ -1455,7 +1455,7 @@ const expandedMusicItems=musicCollections.flatMap(c=>c.terms.map((term,i)=>{cons
   const musicGrid=document.getElementById('musicLibraryGrid');
   const musicSearch=document.getElementById('musicLibrarySearch');
   const musicPlayer=document.getElementById('spotifyPlayer');
-  function musicLoad(item){if(!item)return;musicPlayer.src=item.url.replace('open.spotify.com/','open.spotify.com/embed/')+'?utm_source=generator';document.getElementById('musicNowTitle').textContent=item.title;document.getElementById('musicNowTitle').dataset.musicId=item.id;document.getElementById('page-music').classList.add('music-vibe-active');document.getElementById('musicNowDescription').textContent=item.desc;try{localStorage.setItem('adarshGrowthLabMusicId',item.id)}catch(e){};musicGrid.querySelectorAll('[data-music-id]').forEach(b=>{const active=b.dataset.musicId===item.id;b.style.borderColor=active?'#1ed760':'';b.style.boxShadow=active?'0 0 0 1px #1ed760 inset':'';});}
+  function musicLoad(item){if(!item)return;musicPlayer.src=item.url.replace('open.spotify.com/','open.spotify.com/embed/')+'?utm_source=generator&autoplay=1';document.getElementById('musicNowTitle').textContent=item.title;document.getElementById('musicNowTitle').dataset.musicId=item.id;document.getElementById('page-music').classList.add('music-vibe-active');document.getElementById('musicNowDescription').textContent=item.desc;try{localStorage.setItem('adarshGrowthLabMusicId',item.id)}catch(e){};musicGrid.querySelectorAll('[data-music-id]').forEach(b=>{const active=b.dataset.musicId===item.id;b.style.borderColor=active?'#1ed760':'';b.style.boxShadow=active?'0 0 0 1px #1ed760 inset':'';});}
   function musicRender(){
     const q=musicSearch.value.trim().toLowerCase();
     const allItems=[...musicLibrary,...expandedMusicItems];
@@ -1467,7 +1467,7 @@ const expandedMusicItems=musicCollections.flatMap(c=>c.terms.map((term,i)=>{cons
     musicGrid.querySelectorAll('[data-music-id]').forEach(b=>b.addEventListener('click',()=>{const item=allItems.find(x=>x.id===b.dataset.musicId);if(item&&item.searchOnly){musicLoad({...item,desc:item.desc+' · Opened in the embedded player'});}else musicLoad(item);document.getElementById('page-music').classList.add('music-vibe-active');}));
   }
   musicRender();
-  document.querySelectorAll('[data-music-collection]').forEach(b=>b.addEventListener('click',()=>{activeMusicCollection=b.dataset.musicCollection;document.querySelectorAll('[data-music-collection]').forEach(x=>{x.style.borderColor=x===b?'#1ed760':'';x.style.boxShadow=x===b?'0 0 0 1px #1ed760 inset':''});musicRender()}));
+  document.querySelectorAll('[data-music-collection]').forEach(b=>b.addEventListener('click',()=>{activeMusicCollection=b.dataset.musicCollection;document.querySelectorAll('[data-music-collection]').forEach(x=>{x.style.borderColor=x===b?'#1ed760':'';x.style.boxShadow=x===b?'0 0 0 1px #1ed760 inset':''});musicRender();const map={'study':'focus','lofi-night':'lofi','instrumental':'instrumental','motivation':'motivation','mood':'mood','energy':'gym','india':'india','world':'global'};const starter=musicLibrary.find(x=>x.id===(map[activeMusicCollection]||'india'));if(starter){musicLoad({...starter,autoplay:true});setTimeout(()=>document.querySelector('#page-music .music-player-panel')?.scrollIntoView({behavior:'smooth',block:'center'}),120);}}));
   musicSearch.addEventListener('input',musicRender);
   document.querySelectorAll('.music-quick').forEach(b=>b.addEventListener('click',()=>musicLoad(musicLibrary.find(x=>x.id===b.dataset.musicId))));
   document.getElementById('musicResetBtn').addEventListener('click',()=>musicLoad(musicLibrary.find(x=>x.id==='india')));
@@ -2518,6 +2518,27 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
 @media(max-width:1000px){#page-music #musicLibraryGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media(max-width:560px){#page-music #musicLibraryGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}#page-music .music-album-card{padding:7px!important}#page-music .music-album-copy strong{font-size:10px}#page-music .music-album-art{border-radius:8px}}
 @media(prefers-reduced-motion:reduce){#page-music .music-album-card,#page-music .music-album-art:before,#page-music .album-orbit,#page-music .album-bars i{animation:none!important;transition:none!important}}
+</style>
+
+<style id="tge-music-compact-low-glare-autoplay">
+#page-music #musicLibraryGrid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:7px!important}
+#page-music .music-album-card{padding:5px!important;gap:6px!important;border-radius:11px!important;background:linear-gradient(155deg,rgba(20,37,34,.94),rgba(15,22,31,.96))!important;box-shadow:none!important;animation:musicCardIn .28s both!important}
+#page-music .music-album-card:hover{transform:translateY(-1px)!important;box-shadow:0 3px 10px #1ed76010!important}
+#page-music .music-album-card.is-playing{box-shadow:0 0 0 1px #55f0a133!important}
+#page-music .music-album-art{max-height:116px;aspect-ratio:1.2!important;border-radius:8px!important;filter:saturate(.78) brightness(.88)}
+#page-music .music-album-art:before{opacity:.45;animation-duration:28s!important}
+#page-music .album-orbit{opacity:.65;animation-duration:26s!important}
+#page-music .album-orbit.orbit-b{animation-duration:32s!important}
+#page-music .album-bars{height:14px;opacity:.55}
+#page-music .album-bars i{animation-duration:1.3s!important}
+#page-music .album-glyph{font-size:clamp(17px,2vw,25px)!important;text-shadow:0 0 10px #b2fff955!important}
+#page-music .music-album-copy strong{font-size:10px!important;line-height:1.3}
+#page-music .music-album-copy small{font-size:9px!important;min-height:22px}
+#page-music .music-album-copy em{font-size:7px!important;opacity:.8}
+#page-music .music-vibe-visual span{opacity:.55}
+@media(max-width:1000px){#page-music #musicLibraryGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}#page-music .music-album-art{max-height:125px}}
+@media(max-width:560px){#page-music #musicLibraryGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}#page-music .music-album-art{max-height:145px}}
+@media(prefers-reduced-motion:reduce){#page-music .music-album-art:before,#page-music .album-orbit,#page-music .album-bars i{animation:none!important}}
 </style>
 
 </body>
