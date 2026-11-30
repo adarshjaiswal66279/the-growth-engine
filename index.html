@@ -2604,6 +2604,17 @@ body{min-width:0!important}
   window.addEventListener('resize',restoreWorkspace,{passive:true});
 })();
 </script>
+
+<style id="tge-natural-page-scrolling-fix">
+/* Keep the document as the main vertical scroll area; prevent horizontal clipping from creating a nested vertical scroller. */
+html,body{height:auto!important;min-height:100%!important;overflow-x:clip!important;overflow-y:auto!important;overscroll-behavior-y:auto!important}
+.app{height:auto!important;min-height:100vh!important;overflow:visible!important}
+.app>main{height:auto!important;max-height:none!important;min-height:100vh!important;overflow-x:clip!important;overflow-y:visible!important;overscroll-behavior: auto!important;touch-action:pan-y!important}
+.app>main>.page.active{height:auto!important;max-height:none!important;overflow:visible!important;touch-action:pan-y!important}
+@media(min-width:761px){.app>.sidebar{position:sticky!important;top:0!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:contain!important;-webkit-overflow-scrolling:touch!important}}
+@media(max-width:760px){.app>.sidebar{position:relative!important;height:auto!important;max-height:none!important;overflow:visible!important}.app .sidebar nav{-webkit-overflow-scrolling:touch!important;scrollbar-width:thin!important}}
+</style>
+
 </body>
 </html>
 
