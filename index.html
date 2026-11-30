@@ -3074,3 +3074,73 @@ html,body{height:auto!important;min-height:100%!important;overflow-x:clip!import
   else bindNavRipple();
 })();
 </script>
+
+
+<style id="tge-cosmic-overview-polish">
+/* Cosmic + premium treatment for the existing overview, without changing its structure. */
+#page-dashboard .engine-hero {
+  background:
+    radial-gradient(circle at 12% 16%, rgba(84,211,255,.095) 0 1px, transparent 2px),
+    radial-gradient(circle at 24% 72%, rgba(191,202,255,.62) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 41% 25%, rgba(84,211,255,.48) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 62% 12%, rgba(191,202,255,.45) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 73% 82%, rgba(84,211,255,.52) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 89% 28%, rgba(191,202,255,.5) 0 1px, transparent 1.8px),
+    radial-gradient(ellipse at 80% 45%, rgba(54,107,190,.24), transparent 38%),
+    radial-gradient(ellipse at 18% 90%, rgba(107,80,190,.13), transparent 42%),
+    linear-gradient(120deg,#091629 0%,#101d38 55%,#151735 100%) !important;
+  border-color:rgba(94,185,237,.30) !important;
+  box-shadow:0 18px 55px rgba(0,0,0,.13),inset 0 1px rgba(255,255,255,.025);
+}
+#page-dashboard .engine-hero:after {
+  animation:tgeOverviewOrbitBreath 12s ease-in-out infinite !important;
+}
+@keyframes tgeOverviewOrbitBreath {
+  0%,100% { transform:scale(.97) rotate(-3deg); opacity:.58; box-shadow:0 0 0 32px rgba(88,217,255,.035),0 0 0 70px rgba(156,130,255,.025),0 0 85px rgba(75,216,255,.055); }
+  50% { transform:scale(1.035) rotate(3deg); opacity:.95; box-shadow:0 0 0 38px rgba(88,217,255,.055),0 0 0 82px rgba(156,130,255,.04),0 0 105px rgba(75,216,255,.10); }
+}
+#page-dashboard .engine-visual .visual-core {
+  box-shadow:0 0 0 1px rgba(116,218,255,.16),0 0 38px rgba(69,190,255,.15),inset 0 0 28px rgba(116,147,255,.09);
+}
+#page-dashboard .stat-grid .stat {
+  position:relative; overflow:hidden;
+  background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012)),var(--paper) !important;
+  transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease !important;
+}
+#page-dashboard .stat-grid .stat:before {
+  content:""; position:absolute; top:0; left:16px; right:16px; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(91,210,255,.55),rgba(166,139,255,.38),transparent);
+  opacity:.55; pointer-events:none;
+}
+#page-dashboard .stat-grid .stat:hover {
+  transform:translateY(-3px);
+  border-color:rgba(90,196,255,.35) !important;
+  box-shadow:0 12px 28px rgba(4,12,28,.13),0 0 22px rgba(67,169,255,.06);
+}
+#page-dashboard .stat-grid .stat-icon {
+  transition:transform .24s ease,box-shadow .24s ease !important;
+}
+#page-dashboard .stat-grid .stat:hover .stat-icon {
+  transform:scale(1.07) rotate(-3deg);
+  box-shadow:0 0 16px rgba(80,190,255,.13);
+}
+#page-dashboard .growth-insights-grid .panel {
+  transition:border-color .22s ease,box-shadow .22s ease !important;
+}
+#page-dashboard .growth-insights-grid .panel:hover {
+  border-color:rgba(88,185,255,.28) !important;
+  box-shadow:0 10px 32px rgba(5,13,28,.09);
+}
+#page-dashboard .engine-hero-actions .btn { transition:transform .2s ease,box-shadow .2s ease,filter .2s ease !important; }
+#page-dashboard .engine-hero-actions .btn:hover { transform:translateY(-2px); filter:brightness(1.06); }
+#page-dashboard .engine-hero-actions .btn-primary:hover { box-shadow:0 8px 24px rgba(67,190,255,.23); }
+@media(max-width:760px) {
+  #page-dashboard .engine-hero { background-size:auto,auto,auto,auto,auto,auto,auto,auto,auto !important; }
+  #page-dashboard .stat-grid .stat:hover,#page-dashboard .growth-insights-grid .panel:hover { transform:none; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #page-dashboard .engine-hero:after { animation:none !important; }
+  #page-dashboard .stat-grid .stat,#page-dashboard .stat-grid .stat-icon,
+  #page-dashboard .growth-insights-grid .panel,#page-dashboard .engine-hero-actions .btn { transition:none !important; }
+}
+</style>
