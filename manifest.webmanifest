@@ -1,16 +1,23 @@
 {
   "id": "./",
-  "name": "The Growth Engine",
-  "short_name": "Growth Engine",
-  "description": "Your personal productivity, communication and self-improvement dashboard.",
+  "name": "NEXORA",
+  "short_name": "NEXORA",
+  "description": "NEXORA — your personal productivity, focus and self-improvement dashboard.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "portrait-primary",
   "background_color": "#081321",
   "theme_color": "#081321",
-  "categories": ["productivity", "education", "lifestyle"],
+  "categories": [
+    "productivity",
+    "education",
+    "lifestyle"
+  ],
   "icons": [
     {
       "src": "./icon.svg",
