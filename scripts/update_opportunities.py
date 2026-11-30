@@ -60,11 +60,11 @@ def fetch_statuses(jobs):
         if value.isdigit() and int(value) > 0:
             ids.append(value)
     statuses = {}
-    for start in range(0, len(set(ids)), 100):
+    for batch_index, start in enumerate(range(0, len(set(ids)), 100)):
         batch = list(dict.fromkeys(ids))[start:start + 100]
         if not batch:
             continue
-        if statuses:
+        if batch_index:
             time.sleep(REQUEST_GAP_SECONDS)
         url = "https://jobicy.com/api/jobs/status?" + urllib.parse.urlencode({"ids": ",".join(batch)})
         payload = fetch_json(url)
@@ -136,6 +136,8 @@ def main():
     all_jobs = list(jobs_by_id.values())
     statuses = {}
     try:
+        if all_jobs:
+            time.sleep(REQUEST_GAP_SECONDS)
         statuses = fetch_statuses(all_jobs)
     except Exception as exc:
         # A status API outage must never cause jobs to be falsely labelled closed.
