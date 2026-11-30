@@ -2006,7 +2006,7 @@ ${verify||'Check the original source, date, supporting data and alternative pers
   let data=load(),selectedDate=today(),calendarCursor=new Date(),timerTotal=1500,timerRemaining=1500,timerInterval=null,timerRunning=false,timerPhase='focus',alarmInterval=null,alarmFired=new Set();
   function save(){try{localStorage.setItem(STORE,JSON.stringify(data))}catch(e){}}
   function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-  function fmt(sec){sec=Math.max(0,Math.ceil(sec));return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}
+  function fmt(sec){sec=Math.max(0,Math.ceil(sec));const h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),s=sec%60;return h>0?String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'):String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
   function showMsg(msg){const t=$('toast');if(t){t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3200)}else alert(msg)}
   function tickClock(){const n=new Date();$('plannerClock').textContent=n.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'});$('plannerDate').textContent=n.toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});}
   // Keep one reusable audio context. Browsers often suspend newly-created audio contexts
@@ -2449,4 +2449,26 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
 @keyframes tgeDigitsGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.16)}}
 @keyframes tgeFocusBreath{0%,100%{filter:drop-shadow(0 0 0 rgba(76,198,255,0))}50%{filter:drop-shadow(0 0 18px rgba(76,198,255,.08))}}
 @media(prefers-reduced-motion:reduce){#page-productivity .planner-card.is-timer-running,#page-productivity .is-timer-running .focus-dial,#page-productivity .is-timer-running .focus-time,#focusModeOverlay.is-timer-running .focus-mode-clock,#focusModeOverlay.is-timer-running .focus-mode-content{animation:none!important;transition:none!important}}
+</style>
+
+
+<style id="tge-long-session-focus-design">
+/* Long mock-exam sessions: make the countdown the visual centre of Deep Work Mode. */
+#focusModeOverlay .focus-mode-content{width:min(1120px,100%);padding:clamp(18px,3vh,42px) 0;margin:auto}
+#focusModeOverlay .focus-mode-content h1{font-size:clamp(32px,5vw,66px);line-height:1.04;letter-spacing:-.045em;margin:18px 0 10px}
+#focusModeOverlay .focus-mode-content>p{font-size:clamp(13px,1.4vw,17px);color:#b7c9e5;max-width:620px;margin:0 auto 24px}
+#focusModeOverlay .focus-mode-content>label{display:block;max-width:720px;margin:0 auto 8px;text-align:left;font-size:11px;color:#a9c1e0}
+#focusModeOverlay #focusIntention{width:min(720px,100%);margin:0 auto 20px;display:block;font-size:15px;padding:15px 18px;border-radius:14px;background:rgba(7,18,40,.72);border:1px solid rgba(110,191,255,.34);color:#f5fbff}
+#focusModeOverlay .focus-mode-clock{font-size:clamp(76px,13vw,176px);line-height:.98;font-weight:900;letter-spacing:-.065em;font-variant-numeric:tabular-nums;margin:clamp(18px,3vh,36px) 0 10px;color:#f7fbff;text-shadow:0 0 22px rgba(75,201,255,.22),0 0 72px rgba(48,112,255,.18);white-space:nowrap}
+#focusModeOverlay .focus-mode-phase{font-size:clamp(11px,1.3vw,15px);letter-spacing:3px;font-weight:900;color:#8cecff;margin-bottom:20px}
+#focusModeOverlay .focus-mode-progress{width:min(760px,90%);height:8px;margin:0 auto 24px;border-radius:999px;background:rgba(135,177,222,.17);overflow:hidden;box-shadow:inset 0 1px 4px #0007}
+#focusModeOverlay .focus-mode-progress span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#56e0ff,#6b8cff,#a68bff);box-shadow:0 0 18px #57cfff88;transition:width .7s linear}
+#focusModeOverlay .focus-mode-controls{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+#focusModeOverlay .focus-mode-controls .btn{min-width:116px;min-height:48px;font-size:13px;border-radius:14px}
+#focusModeOverlay .focus-mode-reminder{margin-top:24px;color:#9fb4d2;font-size:clamp(11px,1.2vw,14px);letter-spacing:.02em}
+#focusModeOverlay.is-timer-running .focus-mode-clock{animation:tgeLongExamGlow 4s ease-in-out infinite}
+#focusModeOverlay.is-timer-running .focus-mode-content:before{content:"";position:absolute;inset:12% 12%;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at center,rgba(28,106,225,.17),transparent 68%);filter:blur(16px)}
+@keyframes tgeLongExamGlow{0%,100%{text-shadow:0 0 20px rgba(75,201,255,.23),0 0 65px rgba(48,112,255,.16)}50%{text-shadow:0 0 32px rgba(75,220,255,.42),0 0 100px rgba(89,92,255,.25)}}
+@media(max-width:600px){#focusModeOverlay .focus-mode-clock{font-size:clamp(54px,15vw,92px);letter-spacing:-.055em}#focusModeOverlay .focus-mode-content{padding:18px 0}#focusModeOverlay .focus-mode-content h1{font-size:clamp(30px,8vw,44px)}#focusModeOverlay #focusIntention{font-size:13px;padding:12px}#focusModeOverlay .focus-mode-controls .btn{flex:1;min-width:95px}}
+@media(prefers-reduced-motion:reduce){#focusModeOverlay.is-timer-running .focus-mode-clock{animation:none!important}}
 </style>
