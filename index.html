@@ -3431,5 +3431,66 @@ html,body{height:auto!important;min-height:100%!important;overflow-x:clip!import
 @keyframes tge-focus-stars-drift-reverse{0%,100%{transform:translate3d(0,0,0);opacity:.25}30%{opacity:.48}50%{transform:translate3d(-1.8%,1.4%,0);opacity:.55}80%{opacity:.34}}
 @media(max-width:600px){#focusModeOverlay.night-dim .focus-mode-clock{font-size:clamp(60px,14vw,84px);letter-spacing:-1px}#focusModeOverlay.night-dim #focusIntentionDisplay{font-size:16px;margin-bottom:14px}}
 @media(prefers-reduced-motion:reduce){#focusModeOverlay.night-dim::before,#focusModeOverlay.night-dim::after{animation:none!important}}
+
+/* NEXORA Focus Mode: richer, gently animated galaxy */
+#focusModeOverlay.night-dim{
+  background:
+    radial-gradient(ellipse at 18% 22%,rgba(60,106,204,.15),transparent 34%),
+    radial-gradient(ellipse at 82% 72%,rgba(122,75,210,.13),transparent 35%),
+    radial-gradient(ellipse at 52% 48%,rgba(18,44,82,.22),transparent 55%),
+    #050914!important;
+}
+#focusModeOverlay.night-dim::before{
+  background-image:
+    radial-gradient(2px 2px at 7% 13%,rgba(220,239,255,.98) 98%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 15% 67%,rgba(117,201,255,.95) 98%,transparent 100%),
+    radial-gradient(2px 2px at 26% 31%,rgba(226,224,255,.95) 98%,transparent 100%),
+    radial-gradient(1px 1px at 35% 82%,rgba(130,174,255,.95) 98%,transparent 100%),
+    radial-gradient(2px 2px at 46% 18%,rgba(207,228,255,.98) 98%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 55% 57%,rgba(160,191,255,.95) 98%,transparent 100%),
+    radial-gradient(2px 2px at 66% 37%,rgba(209,217,255,.98) 98%,transparent 100%),
+    radial-gradient(1px 1px at 74% 77%,rgba(111,197,255,.98) 98%,transparent 100%),
+    radial-gradient(2px 2px at 84% 21%,rgba(208,224,255,.98) 98%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 93% 58%,rgba(188,174,255,.95) 98%,transparent 100%),
+    radial-gradient(ellipse at 24% 40%,rgba(70,121,226,.11),transparent 28%),
+    radial-gradient(ellipse at 76% 63%,rgba(154,92,231,.10),transparent 31%)!important;
+  background-size:290px 245px,290px 245px,290px 245px,290px 245px,290px 245px,290px 245px,290px 245px,290px 245px,290px 245px,290px 245px,100% 100%,100% 100%!important;
+  animation:tge-focus-stars-twinkle 7s ease-in-out infinite,tge-focus-stars-drift 32s ease-in-out infinite!important;
+}
+#focusModeOverlay.night-dim::after{
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 25%,rgba(164,221,255,.85) 98%,transparent 100%),
+    radial-gradient(2px 2px at 32% 72%,rgba(204,193,255,.8) 98%,transparent 100%),
+    radial-gradient(1px 1px at 51% 40%,rgba(255,255,255,.9) 98%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 69% 17%,rgba(133,198,255,.9) 98%,transparent 100%),
+    radial-gradient(2px 2px at 89% 83%,rgba(205,196,255,.85) 98%,transparent 100%),
+    radial-gradient(ellipse at 48% 52%,rgba(80,120,220,.10),transparent 42%)!important;
+  background-size:370px 310px,370px 310px,370px 310px,370px 310px,370px 310px,100% 100%!important;
+  animation:tge-focus-stars-twinkle 9s ease-in-out infinite reverse,tge-focus-stars-drift-reverse 46s ease-in-out infinite!important;
+  opacity:.5!important;
+}
+#focusModeOverlay.night-dim .focus-mode-content::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;width:min(72vw,760px);aspect-ratio:1;border:1px solid rgba(112,166,255,.075);border-radius:50%;
+  box-shadow:0 0 70px rgba(69,111,220,.08),inset 0 0 70px rgba(91,113,220,.045);
+  animation:tge-galaxy-orbit 70s linear infinite;
+}
+#focusModeOverlay.night-dim .focus-mode-content::after{
+  content:"";position:absolute;z-index:-1;pointer-events:none;width:min(54vw,560px);aspect-ratio:1;border:1px solid rgba(155,133,255,.09);border-radius:50%;transform:rotate(-28deg) scaleY(.42);
+  box-shadow:0 0 32px rgba(109,133,255,.08);animation:tge-galaxy-orbit 52s linear infinite reverse;
+}
+#focusModeOverlay.night-dim .focus-mode-clock{
+  font-size:clamp(88px,14vw,150px)!important;font-weight:600!important;
+  text-shadow:0 0 32px rgba(98,166,255,.2),0 0 76px rgba(100,98,220,.12)!important;
+  animation:tge-focus-clock-glow 6s ease-in-out infinite!important;
+}
+#focusModeOverlay.night-dim #focusIntentionDisplay{
+  font-size:clamp(19px,3vw,28px)!important;color:#d0dcf0!important;
+  text-shadow:0 0 24px rgba(116,166,231,.2)!important;
+}
+@keyframes tge-focus-stars-twinkle{0%,100%{opacity:.42;filter:brightness(.85)}35%{opacity:.8;filter:brightness(1.2)}65%{opacity:.58;filter:brightness(1.05)}}
+@keyframes tge-galaxy-orbit{from{rotate:0deg}to{rotate:360deg}}
+@keyframes tge-focus-clock-glow{0%,100%{text-shadow:0 0 24px rgba(98,166,255,.14),0 0 56px rgba(100,98,220,.08)}50%{text-shadow:0 0 38px rgba(98,166,255,.28),0 0 82px rgba(100,98,220,.16)}}
+@media(prefers-reduced-motion:reduce){#focusModeOverlay.night-dim .focus-mode-content::before,#focusModeOverlay.night-dim .focus-mode-content::after,#focusModeOverlay.night-dim .focus-mode-clock{animation:none!important}}
+
 </style>
 
