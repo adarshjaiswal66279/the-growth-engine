@@ -2205,9 +2205,14 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
  {id:'coursera',type:'courses',cost:'both',title:'Professional courses & certificates',desc:'Browse courses from universities and companies. Free access, trials, financial aid and paid certificates vary by course.',source:'Coursera',tag:'Pricing varies',url:'https://www.coursera.org/courses'},
  {id:'nptel',type:'courses',cost:'both',title:'NPTEL courses',desc:'Explore courses from Indian institutes. Learning access and certification exam fees may differ.',source:'NPTEL',tag:'Course-dependent fees',url:'https://nptel.ac.in/'}
  ];
- let active='all';\n let liveJobs=[];\n let feedMeta=null;
+ let active='all';
+ let liveJobs=[];
+ let feedMeta=null;
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- async function loadLiveOpportunityFeed(){\n  try{const response=await fetch('data/opportunities.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw new Error('Feed unavailable');const data=await response.json();if(!Array.isArray(data.jobs))throw new Error('Invalid feed');liveJobs=data.jobs.filter(j=>j&&j.title&&j.url&&/^https:\\/\\//i.test(j.url)&&String(j.location||'').toLowerCase().includes('india')).map(j=>({...j,cost:'both',desc:j.desc||'Open the source listing to confirm eligibility and application status.',source:j.source||data.source||'Public jobs feed',tag:'India remote · verify listing'}));feedMeta=data;renderOpportunityCards();}catch(error){feedMeta=null;liveJobs=[];renderOpportunityCards();}\n }\n function renderOpportunityCards(){
+ async function loadLiveOpportunityFeed(){
+  try{const response=await fetch('data/opportunities.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw new Error('Feed unavailable');const data=await response.json();if(!Array.isArray(data.jobs))throw new Error('Invalid feed');liveJobs=data.jobs.filter(j=>j&&j.title&&j.url&&/^https:\\/\\//i.test(j.url)&&String(j.location||'').toLowerCase().includes('india')).map(j=>({...j,cost:'both',desc:j.desc||'Open the source listing to confirm eligibility and application status.',source:j.source||data.source||'Public jobs feed',tag:'India remote · verify listing'}));feedMeta=data;renderOpportunityCards();}catch(error){feedMeta=null;liveJobs=[];renderOpportunityCards();}
+ }
+ function renderOpportunityCards(){
   const term=(document.getElementById('opportunitySearch')?.value||'').trim().toLowerCase(),cost=document.getElementById('opportunityCost')?.value||'all';
   const shown=[...liveJobs,...cards].filter(c=>(active==='all'||c.type===active)&&(cost==='all'||cost==='both'||c.cost===cost||c.cost==='both')&&(!term||(c.title+' '+c.desc+' '+c.source+' '+c.type+' '+(c.company||'')+' '+(c.location||'')+' '+(c.tags||[]).join(' ')).toLowerCase().includes(term)));
   const host=document.getElementById('opportunityCards');if(!host)return;
