@@ -2059,7 +2059,7 @@ ${verify||'Check the original source, date, supporting data and alternative pers
   function renderStudentGrowth(){const log=todayGrowth(),count=challengeCount(log),streak=calculateStreak();document.querySelectorAll('[data-student-challenge]').forEach(cb=>cb.checked=!!log[cb.dataset.studentChallenge]);$('studentChallengeScore').textContent=count+'/4';$('studentChallengeBar').style.width=(count/4*100)+'%';$('studentStreakCount').textContent=streak.count;$('studentBestStreak').textContent='Best: '+streak.best+' days';$('studentStreakMessage').textContent=count>=3?'Daily mission complete — streak protected!':count?'Nice start. '+(3-count)+' more win'+(3-count===1?'':'s')+' to protect your streak.':'Start your first streak today.';$('studentChallengeHint').textContent=count>=3?'✓ You showed up for yourself today.':(3-count)+' more small win'+(3-count===1?'':'s')+' to complete today.';const days=['M','T','W','T','F','S','S'],dots=$('studentWeekDots'),base=new Date(today()+'T12:00:00');base.setDate(base.getDate()-((base.getDay()+6)%7));dots.innerHTML='';for(let i=0;i<7;i++){const d=new Date(base);d.setDate(base.getDate()+i);const key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),el=document.createElement('span');el.textContent=days[i];if(data.studentGrowth.dailyLog[key]&&challengeCount(data.studentGrowth.dailyLog[key])>=3)el.classList.add('done');if(key===today())el.classList.add('today');dots.appendChild(el)}save()}
   document.querySelectorAll('[data-student-challenge]').forEach(cb=>cb.addEventListener('change',()=>{todayGrowth()[cb.dataset.studentChallenge]=cb.checked;renderStudentGrowth()}));
   $('studentChallengeReset').addEventListener('click',()=>{data.studentGrowth.dailyLog[today()]={focus:false,review:false,move:false,plan:false,focusSessions:0};save();renderStudentGrowth();showMsg("Today's challenge has been reset.")});
-  function openFocusMode(){$('focusModeOverlay').classList.add('open');$('focusModeOverlay').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('focusIntention').focus();renderTimer()}
+  function openFocusMode(){$('focusModeOverlay').classList.add('open');$('focusModeOverlay').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';renderTimer()}
   function closeFocusMode(){$('focusModeOverlay').classList.remove('open');$('focusModeOverlay').setAttribute('aria-hidden','true');document.body.style.overflow=''}
   $('openFocusMode').addEventListener('click',openFocusMode);$('closeFocusMode').addEventListener('click',closeFocusMode);$('studentStartFocus').addEventListener('click',()=>{if(timerPhase!=='focus'){timerPhase='focus';timerTotal=1500;timerRemaining=1500;$('focusPhase').textContent='FOCUS SESSION';renderTimer()}openFocusMode();startTimer()});
   $('focusModeStart').addEventListener('click',startTimer);$('focusModePause').addEventListener('click',()=>$('focusPause').click());$('focusModeReset').addEventListener('click',resetTimer);
@@ -3546,4 +3546,11 @@ html,body{height:auto!important;min-height:100%!important;overflow-x:clip!import
 #focusModeOverlay .ge-cosmic-star.s4{--drift-x:-5px;--drift-y:-4px;animation-delay:.6s,4s}
 @keyframes geStarFloat{0%{translate:0 0}50%{translate:var(--drift-x,4px) var(--drift-y,-4px)}100%{translate:calc(var(--drift-x,4px) * -0.45) calc(var(--drift-y,-4px) * -0.45)}}
 @media(prefers-reduced-motion:reduce){#focusModeOverlay .ge-cosmic-star{animation:none!important}}
+</style>
+<style id="tge-remove-focus-intention-option">
+/* Remove the unreliable intention field from Focus Mode without disturbing the timer. */
+#focusModeOverlay .focus-mode-content>label[for="focusIntention"],
+#focusModeOverlay #focusIntention,
+#focusModeOverlay #focusIntentionDisplay{display:none!important}
+#focusModeOverlay .focus-mode-content{gap:0}
 </style>
