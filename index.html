@@ -2818,3 +2818,41 @@ html,body{height:auto!important;min-height:100%!important;overflow-x:clip!import
   }
 }
 </style>
+
+
+<style id="tge-sidebar-cinematic-circle">
+/* Cinematic motion for the existing decorative sidebar ring. */
+.app > .sidebar::before {
+  transform-origin: 50% 50% !important;
+  animation: tgeSidebarCinematicRing 24s ease-in-out infinite !important;
+  will-change: transform, opacity, box-shadow;
+}
+@keyframes tgeSidebarCinematicRing {
+  0%, 100% {
+    transform: rotate(0deg) scale(.94);
+    opacity: .52;
+    box-shadow: 0 0 0 22px rgba(79,213,255,.025), 0 0 0 52px rgba(147,119,255,.025), 0 0 75px rgba(79,213,255,.06);
+  }
+  25% {
+    transform: rotate(90deg) scale(1.015);
+    opacity: .82;
+    box-shadow: 0 0 0 24px rgba(79,213,255,.045), 0 0 0 58px rgba(147,119,255,.04), 0 0 95px rgba(79,213,255,.13);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.06);
+    opacity: .68;
+    box-shadow: 0 0 0 30px rgba(79,213,255,.035), 0 0 0 64px rgba(147,119,255,.045), 0 0 105px rgba(147,119,255,.12);
+  }
+  75% {
+    transform: rotate(270deg) scale(.99);
+    opacity: .9;
+    box-shadow: 0 0 0 25px rgba(79,213,255,.055), 0 0 0 56px rgba(147,119,255,.035), 0 0 88px rgba(79,213,255,.11);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app > .sidebar::before {
+    animation: none !important;
+    will-change: auto;
+  }
+}
+</style>
