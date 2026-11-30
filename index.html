@@ -836,6 +836,7 @@ main{padding-bottom:calc(36px + var(--ge-safe-bottom))}
         <button class="nav-btn" data-page="practice"><span class="ico">◉</span> Practice studio</button>
         <button class="nav-btn" data-page="productivity"><span class="ico">⏱</span> Focus & planner</button>
         <button class="nav-btn" data-page="expenses"><span class="ico">₹</span> Expense tracker</button>
+        <button class="nav-btn" data-page="opportunities"><span class="ico">↗</span> Career & opportunities</button>
         <button class="nav-btn" data-page="talkcoach"><span class="ico">💬</span> Talk & communicate</button>
         <button class="nav-btn" data-page="news"><span class="ico">◷</span> News & reports</button>
         <button class="nav-btn" data-page="learning"><span class="ico">✦</span> My learning</button>
@@ -1197,6 +1198,33 @@ main{padding-bottom:calc(36px + var(--ge-safe-bottom))}
       </div>
     </section>
 
+
+    <section class="page" id="page-opportunities">
+      <div class="page-heading">
+        <div class="eyebrow">DISCOVER · LEARN · APPLY</div>
+        <h1>Career & Opportunity Hub</h1>
+        <p class="subtitle">Find internships, jobs, practical skills and certifications—all from one place. Explore current listings on trusted platforms and open the original source to apply.</p>
+      </div>
+      <div class="panel" style="margin-bottom:16px;background:radial-gradient(ellipse at 100% 0%,rgba(54,229,255,.12),transparent 42%),linear-gradient(135deg,#111e30,#101827);border-color:#2a415a">
+        <div class="panel-heading"><div><div class="eyebrow">YOUR NEXT OPPORTUNITY STARTS HERE</div><h2 style="margin-top:6px">Make your next move.</h2><p>Choose a path, filter by cost, and jump straight to live results from the source platform.</p></div><span style="font-size:30px">✦</span></div>
+        <div class="field" style="margin-bottom:12px"><label for="opportunitySearch">Search by role, skill or course</label><input id="opportunitySearch" type="search" placeholder="e.g. finance internship, Excel, digital marketing, data analyst" autocomplete="off"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0">
+          <button class="btn btn-primary opportunity-filter" data-op-filter="all">✦ All opportunities</button>
+          <button class="btn btn-light opportunity-filter" data-op-filter="internships">🎓 Internships</button>
+          <button class="btn btn-light opportunity-filter" data-op-filter="jobs">💼 Jobs</button>
+          <button class="btn btn-light opportunity-filter" data-op-filter="courses">📚 Skills & certifications</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 16px"><label for="opportunityCost" style="font-size:12px;color:var(--muted)">Cost:</label><select id="opportunityCost" style="max-width:190px"><option value="all">Free and paid</option><option value="free">Free</option><option value="paid">Paid</option><option value="both">Free or paid</option></select><span class="planner-note" style="margin:0">Always verify eligibility, fees and deadlines on the provider's website.</span></div>
+        <div id="opportunityCards" class="content-grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));align-items:stretch"></div>
+        <div id="opportunityEmpty" class="planner-empty" style="display:none;margin-top:12px">No cards match those filters. Try another keyword or cost filter.</div>
+      </div>
+      <div class="content-grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));align-items:stretch">
+        <div class="panel"><div class="panel-heading"><div><div class="eyebrow">SMART APPLICATION CHECKLIST</div><h2>Before you apply</h2></div><span>✓</span></div><ul style="padding-left:20px;color:var(--muted);line-height:1.9;font-size:13px"><li>Check the eligibility, location and deadline.</li><li>Never pay a recruiter to secure a job or internship.</li><li>Verify stipend, work hours and certificate terms.</li><li>Use a tailored CV and a professional email address.</li><li>Keep a record of applications and follow-ups.</li></ul></div>
+        <div class="panel"><div class="panel-heading"><div><div class="eyebrow">BUILD SKILLS THAT COMPOUND</div><h2>Learning strategy</h2></div><span>↗</span></div><p style="color:var(--muted);font-size:13px;line-height:1.8">Pick one skill, finish a course, build one practical project and add it to your portfolio. A certificate is useful, but demonstrated ability makes your profile stronger.</p><a class="btn btn-primary" href="https://www.linkedin.com/learning/" target="_blank" rel="noopener noreferrer" style="display:inline-flex;text-decoration:none;align-items:center;gap:8px">Explore LinkedIn Learning ↗</a></div>
+      </div>
+      <p class="planner-note" style="margin-top:14px">Listings and course prices change frequently. This hub links to live provider searches and official course catalogs; it does not claim to be a real-time feed or endorse every result. Some platforms require sign-in.</p>
+    </section>
+
     <section class="page" id="page-music">
       <div class="page-heading"><div class="music-hero-kicker">♫ YOUR PERSONAL SOUNDTRACK</div><div class="eyebrow">TUNE IN · ZONE OUT</div><h1>Find your frequency.</h1><p class="subtitle">One click to match your mood. Discover focus beats, gym energy, Hindi favourites and late-night chill — all in one clean music space.</p><div class="music-vibe-visual" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
       <div class="panel" style="margin-bottom:14px;background:radial-gradient(ellipse at 100% 0%,rgba(30,215,96,.08),transparent 38%),linear-gradient(135deg,#10251e,#101827);border-color:#28513f">
@@ -1337,7 +1365,7 @@ main{padding-bottom:calc(36px + var(--ge-safe-bottom))}
   function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
   const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function formatDate(value){try{return new Date(value).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}catch(e){return value}}
-  function navigate(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const names={dashboard:'OVERVIEW',practice:'PRACTICE STUDIO',talkcoach:'TALK & COMMUNICATE',voicelab:'VOICE LAB',news:'NEWS & BUSINESS INTELLIGENCE',learning:'MY LEARNING',review:'MISTAKE NOTEBOOK',path:'30-DAY ROADMAP',phrases:'PHRASE BANK',journal:'MY JOURNAL',music:'MUSIC LOUNGE',productivity:'FOCUS & PLANNER',expenses:'EXPENSE TRACKER'};document.getElementById('breadcrumb').textContent=names[page]||'OVERVIEW';window.scrollTo({top:0,behavior:'smooth'});if(page==='dashboard')renderUpcomingAgenda();if(page==='journal')renderJournal();if(page==='practice')renderRecentPractice();if(page==='learning')renderLearningGoals();if(page==='news')renderNewsCards();if(page==='expenses')window.dispatchEvent(new Event('resize'))}
+  function navigate(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const names={dashboard:'OVERVIEW',practice:'PRACTICE STUDIO',talkcoach:'TALK & COMMUNICATE',voicelab:'VOICE LAB',news:'NEWS & BUSINESS INTELLIGENCE',learning:'MY LEARNING',review:'MISTAKE NOTEBOOK',path:'30-DAY ROADMAP',phrases:'PHRASE BANK',journal:'MY JOURNAL',music:'MUSIC LOUNGE',productivity:'FOCUS & PLANNER',expenses:'EXPENSE TRACKER',opportunities:'CAREER & OPPORTUNITIES'};document.getElementById('breadcrumb').textContent=names[page]||'OVERVIEW';window.scrollTo({top:0,behavior:'smooth'});if(page==='dashboard')renderUpcomingAgenda();if(page==='journal')renderJournal();if(page==='practice')renderRecentPractice();if(page==='learning')renderLearningGoals();if(page==='news')renderNewsCards();if(page==='expenses')window.dispatchEvent(new Event('resize'));if(page==='opportunities')renderOpportunityCards()}
 
   // Music lounge: curated official Spotify embeds; no Client ID or OAuth setup required.
   const musicLibrary = [
@@ -2156,6 +2184,41 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
  document.addEventListener('click',e=>{const d=e.target.closest('[data-sm-income]'),g=e.target.closest('[data-sm-delete-goal]'),c=e.target.closest('[data-sm-contribute]');if(d){state.income=state.income.filter(x=>x.id!==d.dataset.smIncome);if(save())render()}if(g){state.goals=state.goals.filter(x=>x.id!==g.dataset.smDeleteGoal);if(save())render()}if(c){const goal=state.goals.find(x=>x.id===c.dataset.smContribute);if(!goal)return;const n=Number(prompt('Enter the amount actually saved (₹)'));if(!Number.isFinite(n)||n<=0)return;goal.saved=Math.min(goal.target,Math.round((goal.saved+n)*100)/100);if(save())render()}});
  $('smExport').addEventListener('click',()=>{const rows=[['Type','Date','Description','Amount INR'],...state.income.map(x=>['Income',x.date,x.title,x.amount]),...expenses().map(x=>['Expense',x.date,x.title||x.category,x.amount])],csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n'),blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='growth-engine-money-hub.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
  window.addEventListener('storage',render);render();
+})();
+</script>
+
+
+<script>
+/* Career & Opportunity Hub: live provider search links, no scraping or fabricated listings. */
+(function(){
+ const cards=[
+ {id:'li-intern-recent',type:'internships',cost:'all',title:'Latest internships on LinkedIn',desc:'Explore current internship openings and filter by date, location, work mode and experience.',source:'LinkedIn Jobs',tag:'Latest search',url:'https://www.linkedin.com/jobs/search/?keywords=internship&sortBy=DD'},
+ {id:'li-paid-intern',type:'internships',cost:'paid',title:'Paid internships',desc:'Search for internship roles; confirm the stipend and terms in each original listing.',source:'LinkedIn Jobs',tag:'Stipend to verify',url:'https://www.linkedin.com/jobs/search/?keywords=paid%20internship&sortBy=DD'},
+ {id:'internshala',type:'internships',cost:'all',title:'Internships across fields',desc:'Browse internships in business, finance, marketing, operations, technology and more.',source:'Internshala',tag:'Explore roles',url:'https://internshala.com/internships/'},
+ {id:'li-entry-jobs',type:'jobs',cost:'all',title:'Entry-level jobs',desc:'Find fresher and entry-level openings; use filters for location, experience and date posted.',source:'LinkedIn Jobs',tag:'Latest search',url:'https://www.linkedin.com/jobs/search/?keywords=entry%20level&sortBy=DD'},
+ {id:'li-finance',type:'jobs',cost:'all',title:'Finance & accounting jobs',desc:'Explore accounts, finance, audit and analyst roles that match your background.',source:'LinkedIn Jobs',tag:'Finance careers',url:'https://www.linkedin.com/jobs/search/?keywords=finance%20accounting%20fresher&sortBy=DD'},
+ {id:'wellfound',type:'jobs',cost:'all',title:'Startup opportunities',desc:'Explore roles at startups and growing companies; check the role and compensation details.',source:'Wellfound',tag:'Startup roles',url:'https://wellfound.com/jobs'},
+ {id:'google-courses',type:'courses',cost:'both',title:'Google learning & certificates',desc:'Explore digital skills, career certificates and professional learning options. Pricing varies by program.',source:'Google',tag:'Free and paid options',url:'https://grow.google/'},
+ {id:'google-skillshop',type:'courses',cost:'free',title:'Google Skillshop',desc:'Learn Google product skills and explore available certifications and assessments.',source:'Google Skillshop',tag:'Free learning',url:'https://skillshop.withgoogle.com/'},
+ {id:'linkedin-learning',type:'courses',cost:'paid',title:'LinkedIn Learning',desc:'Explore courses in business, Excel, communication, leadership, data and technology. Access may require a subscription.',source:'LinkedIn Learning',tag:'Subscription may apply',url:'https://www.linkedin.com/learning/'},
+ {id:'microsoft-learn',type:'courses',cost:'free',title:'Microsoft Learn',desc:'Free self-paced learning paths for Excel-related skills, Power BI, Azure and more; exam fees may apply to some certifications.',source:'Microsoft Learn',tag:'Free learning paths',url:'https://learn.microsoft.com/training/'},
+ {id:'coursera',type:'courses',cost:'both',title:'Professional courses & certificates',desc:'Browse courses from universities and companies. Free access, trials, financial aid and paid certificates vary by course.',source:'Coursera',tag:'Pricing varies',url:'https://www.coursera.org/courses'},
+ {id:'nptel',type:'courses',cost:'both',title:'NPTEL courses',desc:'Explore courses from Indian institutes. Learning access and certification exam fees may differ.',source:'NPTEL',tag:'Course-dependent fees',url:'https://nptel.ac.in/'}
+ ];
+ let active='all';
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function renderOpportunityCards(){
+  const term=(document.getElementById('opportunitySearch')?.value||'').trim().toLowerCase(),cost=document.getElementById('opportunityCost')?.value||'all';
+  const shown=cards.filter(c=>(active==='all'||c.type===active)&&(cost==='all'||cost==='both'||c.cost===cost||c.cost==='both')&&(!term||(c.title+' '+c.desc+' '+c.source+' '+c.type).toLowerCase().includes(term)));
+  const host=document.getElementById('opportunityCards');if(!host)return;
+  host.innerHTML=shown.map(c=>'<article class="panel" style="margin:0;display:flex;flex-direction:column;gap:10px;border-color:#2a415a;background:linear-gradient(145deg,#132238,#101827)"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="eyebrow">'+esc(c.source)+'</span><span style="font-size:10px;border:1px solid #38516c;border-radius:20px;padding:4px 8px;color:var(--muted)">'+esc(c.tag)+'</span></div><h3 style="margin:0;font-size:17px">'+esc(c.title)+'</h3><p style="margin:0;color:var(--muted);font-size:12px;line-height:1.7;flex:1">'+esc(c.desc)+'</p><div style="display:flex;flex-wrap:wrap;gap:6px"><span style="font-size:10px;color:var(--muted);padding:4px 8px;border-radius:20px;background:#ffffff0b">'+(c.type==='internships'?'Internships':c.type==='jobs'?'Jobs':'Skills & certifications')+'</span><span style="font-size:10px;color:var(--muted);padding:4px 8px;border-radius:20px;background:#ffffff0b">'+(c.cost==='free'?'Free learning':c.cost==='paid'?'Paid/subscription':'Free or paid')+'</span></div><a class="btn btn-primary" href="'+c.url+'" target="_blank" rel="noopener noreferrer" style="display:inline-flex;justify-content:center;align-items:center;gap:8px;text-decoration:none">View current results ↗</a></article>').join('');
+  document.getElementById('opportunityEmpty').style.display=shown.length?'none':'block';
+ }
+ document.querySelectorAll('.opportunity-filter').forEach(b=>b.addEventListener('click',()=>{active=b.dataset.opFilter;document.querySelectorAll('.opportunity-filter').forEach(x=>{x.classList.toggle('btn-primary',x===b);x.classList.toggle('btn-light',x!==b)});renderOpportunityCards()}));
+ document.getElementById('opportunitySearch')?.addEventListener('input',renderOpportunityCards);
+ document.getElementById('opportunityCost')?.addEventListener('change',renderOpportunityCards);
+ window.renderOpportunityCards=renderOpportunityCards;
+ renderOpportunityCards();
 })();
 </script>
 
