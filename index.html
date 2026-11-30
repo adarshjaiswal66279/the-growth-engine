@@ -2788,3 +2788,33 @@ html,body{height:auto!important;min-height:100%!important;overflow-x:clip!import
   window.addEventListener('orientationchange',applyIndependentScroll,{passive:true});
 })();
 </script>
+
+
+<style id="tge-sidebar-ambient-motion">
+/* Slow, subtle ambient drift for the existing sidebar background only. */
+.app > .sidebar {
+  background-size: 145% 145%, 155% 155%, 100% 100% !important;
+  background-position: 0% 0%, 100% 45%, 50% 50% !important;
+  animation: tgeSidebarAuroraDrift 30s ease-in-out infinite alternate !important;
+}
+@keyframes tgeSidebarAuroraDrift {
+  0% {
+    background-position: 0% 0%, 100% 45%, 50% 50%;
+    filter: saturate(1);
+  }
+  50% {
+    background-position: 32% 24%, 70% 65%, 50% 50%;
+    filter: saturate(1.06);
+  }
+  100% {
+    background-position: 12% 55%, 35% 30%, 50% 50%;
+    filter: saturate(1.02);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app > .sidebar {
+    animation: none !important;
+    background-position: 0% 0%, 100% 45%, 50% 50% !important;
+  }
+}
+</style>
