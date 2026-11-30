@@ -34,8 +34,9 @@ def clean(value):
 
 
 def is_india_eligible(job):
-    # Do not label globally unrestricted jobs as India-specific.
-    return "india" in clean(job.get("jobGeo")).lower()
+    # Include India-specific roles and globally unrestricted remote roles; label the latter clearly.
+    geo = clean(job.get("jobGeo")).lower()
+    return "india" in geo or geo == "anywhere"
 
 
 def classify(job):
@@ -85,7 +86,7 @@ def main():
     while pages < MAX_PAGES:
         if pages:
             time.sleep(REQUEST_GAP_SECONDS)
-        params = {"count": "100", "geo": "india"}
+        params = {"count": "100"}
         if cursor:
             params["cursor"] = cursor
         payload = fetch_json(BASE + "?" + urllib.parse.urlencode(params))
@@ -114,7 +115,7 @@ def main():
                 "source": "Jobicy",
                 "tag": "Availability being checked",
                 "url": source_url,
-                "location": clean(job.get("jobGeo")) or "India",
+                "location": clean(job.get("jobGeo")) or "Not specified",
                 "employmentType": ", ".join(job.get("jobType") or []) or "Not specified",
                 "level": clean(job.get("jobLevel")) or "Not specified",
                 "date": clean(job.get("pubDate")),
@@ -149,14 +150,14 @@ def main():
         if status == "closed":
             continue
         job["availability"] = status if status in ("active", "unknown") else "unverified"
-        job["tag"] = "Active on last check" if status == "active" else "Availability unverified · check source"
+        job["tag"] = ("Active on last check" if status == "active" else "Availability unverified · check source") if "india" in clean(job.get("location")).lower() else (("Worldwide remote · active on last check" if status == "active" else "Worldwide remote · verify India eligibility"))
         verified.append(job)
 
     verified.sort(key=lambda x: x.get("date") or "", reverse=True)
     result = {
         "schemaVersion": 1,
         "source": "Jobicy public remote jobs API",
-        "scope": "India-located remote roles only",
+        "scope": "India-located roles and globally unrestricted remote roles; worldwide eligibility must be verified",
         "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "windowNote": "Closed listings confirmed by the source status endpoint are removed. Unknown or unavailable status is labelled unverified, not falsely marked closed.",
         "jobCount": len(verified),
