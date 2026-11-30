@@ -1,6 +1,6 @@
-/* The Growth Engine PWA service worker.
+/* NEXORA PWA service worker.
    Network-first for pages so published updates take priority; cached page is an offline fallback. */
-const CACHE_NAME = "growth-engine-pwa-v3";
+const CACHE_NAME = "growth-engine-pwa-v4";
 const APP_SHELL = ["./", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", (event) => {
@@ -41,7 +41,7 @@ self.addEventListener("fetch", (event) => {
         .catch(async () => {
           const cached = await caches.match(request);
           return cached || caches.match("./") || caches.match("./index.html") ||
-            new Response("You are offline. Reconnect to load The Growth Engine.", {
+            new Response("You are offline. Reconnect to load NEXORA.", {
               status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" }
             });
         })
