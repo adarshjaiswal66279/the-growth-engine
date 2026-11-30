@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Refresh the cached India-eligible remote jobs feed from Jobicy's public API."""
+"""Refresh India-eligible remote jobs and remove listings explicitly marked closed."""
 import json
 import sys
+import time
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
@@ -15,6 +16,7 @@ HEADERS = {
     "User-Agent": "TheGrowthEngine-CareerHub/1.0 (public job discovery; source attribution preserved)",
 }
 MAX_PAGES = 3
+REQUEST_GAP_SECONDS = 1.1
 
 
 def fetch_json(url):
@@ -32,9 +34,8 @@ def clean(value):
 
 
 def is_india_eligible(job):
-    geo = clean(job.get("jobGeo")).lower()
-    # "Anywhere" is explicitly open globally; otherwise require India to be named.
-    return "india" in geo
+    # Do not label globally unrestricted jobs as India-specific.
+    return "india" in clean(job.get("jobGeo")).lower()
 
 
 def classify(job):
@@ -43,21 +44,57 @@ def classify(job):
     return "internships" if "intern" in title or "intern" in types else "jobs"
 
 
+def read_previous_jobs():
+    try:
+        data = json.loads(OUTPUT.read_text(encoding="utf-8"))
+        jobs = data.get("jobs", [])
+        return [job for job in jobs if isinstance(job, dict) and job.get("id") and job.get("url")]
+    except (OSError, ValueError, AttributeError):
+        return []
+
+
+def fetch_statuses(jobs):
+    ids = []
+    for job in jobs:
+        value = str(job.get("id", ""))
+        if value.isdigit() and int(value) > 0:
+            ids.append(value)
+    statuses = {}
+    for start in range(0, len(set(ids)), 100):
+        batch = list(dict.fromkeys(ids))[start:start + 100]
+        if not batch:
+            continue
+        if statuses:
+            time.sleep(REQUEST_GAP_SECONDS)
+        url = "https://jobicy.com/api/jobs/status?" + urllib.parse.urlencode({"ids": ",".join(batch)})
+        payload = fetch_json(url)
+        if payload.get("success") is False:
+            raise RuntimeError(clean(payload.get("error")) or "Job status API reported failure")
+        for item in payload.get("jobs", []):
+            if isinstance(item, dict) and item.get("id") is not None:
+                statuses[str(item["id"])] = clean(item.get("status")).lower()
+    return statuses
+
+
 def main():
-    jobs = []
+    previous = read_previous_jobs()
+    jobs_by_id = {}
     cursor = None
     pages = 0
+
     while pages < MAX_PAGES:
+        if pages:
+            time.sleep(REQUEST_GAP_SECONDS)
         params = {"count": "100", "geo": "india"}
         if cursor:
             params["cursor"] = cursor
-        url = BASE + "?" + urllib.parse.urlencode(params)
-        payload = fetch_json(url)
+        payload = fetch_json(BASE + "?" + urllib.parse.urlencode(params))
         if payload.get("success") is False:
-            raise RuntimeError(clean(payload.get("error")) or "Jobicy API reported failure")
+            raise RuntimeError(clean(payload.get("error")) or "Job API reported failure")
         batch = payload.get("jobs")
         if not isinstance(batch, list):
-            raise RuntimeError("Jobicy API response did not contain a jobs array")
+            raise RuntimeError("Job API response did not contain a jobs array")
+
         for job in batch:
             if not isinstance(job, dict) or not is_india_eligible(job):
                 continue
@@ -66,52 +103,68 @@ def main():
             source_url = clean(job.get("url"))
             if not title or not company or not source_url.startswith("https://"):
                 continue
-            pub_date = clean(job.get("pubDate"))
-            jobs.append({
-                "id": str(job.get("id") or source_url),
+            job_id = str(job.get("id") or source_url)
+            jobs_by_id[job_id] = {
+                "id": job_id,
                 "type": classify(job),
                 "cost": "all",
                 "title": title,
                 "company": company,
-                "desc": clean(job.get("jobExcerpt")) or "Open the original listing to review responsibilities and eligibility.",
+                "desc": clean(job.get("jobExcerpt")) or "Open the source listing to review responsibilities and eligibility.",
                 "source": "Jobicy",
-                "tag": "India-eligible remote · verify details",
+                "tag": "Availability being checked",
                 "url": source_url,
-                "location": clean(job.get("jobGeo")) or "Remote",
+                "location": clean(job.get("jobGeo")) or "India",
                 "employmentType": ", ".join(job.get("jobType") or []) or "Not specified",
                 "level": clean(job.get("jobLevel")) or "Not specified",
-                "date": pub_date,
+                "date": clean(job.get("pubDate")),
                 "salaryMin": job.get("salaryMin"),
                 "salaryMax": job.get("salaryMax"),
                 "salaryCurrency": clean(job.get("salaryCurrency")),
                 "salaryPeriod": clean(job.get("salaryPeriod")),
                 "tags": job.get("jobIndustry") if isinstance(job.get("jobIndustry"), list) else [],
-            })
+            }
         cursor = payload.get("nextCursor")
         pages += 1
         if not cursor:
             break
 
-    # Keep one canonical record per source ID and sort newest first.
-    unique = {}
-    for job in jobs:
-        unique[job["id"]] = job
-    jobs = sorted(unique.values(), key=lambda x: x.get("date") or "", reverse=True)
+    # Retain older cached roles long enough to verify their availability, not just the 7-day feed.
+    for job in previous:
+        jobs_by_id.setdefault(str(job["id"]), job)
 
+    all_jobs = list(jobs_by_id.values())
+    statuses = {}
+    try:
+        statuses = fetch_statuses(all_jobs)
+    except Exception as exc:
+        # A status API outage must never cause jobs to be falsely labelled closed.
+        print(f"Warning: status check failed; availability remains unverified: {exc}", file=sys.stderr)
+
+    verified = []
+    for job in all_jobs:
+        status = statuses.get(str(job.get("id", "")), "")
+        if status == "closed":
+            continue
+        job["availability"] = status if status in ("active", "unknown") else "unverified"
+        job["tag"] = "Active on last check" if status == "active" else "Availability unverified · check source"
+        verified.append(job)
+
+    verified.sort(key=lambda x: x.get("date") or "", reverse=True)
     result = {
         "schemaVersion": 1,
         "source": "Jobicy public remote jobs API",
-        "scope": "India-eligible remote roles only (India or explicitly worldwide eligibility)",
+        "scope": "India-located remote roles only",
         "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "windowNote": "The source API returns recent listings. A listing disappearing from this feed does not by itself prove the role has closed.",
-        "jobCount": len(jobs),
-        "jobs": jobs,
+        "windowNote": "Closed listings confirmed by the source status endpoint are removed. Unknown or unavailable status is labelled unverified, not falsely marked closed.",
+        "jobCount": len(verified),
+        "jobs": verified,
     }
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     temp = OUTPUT.with_suffix(".json.tmp")
     temp.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     temp.replace(OUTPUT)
-    print(f"Updated {OUTPUT.relative_to(ROOT)} with {len(jobs)} India-eligible remote listings across {pages} page(s).")
+    print(f"Updated {OUTPUT.relative_to(ROOT)} with {len(verified)} India-eligible listings across {pages} page(s).")
 
 
 if __name__ == "__main__":
