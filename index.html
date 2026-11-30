@@ -849,7 +849,7 @@ body{overflow-x:hidden}
   <aside class="sidebar">
     <div class="brand"><div class="brand-mark" aria-label="The Growth Engine logo"><svg viewBox="0 0 64 64" role="img" aria-label="Upward growth arrow over bars"><defs><linearGradient id="growthLogoGradient" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8a63ff"/><stop offset="1" stop-color="#36e5ff"/></linearGradient></defs><path d="M8 50 L8 42 L18 42 L18 50 Z M24 50 L24 32 L34 32 L34 50 Z M40 50 L40 22 L50 22 L50 50 Z" fill="url(#growthLogoGradient)" opacity=".9"/><path d="M7 37 C17 34 23 29 31 25 S45 17 55 8" fill="none" stroke="url(#growthLogoGradient)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M43 9 L56 7 L54 20" fill="none" stroke="#36e5ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="brand-name">The Growth Engine</div><div class="brand-credit">Crafted by Adarsh</div></div></div>
     <div>
-      <div class="nav-label">Your workspace</div>
+      <div class="nav-label">COMMAND DECK</div>
       <nav class="nav" aria-label="Main navigation">
         <button class="nav-btn active" data-page="dashboard"><span class="ico">◈</span> Overview</button>
         <button class="nav-btn" data-page="practice"><span class="ico">◉</span> Practice studio</button>
@@ -3229,5 +3229,43 @@ html,body{height:auto!important;min-height:100%!important;overflow-x:clip!import
   #page-productivity .planner-layout { grid-template-columns:minmax(0,1fr) !important; }
   #page-productivity .planner-layout > .planner-card:first-child { padding:12px !important; }
   #page-productivity .planner-layout > .planner-card:first-child .focus-dial { width:148px !important; }
+}
+</style>
+
+<style id="tge-command-deck-signature">
+/* Distinct command-deck label: subtle HUD styling, without changing the sidebar layout. */
+.app > .sidebar .nav-label{
+  position:relative;
+  width:fit-content;
+  max-width:100%;
+  padding:7px 10px 7px 9px !important;
+  margin:0 0 12px 1px !important;
+  border:1px solid rgba(87,215,255,.2);
+  border-radius:8px;
+  background:linear-gradient(100deg,rgba(87,215,255,.09),rgba(155,140,255,.055) 70%,transparent);
+  color:#c7eaff !important;
+  font-size:9px !important;
+  font-weight:900 !important;
+  letter-spacing:2.1px !important;
+  text-shadow:0 0 12px rgba(87,215,255,.24);
+  box-shadow:inset 0 0 14px rgba(87,215,255,.035),0 0 12px rgba(87,215,255,.035);
+}
+.app > .sidebar .nav-label::before{
+  content:"✦" !important;
+  width:auto !important;
+  height:auto !important;
+  flex:0 0 auto !important;
+  border-radius:0 !important;
+  background:none !important;
+  box-shadow:none !important;
+  color:#62ddff !important;
+  font-size:11px;
+  line-height:1;
+}
+@media(max-width:640px){
+  .app > .sidebar .nav-label{margin-bottom:7px !important;padding:6px 8px !important}
+}
+@media(prefers-reduced-motion:reduce){
+  .app > .sidebar .nav-label{box-shadow:none}
 }
 </style>
