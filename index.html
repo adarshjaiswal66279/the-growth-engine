@@ -2615,6 +2615,59 @@ html,body{height:auto!important;min-height:100%!important;overflow-x:clip!import
 @media(max-width:760px){.app>.sidebar{position:relative!important;height:auto!important;max-height:none!important;overflow:visible!important}.app .sidebar nav{-webkit-overflow-scrolling:touch!important;scrollbar-width:thin!important}}
 </style>
 
+
+<style id="tge-navigation-scroll-stability">
+  html { scroll-behavior: auto !important; }
+  .page { animation: none !important; }
+  html, body { overflow-x: clip; }
+  body { min-height: 100%; }
+  .app { min-height: 100vh; }
+  .app > main { min-width: 0; }
+</style>
+<script id="tge-navigation-scroll-stability-script">
+(function () {
+  var labels = {
+    dashboard:'OVERVIEW', practice:'PRACTICE STUDIO',
+    talkcoach:'TALK & COMMUNICATE', voicelab:'VOICE LAB',
+    news:'NEWS & BUSINESS INTELLIGENCE', learning:'MY LEARNING',
+    review:'MISTAKE NOTEBOOK', path:'30-DAY ROADMAP',
+    phrases:'PHRASE BANK', journal:'MY JOURNAL',
+    music:'MUSIC LOUNGE', productivity:'FOCUS & PLANNER',
+    expenses:'EXPENSE TRACKER', opportunities:'CAREER & OPPORTUNITIES'
+  };
+  function openPage(name) {
+    if (!name || !document.getElementById('page-' + name)) return;
+    var main = document.querySelector('.app > main');
+    if (!main) return;
+    main.querySelectorAll('.page').forEach(function (page) {
+      var active = page.id === 'page-' + name;
+      page.classList.toggle('active', active);
+      page.style.removeProperty('display');
+      page.style.removeProperty('visibility');
+      page.style.removeProperty('opacity');
+      if (active) {
+        page.style.setProperty('display', 'block', 'important');
+        page.style.setProperty('visibility', 'visible', 'important');
+      }
+    });
+    document.querySelectorAll('.nav-btn[data-page]').forEach(function (button) {
+      button.classList.toggle('active', button.getAttribute('data-page') === name);
+    });
+    var breadcrumb = document.getElementById('breadcrumb');
+    if (breadcrumb) breadcrumb.textContent = labels[name] || name.toUpperCase();
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener('click', function (event) {
+    var button = event.target.closest('[data-page], [data-goto]');
+    if (!button) return;
+    var name = button.getAttribute('data-page') || button.getAttribute('data-goto');
+    if (name && document.getElementById('page-' + name)) {
+      event.preventDefault();
+      openPage(name);
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>
 
