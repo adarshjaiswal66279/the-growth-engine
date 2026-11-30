@@ -3191,3 +3191,43 @@ html,body{height:auto!important;min-height:100%!important;overflow-x:clip!import
   .topbar:before,.topbar:after,.section-identity-mark,.section-identity-mark:after { animation:none !important; }
 }
 </style>
+
+
+<style id="tge-focus-timer-balanced-layout">
+/* Balance Focus Timer with Alarm & Reminder while preserving the existing visual theme. */
+#page-productivity .planner-layout {
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;
+  gap:12px !important;
+  align-items:stretch;
+}
+#page-productivity .planner-layout > .planner-card:first-child {
+  padding:12px !important;
+}
+#page-productivity .planner-layout > .planner-card:first-child .planner-card-head {
+  margin-bottom:7px !important;
+}
+#page-productivity .planner-layout > .planner-card:first-child .focus-dial {
+  width:min(154px,48%) !important;
+  margin:6px auto 8px !important;
+}
+#page-productivity .planner-layout > .planner-card:first-child .focus-presets {
+  gap:5px !important;
+  margin-top:7px !important;
+}
+#page-productivity .planner-layout > .planner-card:first-child .focus-preset {
+  padding:7px 8px !important;
+  font-size:10px !important;
+}
+#page-productivity .planner-layout > .planner-card:first-child .custom-focus-panel {
+  margin-top:9px !important;
+  padding:10px !important;
+}
+#page-productivity .planner-layout > .planner-card:first-child .focus-extra-actions {
+  margin-top:9px !important;
+}
+@media(max-width:640px) {
+  #page-productivity .planner-layout { grid-template-columns:minmax(0,1fr) !important; }
+  #page-productivity .planner-layout > .planner-card:first-child { padding:12px !important; }
+  #page-productivity .planner-layout > .planner-card:first-child .focus-dial { width:148px !important; }
+}
+</style>
