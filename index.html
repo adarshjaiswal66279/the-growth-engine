@@ -3868,6 +3868,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <input id="nexoraCloudPhone" type="tel" autocomplete="tel" placeholder="+91 9876543210">
     <div id="nexoraRecaptcha"></div>
     <button id="nexoraSendOtp" type="button">Send OTP</button>
+    <button id="nexoraAnonymousSignIn" class="secondary" type="button">Continue without SMS (test)</button>
+    <p class="ncs-note">Temporary anonymous account for testing. It is not linked to your phone number and may not be recoverable on another device.</p>
     <div id="nexoraOtpArea" hidden>
       <label for="nexoraCloudOtp">OTP received by SMS</label>
       <input id="nexoraCloudOtp" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="Enter 6-digit OTP">
@@ -3973,6 +3975,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     auth=firebase.auth();db=firebase.firestore();
   }catch(e){say('Firebase setup error: '+(e.message||e));return;}
   launcher.addEventListener('click',function(){var open=panel.style.display!=='block';panel.style.display=open?'block':'none';launcher.setAttribute('aria-expanded',String(open));});
+  $('nexoraAnonymousSignIn').addEventListener('click',async function(){
+    try{
+      $('nexoraAnonymousSignIn').disabled=true;
+      say('Creating a temporary test account…');
+      var result=await auth.signInAnonymously();
+      await connectUser(result.user);
+    }catch(e){say('Anonymous sign-in failed: '+(e.message||e));}
+    finally{$('nexoraAnonymousSignIn').disabled=false;}
+  });
   $('nexoraSendOtp').addEventListener('click',async function(){
     var phone=$('nexoraCloudPhone').value.trim();
     if(!/^\+[1-9]\d{7,14}$/.test(phone)){say('Enter your number with country code, e.g. +919876543210.');return;}
