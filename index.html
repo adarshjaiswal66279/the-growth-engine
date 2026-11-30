@@ -2538,6 +2538,26 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
 @media(prefers-reduced-motion:reduce){#page-music .music-album-art:before,#page-music .album-orbit,#page-music .album-bars i{animation:none!important}}
 </style>
 
+<style id="tge-final-responsive-layout-fix">
+/* Keep the sidebar and workspace in predictable rows/columns across all screen sizes. */
+html,body{width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;overflow-x:hidden!important}
+body{min-width:0!important}
+.app{display:grid!important;position:relative!important;width:100%!important;max-width:100%!important;min-width:0!important;min-height:100vh!important;grid-template-columns:260px minmax(0,1fr)!important;grid-template-rows:minmax(100vh,auto)!important;align-items:start!important;box-sizing:border-box!important}
+.app>.sidebar{grid-column:1!important;grid-row:1!important;position:sticky!important;top:0!important;width:auto!important;max-width:100%!important;min-width:0!important;height:100vh!important;min-height:100vh!important;max-height:100vh!important;overflow-y:auto!important;box-sizing:border-box!important}
+.app>main{grid-column:2!important;grid-row:1!important;display:block!important;position:relative!important;width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important;margin:0!important;padding:24px!important;box-sizing:border-box!important;overflow-x:hidden!important}
+.app>main>*{min-width:0!important;max-width:100%!important}
+.app img,.app iframe,.app video,.app canvas{max-width:100%!important}
+@media(max-width:760px){
+ .app{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto!important;min-height:100vh!important}
+ .app>.sidebar{grid-column:1!important;grid-row:1!important;position:relative!important;top:auto!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;border-right:0!important;border-bottom:1px solid rgba(103,185,255,.2)!important}
+ .app>main{grid-column:1!important;grid-row:2!important;width:100%!important;max-width:100%!important;min-width:0!important;padding:18px 12px 30px!important}
+ .app .content-grid,.app .section-grid,.app .practice-layout,.app .learning-grid,.app .form-grid{grid-template-columns:minmax(0,1fr)!important}
+ .app .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .app .hero,.app .learning-hero{grid-template-columns:minmax(0,1fr)!important}
+ .app .sidebar nav{display:flex!important;flex-wrap:nowrap!important;max-width:100%!important;overflow-x:auto!important;overflow-y:hidden!important}
+ .app .sidebar .nav-btn{flex:0 0 auto!important}
+}
+</style>
 </body>
 </html>
 
@@ -2588,23 +2608,4 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
 
 <style id="tge-expanded-music-library">#page-music #musicCollectionFilters .music-collection-filter{border-radius:999px;padding:8px 12px;font-size:11px;background:rgba(30,215,96,.055);border:1px solid rgba(30,215,96,.2);color:var(--ink);white-space:normal}#page-music #musicCollectionFilters .music-collection-filter:hover{border-color:#1ed760;background:rgba(30,215,96,.12)}#page-music #musicLibraryGrid button{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}#page-music #musicLibraryGrid button:hover{transform:translateY(-2px)}@media(prefers-reduced-motion:reduce){#page-music #musicLibraryGrid button{transition:none!important}#page-music #musicLibraryGrid button:hover{transform:none}}</style>
 
-<style id="tge-final-responsive-layout-fix">
-/* Final layout override: sidebar and workspace must never become a narrow side-by-side pair on phones. */
-html,body{width:100%!important;max-width:100%!important;margin:0!important;overflow-x:hidden!important}
-body{min-width:0!important}
-.app{display:grid!important;width:100%!important;max-width:100%!important;min-width:0!important;grid-template-columns:260px minmax(0,1fr)!important;grid-template-rows:minmax(100vh,auto)!important;align-items:start!important}
-.app>.sidebar{grid-column:1!important;grid-row:1!important;min-width:0!important;width:auto!important;max-width:100%!important;position:sticky!important;top:0!important;height:100vh!important;overflow-y:auto!important;box-sizing:border-box!important}
-.app>main{grid-column:2!important;grid-row:1!important;display:block!important;min-width:0!important;width:100%!important;max-width:100%!important;margin:0!important;box-sizing:border-box!important;overflow-x:clip}
-.app>main>*{min-width:0;max-width:100%}
-.app .content-grid,.app .section-grid,.app .stat-grid,.app .hero,.app .topbar{min-width:0;max-width:100%}
-@media(max-width:760px){
- .app{display:flex!important;flex-direction:column!important;min-height:100vh!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto!important}
- .app>.sidebar{order:0!important;position:relative!important;top:auto!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;border-right:0!important;border-bottom:1px solid rgba(103,185,255,.2)!important}
- .app>main{order:1!important;position:relative!important;width:100%!important;max-width:100%!important;min-width:0!important;padding:18px 12px 30px!important;overflow-x:clip!important}
- .app .content-grid,.app .section-grid,.app .practice-layout,.app .learning-grid,.app .form-grid{grid-template-columns:minmax(0,1fr)!important}
- .app .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
- .app .hero,.app .learning-hero{grid-template-columns:minmax(0,1fr)!important}
- .app .sidebar nav{display:flex!important;flex-wrap:nowrap!important;max-width:100%!important;overflow-x:auto!important;overflow-y:hidden!important}
- .app .sidebar .nav-btn{flex:0 0 auto!important}
-}
-</style>
+
