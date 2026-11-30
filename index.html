@@ -1178,6 +1178,23 @@ main{padding-bottom:calc(36px + var(--ge-safe-bottom))}
         <div id="expenseHistory" class="planner-list"><div class="planner-empty">No expenses recorded yet.</div></div>
       </div>
 
+
+      <!-- Student Money Hub Stage 1; additive, with legacy tracker preserved. -->
+      <div class="planner-card" id="studentMoneyHub" style="margin-top:18px">
+        <div class="expense-head"><div><div class="planner-eyebrow">STUDENT MONEY HUB · STAGE 1</div><h2 style="margin-top:7px">Your Money Dashboard</h2><p class="planner-muted">A clearer view of your money, saved locally in this browser.</p></div></div>
+        <div class="expense-kpis" style="grid-template-columns:repeat(auto-fit,minmax(145px,1fr))">
+          <div class="expense-kpi"><small>MONTHLY BUDGET</small><strong id="smBudgetKpi">₹0</strong></div><div class="expense-kpi"><small>INCOME THIS MONTH</small><strong id="smIncomeKpi">₹0</strong></div><div class="expense-kpi"><small>EXPENSES THIS MONTH</small><strong id="smSpendKpi">₹0</strong></div><div class="expense-kpi"><small>REMAINING BUDGET</small><strong id="smRemainKpi">₹0</strong></div><div class="expense-kpi"><small>SAVINGS GOALS</small><strong id="smGoalsKpi">0</strong></div>
+        </div>
+        <div class="planner-layout" style="margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+          <div class="planner-card" style="margin:0"><div class="planner-card-head"><div><h2>Monthly budget</h2><p class="planner-muted">Set a realistic spending limit.</p></div></div><div class="expense-field"><label for="smBudget">Monthly budget (₹)</label><input id="smBudget" type="number" min="0" step="1" placeholder="e.g. 5000"></div><button class="btn btn-primary" id="smSaveBudget">Save budget</button><div id="smBudgetProgress" class="planner-note" style="margin-top:12px">Set a budget to see progress.</div></div>
+          <div class="planner-card" style="margin:0"><div class="planner-card-head"><div><h2>Record income</h2><p class="planner-muted">Pocket money, salary, refund or other income.</p></div></div><div class="expense-field"><label for="smIncomeTitle">Description</label><input id="smIncomeTitle" maxlength="80" placeholder="e.g. Monthly pocket money"></div><div class="expense-field"><label for="smIncomeAmount">Amount (₹)</label><input id="smIncomeAmount" type="number" min="0.01" step=".01" placeholder="e.g. 5000"></div><div class="expense-field"><label for="smIncomeDate">Date</label><input id="smIncomeDate" type="date"></div><button class="btn btn-primary" id="smAddIncome">＋ Add income</button></div>
+        </div>
+        <div class="planner-layout" style="margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+          <div class="planner-card" style="margin:0"><div class="planner-card-head"><div><h2>Savings goals</h2><p class="planner-muted">Turn a target into a plan.</p></div></div><div class="expense-field"><label for="smGoalName">Goal name</label><input id="smGoalName" maxlength="70" placeholder="e.g. New laptop"></div><div class="expense-field"><label for="smGoalTarget">Target amount (₹)</label><input id="smGoalTarget" type="number" min="1" step="1" placeholder="e.g. 50000"></div><div class="expense-field"><label for="smGoalSaved">Already saved (₹)</label><input id="smGoalSaved" type="number" min="0" step="1" value="0"></div><div class="expense-field"><label for="smGoalDate">Target date</label><input id="smGoalDate" type="date"></div><button class="btn btn-primary" id="smAddGoal">＋ Create goal</button><div id="smGoalsList" class="planner-list" style="margin-top:12px"></div></div>
+          <div class="planner-card" style="margin:0"><div class="planner-card-head"><div><h2>Money insights</h2><p class="planner-muted">Based on actual saved records.</p></div></div><div id="smInsights" class="planner-list"></div><div class="planner-card-head" style="margin-top:18px"><div><h2>Income history</h2><p class="planner-muted">Delete incorrect entries any time.</p></div><button class="btn btn-light btn-small" id="smExport">Export hub CSV</button></div><div id="smIncomeList" class="planner-list"></div></div>
+        </div>
+        <p class="planner-note" style="margin-top:14px">Privacy: data stays in this browser. No bank connection. Export a backup before clearing browser data.</p>
+      </div>
     </section>
 
     <section class="page" id="page-music">
@@ -2117,5 +2134,30 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
  render();
 })();
 </script>
+
+<script>
+/* Student Money Hub Stage 1: separate versioned storage keeps legacy expense records intact. */
+(function(){
+ const $=id=>document.getElementById(id),KEY='growthEngineStudentMoneyHubV1',EXP='growthEngineExpenseTrackerV1';
+ const day=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},month=d=>String(d||'').slice(0,7),money=n=>'₹'+(Number(n)||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ let state={budget:0,income:[],goals:[]};try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&typeof v==='object')state={...state,...v}}catch(e){}
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch(e){alert('Could not save. Check browser storage settings.');return false}};
+ const expenses=()=>{try{const d=JSON.parse(localStorage.getItem(EXP)||'null');return Array.isArray(d?.items)?d.items:[]}catch(e){return []}};
+ const m=()=>month(day()),inc=()=>state.income.filter(x=>month(x.date)===m()).reduce((n,x)=>n+x.amount,0),spend=()=>expenses().filter(x=>month(x.date)===m()).reduce((n,x)=>n+(Number(x.amount)||0),0);
+ function render(){const b=Number(state.budget)||0,i=inc(),s=spend(),p=b?Math.round(s/b*100):0;$('smBudgetKpi').textContent=money(b);$('smIncomeKpi').textContent=money(i);$('smSpendKpi').textContent=money(s);$('smRemainKpi').textContent=money(b-s);$('smGoalsKpi').textContent=state.goals.length;$('smBudget').value=b||'';$('smBudgetProgress').textContent=b?p+'% used · '+money(Math.max(0,b-s))+' remaining'+(p>=100?' · Budget reached or exceeded.':p>=90?' · Close to your limit.':p>=70?' · Over 70% of your budget used.'): 'Set a budget to see progress.';
+ const ins=[];if(!expenses().length)ins.push('Add expenses in the tracker above to unlock spending insights.');else ins.push('This month you recorded '+money(s)+' in expenses.');if(b)ins.push('You have used '+p+'% of your monthly budget.');else ins.push('Set a monthly budget to track your limit.');if(i)ins.push('Income recorded this month: '+money(i)+'. Income minus expenses: '+money(i-s)+'.');$('smInsights').innerHTML=ins.map(x=>'<div class="expense-entry">'+esc(x)+'</div>').join('');
+ $('smIncomeList').innerHTML=state.income.length?state.income.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,12).map(x=>'<div class="expense-entry"><div class="expense-copy"><strong>'+esc(x.title)+'</strong><small>'+esc(x.date)+' · Income</small></div><span class="expense-amount">'+money(x.amount)+'</span><button class="expense-delete" data-sm-income="'+esc(x.id)+'" aria-label="Delete income">✕</button></div>').join(''):'<div class="planner-empty">No income recorded yet.</div>';
+ $('smGoalsList').innerHTML=state.goals.length?state.goals.map(g=>{const q=Math.min(100,Math.round(g.saved/g.target*100));return '<div class="expense-entry" style="display:block"><div style="display:flex;justify-content:space-between"><strong>'+esc(g.name)+'</strong><strong>'+q+'%</strong></div><div style="height:6px;background:#26374d;border-radius:9px;margin:8px 0;overflow:hidden"><div style="height:100%;width:'+q+'%;background:linear-gradient(90deg,#55d8ff,#a58cff)"></div></div><small>'+money(g.saved)+' of '+money(g.target)+' · '+money(Math.max(0,g.target-g.saved))+' to go · target '+esc(g.date||'not set')+'</small><div style="display:flex;gap:6px;margin-top:8px"><button class="btn btn-light btn-small" data-sm-contribute="'+esc(g.id)+'">＋ Add savings</button><button class="btn btn-light btn-small" data-sm-delete-goal="'+esc(g.id)+'">Delete</button></div></div>'}).join(''):'<div class="planner-empty">Create your first savings goal above.</div>'}
+ $('smIncomeDate').value=day();$('smGoalDate').value=day();
+ $('smSaveBudget').addEventListener('click',()=>{const n=Number($('smBudget').value);if(!Number.isFinite(n)||n<0){alert('Enter a valid budget of ₹0 or more.');return}state.budget=Math.round(n*100)/100;if(save())render()});
+ $('smAddIncome').addEventListener('click',()=>{const title=$('smIncomeTitle').value.trim(),amount=Number($('smIncomeAmount').value),date=$('smIncomeDate').value;if(!title||!Number.isFinite(amount)||amount<=0||!date){alert('Enter a description, valid amount and date.');return}state.income.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),title,amount:Math.round(amount*100)/100,date});if(save()){$('smIncomeTitle').value='';$('smIncomeAmount').value='';render()}});
+ $('smAddGoal').addEventListener('click',()=>{const name=$('smGoalName').value.trim(),target=Number($('smGoalTarget').value),saved=Number($('smGoalSaved').value||0),date=$('smGoalDate').value;if(!name||!Number.isFinite(target)||target<=0||!Number.isFinite(saved)||saved<0||saved>target){alert('Enter a name, a target above zero, and saved amount between zero and target.');return}state.goals.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,target,saved,date});if(save()){$('smGoalName').value='';$('smGoalTarget').value='';$('smGoalSaved').value='0';render()}});
+ document.addEventListener('click',e=>{const d=e.target.closest('[data-sm-income]'),g=e.target.closest('[data-sm-delete-goal]'),c=e.target.closest('[data-sm-contribute]');if(d){state.income=state.income.filter(x=>x.id!==d.dataset.smIncome);if(save())render()}if(g){state.goals=state.goals.filter(x=>x.id!==g.dataset.smDeleteGoal);if(save())render()}if(c){const goal=state.goals.find(x=>x.id===c.dataset.smContribute);if(!goal)return;const n=Number(prompt('Enter the amount actually saved (₹)'));if(!Number.isFinite(n)||n<=0)return;goal.saved=Math.min(goal.target,Math.round((goal.saved+n)*100)/100);if(save())render()}});
+ $('smExport').addEventListener('click',()=>{const rows=[['Type','Date','Description','Amount INR'],...state.income.map(x=>['Income',x.date,x.title,x.amount]),...expenses().map(x=>['Expense',x.date,x.title||x.category,x.amount])],csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n'),blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='growth-engine-money-hub.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+ window.addEventListener('storage',render);render();
+})();
+</script>
+
 </body></body>
 </html>
