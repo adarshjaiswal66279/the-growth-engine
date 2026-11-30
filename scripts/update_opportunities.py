@@ -35,7 +35,7 @@ def clean(value):
 def is_india_eligible(job):
     geo = clean(job.get("jobGeo")).lower()
     # "Anywhere" is explicitly open globally; otherwise require India to be named.
-    return geo == "anywhere" or "india" in geo
+    return "india" in geo
 
 
 def classify(job):
