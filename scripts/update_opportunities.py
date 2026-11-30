@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Refresh the cached India-eligible remote jobs feed from Jobicy's public API."""
 import json
-import os
 import sys
 import urllib.parse
 import urllib.request
@@ -10,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "data" / "opportunities.json"
-BASE = "https://jobicy.com/api/v2/remote-jobs"
+BASE = "https://jobicy.com/api/jobs"
 HEADERS = {
     "Accept": "application/json",
     "User-Agent": "TheGrowthEngine-CareerHub/1.0 (public job discovery; source attribution preserved)",
