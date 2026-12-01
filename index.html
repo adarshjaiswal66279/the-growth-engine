@@ -1003,6 +1003,24 @@ body{overflow-x:hidden}
 }
 @media(min-width:761px){#nexora-mobile-splash-v1{display:none!important}}
 </style>
+
+<style id="nexora-games-arcade-styles">
+#page-games .games-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:26px;margin-bottom:20px;border:1px solid #31506f;border-radius:22px;background:radial-gradient(ellipse at 85% 15%,#705cff3d,transparent 38%),linear-gradient(125deg,#0a1a2e,#18264a 65%,#251c45);color:#eef7ff;overflow:hidden}
+#page-games .games-kicker{font-size:10px;letter-spacing:2px;font-weight:900;color:#75e7ff}#page-games .games-hero h2{font-size:clamp(22px,3vw,32px);margin:9px 0}#page-games .games-hero p{color:#b5c6dc;margin:0;max-width:540px;line-height:1.6}#page-games .games-hero-icon{font-size:64px;filter:drop-shadow(0 0 22px #6de6ff5c)}
+#page-games .games-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#page-games .game-card{min-width:0;padding:18px;border:1px solid var(--line,#dce5ef);border-radius:20px;background:var(--paper,#fff);box-shadow:0 10px 28px #172c4710}
+#page-games .game-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}#page-games .game-icon{font-size:27px}#page-games .game-tag{font-size:9px;letter-spacing:1px;font-weight:900;color:#3286a0;background:#e2f8ff;border-radius:20px;padding:6px 9px}#page-games .game-card h2{font-size:21px;margin:12px 0 6px}#page-games .game-card>p{font-size:13px;line-height:1.55;color:var(--muted,#718096);min-height:40px;margin:0 0 13px}
+#page-games .ttt-status,#page-games .quiz-progress,#page-games .memory-stats{font-size:12px;font-weight:800;color:var(--muted,#718096);margin:10px 0}
+#page-games .ttt-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-width:330px;margin:12px auto}
+#page-games .ttt-cell{aspect-ratio:1;border:1px solid #38516c;border-radius:13px;background:linear-gradient(145deg,#14263e,#203958);color:#77e6ff;font-size:clamp(28px,5vw,43px);font-weight:800;cursor:pointer}#page-games .ttt-cell:disabled{cursor:default;opacity:.9}#page-games .ttt-cell.ai-mark{color:#c1a5ff}
+#page-games .btn.games-link{display:inline-flex;text-decoration:none;align-items:center;justify-content:center;gap:7px}#page-games .game-footnote{display:block;color:var(--muted,#718096);font-size:11px;margin-top:10px}
+#page-games .game-preview{display:grid;gap:4px;place-items:center;padding:20px 8px;border-radius:14px;background:repeating-conic-gradient(#d6e6ed 0% 25%,#29445b 0% 50%) 50%/42px 42px;color:#fff;font-size:clamp(17px,3vw,25px);text-shadow:0 1px 3px #000}
+#page-games .quiz-options{display:grid;gap:8px;margin:12px 0}#page-games .quiz-option{padding:11px 12px;text-align:left;border:1px solid var(--line,#dce5ef);border-radius:11px;background:var(--paper,#fff);color:var(--ink,#142033);cursor:pointer}#page-games .quiz-option:disabled{cursor:default}#page-games .quiz-option.correct{border-color:#2e9b72;background:#e6f8ef}#page-games .quiz-option.wrong{border-color:#d85c69;background:#fff0f1}#page-games .quiz-feedback{min-height:18px;font-size:12px;font-weight:700}
+#page-games .racer-arena{position:relative;height:230px;overflow:hidden;border:2px solid #314861;border-radius:14px;background:linear-gradient(90deg,#26354b 0 9%,#3e4b5b 9% 91%,#26354b 91%);isolation:isolate}#page-games .racer-lane-lines{position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 28px,#ffffffa8 28px 48px,transparent 48px 78px);background-size:100% 78px;opacity:.45}#page-games .racer-car{position:absolute;bottom:14px;left:calc(50% - 20px);font-size:32px;z-index:2;transition:left .12s}#page-games .racer-obstacle{position:absolute;top:18px;left:calc(50% - 13px);z-index:2;color:#ffb15d;font-size:30px}#page-games .racer-overlay{position:absolute;inset:0;display:grid;place-items:center;background:#0916299c;color:#fff;font-weight:900;font-size:17px;text-align:center;padding:15px;z-index:3}#page-games .racer-overlay[hidden],#page-games [hidden]{display:none!important}#page-games .racer-stats{display:flex;justify-content:space-between;font-size:12px;margin:10px 0}#page-games .racer-controls{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:6px}#page-games .racer-controls button{min-width:0;padding:10px 5px;border:1px solid #35506c;border-radius:10px;background:#14263e;color:#eff8ff;font-weight:800;cursor:pointer}
+#page-games .memory-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0}#page-games .memory-card{aspect-ratio:1;border:1px solid #3b5876;border-radius:10px;background:linear-gradient(145deg,#172b45,#2a4261);color:#7fe8ff;font-size:25px;font-weight:800;cursor:pointer}#page-games .memory-card.matched{background:#dff7ec;border-color:#60b58f;color:#236d50}#page-games .memory-card:disabled{cursor:default}
+@media(max-width:760px){#page-games .games-hero{padding:20px}#page-games .games-hero-icon{font-size:45px}#page-games .games-grid{grid-template-columns:1fr;gap:12px}#page-games .game-card{padding:15px}#page-games .game-card>p{min-height:0}#page-games .racer-arena{height:210px}}
+</style>
+
 </head>
 <body>
 <div id="nexora-mobile-splash-v1" aria-label="Welcome to NEXORA">
@@ -1043,6 +1061,7 @@ body{overflow-x:hidden}
         <button class="nav-btn" data-page="path"><span class="ico">▦</span> 30-day roadmap</button>
         <button class="nav-btn" data-page="phrases"><span class="ico">❝</span> Phrase bank</button>
         <button class="nav-btn" data-page="journal"><span class="ico">▤</span> My journal</button>
+        <button class="nav-btn" data-page="games"><span class="ico">🎮</span> Games arcade</button>
         <button class="nav-btn" data-page="music"><span class="ico">♫</span> Spotify music</button>
       </nav>
     </div>
@@ -1464,6 +1483,26 @@ body{overflow-x:hidden}
       <p class="planner-note" style="margin-top:14px">Listings and course prices change frequently. This hub links to live provider searches and official course catalogs; it does not claim to be a real-time feed or endorse every result. Some platforms require sign-in.</p>
     </section>
 
+    
+    <section class="page" id="page-games">
+      <div class="page-heading">
+        <div class="eyebrow">PLAY · THINK · COMPETE</div>
+        <h1>Games Arcade</h1>
+        <p class="subtitle">Take a break with quick games. Play against the computer, test your knowledge, or beat your own racing score.</p>
+      </div>
+      <div class="games-hero">
+        <div><div class="games-kicker">NEXORA ARCADE</div><h2>Your next challenge starts here.</h2><p>Solo play, smart AI opponents and mini challenges — all in one place.</p></div>
+        <div class="games-hero-icon" aria-hidden="true">🎮</div>
+      </div>
+      <div class="games-grid">
+        <article class="game-card"><div class="game-card-top"><span class="game-icon">⭕</span><span class="game-tag">VS COMPUTER</span></div><h2>Tic Tac Toe</h2><p>Can you beat the AI? You play X; the computer plays O.</p><div class="ttt-status" id="tttStatus" aria-live="polite">Your turn · X</div><div class="ttt-board" id="tttBoard" role="group" aria-label="Tic Tac Toe board"></div><button class="btn btn-primary" id="tttRestart" type="button">↻ New round</button></article>
+        <article class="game-card"><div class="game-card-top"><span class="game-icon">♟️</span><span class="game-tag">VS COMPUTER</span></div><h2>Chess</h2><p>Play a full chess game against a computer opponent.</p><div class="game-preview chess-preview"><span>♜ ♞ ♝ ♛ ♚ ♝ ♞ ♜</span><span>♟ ♟ ♟ ♟ ♟ ♟ ♟ ♟</span><span>♙ ♙ ♙ ♙ ♙ ♙ ♙ ♙</span><span>♖ ♘ ♗ ♕ ♔ ♗ ♘ ♖</span></div><a class="btn btn-primary games-link" href="https://www.chess.com/play/computer" target="_blank" rel="noopener noreferrer">Play Chess vs Computer ↗</a><small class="game-footnote">Opens the chess game in a new tab.</small></article>
+        <article class="game-card"><div class="game-card-top"><span class="game-icon">🧠</span><span class="game-tag">QUICK QUIZ</span></div><h2>Brain Quiz</h2><p>Answer general knowledge, logic and business questions.</p><div class="quiz-progress" id="quizProgress">Question 1 of 5</div><h3 id="quizQuestion">Loading question…</h3><div id="quizOptions" class="quiz-options"></div><p id="quizFeedback" class="quiz-feedback" aria-live="polite"></p><button class="btn btn-secondary" id="quizNext" type="button" disabled>Next question →</button></article>
+        <article class="game-card"><div class="game-card-top"><span class="game-icon">🏎️</span><span class="game-tag">REACTION GAME</span></div><h2>Mini Racer</h2><p>Dodge the barriers. Use the lane buttons or keyboard arrows.</p><div class="racer-arena" id="racerArena"><div class="racer-lane-lines"></div><div class="racer-obstacle" id="racerObstacle" hidden>▰</div><div class="racer-car" id="racerCar">🏎️</div><div class="racer-overlay" id="racerOverlay">Ready to race?</div></div><div class="racer-stats"><span>Score <strong id="racerScore">0</strong></span><span>Best <strong id="racerBest">0</strong></span></div><div class="racer-controls"><button type="button" id="racerLeft" aria-label="Move left">← Left</button><button type="button" id="racerStart">Start race</button><button type="button" id="racerRight" aria-label="Move right">Right →</button></div></article>
+        <article class="game-card"><div class="game-card-top"><span class="game-icon">🃏</span><span class="game-tag">MEMORY</span></div><h2>Memory Match</h2><p>Find all matching pairs with as few moves as possible.</p><div class="memory-stats">Moves: <strong id="memoryMoves">0</strong> · Pairs: <strong id="memoryPairs">0/6</strong></div><div class="memory-board" id="memoryBoard"></div><button class="btn btn-secondary" id="memoryRestart" type="button">Shuffle cards ↻</button></article>
+      </div>
+    </section>
+
     <section class="page" id="page-music">
       <div class="page-heading"><div class="music-hero-kicker">♫ YOUR PERSONAL SOUNDTRACK</div><div class="eyebrow">TUNE IN · ZONE OUT</div><h1>Find your frequency.</h1><p class="subtitle">One click to match your mood. Discover focus beats, gym energy, Hindi favourites and late-night chill — all in one clean music space.</p><div class="music-vibe-visual" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
       <div class="panel" style="margin-bottom:14px;background:radial-gradient(ellipse at 100% 0%,rgba(30,215,96,.08),transparent 38%),linear-gradient(135deg,#10251e,#101827);border-color:#28513f">
@@ -1631,7 +1670,7 @@ body{overflow-x:hidden}
   function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
   const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function formatDate(value){try{return new Date(value).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}catch(e){return value}}
-  function navigate(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const names={dashboard:'OVERVIEW',practice:'PRACTICE STUDIO',talkcoach:'TALK & COMMUNICATE',voicelab:'VOICE LAB',news:'NEWS & BUSINESS INTELLIGENCE',learning:'MY LEARNING',review:'MISTAKE NOTEBOOK',path:'30-DAY ROADMAP',phrases:'PHRASE BANK',journal:'MY JOURNAL',music:'MUSIC LOUNGE',revision:'REVISION INTELLIGENCE',productivity:'FOCUS & PLANNER',expenses:'EXPENSE TRACKER',opportunities:'CAREER & OPPORTUNITIES'};document.getElementById('breadcrumb').textContent=names[page]||'OVERVIEW';window.scrollTo({top:0,behavior:'smooth'});if(page==='dashboard')renderUpcomingAgenda();if(page==='journal')renderJournal();if(page==='practice')renderRecentPractice();if(page==='learning')renderLearningGoals();if(page==='news')renderNewsCards();if(page==='expenses')window.dispatchEvent(new Event('resize'));if(page==='opportunities')renderOpportunityCards()}
+  function navigate(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const names={dashboard:'OVERVIEW',practice:'PRACTICE STUDIO',talkcoach:'TALK & COMMUNICATE',voicelab:'VOICE LAB',news:'NEWS & BUSINESS INTELLIGENCE',learning:'MY LEARNING',review:'MISTAKE NOTEBOOK',path:'30-DAY ROADMAP',phrases:'PHRASE BANK',journal:'MY JOURNAL',music:'MUSIC LOUNGE',games:'GAMES ARCADE',revision:'REVISION INTELLIGENCE',productivity:'FOCUS & PLANNER',expenses:'EXPENSE TRACKER',opportunities:'CAREER & OPPORTUNITIES'};document.getElementById('breadcrumb').textContent=names[page]||'OVERVIEW';window.scrollTo({top:0,behavior:'smooth'});if(page==='dashboard')renderUpcomingAgenda();if(page==='journal')renderJournal();if(page==='practice')renderRecentPractice();if(page==='learning')renderLearningGoals();if(page==='news')renderNewsCards();if(page==='expenses')window.dispatchEvent(new Event('resize'));if(page==='opportunities')renderOpportunityCards()}
 
   // Music lounge: curated official Spotify embeds; no Client ID or OAuth setup required.
   const musicLibrary = [
@@ -3156,6 +3195,52 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 /* Legacy duplicate welcome/navigation handler disabled.
    The final mobile navigation handler below owns the splash and Explore drawer. */
 </script>
+
+<script id="nexora-games-arcade">
+(function(){
+ const page=document.getElementById('page-games'); if(!page||page.dataset.gamesReady)return; page.dataset.gamesReady='1';
+ // Tic Tac Toe — minimax AI, so the computer cannot be beaten with optimal play.
+ const boardEl=document.getElementById('tttBoard'),statusEl=document.getElementById('tttStatus');
+ let board=Array(9).fill(''),tttDone=false;
+ const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+ function winner(b){for(const w of wins)if(b[w[0]]&&b[w[0]]===b[w[1]]&&b[w[1]]===b[w[2]])return b[w[0]];return b.every(Boolean)?'draw':''}
+ function minimax(b,isAI,depth){const w=winner(b);if(w==='O')return 10-depth;if(w==='X')return depth-10;if(w==='draw')return 0;let best=isAI?-Infinity:Infinity;for(let i=0;i<9;i++)if(!b[i]){b[i]=isAI?'O':'X';const score=minimax(b,!isAI,depth+1);b[i]='';best=isAI?Math.max(best,score):Math.min(best,score)}return best}
+ function paintTtt(){boardEl.innerHTML='';board.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.className='ttt-cell'+(v==='O'?' ai-mark':'');b.textContent=v;b.setAttribute('aria-label','Square '+(i+1)+(v?', '+v:' empty'));b.disabled=!!v||tttDone;b.addEventListener('click',()=>tttMove(i));boardEl.appendChild(b)})}
+ function finishTtt(){const w=winner(board);if(!w)return false;tttDone=true;statusEl.textContent=w==='draw'?'Draw — good game!':w==='X'?'You win! 🎉':'Computer wins — try again!';paintTtt();return true}
+ function tttMove(i){if(tttDone||board[i])return;board[i]='X';if(finishTtt())return;let best=-Infinity,move=-1;for(let j=0;j<9;j++)if(!board[j]){board[j]='O';const score=minimax(board,false,0);board[j]='';if(score>best){best=score;move=j}}if(move>=0)board[move]='O';if(!finishTtt()){statusEl.textContent='Your turn · X';paintTtt()}}
+ document.getElementById('tttRestart').addEventListener('click',()=>{board=Array(9).fill('');tttDone=false;statusEl.textContent='Your turn · X';paintTtt()});paintTtt();
+ // General knowledge / logic quiz
+ const questions=[
+  {q:'Which number comes next: 2, 4, 8, 16, …?',a:['18','24','32','30'],correct:2,why:'Each number doubles, so the next is 32.'},
+  {q:'What does profit mean in business?',a:['Revenue minus costs','All money received','Total stock','A loan amount'],correct:0,why:'Profit is what remains after costs are deducted from revenue.'},
+  {q:'Which planet is known as the Red Planet?',a:['Venus','Mars','Jupiter','Mercury'],correct:1,why:'Iron-rich dust gives Mars its reddish appearance.'},
+  {q:'A product costs ₹80 and sells for ₹100. What is the gross profit?',a:['₹10','₹15','₹20','₹25'],correct:2,why:'₹100 − ₹80 = ₹20 gross profit.'},
+  {q:'Which is the best first step when solving a difficult problem?',a:['Guess immediately','Define the problem clearly','Ignore the facts','Do everything at once'],correct:1,why:'A clear problem statement helps you choose the right solution.'}
+ ];
+ let qi=0,score=0,answered=false;const qEl=document.getElementById('quizQuestion'),optsEl=document.getElementById('quizOptions'),feedEl=document.getElementById('quizFeedback'),nextEl=document.getElementById('quizNext'),progEl=document.getElementById('quizProgress');
+ function renderQuiz(){const q=questions[qi];answered=false;progEl.textContent='Question '+(qi+1)+' of '+questions.length+' · Score '+score;qEl.textContent=q.q;feedEl.textContent='';optsEl.innerHTML='';q.a.forEach((a,i)=>{const b=document.createElement('button');b.type='button';b.className='quiz-option';b.textContent=String.fromCharCode(65+i)+'. '+a;b.addEventListener('click',()=>{if(answered)return;answered=true;const ok=i===q.correct;if(ok)score++;[...optsEl.children].forEach((x,j)=>{x.disabled=true;if(j===q.correct)x.classList.add('correct');else if(j===i)x.classList.add('wrong')});feedEl.textContent=(ok?'Correct! ':'Not quite. ')+q.why;progEl.textContent='Question '+(qi+1)+' of '+questions.length+' · Score '+score;nextEl.disabled=false;nextEl.textContent=qi===questions.length-1?'Play again ↻':'Next question →'});optsEl.appendChild(b)});nextEl.disabled=true;nextEl.textContent='Next question →'}
+ nextEl.addEventListener('click',()=>{if(qi===questions.length-1){qi=0;score=0}else qi++;renderQuiz()});renderQuiz();
+ // Mini Racer — controlled movement, no timer dependency; score advances with each dodge.
+ let lane=1,running=false,rscore=0,obstacleLane=1,obstacleY=0,racerLoop=null;const car=document.getElementById('racerCar'),obs=document.getElementById('racerObstacle'),overlay=document.getElementById('racerOverlay'),scoreEl=document.getElementById('racerScore'),bestEl=document.getElementById('racerBest');
+ let best=0;try{best=Number(localStorage.getItem('nexoraRacerBest')||0)}catch(e){}bestEl.textContent=best;
+ function laneLeft(n){return ['18%','calc(50% - 16px)','calc(82% - 32px)'][n]}
+ function drawRacer(){car.style.left=laneLeft(lane);obs.style.left=laneLeft(obstacleLane);obs.style.top=obstacleY+'px';scoreEl.textContent=rscore}
+ function endRacer(msg){running=false;if(racerLoop)clearInterval(racerLoop);racerLoop=null;overlay.textContent=msg;overlay.hidden=false;document.getElementById('racerStart').textContent='Race again';if(rscore>best){best=rscore;bestEl.textContent=best;try{localStorage.setItem('nexoraRacerBest',String(best))}catch(e){}}}
+ function racerTick(){obstacleY+=8;if(obstacleY>160){if(obstacleLane===lane){endRacer('Crash! Score '+rscore+' · Try again');return}rscore++;obstacleY=-25;obstacleLane=Math.floor(Math.random()*3)}drawRacer()}
+ function startRacer(){if(racerLoop)clearInterval(racerLoop);lane=1;rscore=0;obstacleLane=Math.floor(Math.random()*3);obstacleY=0;running=true;overlay.hidden=true;document.getElementById('racerStart').textContent='Restart race';drawRacer();racerLoop=setInterval(racerTick,90)}
+ function moveLane(d){if(!running)return;lane=Math.max(0,Math.min(2,lane+d));drawRacer()}
+ document.getElementById('racerLeft').addEventListener('click',()=>moveLane(-1));document.getElementById('racerRight').addEventListener('click',()=>moveLane(1));document.getElementById('racerStart').addEventListener('click',startRacer);
+ document.addEventListener('keydown',e=>{if(!page.classList.contains('active'))return;if(e.key==='ArrowLeft')moveLane(-1);if(e.key==='ArrowRight')moveLane(1)});
+ // Memory matching game
+ const memoryEmojis=['🚀','🎧','🌟','🎯','⚡','🪐'];let cards=[],first=null,lock=false,moves=0,pairs=0;
+ const memoryEl=document.getElementById('memoryBoard');
+ function shuffleMemory(){cards=[...memoryEmojis,...memoryEmojis].map((emoji,id)=>({emoji,id,matched:false,open:false}));for(let i=cards.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cards[i],cards[j]]=[cards[j],cards[i]]}first=null;lock=false;moves=0;pairs=0;renderMemory()}
+ function renderMemory(){document.getElementById('memoryMoves').textContent=moves;document.getElementById('memoryPairs').textContent=pairs+'/6';memoryEl.innerHTML='';cards.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.className='memory-card'+(c.matched?' matched':'');b.textContent=c.open||c.matched?c.emoji:'?';b.setAttribute('aria-label',c.open||c.matched?c.emoji:'Hidden card');b.disabled=c.matched||lock;b.addEventListener('click',()=>flipMemory(i));memoryEl.appendChild(b)})}
+ function flipMemory(i){if(lock||cards[i].matched||cards[i].open)return;cards[i].open=true;if(first===null){first=i;renderMemory();return}moves++;if(cards[first].emoji===cards[i].emoji){cards[first].matched=true;cards[i].matched=true;pairs++;first=null;renderMemory();if(pairs===6)document.getElementById('memoryPairs').textContent='6/6 · You won! 🎉';return}lock=true;renderMemory();setTimeout(()=>{cards[first].open=false;cards[i].open=false;first=null;lock=false;renderMemory()},650)}
+ document.getElementById('memoryRestart').addEventListener('click',shuffleMemory);shuffleMemory();
+})();
+</script>
+
 </body>
 </html>
 
@@ -4593,6 +4678,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   {id:'path',icon:'▦',name:'30-day roadmap',desc:'Follow your improvement plan',group:'LEARN'},
   {id:'phrases',icon:'❝',name:'Phrase bank',desc:'Useful words and expressions',group:'LEARN'},
   {id:'journal',icon:'▤',name:'My journal',desc:'Notes and reflections',group:'PERSONAL'},
+  {id:'games',icon:'🎮',name:'Games arcade',desc:'Play games against the computer',group:'PERSONAL'},
   {id:'music',icon:'♫',name:'Spotify music',desc:'Open your music lounge',group:'PERSONAL'}
  ];
  function setup(){
