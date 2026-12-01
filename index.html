@@ -3117,7 +3117,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   .nexora-mobile-menu-toggle[aria-expanded="true"] .nmt-lines i:last-child{transform:translateY(-7px) rotate(-45deg)}
   .nexora-mobile-menu-toggle .nmt-count{font-size:10px;color:#9fb7d7;font-weight:700;letter-spacing:.08em}
   #nexora-mobile-category-panel{display:none!important;margin-top:2px;padding:12px;border:1px solid #ffffff18;border-radius:16px;background:linear-gradient(145deg,#0d1a2d,#10152a);box-shadow:0 15px 35px #0003}
-  .app>.sidebar.mobile-categories-open>div:nth-child(2){display:block!important;animation:nmsMenuOpen .25s ease-out both}
+  .app>.sidebar.mobile-categories-open #nexora-mobile-category-panel{display:block!important;animation:nmsMenuOpen .25s ease-out both}
   .app>.sidebar .nav-label{display:block!important;margin:0 0 10px!important;padding:2px 4px!important;font-size:10px!important;letter-spacing:.18em!important}
   .app>.sidebar nav,.app>.sidebar .nav{display:flex!important;flex-direction:column!important;gap:7px!important;max-height:58vh;overflow-y:auto!important;overflow-x:hidden!important;padding:2px 1px 4px!important}
   .app>.sidebar nav .nav-btn,.app>.sidebar .nav .nav-btn{display:flex!important;align-items:center!important;width:100%!important;min-width:0!important;min-height:45px!important;height:auto!important;flex:0 0 auto!important;padding:11px 12px!important;gap:11px!important;border:1px solid #ffffff0a!important;border-radius:12px!important;background:#ffffff05!important;color:#d3e2f5!important;font-size:13px!important;white-space:normal!important;text-align:left!important}
@@ -4439,3 +4439,69 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   .sidebar .nav .nav-btn { min-height:42px !important; padding:9px 10px !important; font-size:13px !important; }
 }
 </style>
+
+
+<!-- NEXORA mobile navigation correction: keep categories collapsed and dashboard visible -->
+<style id="nexora-mobile-navigation-final-fix">
+@media screen and (max-width:760px), (pointer:coarse) and (hover:none) {
+  .app>.sidebar {display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important;padding:12px!important}
+  .app>.sidebar>.brand {order:0!important}
+  .app>.sidebar>.nexora-mobile-menu-toggle {display:flex!important;order:1!important}
+  .app>.sidebar>#nexora-mobile-category-panel {order:2!important;display:none!important;width:100%!important;min-width:0!important}
+  .app>.sidebar.mobile-categories-open>#nexora-mobile-category-panel {display:block!important}
+  .app>.sidebar>.side-bottom {display:none!important}
+  .app>.sidebar #nexora-mobile-category-panel nav,
+  .app>.sidebar #nexora-mobile-category-panel .nav {display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:7px!important;overflow-y:auto!important;overflow-x:hidden!important;max-height:55vh!important}
+  .app>.sidebar #nexora-mobile-category-panel .nav-btn {width:100%!important;min-height:44px!important;white-space:normal!important}
+  .app>main {display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:12px 10px 26px!important}
+}
+</style>
+<script id="nexora-mobile-navigation-final-script">
+(function(){
+  function setupNexoraMobile(){
+    var mobile=window.matchMedia&&window.matchMedia('(max-width:760px)').matches;
+    var sidebar=document.querySelector('.app>.sidebar');
+    if(!sidebar||!mobile)return;
+    var panel=Array.prototype.slice.call(sidebar.children).find(function(el){return el.querySelector&&el.querySelector('nav,.nav');});
+    if(panel)panel.id='nexora-mobile-category-panel';
+    var toggle=sidebar.querySelector('.nexora-mobile-menu-toggle');
+    if(!toggle){
+      toggle=document.createElement('button');
+      toggle.type='button';toggle.className='nexora-mobile-menu-toggle';
+      toggle.innerHTML='<span class="nmt-left"><span class="nmt-lines" aria-hidden="true"><i></i><i></i><i></i></span><span>EXPLORE CATEGORIES</span></span><span class="nmt-count">MENU</span>';
+      if(panel)sidebar.insertBefore(toggle,panel);
+      else sidebar.insertBefore(toggle,sidebar.children[1]||null);
+    }
+    if(!toggle.dataset.nexoraBound){
+      toggle.dataset.nexoraBound='1';
+      toggle.setAttribute('aria-controls','nexora-mobile-category-panel');
+      toggle.addEventListener('click',function(){
+        var open=sidebar.classList.toggle('mobile-categories-open');
+        toggle.setAttribute('aria-expanded',String(open));
+        var count=toggle.querySelector('.nmt-count');if(count)count.textContent=open?'CLOSE':'MENU';
+      });
+      sidebar.querySelectorAll('.nav-btn[data-page]').forEach(function(btn){
+        btn.addEventListener('click',function(){
+          sidebar.classList.remove('mobile-categories-open');
+          toggle.setAttribute('aria-expanded','false');
+          var count=toggle.querySelector('.nmt-count');if(count)count.textContent='MENU';
+        });
+      });
+    }
+    sidebar.classList.remove('mobile-categories-open');
+    toggle.setAttribute('aria-expanded','false');
+    var count=toggle.querySelector('.nmt-count');if(count)count.textContent='MENU';
+    if(typeof window.openPage==='function')window.openPage('dashboard');
+    else if(typeof window.navigate==='function')window.navigate('dashboard');
+    var splash=document.getElementById('nexora-mobile-splash-v1');
+    if(splash&&!splash.dataset.nexoraTimed){
+      splash.dataset.nexoraTimed='1';
+      splash.style.display='flex';splash.classList.remove('nms-exit');
+      window.setTimeout(function(){splash.classList.add('nms-exit');},4350);
+      window.setTimeout(function(){splash.style.display='none';},5100);
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setupNexoraMobile,{once:true});
+  else setupNexoraMobile();
+})();
+</script>
