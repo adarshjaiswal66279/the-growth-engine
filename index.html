@@ -1099,6 +1099,16 @@ body{overflow-x:hidden}
 @media(prefers-reduced-motion:reduce){#page-games .hub-orbit-ring,#page-games .hub-pulse{animation:none!important}#page-games .hub-game-card{transition:none!important}}
 </style>
 
+
+<style id="nexora-real-games-styles">
+#page-games .real-games-section{margin:30px 0 20px;padding:clamp(15px,2.6vw,28px);border:1px solid #293b5a;border-radius:22px;background:linear-gradient(145deg,#0d182b,#0a1323);color:#eef5ff}
+#page-games .real-games-heading{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:17px}#page-games .real-games-kicker{font-size:9px;font-weight:900;letter-spacing:2px;color:#7defff}#page-games .real-games-heading h3{font-size:clamp(24px,3vw,34px);margin:8px 0;color:#f5f7ff;letter-spacing:-.8px}#page-games .real-games-heading h3 span{color:#92a5c5;font-weight:500}#page-games .real-games-heading p{font-size:12px;color:#91a4c1;line-height:1.6;margin:0}#page-games .real-games-live{white-space:nowrap;border:1px solid #2e5a70;background:#102a3b;color:#8eeaff;padding:8px 10px;border-radius:8px;font-size:9px;font-weight:900;letter-spacing:1px}
+#page-games .real-games-search{display:flex;gap:9px;align-items:center;max-width:430px;margin:15px 0 23px;padding:11px 13px;border:1px solid #2a3d5d;border-radius:12px;background:#0a1425;color:#81a0c4}#page-games .real-games-search input{width:100%;border:0;outline:0;background:transparent;color:#fff;font:inherit;font-size:12px}#page-games .real-games-search input::placeholder{color:#6e829f}
+#page-games .real-games-category{margin-top:22px}#page-games .real-games-category h4{font-size:13px;margin:0 0 11px;color:#dbe8fb}#page-games .real-games-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#page-games .real-game-card{display:block;min-width:0;overflow:hidden;text-decoration:none;color:#edf4ff;border:1px solid #2a3d5c;border-radius:14px;background:#101d31;transition:transform .18s,border-color .18s,box-shadow .18s}#page-games .real-game-card:hover{transform:translateY(-3px);border-color:#62dff3;box-shadow:0 12px 28px #0004}#page-games .real-game-card[hidden]{display:none!important}
+#page-games .real-game-art{height:118px;display:flex;align-items:center;justify-content:center;gap:7px;position:relative;overflow:hidden;padding:12px;background:linear-gradient(135deg,#18274a,#32285c);isolation:isolate}#page-games .real-game-art:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 75% 25%,#ffffff24,transparent 35%);z-index:-1}#page-games .real-game-art i{font-style:normal;font-size:36px;filter:drop-shadow(0 5px 8px #0006)}#page-games .real-game-art b{font-size:clamp(14px,2vw,21px);font-weight:1000;letter-spacing:-.6px;line-height:1;color:#fff;text-shadow:0 3px 12px #0008}#page-games .art-subway{background:linear-gradient(135deg,#063c63,#16a2b0 55%,#ee775c)}#page-games .art-temple{background:linear-gradient(135deg,#152c32,#4c795f,#c78b4d)}#page-games .art-devil{background:linear-gradient(135deg,#541c3a,#bd355d,#f68e57)}#page-games .art-hill{background:linear-gradient(135deg,#a6dce6,#8db56d 58%,#dfb878)}#page-games .art-drive{background:linear-gradient(135deg,#2441a0,#e9a74b)}#page-games .art-moto{background:linear-gradient(135deg,#42236b,#e74672,#f6a24e)}#page-games .art-karts{background:linear-gradient(135deg,#163c75,#6b42a0,#df4b6c)}#page-games .art-2048{background:linear-gradient(135deg,#453d7e,#247e91)}#page-games .art-crazy{background:linear-gradient(135deg,#1a4c87,#613cb0)}#page-games .art-poki{background:linear-gradient(135deg,#bd4b68,#ef8c59)}
+#page-games .real-game-info{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:12px}#page-games .real-game-info b{font-size:12px;line-height:1.4}#page-games .real-game-info small{font-size:10px;line-height:1.5;color:#8fa3c0}#page-games .real-game-info em{font-style:normal;font-size:9px;letter-spacing:1px;font-weight:900;color:#7defff;margin-top:5px}#page-games .real-games-note{font-size:10px;color:#7186a4;line-height:1.7;margin:20px 0 0}#page-games .real-games-empty{padding:20px;text-align:center;color:#8fa3c0;font-size:12px}
+@media(max-width:760px){#page-games .real-games-heading{align-items:flex-start;flex-direction:column}#page-games .real-games-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#page-games .real-game-art{height:105px;flex-direction:column;gap:2px}#page-games .real-game-art i{font-size:27px}#page-games .real-game-art b{font-size:14px;text-align:center}#page-games .real-game-info{padding:10px}#page-games .real-game-info b{font-size:11px}}
+</style>
 </head>
 <body>
 <div id="nexora-mobile-splash-v1" aria-label="Welcome to NEXORA">
@@ -1599,6 +1609,53 @@ body{overflow-x:hidden}
         </div>
         <div class="hub-empty" id="hubEmpty" hidden>No games found. Try another name or category.</div>
         <div class="hub-bottom-grid"><div class="hub-panel"><div class="hub-panel-kicker">YOUR ARCADE PROFILE</div><h3>Every run counts.</h3><p>Your high scores stay on this device, so you can keep beating your own records.</p><div class="hub-profile-stats"><span><small>GAMES PLAYED</small><b id="hubPlayed">0</b></span><span><small>PERSONAL BEST</small><b id="hubBest">0</b></span><span><small>WINS</small><b id="hubWins">0</b></span></div></div><div class="hub-panel hub-leaderboard"><div class="hub-panel-kicker">🏆 LOCAL LEADERBOARD</div><h3>Hall of fame</h3><div id="hubLeaderboard"><p>Play a game to claim your first spot.</p></div></div></div>
+        <section class="real-games-section" aria-labelledby="realGamesHeading">
+          <div class="real-games-heading"><div><span class="real-games-kicker">THE ORIGINALS · PLAY IN YOUR BROWSER</span><h3 id="realGamesHeading">Real games. <span>One tap away.</span></h3><p>Open the official game page and play the real browser version—no download needed.</p></div><span class="real-games-live">↗ EXTERNAL PLAY</span></div>
+          <label class="real-games-search"><span>⌕</span><input id="realGamesSearch" type="search" placeholder="Find a real game…" autocomplete="off" aria-label="Search real web games"/></label>
+          <div class="real-games-category"><h4>🏃 Runner & Adventure</h4><div class="real-games-grid">
+            <a class="real-game-card" href="https://poki.com/en/g/subway-surfers" target="_blank" rel="noopener noreferrer" data-real-title="Subway Surfers endless runner" aria-label="Play Subway Surfers on Poki"><span class="real-game-art art-subway"><i>🚆</i><b>SUBWAY<br/>SURFERS</b></span><span class="real-game-info"><b>Subway Surfers</b><small>Official browser game · Poki</small><em>PLAY NOW ↗</em></span></a>
+            <a class="real-game-card" href="https://poki.com/en/g/temple-run-2" target="_blank" rel="noopener noreferrer" data-real-title="Temple Run 2 runner adventure" aria-label="Play Temple Run 2 on Poki"><span class="real-game-art art-temple"><i>🗿</i><b>TEMPLE<br/>RUN 2</b></span><span class="real-game-info"><b>Temple Run 2</b><small>Official browser game · Poki</small><em>PLAY NOW ↗</em></span></a>
+            <a class="real-game-card" href="https://poki.com/en/g/level-devil" target="_blank" rel="noopener noreferrer" data-real-title="Level Devil platform adventure traps" aria-label="Play Level Devil on Poki"><span class="real-game-art art-devil"><i>😈</i><b>LEVEL<br/>DEVIL</b></span><span class="real-game-info"><b>Level Devil</b><small>Trap-filled platformer · Poki</small><em>PLAY NOW ↗</em></span></a>
+          </div></div>
+          <div class="real-games-category"><h4>🏎️ Racing & Driving</h4><div class="real-games-grid">
+            <a class="real-game-card" href="https://poki.com/en/g/hill-climb-racing-lite" target="_blank" rel="noopener noreferrer" data-real-title="Hill Climb Racing Lite hill car" aria-label="Play Hill Climb Racing Lite on Poki"><span class="real-game-art art-hill"><i>🚙</i><b>HILL CLIMB<br/>RACING</b></span><span class="real-game-info"><b>Hill Climb Racing Lite</b><small>Official browser game · Poki</small><em>PLAY NOW ↗</em></span></a>
+            <a class="real-game-card" href="https://poki.com/en/g/drive-mad" target="_blank" rel="noopener noreferrer" data-real-title="Drive Mad physics car racing" aria-label="Play Drive Mad on Poki"><span class="real-game-art art-drive"><i>🏁</i><b>DRIVE<br/>MAD</b></span><span class="real-game-info"><b>Drive Mad</b><small>Physics driving · Poki</small><em>PLAY NOW ↗</em></span></a>
+            <a class="real-game-card" href="https://www.crazygames.com/game/moto-x3m" target="_blank" rel="noopener noreferrer" data-real-title="Moto X3M motorcycle stunt racing" aria-label="Play Moto X3M on CrazyGames"><span class="real-game-art art-moto"><i>🏍️</i><b>MOTO<br/>X3M</b></span><span class="real-game-info"><b>Moto X3M</b><small>Official browser game · CrazyGames</small><em>PLAY NOW ↗</em></span></a>
+          </div></div>
+          <div class="real-games-category"><h4>⚔️ Multiplayer & Competition</h4><div class="real-games-grid">
+            <a class="real-game-card" href="https://poki.com/en/g/smash-karts" target="_blank" rel="noopener noreferrer" data-real-title="Smash Karts multiplayer battle racing" aria-label="Play Smash Karts on Poki"><span class="real-game-art art-karts"><i>💥</i><b>SMASH<br/>KARTS</b></span><span class="real-game-info"><b>Smash Karts</b><small>Online multiplayer · Poki</small><em>PLAY NOW ↗</em></span></a>
+          </div></div>
+          <div class="real-games-category"><h4>🧠 Brain & Puzzle</h4><div class="real-games-grid">
+            <a class="real-game-card" href="https://www.crazygames.com/game/2048" target="_blank" rel="noopener noreferrer" data-real-title="2048 number merge puzzle" aria-label="Play 2048 on CrazyGames"><span class="real-game-art art-2048"><i>🔢</i><b>2048</b></span><span class="real-game-info"><b>2048</b><small>Official browser game · CrazyGames</small><em>PLAY NOW ↗</em></span></a>
+          </div></div>
+          <div class="real-games-category"><h4>🌐 Explore more games</h4><div class="real-games-grid real-games-portals">
+            <a class="real-game-card" href="https://www.crazygames.com/" target="_blank" rel="noopener noreferrer" data-real-title="CrazyGames all games browser arcade portal"><span class="real-game-art art-crazy"><i>🎮</i><b>CRAZYGAMES</b></span><span class="real-game-info"><b>CrazyGames library</b><small>Explore thousands of browser games</small><em>OPEN LIBRARY ↗</em></span></a>
+            <a class="real-game-card" href="https://poki.com/" target="_blank" rel="noopener noreferrer" data-real-title="Poki all games browser arcade portal"><span class="real-game-art art-poki"><i>🕹️</i><b>POKI</b></span><span class="real-game-info"><b>Poki library</b><small>Discover more original web games</small><em>OPEN LIBRARY ↗</em></span></a>
+          </div></div>
+          <p class="real-games-note">These games run on their official publishers' websites. Nexora opens them in a new tab, so their original gameplay, controls and features stay intact.</p>
+          <div class="real-games-empty" id="realGamesEmpty" hidden>No matching games. Try another name.</div>
+        </section>
+        <script id="nexora-real-games-script">
+(function(){
+  const root=document.getElementById('page-games');
+  if(!root||root.dataset.realGamesReady==='1')return;
+  root.dataset.realGamesReady='1';
+  const search=root.querySelector('#realGamesSearch');
+  const cards=Array.from(root.querySelectorAll('.real-game-card'));
+  const groups=Array.from(root.querySelectorAll('.real-games-category'));
+  const empty=root.querySelector('#realGamesEmpty');
+  if(!search)return;
+  search.addEventListener('input',function(){
+    const q=search.value.trim().toLowerCase();let count=0;
+    cards.forEach(function(card){
+      const match=!q||((card.dataset.realTitle||'')+' '+card.innerText).toLowerCase().includes(q);
+      card.hidden=!match;if(match)count++;
+    });
+    groups.forEach(function(group){group.hidden=!group.querySelector('.real-game-card:not([hidden])')});
+    empty.hidden=count!==0;
+  });
+})();
+</script>
         <p class="hub-disclaimer">NEXORA PLAYVERSE · ORIGINAL MINI-GAMES · SCORES STORED LOCALLY ON THIS DEVICE</p>
       </section>
       <section id="arcadeGameModal" class="arcade-game-modal" aria-hidden="true">
