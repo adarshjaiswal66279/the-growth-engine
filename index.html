@@ -3140,39 +3140,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 @media (prefers-reduced-motion:reduce){#nexora-mobile-splash-v1 *,#nexora-mobile-splash-v1 *:before,#nexora-mobile-splash-v1 *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
 </style>
 <script id="nexora-mobile-welcome-layout-script-v1">
-(function(){
-  var splash=document.getElementById('nexora-mobile-splash-v1');
-  var mobile=window.matchMedia&&window.matchMedia('(max-width:760px)').matches;
-  if(!mobile){if(splash)splash.style.display='none';return;}
-  var sidebar=document.querySelector('.app>.sidebar');
-  if(sidebar&&!document.querySelector('.nexora-mobile-menu-toggle')){
-    var toggle=document.createElement('button');
-    toggle.type='button';toggle.className='nexora-mobile-menu-toggle';
-    toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls','nexora-mobile-category-panel');
-    toggle.innerHTML='<span class="nmt-left"><span class="nmt-lines" aria-hidden="true"><i></i><i></i><i></i></span><span>EXPLORE</span></span><span class="nmt-count">MENU</span>';
-    sidebar.insertBefore(toggle,sidebar.children[1]||null);
-    var panel=sidebar.children[2];
-    if(panel)panel.id='nexora-mobile-category-panel';
-    toggle.addEventListener('click',function(){
-      var open=sidebar.classList.toggle('mobile-categories-open');
-      toggle.setAttribute('aria-expanded',String(open));
-      toggle.querySelector('.nmt-count').textContent=open?'CLOSE':'MENU';
-    });
-    sidebar.querySelectorAll('.nav-btn[data-page]').forEach(function(btn){
-      btn.addEventListener('click',function(){
-        sidebar.classList.remove('mobile-categories-open');
-        toggle.setAttribute('aria-expanded','false');
-        toggle.querySelector('.nmt-count').textContent='MENU';
-      });
-    });
-  }
-  if(typeof window.openPage==='function')window.openPage('dashboard');
-  else if(typeof window.navigate==='function')window.navigate('dashboard');
-  if(splash){
-    window.setTimeout(function(){splash.classList.add('nms-exit');},4350);
-    window.setTimeout(function(){splash.style.display='none';},5100);
-  }
-})();
+/* Legacy duplicate welcome/navigation handler disabled.
+   The final mobile navigation handler below owns the splash and Explore drawer. */
 </script>
 </body>
 </html>
@@ -4470,58 +4439,45 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </style>
 <script id="nexora-mobile-navigation-final-script">
 (function(){
-  function setupNexoraMobile(){
-    if(!(window.matchMedia&&window.matchMedia('(max-width:760px)').matches))return;
-    var sidebar=document.querySelector('.app>.sidebar');
-    if(!sidebar)return;
-    var panel=Array.prototype.slice.call(sidebar.children).find(function(el){return el.querySelector&&el.querySelector('nav.nav,nav,.nav');});
-    if(!panel)return;
-    panel.id='nexora-mobile-category-panel';
-    var old=sidebar.querySelector('.nexora-mobile-menu-toggle');
-    var toggle;
-    if(old){
-      toggle=old.cloneNode(true);
-      old.parentNode.replaceChild(toggle,old);
-    }else{
-      toggle=document.createElement('button');
-    }
-    toggle.type='button';
-    toggle.className='nexora-mobile-menu-toggle';
-    toggle.setAttribute('aria-expanded','false');
-    toggle.setAttribute('aria-controls','nexora-mobile-category-panel');
-    toggle.innerHTML='<span class="nmt-left"><span class="nmt-lines" aria-hidden="true"><i></i><i></i><i></i></span><span>EXPLORE</span></span>';
-    sidebar.insertBefore(toggle,panel);
-    function closeMenu(){
-      sidebar.classList.remove('mobile-categories-open');
-      toggle.setAttribute('aria-expanded','false');
-      panel.style.setProperty('display','none','important');
-    }
-    toggle.addEventListener('click',function(ev){
-      ev.preventDefault();
-      ev.stopPropagation();
-      var open=toggle.getAttribute('aria-expanded')!=='true';
-      sidebar.classList.toggle('mobile-categories-open',open);
-      toggle.setAttribute('aria-expanded',String(open));
-      panel.style.setProperty('display',open?'block':'none','important');
-    });
-    panel.querySelectorAll('.nav-btn[data-page]').forEach(function(btn){
-      btn.addEventListener('click',closeMenu);
-    });
-    closeMenu();
-    var splash=document.getElementById('nexora-mobile-splash-v1');
-    if(splash&&!splash.dataset.nexoraTimed){
-      splash.dataset.nexoraTimed='1';
-      splash.style.display='flex';
-      splash.classList.remove('nms-exit');
-      window.setTimeout(function(){splash.classList.add('nms-exit');},4350);
-      window.setTimeout(function(){
-        splash.style.display='none';
-        document.documentElement.classList.remove('nexora-mobile-boot');
-      },5100);
-    }
+ function setupNexoraMobile(){
+  if(!(window.matchMedia&&window.matchMedia('(max-width:760px)').matches))return;
+  var sidebar=document.querySelector('.app>.sidebar');
+  if(!sidebar)return;
+  var panel=Array.prototype.slice.call(sidebar.children).find(function(el){return el.querySelector&&el.querySelector('nav.nav,nav,.nav');});
+  if(!panel)return;
+  panel.id='nexora-mobile-category-panel';
+  var toggle=sidebar.querySelector('.nexora-mobile-menu-toggle');
+  if(!toggle)toggle=document.createElement('button');
+  toggle.type='button';toggle.className='nexora-mobile-menu-toggle';
+  toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls',panel.id);
+  toggle.innerHTML='<span class="nmt-left"><span class="nmt-lines" aria-hidden="true"><i></i><i></i><i></i></span><span>EXPLORE</span></span>';
+  sidebar.insertBefore(toggle,panel);
+  var shade=document.getElementById('nexora-mobile-drawer-shade');
+  if(!shade){shade=document.createElement('div');shade.id='nexora-mobile-drawer-shade';shade.setAttribute('aria-hidden','true');document.body.appendChild(shade);}
+  function closeMenu(){
+   sidebar.classList.remove('mobile-categories-open');
+   toggle.setAttribute('aria-expanded','false');
+   shade.classList.remove('is-visible');
+   panel.classList.remove('nexora-drawer-open');
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setupNexoraMobile,{once:true});
-  else setupNexoraMobile();
+  function openMenu(){
+   sidebar.classList.add('mobile-categories-open');
+   toggle.setAttribute('aria-expanded','true');
+   shade.classList.add('is-visible');
+   panel.classList.add('nexora-drawer-open');
+  }
+  toggle.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();toggle.getAttribute('aria-expanded')==='true'?closeMenu():openMenu();});
+  shade.addEventListener('click',closeMenu);
+  panel.querySelectorAll('.nav-btn[data-page]').forEach(function(btn){btn.addEventListener('click',closeMenu);});
+  closeMenu();
+  var splash=document.getElementById('nexora-mobile-splash-v1');
+  if(splash&&!splash.dataset.nexoraTimed){
+   splash.dataset.nexoraTimed='1';splash.style.display='flex';splash.classList.remove('nms-exit');
+   window.setTimeout(function(){splash.classList.add('nms-exit');},4350);
+   window.setTimeout(function(){splash.style.display='none';document.documentElement.classList.remove('nexora-mobile-boot');},5100);
+  }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setupNexoraMobile,{once:true});else setupNexoraMobile();
 })();
 </script>
 
@@ -4558,15 +4514,31 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </style>
 <script id="nexora-mobile-boot-release">
 (function(){
-  function release(){
+  function waitForSplash(){
     var splash=document.getElementById('nexora-mobile-splash-v1');
-    if(splash && splash.style.display==='none') document.documentElement.classList.remove('nexora-mobile-boot');
+    if(!splash)return;
+    var finish=function(){
+      if(splash.style.display==='none'||splash.classList.contains('nms-exit')){
+        document.documentElement.classList.remove('nexora-mobile-boot');
+      }
+    };
+    window.setTimeout(finish,5200);
   }
-  document.addEventListener('DOMContentLoaded',function(){
-    window.setTimeout(function(){
-      document.documentElement.classList.remove('nexora-mobile-boot');
-      release();
-    },5150);
-  },{once:true});
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',waitForSplash,{once:true});
+  else waitForSplash();
 })();
 </script>
+
+<style id="nexora-mobile-drawer-overlay-fix">
+@media screen and (max-width:760px), (pointer:coarse) and (hover:none){
+ #nexora-mobile-drawer-shade{display:block;position:fixed;inset:0;z-index:999990;background:rgba(2,8,20,.58);backdrop-filter:blur(3px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,visibility .22s ease}
+ #nexora-mobile-drawer-shade.is-visible{opacity:1;visibility:visible;pointer-events:auto}
+ .app>.sidebar #nexora-mobile-category-panel{position:fixed!important;z-index:999995!important;left:0!important;top:0!important;bottom:0!important;width:min(84vw,360px)!important;height:100dvh!important;max-height:100dvh!important;overflow-y:auto!important;overflow-x:hidden!important;margin:0!important;padding:84px 16px 24px!important;border:0!important;border-right:1px solid rgba(91,220,255,.22)!important;border-radius:0 20px 20px 0!important;background:linear-gradient(160deg,#0b1629 0%,#111a31 100%)!important;box-shadow:24px 0 70px rgba(0,0,0,.45)!important;display:block!important;visibility:hidden!important;transform:translateX(-105%)!important;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility .28s!important;z-index:999995!important}
+ .app>.sidebar #nexora-mobile-category-panel.nexora-drawer-open{visibility:visible!important;transform:translateX(0)!important}
+ .app>.sidebar.mobile-categories-open #nexora-mobile-category-panel{display:block!important}
+ .app>.sidebar #nexora-mobile-category-panel nav,.app>.sidebar #nexora-mobile-category-panel .nav{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:9px!important;max-height:none!important;overflow:visible!important}
+ .app>.sidebar #nexora-mobile-category-panel .nav-label{margin-bottom:14px!important}
+ .app>.sidebar #nexora-mobile-category-panel .nav-btn{width:100%!important;min-height:48px!important;text-align:left!important}
+ .app>.sidebar>.nexora-mobile-menu-toggle{position:relative!important;z-index:2!important}
+}
+</style>
