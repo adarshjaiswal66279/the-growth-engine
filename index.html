@@ -1126,6 +1126,57 @@ body{overflow-x:hidden}
 #page-games .real-game-info{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:12px}#page-games .real-game-info b{font-size:12px;line-height:1.4}#page-games .real-game-info small{font-size:10px;line-height:1.5;color:#8fa3c0}#page-games .real-game-info em{font-style:normal;font-size:9px;letter-spacing:1px;font-weight:900;color:#7defff;margin-top:5px}#page-games .real-games-note{font-size:10px;color:#7186a4;line-height:1.7;margin:20px 0 0}#page-games .real-games-empty{padding:20px;text-align:center;color:#8fa3c0;font-size:12px}
 @media(max-width:760px){#page-games .real-games-heading{align-items:flex-start;flex-direction:column}#page-games .real-games-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#page-games .real-game-art{height:105px;flex-direction:column;gap:2px}#page-games .real-game-art i{font-size:27px}#page-games .real-game-art b{font-size:14px;text-align:center}#page-games .real-game-info{padding:10px}#page-games .real-game-info b{font-size:11px}}
 </style>
+<style id="nexora-poki-inspired-redesign">
+#page-games{background:#101014!important;color:#f7f7fb!important;padding:clamp(12px,2.5vw,30px)!important}
+#page-games .page-heading{display:none!important}
+#page-games .real-games-section{margin:0 0 24px!important;padding:clamp(16px,2.5vw,30px)!important;border:1px solid #292930!important;border-radius:22px!important;background:#19191f!important;box-shadow:none!important}
+#page-games .real-games-heading{align-items:center!important;margin-bottom:20px!important}
+#page-games .real-games-kicker{color:#b8ff4d!important;letter-spacing:1.6px!important;font-size:10px!important}
+#page-games .real-games-heading h3{font-size:clamp(28px,4.5vw,48px)!important;line-height:1.05!important;letter-spacing:-1.5px!important;margin:9px 0!important;color:#fff!important}
+#page-games .real-games-heading h3 span{color:#b8ff4d!important}
+#page-games .real-games-heading p{color:#a6a6b2!important;font-size:14px!important;line-height:1.5!important;max-width:580px!important}
+#page-games .real-games-live{background:#25252d!important;border:1px solid #373741!important;color:#b8ff4d!important;border-radius:999px!important;padding:9px 12px!important;font-size:9px!important;letter-spacing:1px!important}
+#page-games .real-games-search{display:flex!important;align-items:center!important;gap:12px!important;width:100%!important;max-width:none!important;min-height:54px!important;padding:0 17px!important;border-radius:14px!important;border:1px solid #393943!important;background:#101014!important;color:#b8ff4d!important;margin:0 0 26px!important}
+#page-games .real-games-search input{color:#fff!important;font-size:15px!important}
+#page-games .real-games-search input::placeholder{color:#777783!important}
+#page-games .real-games-category{margin:0 0 26px!important}
+#page-games .real-games-category h4{color:#f5f5fa!important;font-size:18px!important;font-weight:850!important;letter-spacing:-.3px!important;margin:0 0 14px!important}
+#page-games .real-games-grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr))!important;gap:14px!important}
+#page-games .real-game-card{overflow:hidden!important;border:1px solid #303039!important;border-radius:16px!important;background:#222229!important;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease!important}
+#page-games .real-game-card:hover{transform:translateY(-4px)!important;border-color:#b8ff4d!important;box-shadow:0 12px 28px #0005!important}
+#page-games .real-game-art{min-height:125px!important;border-radius:0!important}
+#page-games .real-game-info{padding:12px!important;gap:7px!important}
+#page-games .real-game-info>b{font-size:14px!important;color:#fff!important}
+#page-games .real-game-info small{color:#a4a4b0!important}
+#page-games .real-game-info em{color:#b8ff4d!important;font-weight:900!important;letter-spacing:.6px!important}
+#page-games .games-hero{display:none!important}
+#page-games .nexora-gamehub{margin-top:0!important}
+#page-games .hub-hero{background:linear-gradient(115deg,#202027,#18181e)!important;border:1px solid #34343d!important;border-radius:22px!important;box-shadow:none!important}
+#page-games .hub-eyebrow{color:#b8ff4d!important}
+#page-games .hub-hero-copy h2 span{color:#b8ff4d!important}
+#page-games .hub-tools{background:#19191f!important;border-color:#303039!important;border-radius:16px!important}
+#page-games .hub-search{background:#101014!important;border-color:#393943!important}
+#page-games .hub-search input{color:#fff!important}
+#page-games .hub-tool-button{border-color:#393943!important;background:#25252d!important;color:#f4f4fa!important}
+#page-games .arcade-filter{background:#24242c!important;border-color:#393943!important;color:#e7e7ef!important}
+#page-games .arcade-filter.active,#page-games .arcade-filter[aria-pressed="true"]{background:#b8ff4d!important;border-color:#b8ff4d!important;color:#151515!important}
+#page-games .arcade-count{color:#b8ff4d!important}
+#page-games .games-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))!important;gap:16px!important}
+#page-games .game-card{background:#1c1c23!important;border:1px solid #303039!important;border-radius:18px!important;box-shadow:none!important;color:#f6f6fb!important}
+#page-games .game-card h2{color:#fff!important}
+#page-games .game-card p{color:#aaaab6!important}
+#page-games .game-card .btn-primary{background:#b8ff4d!important;color:#171717!important;border:0!important;border-radius:10px!important;font-weight:900!important}
+#page-games .game-card-top{border-color:#303039!important}
+#page-games .game-tag{background:#292930!important;color:#b8ff4d!important}
+#page-games .real-games-empty{color:#c5c5ce!important}
+#nexoraEmbeddedGameModal{background:#101014!important}
+#nexoraEmbeddedGameModal .neg-top{background:#19191f!important;border-color:#303039!important}
+#nexoraEmbeddedGameModal .neg-brand{color:#b8ff4d!important}
+#nexoraEmbeddedGameModal button,#nexoraEmbeddedGameModal a{background:#26262e!important;border-color:#42424c!important;color:#fff!important}
+#nexoraEmbeddedGameModal .neg-help{background:#19191f!important;color:#b5b5c0!important;border-color:#303039!important}
+@media(max-width:600px){#page-games .real-games-heading{align-items:flex-start!important;flex-direction:column!important}#page-games .real-games-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}#page-games .real-game-art{min-height:104px!important}#page-games .real-game-info{padding:10px!important}#page-games .real-games-section{padding:14px!important}#page-games .games-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}#page-games .game-card{padding:12px!important}#page-games .hub-hero{padding:20px!important}}
+</style>
+
 </head>
 <body>
 <div id="nexora-mobile-splash-v1" aria-label="Welcome to NEXORA">
@@ -1598,7 +1649,7 @@ body{overflow-x:hidden}
 
       <!-- NEXORA GAME BROWSER: shown at the top so it is easy to find -->
         <section class="real-games-section" aria-labelledby="realGamesHeading">
-          <div class="real-games-heading"><div><span class="real-games-kicker">THE ORIGINALS · PLAY IN YOUR BROWSER</span><h3 id="realGamesHeading">Real games. <span>One tap away.</span></h3><p>Open the official game page and play the real browser version—no download needed.</p></div><span class="real-games-live">↗ EXTERNAL PLAY</span></div>
+          <div class="real-games-heading"><div><span class="real-games-kicker">NEXORA GAME DISCOVERY</span><h3 id="realGamesHeading">Find your next <span>favourite game.</span></h3><p>Browse the game collection, search by name, and open supported games in the NEXORA player.</p></div><span class="real-games-live">NEXORA PLAY</span></div>
           <label class="real-games-search"><span>⌕</span><input id="realGamesSearch" type="search" placeholder="Find a real game…" autocomplete="off" aria-label="Search real web games"/></label>
           <div class="real-games-category"><h4>🏃 Runner & Adventure</h4><div class="real-games-grid">
             <a class="real-game-card" href="https://poki.com/en/g/subway-surfers" target="_blank" rel="noopener noreferrer" data-real-title="Subway Surfers endless runner" aria-label="Play Subway Surfers on Poki"><span class="real-game-art art-subway"><i>🚆</i><b>SUBWAY<br/>SURFERS</b></span><span class="real-game-info"><b>Subway Surfers</b><small>Official browser game · Poki</small><em>PLAY NOW ↗</em></span></a>
@@ -1620,13 +1671,13 @@ body{overflow-x:hidden}
             <a class="real-game-card" href="https://www.crazygames.com/" target="_blank" rel="noopener noreferrer" data-real-title="CrazyGames all games browser arcade portal"><span class="real-game-art art-crazy"><i>🎮</i><b>CRAZYGAMES</b></span><span class="real-game-info"><b>CrazyGames library</b><small>Explore thousands of browser games</small><em>OPEN LIBRARY ↗</em></span></a>
             <a class="real-game-card" href="https://poki.com/" target="_blank" rel="noopener noreferrer" data-real-title="Poki all games browser arcade portal"><span class="real-game-art art-poki"><i>🕹️</i><b>POKI</b></span><span class="real-game-info"><b>Poki library</b><small>Discover more original web games</small><em>OPEN LIBRARY ↗</em></span></a>
           </div></div>
-          <p class="real-games-note">These games run on their official publishers' websites. Nexora opens them in a new tab, so their original gameplay, controls and features stay intact.</p>
+          <p class="real-games-note">NEXORA keeps the arcade interface in one place. Some third-party publishers block embedded gameplay, so not every external title can run inside this player.</p>
           <div class="real-games-empty" id="realGamesEmpty" hidden>No matching games. Try another name.</div>
         </section>
       <section id="nexoraEmbeddedGameModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Nexora game player">
         <header class="neg-top"><span class="neg-brand">NEXORA / PLAY</span><span class="neg-name" id="negGameName">Loading game…</span><button type="button" id="negFullscreen">⛶ Fullscreen</button><button type="button" id="negClose">✕ Close</button></header>
         <div class="neg-frame-wrap"><iframe id="negGameFrame" title="Game player" allow="autoplay; fullscreen; gamepad; clipboard-read; clipboard-write" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-        <footer class="neg-help"><span>Game is opening inside Nexora. Some publishers block embedded play; if the game area stays blank, use the official-play option.</span><a id="negOfficialLink" href="#" target="_blank" rel="noopener noreferrer">Official play ↗</a></footer>
+        <footer class="neg-help"><span>This game is attempting to load inside NEXORA. Some publishers block embedding, so in-app play is not guaranteed.</span><a id="negOfficialLink" href="#" target="_blank" rel="noopener noreferrer">Official play ↗</a></footer>
       </section>
 <script id="nexora-real-games-script">
 (function(){
