@@ -4142,6 +4142,77 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 
+
+<!-- NEXORA FREE SPOTIFY EMBED ACCESS: no Spotify Web API or Client ID required. -->
+<style id="nexora-free-spotify-embed-style">
+#nexoraFreeSpotify{margin:0 0 16px;padding:18px;border:1px solid #2b5943;border-radius:18px;background:radial-gradient(circle at 100% 0%,#1ed76018,transparent 40%),linear-gradient(135deg,#10251e,#111b2a);color:#f7fbf8}
+#nexoraFreeSpotify .nfs-title{font-size:17px;font-weight:850;margin:0 0 5px}
+#nexoraFreeSpotify .nfs-copy{font-size:12px;line-height:1.7;color:#c1d5c8;margin:0 0 12px}
+#nexoraFreeSpotify .nfs-row{display:flex;gap:8px;flex-wrap:wrap}
+#nexoraFreeSpotify input{flex:1;min-width:180px;background:#fff;color:#142033;border:1px solid #dce3ed;border-radius:10px;padding:11px 12px;font-size:12px}
+#nexoraFreeSpotify .nfs-status{font-size:11px;line-height:1.6;color:#a7c7b3;margin-top:9px;min-height:18px}
+#nexoraFreeSpotify .nfs-open{display:inline-flex;align-items:center;justify-content:center;border-radius:10px;padding:11px 13px;background:#1ed760;color:#062b14;text-decoration:none;font-weight:850;font-size:12px;white-space:nowrap}
+@media(max-width:560px){#nexoraFreeSpotify .nfs-row{display:grid;grid-template-columns:1fr}#nexoraFreeSpotify .nfs-row .btn,#nexoraFreeSpotify .nfs-open{width:100%}}
+</style>
+<script id="nexora-free-spotify-embed-script">
+(function(){
+ function setupFreeSpotify(){
+  var page=document.getElementById('page-music');
+  var wrap=document.getElementById('spotifyPlayerWrap');
+  var frame=document.getElementById('spotifyPlayer');
+  if(!page||!wrap||!frame||document.getElementById('nexoraFreeSpotify'))return;
+  var oldConnect=document.getElementById('spotifyConnectPanel');
+  if(oldConnect){oldConnect.hidden=true;oldConnect.style.display='none';}
+  var card=document.createElement('section');
+  card.id='nexoraFreeSpotify';
+  card.innerHTML='<div class="nfs-title">♫ Free Spotify player — no API setup</div><p class="nfs-copy">Paste a Spotify song, album, playlist, artist or podcast link. It will load in this Nexora page using Spotify’s official embed. No Client ID, Developer API or Premium API access needed.</p><div class="nfs-row"><input id="nexoraSpotifyLinkInput" type="url" inputmode="url" placeholder="Paste Spotify link here (open.spotify.com/…)" aria-label="Spotify content link"><button id="nexoraSpotifyLoadLink" class="btn btn-primary" type="button">Load in Nexora</button><a class="nfs-open" href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer">Spotify Web Player ↗</a></div><div id="nexoraSpotifyLinkStatus" class="nfs-status" role="status" aria-live="polite">Tip: open Spotify → Share → Copy link, then paste it here. Playback and full-song access are controlled by Spotify.</div>';
+  wrap.parentElement.insertBefore(card,wrap);
+  var input=card.querySelector('#nexoraSpotifyLinkInput');
+  var button=card.querySelector('#nexoraSpotifyLoadLink');
+  var status=card.querySelector('#nexoraSpotifyLinkStatus');
+  function load(){
+   var raw=input.value.trim();
+   if(!raw){status.textContent='First paste a Spotify song, album or playlist link.';return;}
+   var url;
+   try{url=new URL(raw)}catch(e){status.textContent='This link does not look valid. Paste the full Spotify share link.';return;}
+   if(url.hostname!=='open.spotify.com'&&url.hostname!=='www.open.spotify.com'){
+    status.textContent='Please paste a link from open.spotify.com. Short spotify.link URLs are not supported yet.';return;
+   }
+   var parts=url.pathname.split('/').filter(Boolean);
+   if(parts[0]==='embed')parts.shift();
+   var allowed=['track','playlist','album','artist','episode','show'];
+   if(parts.length<2||!allowed.includes(parts[0])||!/^[A-Za-z0-9]+$/.test(parts[1])){
+    status.textContent='Supported links: song, playlist, album, artist, podcast episode or show.';return;
+   }
+   var type=parts[0],id=parts[1];
+   var embed='https://open.spotify.com/embed/'+type+'/'+id+'?utm_source=generator';
+   frame.src=embed;
+   frame.title='Spotify '+type+' player';
+   var title=document.getElementById('musicNowTitle');
+   var desc=document.getElementById('musicNowDescription');
+   if(title)title.textContent='Your Spotify '+type;
+   if(desc)desc.textContent='Loaded from your Spotify link · official embedded player';
+   status.textContent='Loaded in Nexora. If playback is limited, sign in to Spotify in the player or use Spotify Web Player.';
+   try{localStorage.setItem('nexoraLastSpotifyEmbed',embed)}catch(e){}
+   wrap.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  button.addEventListener('click',load);
+  input.addEventListener('keydown',function(e){if(e.key==='Enter')load()});
+  try{
+   var saved=localStorage.getItem('nexoraLastSpotifyEmbed');
+   if(saved&&/^https:\/\/open\.spotify\.com\/embed\/(track|playlist|album|artist|episode|show)\/[A-Za-z0-9]+/.test(saved)){
+    input.value=saved.replace('https://open.spotify.com/embed/','https://open.spotify.com/').split('?')[0];
+   }
+  }catch(e){}
+  var refresh=document.getElementById('nexoraSpotifyRefresh');
+  if(refresh){
+   refresh.innerHTML='<div><div class="nsr-kicker">NEXORA MUSIC · FREE EMBED MODE</div><h2>Spotify inside Nexora, without API access</h2><p>Use the official embedded player above. You do not need Spotify Developer API access or a Client ID for this mode. Spotify controls full playback, account sign-in and availability.</p><div class="nsr-actions"><a class="nsr-open" href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer">Open Spotify Web Player ↗</a></div><p class="nsr-small">This is Spotify’s official player embedded in Nexora, not a copy of Spotify’s complete desktop app.</p></div><div class="nsr-guide"><div class="nsr-kicker">HOW TO LOAD YOUR MUSIC</div><ol><li>Open Spotify and find a song, album or playlist.</li><li>Tap <strong>Share → Copy link</strong>.</li><li>Paste it into the free player box above and tap <strong>Load in Nexora</strong>.</li></ol></div>';
+  }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setupFreeSpotify,{once:true});else setupFreeSpotify();
+})();
+</script>
+
 </body>
 </html>
 
