@@ -992,8 +992,38 @@ body{overflow-x:hidden}
   }
 })();
 </script>
+
+<style id="nexora-mobile-app-shell-head">
+@media(max-width:760px){
+ html.nexora-mobile-boot .app{visibility:hidden!important}
+ #nexora-mobile-splash-v1{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 40%,#172b49 0%,#081225 60%,#040914 100%);color:#f4f8ff}
+ #nexora-mobile-splash-v1 .nms-stars{display:none}
+ #nexora-mobile-splash-v1 .nms-content{animation:none!important}
+ #nexora-mobile-splash-v1 .nms-orbit,#nexora-mobile-splash-v1 .nms-orbit:before,#nexora-mobile-splash-v1 .nms-orbit:after,#nexora-mobile-splash-v1 .nms-orbit svg,#nexora-mobile-splash-v1 .nms-wordmark,#nexora-mobile-splash-v1 .nms-line,#nexora-mobile-splash-v1 .nms-welcome,#nexora-mobile-splash-v1 .nms-tagline{animation:none!important;opacity:1!important;transform:none!important}
+}
+@media(min-width:761px){#nexora-mobile-splash-v1{display:none!important}}
+</style>
 </head>
 <body>
+<div id="nexora-mobile-splash-v1" aria-label="Welcome to NEXORA">
+  <div class="nms-stars" aria-hidden="true"></div>
+  <div class="nms-content">
+    <div class="nms-orbit">
+      <svg viewBox="0 0 64 64" role="img" aria-label="NEXORA logo">
+        <defs><linearGradient id="nmsLogoGradient" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9b78ff"/><stop offset="1" stop-color="#43efff"/></linearGradient></defs>
+        <circle cx="32" cy="32" r="25" fill="none" stroke="url(#nmsLogoGradient)" stroke-width="1.7" stroke-dasharray="3 5"/>
+        <ellipse cx="32" cy="32" rx="28" ry="12" fill="none" stroke="#43efff" stroke-width="1.5" transform="rotate(-36 32 32)"/>
+        <path d="M18 44V20L46 44V20" fill="none" stroke="url(#nmsLogoGradient)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="48" cy="15" r="3" fill="#c8fbff"/>
+      </svg>
+    </div>
+    <div class="nms-wordmark">NEXORA</div>
+    <div class="nms-line"></div>
+    <div class="nms-welcome">WELCOME BACK TO <span>NEXORA</span></div>
+    <div class="nms-tagline">YOUR NEXT LEVEL STARTS HERE</div>
+  </div>
+</div>
+
 <div class="app">
   <aside class="sidebar">
     <div class="brand"><div class="brand-mark" aria-label="NEXORA logo"><svg viewBox="0 0 64 64" role="img" aria-label="NEXORA orbital N symbol"><defs><linearGradient id="nexoraLogoGradient" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8a63ff"/><stop offset="1" stop-color="#36e5ff"/></linearGradient></defs><circle cx="32" cy="32" r="25" fill="none" stroke="url(#nexoraLogoGradient)" stroke-width="1.7" opacity=".48" stroke-dasharray="3 5"/><ellipse cx="32" cy="32" rx="28" ry="12" fill="none" stroke="#36e5ff" stroke-width="1.5" opacity=".65" transform="rotate(-36 32 32)"/><path d="M18 44V20L46 44V20" fill="none" stroke="url(#nexoraLogoGradient)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="15" r="3" fill="#b9f7ff"/></svg></div><div><div class="brand-name">NEXORA</div><div class="brand-credit">Crafted by Adarsh</div></div></div>
@@ -3072,24 +3102,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 
 <!-- NEXORA mobile welcome animation and expandable category menu -->
-<div id="nexora-mobile-splash-v1" aria-label="Welcome to NEXORA">
-  <div class="nms-stars" aria-hidden="true"></div>
-  <div class="nms-content">
-    <div class="nms-orbit">
-      <svg viewBox="0 0 64 64" role="img" aria-label="NEXORA logo">
-        <defs><linearGradient id="nmsLogoGradient" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9b78ff"/><stop offset="1" stop-color="#43efff"/></linearGradient></defs>
-        <circle cx="32" cy="32" r="25" fill="none" stroke="url(#nmsLogoGradient)" stroke-width="1.7" stroke-dasharray="3 5"/>
-        <ellipse cx="32" cy="32" rx="28" ry="12" fill="none" stroke="#43efff" stroke-width="1.5" transform="rotate(-36 32 32)"/>
-        <path d="M18 44V20L46 44V20" fill="none" stroke="url(#nmsLogoGradient)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="48" cy="15" r="3" fill="#c8fbff"/>
-      </svg>
-    </div>
-    <div class="nms-wordmark">NEXORA</div>
-    <div class="nms-line"></div>
-    <div class="nms-welcome">WELCOME BACK TO <span>NEXORA</span></div>
-    <div class="nms-tagline">YOUR NEXT LEVEL STARTS HERE</div>
-  </div>
-</div>
+
 <style id="nexora-mobile-welcome-layout-v1">
 #nexora-mobile-splash-v1{display:none}
 @media screen and (max-width:760px){
@@ -4437,51 +4450,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   .app>main {display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:12px 10px 26px!important}
 }
 </style>
-<script id="nexora-mobile-navigation-final-script">
-(function(){
- function setupNexoraMobile(){
-  if(!(window.matchMedia&&window.matchMedia('(max-width:760px)').matches))return;
-  var sidebar=document.querySelector('.app>.sidebar');
-  if(!sidebar)return;
-  var panel=Array.prototype.slice.call(sidebar.children).find(function(el){return el.querySelector&&el.querySelector('nav.nav,nav,.nav');});
-  if(!panel)return;
-  panel.id='nexora-mobile-category-panel';
-  var toggle=sidebar.querySelector('.nexora-mobile-menu-toggle');
-  if(!toggle)toggle=document.createElement('button');
-  toggle.type='button';toggle.className='nexora-mobile-menu-toggle';
-  toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls',panel.id);
-  toggle.innerHTML='<span class="nmt-left"><span class="nmt-lines" aria-hidden="true"><i></i><i></i><i></i></span><span>EXPLORE</span></span>';
-  sidebar.insertBefore(toggle,panel);
-  /* Keep the drawer outside sidebar stacking contexts so it can sit above the backdrop. */
-  if(panel.parentNode!==document.body)document.body.appendChild(panel);
-  var shade=document.getElementById('nexora-mobile-drawer-shade');
-  if(!shade){shade=document.createElement('div');shade.id='nexora-mobile-drawer-shade';shade.setAttribute('aria-hidden','true');document.body.appendChild(shade);}
-  function closeMenu(){
-   sidebar.classList.remove('mobile-categories-open');
-   toggle.setAttribute('aria-expanded','false');
-   shade.classList.remove('is-visible');
-   panel.classList.remove('nexora-drawer-open');
-  }
-  function openMenu(){
-   sidebar.classList.add('mobile-categories-open');
-   toggle.setAttribute('aria-expanded','true');
-   shade.classList.add('is-visible');
-   panel.classList.add('nexora-drawer-open');
-  }
-  toggle.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();toggle.getAttribute('aria-expanded')==='true'?closeMenu():openMenu();});
-  shade.addEventListener('click',closeMenu);
-  panel.querySelectorAll('.nav-btn[data-page]').forEach(function(btn){btn.addEventListener('click',closeMenu);});
-  closeMenu();
-  var splash=document.getElementById('nexora-mobile-splash-v1');
-  if(splash&&!splash.dataset.nexoraTimed){
-   splash.dataset.nexoraTimed='1';splash.style.display='flex';splash.classList.remove('nms-exit');
-   window.setTimeout(function(){splash.classList.add('nms-exit');},4350);
-   window.setTimeout(function(){splash.style.display='none';document.documentElement.classList.remove('nexora-mobile-boot');},5100);
-  }
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setupNexoraMobile,{once:true});else setupNexoraMobile();
-})();
-</script>
+<script id="nexora-mobile-navigation-final-script">/* Replaced by the unified NEXORA mobile app navigation below. */</script>
 
 <style id="nexora-mobile-menu-compact-and-boot-fix">
 @media screen and (max-width:760px), (pointer:coarse) and (hover:none) {
@@ -4514,22 +4483,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   }
 }
 </style>
-<script id="nexora-mobile-boot-release">
-(function(){
-  function waitForSplash(){
-    var splash=document.getElementById('nexora-mobile-splash-v1');
-    if(!splash)return;
-    var finish=function(){
-      if(splash.style.display==='none'||splash.classList.contains('nms-exit')){
-        document.documentElement.classList.remove('nexora-mobile-boot');
-      }
-    };
-    window.setTimeout(finish,5200);
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',waitForSplash,{once:true});
-  else waitForSplash();
-})();
-</script>
+<script id="nexora-mobile-boot-release">/* Splash release is handled once by nexora-mobile-app-shell. */</script>
 
 <style id="nexora-mobile-drawer-overlay-fix">
 @media screen and (max-width:760px), (pointer:coarse) and (hover:none){
@@ -4577,3 +4531,113 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   #nexora-mobile-drawer-shade {z-index:1000000!important;backdrop-filter:none!important}
 }
 </style>
+
+<style id="nexora-mobile-app-shell-final">
+@media(max-width:760px){
+  body{background:#07101f!important}
+  .app{display:block!important;min-height:100dvh!important;padding:0 0 calc(78px + env(safe-area-inset-bottom))!important}
+  .app>.sidebar{display:none!important}
+  .app>main{display:block!important;width:100%!important;min-width:0!important;max-width:none!important;padding:0 12px calc(22px + env(safe-area-inset-bottom))!important;margin:0!important}
+  .nexora-appbar{position:sticky;top:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 -12px 12px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:rgba(7,16,31,.96);border-bottom:1px solid #22334b;box-shadow:0 6px 20px #0002}
+  .nexora-appbrand{display:flex;align-items:center;gap:10px;min-width:0;color:#f2f7ff;font-weight:900;letter-spacing:1.5px;font-size:16px}
+  .nexora-appbrand-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:linear-gradient(140deg,#244f72,#44366d);border:1px solid #5d9bb7;color:#76e7ff;font-size:20px}
+  .nexora-appbrand small{display:block;margin-top:2px;font-size:10px;letter-spacing:0;color:#93a7c1;font-weight:600}
+  .nexora-open-menu{display:flex;align-items:center;gap:8px;min-height:42px;padding:0 13px;border-radius:13px;border:1px solid #34516c;background:#12243a;color:#e8f5ff;font-size:13px;font-weight:800}
+  .nexora-open-menu .menu-lines{font-size:20px;line-height:1}
+  .app>main>.topbar{padding:4px 0 12px!important;margin:0!important;gap:8px!important;align-items:center!important}
+  .app>main>.topbar .section-identity-kicker{font-size:9px!important}
+  .app>main>.topbar .breadcrumb{font-size:13px!important}
+  .app>main>.topbar .avatar{display:none!important}
+  .nexora-mobile-drawer{position:fixed;inset:0;z-index:2147482000;visibility:hidden;pointer-events:none}
+  .nexora-mobile-drawer.is-open{visibility:visible;pointer-events:auto}
+  .nexora-mobile-drawer-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.62);opacity:0;transition:opacity .2s}
+  .nexora-mobile-drawer.is-open .nexora-mobile-drawer-backdrop{opacity:1}
+  .nexora-mobile-drawer-panel{position:absolute;inset:0 auto 0 0;width:min(88vw,380px);height:100%;overflow-y:auto;overscroll-behavior:contain;padding:calc(18px + env(safe-area-inset-top)) 15px calc(20px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#0c1a2d,#101a30);border-right:1px solid #2d4662;box-shadow:18px 0 55px #0007;transform:translateX(-103%);transition:transform .24s ease}
+  .nexora-mobile-drawer.is-open .nexora-mobile-drawer-panel{transform:translateX(0)}
+  .nexora-drawer-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .nexora-drawer-heading strong{font-size:19px;letter-spacing:1px;color:#f1f8ff}
+  .nexora-drawer-heading small{display:block;color:#9cb2cc;font-size:11px;margin-top:4px}
+  .nexora-drawer-close{width:42px;height:42px;border:1px solid #304762;border-radius:12px;background:#172940;color:#fff;font-size:22px}
+  .nexora-drawer-search{width:100%;height:46px;margin:15px 0 13px;padding:0 13px;border:1px solid #2b425d;border-radius:13px;background:#0a1424;color:#fff;font-size:16px}
+  .nexora-drawer-group-label{padding:11px 4px 7px;color:#78dff3;font-size:10px;font-weight:900;letter-spacing:1.4px}
+  .nexora-drawer-links{display:grid;gap:6px}
+  .nexora-drawer-link{display:flex;align-items:center;gap:12px;width:100%;min-height:53px;padding:8px 11px;border:1px solid transparent;border-radius:13px;background:transparent;color:#edf5ff;text-align:left;font-size:14px;font-weight:750}
+  .nexora-drawer-link:active,.nexora-drawer-link:focus-visible{background:#1a304b;border-color:#3b6484;outline:none}
+  .nexora-drawer-icon{display:grid;place-items:center;flex:0 0 36px;height:36px;border-radius:11px;background:#1a2d45;color:#82e5f8;font-size:18px}
+  .nexora-drawer-link small{display:block;margin-top:3px;color:#9cafc6;font-size:11px;font-weight:500}
+  .nexora-mobile-dock{position:fixed;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:1001;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:7px;border:1px solid #2b405b;border-radius:20px;background:rgba(10,21,38,.97);box-shadow:0 10px 36px #0006}
+  .nexora-dock-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:52px;padding:4px 1px;border:0;border-radius:12px;background:transparent;color:#a9bbd1;font-size:9px;font-weight:800}
+  .nexora-dock-btn span{font-size:19px;line-height:1}
+  .nexora-dock-btn.is-active{background:#17334b;color:#7ce6ff}
+  .app main .page{scroll-margin-top:75px}
+  #nexora-mobile-splash-v1{transition:opacity .2s ease,visibility .2s ease!important}
+  #nexora-mobile-splash-v1.nms-exit{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+  .nav-btn[data-page="news"],.nav-btn[data-page="learning"],.nav-btn[data-page="review"],.nav-btn[data-page="path"],.nav-btn[data-page="phrases"],.nav-btn[data-page="journal"]{display:flex!important}
+}
+</style>
+<script id="nexora-mobile-app-shell">
+(function(){
+ const items=[
+  {id:'dashboard',icon:'⌂',name:'Home',desc:'Your daily overview',group:'MAIN'},
+  {id:'practice',icon:'✦',name:'Practice',desc:'Speak, practise and improve',group:'MAIN'},
+  {id:'productivity',icon:'◷',name:'Focus & planner',desc:'Timer, tasks and daily plan',group:'MAIN'},
+  {id:'expenses',icon:'₹',name:'Expenses',desc:'Track your spending',group:'TOOLS'},
+  {id:'opportunities',icon:'↗',name:'Career & opportunities',desc:'Find ways to grow',group:'TOOLS'},
+  {id:'talkcoach',icon:'☏',name:'Communication coach',desc:'Build speaking confidence',group:'TOOLS'},
+  {id:'news',icon:'🌐',name:'News & reports',desc:'News, business stories and report writing',group:'LEARN'},
+  {id:'learning',icon:'✧',name:'My learning',desc:'Your skills and learning goals',group:'LEARN'},
+  {id:'revision',icon:'🧠',name:'Revision',desc:'Review and remember better',group:'LEARN'},
+  {id:'review',icon:'✎',name:'Mistake notebook',desc:'Keep track of corrections',group:'LEARN'},
+  {id:'path',icon:'▦',name:'30-day roadmap',desc:'Follow your improvement plan',group:'LEARN'},
+  {id:'phrases',icon:'❝',name:'Phrase bank',desc:'Useful words and expressions',group:'LEARN'},
+  {id:'journal',icon:'▤',name:'My journal',desc:'Notes and reflections',group:'PERSONAL'},
+  {id:'music',icon:'♫',name:'Spotify music',desc:'Open your music lounge',group:'PERSONAL'}
+ ];
+ function setup(){
+  if(!matchMedia('(max-width:760px)').matches)return;
+  const app=document.querySelector('.app'), main=app&&app.querySelector(':scope > main');
+  if(!app||!main||document.querySelector('.nexora-appbar'))return;
+  const oldButtons=[...document.querySelectorAll('.app>.sidebar .nav-btn[data-page]')];
+  const original=id=>oldButtons.find(b=>b.dataset.page===id);
+  const bar=document.createElement('div');bar.className='nexora-appbar';
+  bar.innerHTML='<div class="nexora-appbrand"><span class="nexora-appbrand-mark">N</span><div>NEXORA<small>Your personal workspace</small></div></div><button class="nexora-open-menu" type="button"><span class="menu-lines">☰</span> Explore</button>';
+  const topbar=main.querySelector('.topbar');main.insertBefore(bar,topbar||main.firstChild);
+  const drawer=document.createElement('div');drawer.className='nexora-mobile-drawer';drawer.setAttribute('aria-hidden','true');
+  drawer.innerHTML='<div class="nexora-mobile-drawer-backdrop"></div><aside class="nexora-mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="Explore NEXORA"><div class="nexora-drawer-heading"><div><strong>Explore NEXORA</strong><small>Choose a section to open</small></div><button class="nexora-drawer-close" type="button" aria-label="Close menu">×</button></div><input class="nexora-drawer-search" type="search" placeholder="Find a section…" aria-label="Find a section"><div class="nexora-drawer-items"></div></aside>';
+  document.body.appendChild(drawer);
+  const holder=drawer.querySelector('.nexora-drawer-items');
+  const groups=[['MAIN','Start here'],['TOOLS','Daily tools'],['LEARN','Learning & growth'],['PERSONAL','Personal space']];
+  groups.forEach(([key,title])=>{
+   const groupItems=items.filter(i=>i.group===key);
+   const label=document.createElement('div');label.className='nexora-drawer-group-label';label.textContent=title.toUpperCase();holder.appendChild(label);
+   const list=document.createElement('div');list.className='nexora-drawer-links';list.dataset.group=key;
+   groupItems.forEach(item=>{
+    const b=document.createElement('button');b.type='button';b.className='nexora-drawer-link';b.dataset.page=item.id;
+    b.innerHTML='<span class="nexora-drawer-icon">'+item.icon+'</span><span>'+item.name+'<small>'+item.desc+'</small></span>';
+    b.addEventListener('click',()=>{const target=original(item.id);if(target)target.click();closeDrawer();updateDock(item.id);});
+    list.appendChild(b);
+   });holder.appendChild(list);
+  });
+  const search=drawer.querySelector('.nexora-drawer-search');
+  search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();holder.querySelectorAll('.nexora-drawer-link').forEach(b=>{b.hidden=!b.textContent.toLowerCase().includes(q)});holder.querySelectorAll('.nexora-drawer-links').forEach(list=>{list.hidden=!list.querySelector('.nexora-drawer-link:not([hidden])')});holder.querySelectorAll('.nexora-drawer-group-label').forEach(label=>{const list=label.nextElementSibling;label.hidden=!list||list.hidden});});
+  const dock=document.createElement('nav');dock.className='nexora-mobile-dock';dock.setAttribute('aria-label','Quick navigation');
+  const quick=[['dashboard','⌂','Home'],['productivity','◷','Focus'],['practice','✦','Practice'],['music','♫','Music'],['explore','☰','Explore']];
+  quick.forEach(([id,icon,label])=>{const b=document.createElement('button');b.type='button';b.className='nexora-dock-btn';b.dataset.page=id;b.innerHTML='<span>'+icon+'</span>'+label;b.addEventListener('click',()=>{if(id==='explore'){openDrawer();return}const target=original(id);if(target)target.click();updateDock(id)});dock.appendChild(b)});
+  document.body.appendChild(dock);
+  const openBtn=bar.querySelector('.nexora-open-menu');
+  function openDrawer(){drawer.classList.add('is-open');drawer.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
+  function closeDrawer(){drawer.classList.remove('is-open');drawer.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+  function updateDock(id){dock.querySelectorAll('.nexora-dock-btn').forEach(b=>b.classList.toggle('is-active',b.dataset.page===id));}
+  openBtn.addEventListener('click',openDrawer);drawer.querySelector('.nexora-drawer-close').addEventListener('click',closeDrawer);drawer.querySelector('.nexora-mobile-drawer-backdrop').addEventListener('click',closeDrawer);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+  const observer=new MutationObserver(()=>{const active=document.querySelector('.app>.sidebar .nav-btn.active');if(active)updateDock(active.dataset.page)});
+  const side=app.querySelector('.sidebar');if(side)observer.observe(side,{subtree:true,attributes:true,attributeFilter:['class']});
+  updateDock('dashboard');
+  // Reveal the app only after the splash is already in place; short, low-motion welcome.
+  const splash=document.getElementById('nexora-mobile-splash-v1');
+  if(splash){splash.style.display='flex';window.setTimeout(()=>{splash.classList.add('nms-exit');document.documentElement.classList.remove('nexora-mobile-boot')},1250);window.setTimeout(()=>{splash.style.display='none'},1550)}
+  else document.documentElement.classList.remove('nexora-mobile-boot');
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
+})();
+</script>
