@@ -2205,7 +2205,7 @@ ${verify||'Check the original source, date, supporting data and alternative pers
         let task=data.tasks.find(x=>x.id===id);
         const title='Revise: '+t.title,category='Revision Intelligence',due=t.nextDate||today();
         if(!task){task={id,title,category,due,time:'',done:!!t.revisionCompleted,sourceRevisionId:t.id};data.tasks.unshift(task)}
-        else {task.title=title;task.category=category;task.due=due;task.sourceRevisionId=t.id;task.done=!!t.revisionCompleted}
+        else {task.title=title;task.category=category;task.due=due;task.sourceRevisionId=t.id;if(t.revisionCompleted)task.done=true}
       });
       data.tasks=data.tasks.filter(t=>!t.sourceRevisionId||seen.has(t.id));
       save();
