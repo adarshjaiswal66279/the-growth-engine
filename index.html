@@ -4124,6 +4124,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   Storage.prototype.setItem=function(key,value){nativeSet.call(this,key,value);if(this===localStorage&&!remoteApply)scheduleSync();};
   Storage.prototype.removeItem=function(key){nativeRemove.call(this,key);if(this===localStorage&&!remoteApply&&currentUid){try{dataRef(String(key)).delete().catch(function(e){say('Delete sync error: '+(e.message||e));});delete lastValues[String(key)];}catch(_){}}};
   window.addEventListener('storage',function(e){if(e.storageArea===localStorage&&currentUid&&!remoteApply){if(e.key===null){say('Local data was cleared in another tab; cloud copy was not deleted automatically.');}else if(e.newValue===null){dataRef(e.key).delete().catch(function(){});}else{scheduleSync();}}});
+  // Keep all saved app sections syncing in the background, including changes made just before switching tabs.
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'&&currentUid&&!remoteApply){clearTimeout(syncTimer);syncLocal().catch(function(e){say('Sync error: '+(e.message||e));});}else if(document.visibilityState==='visible'&&currentUid&&!remoteApply){syncLocal().catch(function(e){say('Sync error: '+(e.message||e));});}});
+  window.addEventListener('online',function(){if(currentUid)scheduleSync();});
+  window.addEventListener('pagehide',function(){if(currentUid&&!remoteApply){clearTimeout(syncTimer);syncLocal().catch(function(){});}});
   setInterval(function(){if(currentUid&&!remoteApply)syncLocal().catch(function(){});},12000);
   auth.onAuthStateChanged(showUser);
   initialized=true;
