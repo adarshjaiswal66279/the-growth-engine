@@ -2158,7 +2158,7 @@ renderStats();
           <div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn btn-primary" id="spotifyConnectBtn" type="button">Connect Spotify</button><a class="btn btn-light" href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener noreferrer">Developer Dashboard ↗</a></div>
           <p id="spotifyConnectStatus" role="status" style="margin:0;font-size:12px;color:var(--muted)">Optional. Uses Spotify Authorization Code with PKCE; no client secret is requested or stored.</p>
         </div>
-        <div id="spotifyAccountPanel" hidden style="display:grid;gap:10px"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><strong id="spotifyAccountName">Connected to Spotify</strong><div id="spotifyAccountSub" style="font-size:12px;color:var(--muted);margin-top:4px">Your playlists</div></div><button class="btn btn-light" id="spotifyDisconnectBtn" type="button">Disconnect</button></div><input id="spotifyPlaylistSearch" type="search" placeholder="Search your playlists…" aria-label="Search your Spotify playlists"><div id="spotifyUserPlaylists" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:9px"></div><button class="btn btn-light" id="spotifyLoadMoreBtn" type="button" hidden>Load more playlists</button></div>
+        <div id="spotifyAccountPanel" hidden style="display:grid;gap:10px"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><strong id="spotifyAccountName">Connected to Spotify</strong><div id="spotifyAccountSub" style="font-size:12px;color:var(--muted);margin-top:4px">Your playlists</div></div><button class="btn btn-light" id="spotifyDisconnectBtn" type="button">Disconnect</button></div><div style="display:grid;gap:12px;padding:14px;border:1px solid rgba(30,215,96,.22);border-radius:14px;background:rgba(30,215,96,.045)"><div><div class="eyebrow" style="color:#1ed760">SPOTIFY HUB</div><h3 style="margin:4px 0">Search Spotify</h3><p style="margin:0;font-size:12px;color:var(--muted)">Search tracks, artists, albums and playlists. Select any result to open it in Nexora’s official Spotify embed player.</p></div><div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px"><input id="spotifyHubSearch" type="search" placeholder="Search songs, artists, albums…" aria-label="Search Spotify"><button class="btn btn-primary" id="spotifyHubSearchBtn" type="button">Search</button></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-light" id="spotifyHubLikedBtn" type="button">♥ Liked songs</button><button class="btn btn-light" id="spotifyHubClearBtn" type="button">Clear results</button></div><div id="spotifyHubStatus" role="status" aria-live="polite" style="font-size:12px;color:var(--muted)">Connect your account to search Spotify and browse your library.</div><div id="spotifyHubResults" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:9px"></div></div><div style="height:1px;background:var(--line);margin:4px 0"></div><h3 style="margin:0">Your playlists</h3><input id="spotifyPlaylistSearch" type="search" placeholder="Filter your playlists…" aria-label="Search your Spotify playlists"><div id="spotifyUserPlaylists" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:9px"></div><button class="btn btn-light" id="spotifyLoadMoreBtn" type="button" hidden>Load more playlists</button></div>
       </div>
       <div class="panel" style="margin-bottom:14px;background:radial-gradient(ellipse at 100% 0%,rgba(30,215,96,.08),transparent 38%),linear-gradient(135deg,#10251e,#101827);border-color:#28513f">
         <div class="panel-heading"><div><div class="eyebrow" style="color:#83e9a8">PICK A MOOD · PRESS PLAY</div><h2 style="margin-top:5px">What’s the vibe?</h2><p>Choose a mood below or search the library. Your selection opens in the player — no complicated setup.</p></div><span style="font-size:26px;color:#1ed760">♫</span></div>
@@ -2417,7 +2417,7 @@ const expandedMusicItems=musicCollections.flatMap(c=>c.terms.map((term,i)=>{cons
       const verifier=randomString(48),state=randomString(24),challenge=base64url(await sha256(verifier));
       sessionStorage.setItem('nexoraSpotifyVerifier',verifier);sessionStorage.setItem('nexoraSpotifyState',state);
       sessionStorage.setItem('nexoraSpotifyClientPending',clientId);
-      const params=new URLSearchParams({client_id:clientId,response_type:'code',redirect_uri:redirectUri,scope:'user-read-private playlist-read-private playlist-read-collaborative',state,code_challenge_method:'S256',code_challenge:challenge});
+      const params=new URLSearchParams({client_id:clientId,response_type:'code',redirect_uri:redirectUri,scope:'user-read-private playlist-read-private playlist-read-collaborative user-library-read',state,code_challenge_method:'S256',code_challenge:challenge});
       location.href='https://accounts.spotify.com/authorize?'+params.toString();
     }
     async function api(url){const r=await fetch(url,{headers:{Authorization:'Bearer '+accessToken}});if(r.status===401){accessToken='';sessionStorage.removeItem('nexoraSpotifyAccessToken');throw new Error('Spotify session expired. Connect again.')}if(!r.ok){let detail='';try{const body=await r.json();detail=body?.error?.message||body?.error_description||body?.message||''}catch(e){}if(r.status===403)throw new Error('Spotify denied Nexora API access (403). Your redirect URI can still be correct. Check that the Spotify account logged in is added under Developer Dashboard → App Settings → User Management, and that the app owner has active Premium. Then disconnect/reconnect. Details: '+(detail||'Spotify did not provide a reason')+'. You can still use the official Spotify player below.');throw new Error('Spotify API returned '+r.status+'. '+(detail||'Check app access and permissions.'))}return r.json()}
@@ -2453,6 +2453,37 @@ const expandedMusicItems=musicCollections.flatMap(c=>c.terms.map((term,i)=>{cons
         setStatus('');await loadPlaylists(true);
       }catch(e){setStatus(e.message||'Spotify connection failed. Check Client ID and redirect URI.',true)}
     }
+    async function runSpotifyHubSearch(){
+      const q=$('spotifyHubSearch').value.trim();
+      const out=$('spotifyHubResults'),status=$('spotifyHubStatus');
+      if(!q){status.textContent='Enter a song, artist, album or playlist to search.';return}
+      status.textContent='Searching Spotify…';out.innerHTML='';
+      try{
+        const data=await api('https://api.spotify.com/v1/search?q='+encodeURIComponent(q)+'&type=track,artist,album,playlist&limit=8');
+        const rows=[];
+        (data.tracks?.items||[]).forEach(x=>rows.push({type:'track',id:x.id,title:x.name,sub:(x.artists||[]).map(a=>a.name).join(', '),url:'https://open.spotify.com/track/'+x.id}));
+        (data.artists?.items||[]).forEach(x=>rows.push({type:'artist',id:x.id,title:x.name,sub:'Artist',url:'https://open.spotify.com/artist/'+x.id}));
+        (data.albums?.items||[]).forEach(x=>rows.push({type:'album',id:x.id,title:x.name,sub:(x.artists||[]).map(a=>a.name).join(', '),url:'https://open.spotify.com/album/'+x.id}));
+        (data.playlists?.items||[]).filter(Boolean).forEach(x=>rows.push({type:'playlist',id:x.id,title:x.name,sub:'Playlist · '+(x.owner?.display_name||'Spotify'),url:'https://open.spotify.com/playlist/'+x.id}));
+        out.innerHTML=rows.map((x,i)=>'<button type="button" class="music-album-card" data-spotify-hub-result="'+i+'"><span class="music-album-art art-2"><span class="album-orbit"></span><span class="album-glyph">'+(x.type==='artist'?'◉':'♫')+'</span></span><span class="music-album-copy"><strong>'+safeText(x.title)+'</strong><small>'+safeText(x.sub)+'</small><em>▶ OPEN IN NEXORA</em></span></button>').join('');
+        out.querySelectorAll('[data-spotify-hub-result]').forEach(b=>b.addEventListener('click',()=>{const x=rows[Number(b.dataset.spotifyHubResult)];if(!x)return;musicLoad({id:'hub-'+x.type+'-'+x.id,title:x.title,desc:x.sub,url:x.url});document.getElementById('spotifyPlayerWrap').scrollIntoView({behavior:'smooth',block:'center'})}));
+        status.textContent=rows.length?('Showing '+rows.length+' results · '+(data.tracks?.items?.length||0)+' tracks and other matches'):'No results found. Try a different search.';
+      }catch(e){status.textContent=e.message||'Spotify search failed.'}
+    }
+    async function loadSpotifyLikedSongs(){
+      const out=$('spotifyHubResults'),status=$('spotifyHubStatus');status.textContent='Loading your liked songs…';out.innerHTML='';
+      try{
+        const data=await api('https://api.spotify.com/v1/me/tracks?limit=50');
+        const rows=(data.items||[]).map(x=>({type:'track',id:x.track?.id,title:x.track?.name||'Unknown track',sub:(x.track?.artists||[]).map(a=>a.name).join(', '),url:'https://open.spotify.com/track/'+x.track?.id})).filter(x=>x.id);
+        out.innerHTML=rows.map((x,i)=>'<button type="button" class="music-album-card" data-spotify-liked="'+i+'"><span class="music-album-art art-2"><span class="album-orbit"></span><span class="album-glyph">♥</span></span><span class="music-album-copy"><strong>'+safeText(x.title)+'</strong><small>'+safeText(x.sub)+'</small><em>▶ OPEN IN NEXORA</em></span></button>').join('');
+        out.querySelectorAll('[data-spotify-liked]').forEach(b=>b.addEventListener('click',()=>{const x=rows[Number(b.dataset.spotifyLiked)];if(x){musicLoad({id:'liked-'+x.id,title:x.title,desc:x.sub,url:x.url});document.getElementById('spotifyPlayerWrap').scrollIntoView({behavior:'smooth',block:'center'})}}));
+        status.textContent=rows.length?'Your liked songs · first '+rows.length+' saved tracks':'No liked songs returned by Spotify.';
+      }catch(e){status.textContent=e.message||'Could not load liked songs. Reconnect and approve library access.'}
+    }
+    $('spotifyHubSearchBtn').addEventListener('click',runSpotifyHubSearch);
+    $('spotifyHubSearch').addEventListener('keydown',e=>{if(e.key==='Enter')runSpotifyHubSearch()});
+    $('spotifyHubLikedBtn').addEventListener('click',loadSpotifyLikedSongs);
+    $('spotifyHubClearBtn').addEventListener('click',()=>{$('spotifyHubResults').innerHTML='';$('spotifyHubStatus').textContent='Search for tracks, artists, albums or playlists.'});
     $('spotifyConnectBtn').addEventListener('click',connect);
     $('spotifyDisconnectBtn').addEventListener('click',()=>{accessToken='';playlistData=[];nextUrl=null;sessionStorage.removeItem('nexoraSpotifyAccessToken');sessionStorage.removeItem('nexoraSpotifyVerifier');sessionStorage.removeItem('nexoraSpotifyState');sessionStorage.removeItem('nexoraSpotifyClientPending');account.hidden=true;setup.hidden=false;list.innerHTML='';setStatus('Disconnected. Your Spotify access token was removed from this session.')});
     $('spotifyPlaylistSearch').addEventListener('input',renderPlaylists);
