@@ -669,6 +669,23 @@ hr{border:0;border-top:1px solid var(--line)}
     .panel{padding:14px!important}
   }
 
+
+#page-games .real-games-heading h3{font-size:clamp(27px,4vw,40px)}
+#page-games .real-games-section{background:radial-gradient(ellipse at 15% 0%,#17365b 0%,#0b1425 58%);border-color:#263f62;box-shadow:0 18px 45px #02081744}
+#page-games .real-games-category h4{display:flex;align-items:center;gap:8px;font-size:15px}
+#page-games .real-game-card{cursor:pointer}
+#nexoraEmbeddedGameModal{position:fixed;inset:0;z-index:1000001;background:#050a14f5;color:#eef5ff;display:none;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);backdrop-filter:blur(12px)}
+#nexoraEmbeddedGameModal.open{display:flex}
+#nexoraEmbeddedGameModal .neg-top{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #263752;background:#0b1424}
+#nexoraEmbeddedGameModal .neg-brand{font-weight:950;letter-spacing:1.5px;color:#8feaff;font-size:13px}
+#nexoraEmbeddedGameModal .neg-name{flex:1;min-width:0;font-size:14px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#nexoraEmbeddedGameModal button,#nexoraEmbeddedGameModal a{border:1px solid #334966;border-radius:10px;padding:10px 12px;background:#15243a;color:#eaf5ff;font:inherit;font-size:12px;text-decoration:none;cursor:pointer}
+#nexoraEmbeddedGameModal .neg-frame-wrap{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+#nexoraEmbeddedGameModal iframe{border:0;width:100%;height:100%;background:#080d18}
+#nexoraEmbeddedGameModal .neg-help{padding:12px 16px;background:#0b1424;color:#a6bad4;font-size:11px;line-height:1.5;display:flex;gap:10px;align-items:center;justify-content:space-between}
+#nexoraEmbeddedGameModal .neg-help span{flex:1}
+@media(max-width:560px){#nexoraEmbeddedGameModal .neg-top{gap:7px;padding:10px}#nexoraEmbeddedGameModal .neg-brand{font-size:10px}#nexoraEmbeddedGameModal .neg-name{font-size:12px}#nexoraEmbeddedGameModal button,#nexoraEmbeddedGameModal a{padding:9px;font-size:11px}#nexoraEmbeddedGameModal .neg-help{align-items:flex-start;flex-wrap:wrap}}
+
 </style>
 
 <style>
@@ -1654,6 +1671,50 @@ body{overflow-x:hidden}
     groups.forEach(function(group){group.hidden=!group.querySelector('.real-game-card:not([hidden])')});
     empty.hidden=count!==0;
   });
+})();
+</script>
+
+      <section id="nexoraEmbeddedGameModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Nexora game player">
+        <header class="neg-top"><span class="neg-brand">NEXORA / PLAY</span><span class="neg-name" id="negGameName">Loading game…</span><button type="button" id="negFullscreen">⛶ Fullscreen</button><button type="button" id="negClose">✕ Close</button></header>
+        <div class="neg-frame-wrap"><iframe id="negGameFrame" title="Game player" allow="autoplay; fullscreen; gamepad; clipboard-read; clipboard-write" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <footer class="neg-help"><span>Game is opening inside Nexora. Some publishers block embedded play; if the game area stays blank, use the official-play option.</span><a id="negOfficialLink" href="#" target="_blank" rel="noopener noreferrer">Official play ↗</a></footer>
+      </section>
+<script id="nexora-embedded-game-player">
+(function(){
+ const modal=document.getElementById('nexoraEmbeddedGameModal');
+ const frame=document.getElementById('negGameFrame');
+ const title=document.getElementById('negGameName');
+ const official=document.getElementById('negOfficialLink');
+ const close=document.getElementById('negClose');
+ const fullscreen=document.getElementById('negFullscreen');
+ if(!modal||!frame||modal.dataset.ready==='1')return;
+ modal.dataset.ready='1';
+ let lastFocus=null;
+ function openGame(card){
+   const url=card.getAttribute('href');
+   if(!url)return;
+   lastFocus=card;
+   title.textContent=card.querySelector('.real-game-info b')?.textContent||'Nexora Game';
+   official.href=url;
+   modal.classList.add('open');modal.setAttribute('aria-hidden','false');
+   document.body.style.overflow='hidden';
+   frame.src=url;
+   close.focus({preventScroll:true});
+ }
+ function closeGame(){
+   modal.classList.remove('open');modal.setAttribute('aria-hidden','true');
+   frame.src='about:blank';document.body.style.overflow='';
+   if(lastFocus)lastFocus.focus({preventScroll:true});
+ }
+ document.querySelectorAll('#page-games .real-game-card:not(.real-games-portals .real-game-card)').forEach(card=>{
+   card.addEventListener('click',e=>{e.preventDefault();openGame(card)});
+ });
+ close.addEventListener('click',closeGame);
+ modal.addEventListener('click',e=>{if(e.target===modal)closeGame()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeGame()});
+ fullscreen.addEventListener('click',async()=>{
+   try{if(frame.requestFullscreen)await frame.requestFullscreen();else if(modal.requestFullscreen)await modal.requestFullscreen()}catch(e){}
+ });
 })();
 </script>
         <p class="hub-disclaimer">NEXORA PLAYVERSE · ORIGINAL MINI-GAMES · SCORES STORED LOCALLY ON THIS DEVICE</p>
