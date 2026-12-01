@@ -4109,6 +4109,39 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 
+
+<!-- NEXORA Spotify integration refresh: official embedded playback + setup guidance. -->
+<style id="nexora-spotify-refresh-v1">
+#nexoraSpotifyRefresh{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(240px,.75fr);gap:16px;margin:0 0 18px;padding:clamp(18px,2.5vw,26px);border-radius:20px;color:#f7fbf8;background:radial-gradient(circle at 90% 5%,#1ed76022,transparent 34%),linear-gradient(130deg,#10251e,#111b2a 70%);border:1px solid #2b5943;box-shadow:0 14px 36px #122c2014}
+#nexoraSpotifyRefresh .nsr-kicker{font-size:10px;letter-spacing:1.6px;font-weight:850;color:#7cf0a4;text-transform:uppercase}
+#nexoraSpotifyRefresh h2{font-size:clamp(21px,2.5vw,29px);letter-spacing:-.7px;margin:8px 0}
+#nexoraSpotifyRefresh p,#nexoraSpotifyRefresh li{font-size:12px;line-height:1.7;color:#c1d5c8}
+#nexoraSpotifyRefresh .nsr-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+#nexoraSpotifyRefresh .nsr-open{background:#1ed760;color:#062b14;border:0;border-radius:10px;padding:11px 14px;font-weight:850;font-size:12px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+#nexoraSpotifyRefresh .nsr-connect{background:#ffffff12;color:#fff;border:1px solid #ffffff2b;border-radius:10px;padding:11px 14px;font-weight:750;font-size:12px;text-decoration:none}
+#nexoraSpotifyRefresh .nsr-guide{border:1px solid #ffffff1c;background:#ffffff08;border-radius:14px;padding:15px}
+#nexoraSpotifyRefresh ol{padding-left:18px;margin:9px 0 0}
+#nexoraSpotifyRefresh .nsr-small{font-size:10px;color:#91ad9b;margin-top:10px}
+@media(max-width:700px){#nexoraSpotifyRefresh{grid-template-columns:1fr;padding:17px}#nexoraSpotifyRefresh .nsr-actions a{flex:1}}
+</style>
+<script id="nexora-spotify-refresh-script">
+(function(){
+ function setupNexoraSpotifyRefresh(){
+  const page=document.getElementById('page-music');
+  if(!page||document.getElementById('nexoraSpotifyRefresh'))return;
+  const card=document.createElement('section');
+  card.id='nexoraSpotifyRefresh';
+  card.setAttribute('aria-label','Spotify integration');
+  card.innerHTML='<div><div class="nsr-kicker">NEXORA MUSIC · OFFICIAL SPOTIFY PLAYER</div><h2>Keep your focus. Keep your music here.</h2><p>Play official Spotify playlists in Nexora using the embedded player below. Connect your account to browse supported personal playlists, or open Spotify’s official web player whenever you need its full interface.</p><div class="nsr-actions"><a class="nsr-open" href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer">Open Spotify Web Player ↗</a><a class="nsr-connect" href="#spotifyConnectPanel" id="nsrConnectJump">Connect account in Nexora</a></div><p class="nsr-small">Spotify controls, catalogue access and playback availability are provided by Spotify and may depend on your account, device and region.</p></div><div class="nsr-guide"><div class="nsr-kicker">ONE-TIME ACCOUNT SETUP</div><ol><li>Open the Spotify Developer Dashboard and sign in.</li><li>Create an app and copy its <strong>Client ID</strong> (never enter a Client Secret here).</li><li>In the app settings, add the exact redirect URI shown in Nexora’s connection panel.</li><li>Paste the Client ID in that panel and choose <strong>Connect Spotify</strong>.</li></ol><div class="nsr-actions"><a class="nsr-connect" href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener noreferrer">Spotify Developer Dashboard ↗</a></div></div>';
+  const heading=page.querySelector('.page-heading');
+  if(heading)heading.insertAdjacentElement('afterend',card);else page.prepend(card);
+  const jump=card.querySelector('#nsrConnectJump');
+  jump.addEventListener('click',function(e){e.preventDefault();const panel=document.getElementById('spotifyConnectPanel');if(panel){panel.scrollIntoView({behavior:'smooth',block:'center'});const input=document.getElementById('spotifyClientId');if(input)setTimeout(()=>input.focus({preventScroll:true}),350)}});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setupNexoraSpotifyRefresh,{once:true});else setupNexoraSpotifyRefresh();
+})();
+</script>
+
 </body>
 </html>
 
