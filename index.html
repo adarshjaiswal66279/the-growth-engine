@@ -1763,252 +1763,190 @@ body{overflow-x:hidden}
 
     
     <section class="page" id="page-games">
-      <div class="page-heading">
-        <div class="eyebrow">PLAY · THINK · COMPETE</div>
-        <h1>Games Arcade</h1>
-        <p class="subtitle">Take a break with quick games. Play against the computer, test your knowledge, or beat your own racing score.</p>
-      </div>
-
-      <!-- NEXORA GAME BROWSER: shown at the top so it is easy to find -->
-        <section class="nexora-arcade-dashboard" aria-label="NEXORA gaming dashboard">
-  <div class="nxa-topline"><div class="nxa-brand"><span class="nxa-mark">N</span><span>NEXORA <small>PLAY · EXPLORE · ENJOY</small></span></div><span class="nxa-status"><i></i> ARCADE ONLINE</span></div>
-  <div class="nxa-hero">
-    <div class="nxa-hero-copy"><span class="nxa-eyebrow">YOUR NEXT LEVEL STARTS HERE</span><h2>WELCOME TO<br/><strong>NEX<span>ORA</span></strong></h2><p>Discover your next obsession. One portal, endless ways to play.</p><button type="button" class="nxa-primary" id="nxaStartPlaying">▶ &nbsp; Explore games</button><div class="nxa-hero-meta"><span>✦ Curated picks</span><span>◉ Quick access</span><span>⌁ Built for every screen</span></div></div>
-    <div class="nxa-hero-art" aria-hidden="true"><div class="nxa-glow"></div><div class="nxa-orbit o1"></div><div class="nxa-orbit o2"></div><div class="nxa-controller">🎮</div><span class="nxa-spark s1">✦</span><span class="nxa-spark s2">✧</span><span class="nxa-spark s3">✦</span><div class="nxa-art-label">PLAY YOUR WAY <b>LEVEL UP</b></div></div>
-  </div>
-  <label class="nxa-search"><span>⌕</span><input id="nxaSearch" type="search" placeholder="Search games, genres, adventures…" autocomplete="off" aria-label="Search all NEXORA games"/><kbd>⌕</kbd></label>
-  <div class="nxa-chips" aria-label="Filter games by category"><button class="active" data-nxa-filter="all">▦ All Games</button><button data-nxa-filter="trending">🔥 Trending</button><button data-nxa-filter="racing">🏁 Racing</button><button data-nxa-filter="adventure">⛰ Adventure</button><button data-nxa-filter="puzzle">🧩 Puzzle</button><button data-nxa-filter="multiplayer">👥 Multiplayer</button><button data-nxa-filter="originals">✦ NEXORA Originals</button></div>
-  <div class="nxa-quick-panels"><div class="nxa-mini-panel"><div class="nxa-panel-title">❤️ Your favourites <span>QUICK ACCESS</span></div><div class="nxa-mini-items" id="nxaFavourites"><button type="button" data-nxa-open="Subway Surfers">🚆<span>Subway Surfers</span></button><button type="button" data-nxa-open="Drive Mad">🏎️<span>Drive Mad</span></button><button type="button" data-nxa-open="2048">🔢<span>2048</span></button></div></div><div class="nxa-mini-panel"><div class="nxa-panel-title">◷ Recently played <span>YOUR ARCADE</span></div><div class="nxa-mini-items" id="nxaRecent"><button type="button" data-nxa-open="Temple Run 2">🗿<span>Temple Run 2</span></button><button type="button" data-nxa-open="Moto X3M">🏍️<span>Moto X3M</span></button><button type="button" data-nxa-open="Hill Climb Racing Lite">🚙<span>Hill Climb Racing</span></button></div></div></div>
-  <div class="nxa-section-head"><div><span class="nxa-eyebrow">PICK UP THE PACE</span><h3>Trending games <span>↗</span></h3></div><span>FIND YOUR NEXT FAVOURITE</span></div>
+<style id="nexora-mindverse-styles">
+#page-games{--mv-lime:#baff39;--mv-bg:#080d11;--mv-card:#11191e;--mv-line:#26343a;color:#eef6f0}
+#page-games .mv-shell{padding:clamp(12px,2.2vw,28px);border:1px solid #22302d;border-radius:26px;background:radial-gradient(ellipse at 82% 0%,#1d3c2733,transparent 34%),linear-gradient(145deg,#0a1113,#080b10 70%);overflow:hidden}
+#page-games .mv-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}
+#page-games .mv-brand{display:flex;align-items:center;gap:11px;font-weight:950;letter-spacing:2px;font-size:18px}
+#page-games .mv-logo{width:42px;height:42px;display:grid;place-items:center;background:linear-gradient(145deg,#d8ff83,#9eff20);border-radius:14px;color:#11170b;font-size:25px;font-style:italic;box-shadow:0 0 30px #baff3925}
+#page-games .mv-brand small{display:block;font-size:8px;color:#92a49a;letter-spacing:1.7px;margin-top:2px}
+#page-games .mv-profile{display:flex;align-items:center;gap:9px;border:1px solid #2c4032;background:#111b15;border-radius:15px;padding:9px 13px;font-size:11px;color:#d8e6d9}
+#page-games .mv-xp{color:var(--mv-lime);font-weight:900}
+#page-games .mv-hero{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:center;min-height:250px;padding:clamp(20px,4vw,42px);border:1px solid #33513a;border-radius:23px;background:radial-gradient(ellipse at 80% 40%,#5ca82a20,transparent 34%),linear-gradient(110deg,#14231a,#0e1715 65%,#0c1113);overflow:hidden}
+#page-games .mv-kicker{font-size:9px;letter-spacing:2px;color:var(--mv-lime);font-weight:900}
+#page-games .mv-hero h2{font-size:clamp(31px,5vw,56px);line-height:.98;letter-spacing:-2px;margin:12px 0}
+#page-games .mv-hero h2 span{color:var(--mv-lime)}
+#page-games .mv-hero p{color:#aebeb2;max-width:490px;font-size:13px;line-height:1.7}
+#page-games .mv-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+#page-games .mv-btn{cursor:pointer;border:1px solid #34443a;background:#17221a;color:#eef7ed;border-radius:12px;padding:11px 15px;font-size:11px;font-weight:850;transition:transform .18s,border-color .18s,background .18s}
+#page-games .mv-btn:hover{transform:translateY(-2px);border-color:var(--mv-lime)}
+#page-games .mv-btn.primary{background:var(--mv-lime);border-color:var(--mv-lime);color:#10170b;box-shadow:0 7px 24px #baff391c}
+#page-games .mv-orb-stage{min-height:200px;display:grid;place-items:center;position:relative}
+#page-games .mv-orb{width:clamp(130px,19vw,205px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:clamp(58px,9vw,96px);background:radial-gradient(circle at 30% 25%,#304e36,#121c17 65%);border:1px solid #7cff5647;box-shadow:0 0 0 16px #aaff3907,0 0 0 36px #aaff3905,0 0 60px #aaff3919;animation:mv-float 5s ease-in-out infinite}
+#page-games .mv-ring{position:absolute;inset:5%;border:1px dashed #baff3940;border-radius:50%;animation:mv-spin 24s linear infinite}
+#page-games .mv-ring:after{content:'✦';position:absolute;top:9%;right:13%;color:var(--mv-lime);font-size:22px}
+@keyframes mv-float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(3deg)}}
+@keyframes mv-spin{to{transform:rotate(360deg)}}
+#page-games .mv-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 22px}
+#page-games .mv-stat{padding:14px;border:1px solid var(--mv-line);border-radius:15px;background:linear-gradient(145deg,#121b1e,#0d1317)}
+#page-games .mv-stat span{display:block;color:#93a49a;font-size:9px;letter-spacing:1px}
+#page-games .mv-stat strong{display:block;font-size:23px;margin-top:6px;color:#f4f8f3}
+#page-games .mv-stat em{font-style:normal;font-size:10px;color:var(--mv-lime)}
+#page-games .mv-section-title{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:25px 0 13px}
+#page-games .mv-section-title h3{font-size:clamp(20px,2.5vw,28px);letter-spacing:-.7px;margin:5px 0 0}
+#page-games .mv-section-title p{font-size:11px;color:#91a197;margin:5px 0 0}
+#page-games .mv-section-title>span{font-size:9px;letter-spacing:1.3px;color:#9aaca0}
+#page-games .mv-categories{display:flex;gap:8px;overflow:auto;padding:2px 1px 10px;scrollbar-width:thin}
+#page-games .mv-categories button{white-space:nowrap;cursor:pointer;background:#10171a;border:1px solid #2b383b;border-radius:30px;padding:9px 13px;color:#c4d0c8;font-size:11px;font-weight:800}
+#page-games .mv-categories button.active,#page-games .mv-categories button:hover{background:var(--mv-lime);border-color:var(--mv-lime);color:#10170b}
+#page-games .mv-game-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#page-games .mv-game{cursor:pointer;text-align:left;min-width:0;position:relative;overflow:hidden;border:1px solid #29373a;border-radius:18px;padding:0;background:linear-gradient(150deg,#151e21,#0e1417);color:#f0f6f1;transition:transform .2s,border-color .2s,box-shadow .2s}
+#page-games .mv-game:hover{transform:translateY(-4px);border-color:#8fcf42;box-shadow:0 15px 35px #0005}
+#page-games .mv-game[hidden]{display:none}
+#page-games .mv-art{height:120px;display:grid;place-items:center;position:relative;overflow:hidden;font-size:44px}
+#page-games .mv-art:before{content:'';position:absolute;width:130px;height:130px;border-radius:50%;border:1px solid #ffffff20;box-shadow:0 0 0 15px #ffffff08,0 0 0 31px #ffffff05}
+#page-games .mv-art i{font-style:normal;z-index:1;filter:drop-shadow(0 8px 12px #0007);transition:transform .25s}
+#page-games .mv-game:hover .mv-art i{transform:scale(1.15) rotate(-5deg)}
+#page-games .mv-art.quiz{background:linear-gradient(135deg,#263f9e,#6d5be5 58%,#c278ec)}
+#page-games .mv-art.english{background:linear-gradient(135deg,#096b64,#23b5a2 60%,#b4ed8b)}
+#page-games .mv-art.sudoku{background:linear-gradient(135deg,#9a4924,#ef9450 58%,#ffd66b)}
+#page-games .mv-art.memory{background:linear-gradient(135deg,#5c236f,#a64bd3 58%,#f59acb)}
+#page-games .mv-art.logic{background:linear-gradient(135deg,#0e5474,#167ec1 58%,#78e1ec)}
+#page-games .mv-art.typing{background:linear-gradient(135deg,#8a2640,#e44870 58%,#ffb17a)}
+#page-games .mv-art.reaction{background:linear-gradient(135deg,#5d3c10,#d39a1e 58%,#f7e78c)}
+#page-games .mv-art.numbers{background:linear-gradient(135deg,#225a32,#62a63b 58%,#d4f37a)}
+#page-games .mv-art.word{background:linear-gradient(135deg,#3b397c,#686be3 58%,#b5c0ff)}
+#page-games .mv-game-copy{padding:13px}
+#page-games .mv-game-copy .mv-type{font-size:8px;color:var(--mv-lime);letter-spacing:1.2px;font-weight:900}
+#page-games .mv-game-copy h4{font-size:14px;margin:6px 0}
+#page-games .mv-game-copy p{font-size:10px;line-height:1.5;color:#9daca3;margin:0;min-height:30px}
+#page-games .mv-game-foot{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:12px;font-size:9px;color:#aab8ae}
+#page-games .mv-game-foot b{color:var(--mv-lime);font-size:10px}
+#page-games .mv-badge{position:absolute;top:9px;left:9px;z-index:2;border:1px solid #ffffff2e;border-radius:20px;padding:5px 7px;background:#07100c88;color:white;font-size:8px;letter-spacing:.6px;backdrop-filter:blur(8px)}
+#page-games .mv-challenge{display:grid;grid-template-columns:1.2fr .8fr;gap:12px;margin-top:22px}
+#page-games .mv-challenge-card{border:1px solid #2b3b34;border-radius:18px;padding:17px;background:linear-gradient(135deg,#14231a,#0f1518)}
+#page-games .mv-challenge-card h4{margin:6px 0;font-size:17px}
+#page-games .mv-challenge-card p{font-size:11px;color:#9eaea3;line-height:1.6}
+#page-games .mv-progress{height:7px;border-radius:20px;background:#29352e;overflow:hidden;margin:12px 0}
+#page-games .mv-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#8fdf24,#d4ff76);transition:width .4s}
+#page-games .mv-coach{display:flex;gap:12px;align-items:start}
+#page-games .mv-coach-avatar{width:43px;height:43px;flex:none;display:grid;place-items:center;border-radius:14px;background:#baff391a;border:1px solid #baff394a;font-size:22px}
+#page-games .mv-coach p{margin:5px 0 0}
+#page-games .mv-arena{display:none;margin-top:22px;border:1px solid #40513b;border-radius:22px;background:radial-gradient(ellipse at 90% 0%,#23432444,transparent 35%),#0c1214;overflow:hidden;box-shadow:0 22px 70px #0005}
+#page-games .mv-arena.open{display:block;animation:mv-enter .28s ease-out}
+@keyframes mv-enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+#page-games .mv-arena-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid #26352e}
+#page-games .mv-arena-head h3{font-size:18px;margin:4px 0}
+#page-games .mv-arena-body{padding:clamp(14px,3vw,26px);min-height:240px}
+#page-games .mv-close{border:1px solid #334239;border-radius:10px;padding:8px 11px;background:#141d18;color:#e8f3e8;cursor:pointer}
+#page-games .mv-question{font-size:clamp(18px,3vw,25px);font-weight:850;line-height:1.4;margin:15px 0}
+#page-games .mv-answer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+#page-games .mv-answer{cursor:pointer;text-align:left;padding:14px;border-radius:13px;border:1px solid #34423a;background:#121a17;color:#eaf4e9;font-size:13px;font-weight:750}
+#page-games .mv-answer:hover{border-color:#baff39}
+#page-games .mv-answer.correct{background:#1c3923;border-color:#72d64b}
+#page-games .mv-answer.wrong{background:#3a2021;border-color:#e36a6a}
+#page-games .mv-feedback{margin-top:14px;padding:13px;border-radius:12px;background:#121a17;border:1px solid #2d3a31;color:#cbd9ce;font-size:12px;line-height:1.6}
+#page-games .mv-feedback strong{color:var(--mv-lime)}
+#page-games .mv-nextrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px}
+#page-games .mv-word-options{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+#page-games .mv-word-options button{cursor:pointer;border:1px solid #33433a;border-radius:10px;background:#17211a;color:#f1f7ef;padding:12px 15px;font-weight:850}
+#page-games .mv-word-answer{min-height:54px;padding:10px;display:flex;gap:8px;flex-wrap:wrap;border:1px dashed #4c6048;border-radius:13px;background:#0c1310}
+#page-games .mv-word-answer button{cursor:pointer;background:#baff39;color:#12170c;border:0;border-radius:8px;padding:9px 11px;font-weight:900}
+#page-games .mv-input{width:100%;max-width:520px;padding:14px;border:1px solid #34443a;border-radius:12px;background:#0a1010;color:#f2f7f0;font-size:15px;outline:none}
+#page-games .mv-input:focus{border-color:#baff39;box-shadow:0 0 0 3px #baff3915}
+#page-games .mv-sudoku{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));width:min(100%,440px);aspect-ratio:1;margin:15px auto;border:2px solid #baff39;border-radius:8px;overflow:hidden}
+#page-games .mv-sudoku input{width:100%;min-width:0;aspect-ratio:1;text-align:center;border:0;border-right:1px solid #344138;border-bottom:1px solid #344138;background:#111a16;color:#eaf6e9;font-size:clamp(12px,2vw,18px);padding:0}
+#page-games .mv-sudoku input:nth-child(3n){border-right:2px solid #baff39}
+#page-games .mv-sudoku input:nth-child(n+19):nth-child(-n+27),#page-games .mv-sudoku input:nth-child(n+46):nth-child(-n+54){border-bottom:2px solid #baff39}
+#page-games .mv-sudoku input:disabled{color:#baff39;font-weight:900;background:#1b2920}
+#page-games .mv-memory-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:520px;margin:15px auto}
+#page-games .mv-memory-card{aspect-ratio:1;border:1px solid #3b4a3f;border-radius:14px;background:linear-gradient(145deg,#17251b,#101718);color:#baff39;font-size:clamp(20px,4vw,34px);cursor:pointer;transition:transform .18s}
+#page-games .mv-memory-card:hover{transform:translateY(-2px)}
+#page-games .mv-memory-card.revealed{background:#233c29;border-color:#baff39;color:white}
+#page-games .mv-reaction-pad{width:100%;min-height:190px;border:1px solid #40503e;border-radius:18px;background:#18251b;color:#dce9dc;font-size:20px;font-weight:900;cursor:pointer}
+#page-games .mv-reaction-pad.ready{background:#baff39;color:#10170b}
+#page-games .mv-sequence{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}
+#page-games .mv-sequence span{display:grid;place-items:center;min-width:48px;height:48px;padding:0 9px;border-radius:12px;background:#18251d;border:1px solid #3b4a3c;color:#baff39;font-weight:900;font-size:18px}
+#page-games .mv-arena-note{font-size:11px;color:#95a69a;margin-top:12px;line-height:1.6}
+@media(max-width:760px){#page-games .mv-shell{padding:12px;border-radius:18px}#page-games .mv-hero{grid-template-columns:1fr 125px;gap:4px;padding:19px 14px;min-height:230px}#page-games .mv-hero h2{font-size:29px;letter-spacing:-1px}#page-games .mv-hero p{font-size:11px}#page-games .mv-orb-stage{min-height:130px}#page-games .mv-orb{width:110px;font-size:55px}#page-games .mv-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#page-games .mv-stat{padding:11px}#page-games .mv-stat strong{font-size:20px}#page-games .mv-game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#page-games .mv-art{height:100px;font-size:38px}#page-games .mv-game-copy{padding:10px}#page-games .mv-game-copy h4{font-size:13px}#page-games .mv-game-copy p{font-size:9px}#page-games .mv-challenge{grid-template-columns:1fr}#page-games .mv-profile{font-size:9px;padding:8px}#page-games .mv-brand{font-size:15px}#page-games .mv-logo{width:36px;height:36px}}
+@media(max-width:390px){#page-games .mv-hero{grid-template-columns:1fr 75px;padding:15px 10px}#page-games .mv-hero h2{font-size:24px}#page-games .mv-orb{width:72px;font-size:40px}#page-games .mv-profile{gap:5px}#page-games .mv-answer-grid{grid-template-columns:1fr}#page-games .mv-game-foot{font-size:8px}}
+@media(prefers-reduced-motion:reduce){#page-games .mv-orb,#page-games .mv-ring{animation:none}#page-games .mv-game,#page-games .mv-btn{transition:none}}
+</style>
+<div class="mv-shell">
+ <div class="mv-top"><div class="mv-brand"><span class="mv-logo">N</span><span>NEXORA <small>MINDVERSE · LEARN THROUGH PLAY</small></span></div><div class="mv-profile"><span>⚡</span><span><b id="mvLevel">LEVEL 01</b><br/><small id="mvRank">CURIOUS MIND</small></span><span class="mv-xp" id="mvXP">0 XP</span></div></div>
+ <div class="mv-hero"><div><span class="mv-kicker">YOUR BRAIN IS YOUR SUPERPOWER</span><h2>Play smarter.<br/><span>Become sharper.</span></h2><p>A living playground for your mind: build English fluency, sharpen logic, grow knowledge and train your memory — one satisfying challenge at a time.</p><div class="mv-actions"><button class="mv-btn primary" id="mvDailyStart">✦ Start today's brain quest</button><button class="mv-btn" id="mvExplore">Explore all games ↓</button></div></div><div class="mv-orb-stage"><div class="mv-ring"></div><div class="mv-orb">🧠</div></div></div>
+ <div class="mv-stats"><div class="mv-stat"><span>YOUR XP</span><strong id="mvStatXP">0</strong><em>Every round counts</em></div><div class="mv-stat"><span>QUESTS WON</span><strong id="mvStatWins">0</strong><em>Keep the streak alive</em></div><div class="mv-stat"><span>ACCURACY</span><strong id="mvStatAccuracy">—</strong><em>Learn, don't just guess</em></div><div class="mv-stat"><span>DAILY STREAK</span><strong id="mvStatStreak">0 🔥</strong><em>Small steps compound</em></div></div>
+ <div class="mv-section-title"><div><span class="mv-kicker">CHOOSE YOUR TRAINING</span><h3>What will you level up today?</h3><p>Short, replayable games designed around useful skills.</p></div><span>09 EXPERIENCES</span></div>
+ <div class="mv-categories" id="mvCategories"><button class="active" data-mv-filter="all">✦ All games</button><button data-mv-filter="knowledge">🧠 Knowledge</button><button data-mv-filter="english">💬 English</button><button data-mv-filter="logic">🔷 Logic & numbers</button><button data-mv-filter="memory">🟣 Memory</button><button data-mv-filter="speed">⚡ Speed</button></div>
+ <div class="mv-game-grid" id="mvGameGrid">
+  <button class="mv-game" data-mv-game="quiz" data-mv-category="knowledge"><span class="mv-badge">DAILY QUEST</span><span class="mv-art quiz"><i>🧠</i></span><span class="mv-game-copy"><span class="mv-type">KNOWLEDGE · ADAPTIVE</span><h4>Brain Arena</h4><p>General knowledge, business, science and reasoning questions.</p><span class="mv-game-foot"><span>5 questions · 2 min</span><b>PLAY ↗</b></span></span></button>
+  <button class="mv-game" data-mv-game="english" data-mv-category="english"><span class="mv-badge">SPEAK BETTER</span><span class="mv-art english"><i>💬</i></span><span class="mv-game-copy"><span class="mv-type">ENGLISH · VOCABULARY</span><h4>WordCraft</h4><p>Build sentences, learn words and practise natural English.</p><span class="mv-game-foot"><span>Words & grammar</span><b>PLAY ↗</b></span></span></button>
+  <button class="mv-game" data-mv-game="sudoku" data-mv-category="logic"><span class="mv-art sudoku"><i>🔢</i></span><span class="mv-game-copy"><span class="mv-type">LOGIC · FOCUS</span><h4>Sudoku Studio</h4><p>Fill the grid using logic, not guesses.</p><span class="mv-game-foot"><span>Easy · 9×9</span><b>PLAY ↗</b></span></span></button>
+  <button class="mv-game" data-mv-game="memory" data-mv-category="memory"><span class="mv-art memory"><i>🃏</i></span><span class="mv-game-copy"><span class="mv-type">MEMORY · RECALL</span><h4>Memory Matrix</h4><p>Match pairs and train working memory.</p><span class="mv-game-foot"><span>8 pairs</span><b>PLAY ↗</b></span></span></button>
+  <button class="mv-game" data-mv-game="logic" data-mv-category="logic"><span class="mv-art logic"><i>🔮</i></span><span class="mv-game-copy"><span class="mv-type">PATTERNS · REASONING</span><h4>Pattern Breaker</h4><p>Spot the hidden rule and complete the sequence.</p><span class="mv-game-foot"><span>Quick logic</span><b>PLAY ↗</b></span></span></button>
+  <button class="mv-game" data-mv-game="typing" data-mv-category="english"><span class="mv-art typing"><i>⌨️</i></span><span class="mv-game-copy"><span class="mv-type">TYPING · CLARITY</span><h4>FlowType</h4><p>Build typing speed while practising useful sentences.</p><span class="mv-game-foot"><span>Beat the clock</span><b>PLAY ↗</b></span></span></button>
+  <button class="mv-game" data-mv-game="reaction" data-mv-category="speed"><span class="mv-art reaction"><i>⚡</i></span><span class="mv-game-copy"><span class="mv-type">REFLEX · ATTENTION</span><h4>Reflex Reactor</h4><p>Wait for the signal, then react as fast as you can.</p><span class="mv-game-foot"><span>Milliseconds</span><b>PLAY ↗</b></span></span></button>
+  <button class="mv-game" data-mv-game="numbers" data-mv-category="logic"><span class="mv-art numbers"><i>➕</i></span><span class="mv-game-copy"><span class="mv-type">MENTAL MATH · SPEED</span><h4>Number Ninja</h4><p>Quick calculations that get harder as you improve.</p><span class="mv-game-foot"><span>Beat your best</span><b>PLAY ↗</b></span></span></button>
+  <button class="mv-game" data-mv-game="word" data-mv-category="english"><span class="mv-art word"><i>🔤</i></span><span class="mv-game-copy"><span class="mv-type">VOCABULARY · WORD PLAY</span><h4>Word Detective</h4><p>Guess the hidden word from a clue and learn its meaning.</p><span class="mv-game-foot"><span>Clue by clue</span><b>PLAY ↗</b></span></span></button>
+ </div>
+ <div class="mv-challenge"><div class="mv-challenge-card"><span class="mv-kicker">TODAY'S MINI QUEST</span><h4 id="mvQuestTitle">Complete any 3 brain games</h4><p id="mvQuestDesc">Explore a new skill, earn XP and build a daily learning habit.</p><div class="mv-progress"><span id="mvQuestProgress"></span></div><small id="mvQuestCount" style="color:#a9b9ab">0 / 3 games completed</small></div><div class="mv-challenge-card"><div class="mv-coach"><span class="mv-coach-avatar">✧</span><div><span class="mv-kicker">NEXORA MIND COACH</span><h4>Small wins, sharper mind.</h4><p id="mvCoachText">I'll explain your answers, celebrate progress and suggest what to practise next. This coach runs locally in this version.</p></div></div></div></div>
+ <section class="mv-arena" id="mvArena" aria-live="polite"><div class="mv-arena-head"><div><span class="mv-kicker" id="mvArenaKicker">NEXORA ORIGINAL</span><h3 id="mvArenaTitle">Brain Arena</h3></div><button class="mv-close" id="mvClose">✕ Close game</button></div><div class="mv-arena-body" id="mvArenaBody"></div></section>
+</div>
+<script id="nexora-mindverse-engine">
+(function(){
+const root=document.getElementById('page-games');if(!root||root.dataset.mindverseReady==='1')return;root.dataset.mindverseReady='1';
+const $=id=>root.querySelector('#'+id), arena=$('mvArena'),body=$('mvArenaBody');
+const storeKey='nexora_mindverse_v1';
+let data={xp:0,wins:0,answered:0,correct:0,streak:0,lastDay:'',quest:0,bestReaction:null};
+try{data=Object.assign(data,JSON.parse(localStorage.getItem(storeKey)||'{}'))}catch(e){}
+const today=()=>new Date().toISOString().slice(0,10);
+function save(){try{localStorage.setItem(storeKey,JSON.stringify(data))}catch(e){};renderStats()}
+function renderStats(){ $('mvXP').textContent=data.xp+' XP';$('mvStatXP').textContent=data.xp;$('mvStatWins').textContent=data.wins;$('mvStatAccuracy').textContent=data.answered?Math.round(data.correct/data.answered*100)+'%':'—';$('mvStatStreak').textContent=data.streak+' 🔥';const level=Math.floor(data.xp/100)+1;$('mvLevel').textContent='LEVEL '+String(level).padStart(2,'0');$('mvRank').textContent=level>=10?'MIND MASTER':level>=5?'QUICK THINKER':level>=3?'CURIOUS EXPLORER':'CURIOUS MIND';$('mvQuestProgress').style.width=Math.min(100,data.quest/3*100)+'%';$('mvQuestCount').textContent=Math.min(data.quest,3)+' / 3 games completed';if(data.quest>=3)$('mvQuestTitle').textContent='Quest complete — brilliant work!'}
+function coach(msg){$('mvCoachText').textContent=msg}
+function reward(points,wasCorrect){data.xp+=points;data.wins++;if(wasCorrect!==null){data.answered++;if(wasCorrect)data.correct++}if(data.lastDay!==today()){data.streak=data.lastDay===new Date(Date.now()-86400000).toISOString().slice(0,10)?data.streak+1:1;data.lastDay=today()}data.quest++;save()}
+function openGame(name,title){arena.classList.add('open');$('mvArenaTitle').textContent=title;$('mvArenaKicker').textContent='NEXORA ORIGINAL · '+name.toUpperCase();body.innerHTML='';arena.scrollIntoView({behavior:'smooth',block:'start'})}
+function btn(label,fn,primary){const b=document.createElement('button');b.className='mv-btn'+(primary?' primary':'');b.type='button';b.textContent=label;b.addEventListener('click',fn);return b}
+function node(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
+function feedback(text){const f=node('div','mv-feedback');f.innerHTML=text;body.appendChild(f);return f}
+const quiz=[
+{q:'Which habit most reliably improves long-term learning?',a:['One huge study session','Spaced practice with recall','Only rereading notes','Studying while distracted'],c:1,e:'Retrieving information over spaced sessions strengthens durable recall better than cramming alone.'},
+{q:'A business earns ₹12,000 revenue and spends ₹8,500. What is its profit?',a:['₹3,500','₹4,500','₹8,500','₹20,500'],c:0,e:'Profit = revenue − expenses = ₹12,000 − ₹8,500 = ₹3,500.'},
+{q:'Choose the grammatically correct sentence.',a:['She have finished work.','She has finished her work.','She finished has work.','She having finished work.'],c:1,e:'With she/he/it, use “has” in the present perfect: she has finished.'},
+{q:'What comes next: 3, 6, 12, 24, __?',a:['30','36','42','48'],c:3,e:'Each term doubles. 24 × 2 = 48.'},
+{q:'Which is the best first step when a claim seems unbelievable?',a:['Share it quickly','Trust the headline','Check reliable independent sources','Assume it is true'],c:2,e:'Pause, check the original evidence, and compare credible independent sources.'},
+{q:'Which one is a liability for a business?',a:['Cash in bank','Money owed to a supplier','Equipment owned','Customer receivable'],c:1,e:'A liability is an obligation the business owes to another party.'},
+{q:'Which sentence sounds most natural in a professional introduction?',a:['Myself Adarsh.','I am having 20 years.','I’m studying commerce and building practical skills.','I am belong to India.'],c:2,e:'A concise sentence with a clear subject and verb sounds natural and professional.'},
+{q:'If all Bloops are Razzies and all Razzies are Lazzies, then all Bloops are…',a:['Lazzies','Never Lazzies','Some Razzies only','Impossible to tell'],c:0,e:'If A is inside B and B is inside C, A must also be inside C.'},
+{q:'What does “concise” mean?',a:['Very confusing','Using few clear words','Extremely loud','Not relevant'],c:1,e:'Concise means brief but clear, without unnecessary words.'},
+{q:'Which action best protects an online account?',a:['Reuse one password','Share OTP with support','Use a unique password and 2-step verification','Store password in public notes'],c:2,e:'Unique passwords and multi-factor authentication reduce account-takeover risk.'}
+];
+let quizOrder=[],qi=0,qscore=0;
+function startQuiz(){openGame('Brain Arena','Brain Arena · Knowledge sprint');quizOrder=[...quiz.keys()].sort(()=>Math.random()-.5).slice(0,5);qi=0;qscore=0;showQuestion()}
+function showQuestion(){body.innerHTML='';const item=quiz[quizOrder[qi]];body.append(node('div','mv-kicker','QUESTION '+(qi+1)+' OF '+quizOrder.length+' · THINK BEFORE YOU TAP'));body.append(node('div','mv-question',item.q));const grid=node('div','mv-answer-grid');body.append(grid);const feed=node('div','mv-feedback','Choose an answer to reveal the explanation.');body.append(feed);let chosen=false;item.a.forEach((ans,i)=>{const b=node('button','mv-answer',String.fromCharCode(65+i)+'.  '+ans);b.type='button';b.addEventListener('click',()=>{if(chosen)return;chosen=true;const ok=i===item.c;if(ok)qscore++;grid.querySelectorAll('button').forEach((el,j)=>{if(j===item.c)el.classList.add('correct');else if(j===i)el.classList.add('wrong');el.disabled=true});feed.innerHTML='<strong>'+(ok?'Correct! +10 XP':'Not quite — learn the pattern')+'</strong><br>'+item.e;coach(ok?'Great reasoning. Try explaining why the other options are weaker — teaching it back deepens learning.':'Mistakes are useful feedback. '+item.e);const row=node('div','mv-nextrow');row.append(node('small','','Score: '+qscore+'/'+(qi+1)));row.append(btn(qi===quizOrder.length-1?'Finish sprint →':'Next question →',()=>{if(qi<quizOrder.length-1){qi++;showQuestion()}else{reward(qscore*10+10,qscore>=3);body.innerHTML='';body.append(node('div','mv-kicker','SPRINT COMPLETE'));body.append(node('div','mv-question',qscore+'/5 correct — '+(qscore>=4?'excellent focus!':qscore>=3?'solid progress. Keep practising.':'good start. Review the explanations and try again.')));feedback('You earned <strong>'+(qscore*10+10)+' XP</strong>. Your next step: '+(qscore>=4?'try a different category to stretch your thinking.':'replay the sprint after a short break to strengthen recall.'));body.append(btn('Play another sprint ↻',startQuiz,true))}},true));body.append(row)}, {once:true});grid.append(b)})}
+const words=[{scr:'tca',word:'act',meaning:'To do something; also a part of a performance.',sentence:'I will ___ on the feedback today.'},{scr:'luefnt',word:'fluent',meaning:'Able to express yourself smoothly and naturally.',sentence:'Daily speaking practice can make you more ___.'},{scr:'icconse',word:'concise',meaning:'Brief but clear; without unnecessary words.',sentence:'Keep your presentation clear and ___. '},{scr:'dencevi',word:'evidenc',meaning:'Facts or information that support a conclusion.',sentence:'Use reliable ___ before accepting a claim.'},{scr:'nifedocne',word:'confidence',meaning:'A feeling of trust in your ability.',sentence:'Preparation builds ___. '}];
+function startEnglish(){let idx=Math.floor(Math.random()*words.length),w=words[idx];openGame('WordCraft','WordCraft · English builder');body.append(node('div','mv-kicker','UNSCRAMBLE · LEARN · USE IT'));body.append(node('div','mv-question','Unscramble this word: '+w.scr.toUpperCase()));body.append(node('p','mv-arena-note','Hint: '+w.meaning));const inp=node('input','mv-input');inp.placeholder='Type the correct word…';inp.autocomplete='off';body.append(inp);const res=node('div','mv-feedback','After answering, read the example aloud for speaking practice.');body.append(res);body.append(btn('Check answer',()=>{const ok=inp.value.trim().toLowerCase()===w.word|| (w.word==='evidenc'&&inp.value.trim().toLowerCase()==='evidence');if(ok){res.innerHTML='<strong>Nice work!</strong><br>'+w.meaning+'<br><br>Example: '+w.sentence.replace('___',w.word==='evidenc'?'evidence':w.word);coach('Say the example sentence aloud once slowly and once at natural speed. Then create your own sentence using the word.');reward(15,true)}else{res.innerHTML='<strong>Almost!</strong><br>Correct answer: '+(w.word==='evidenc'?'evidence':w.word)+'. '+w.meaning;coach('Try typing the word once, then use it in a sentence about your day.');reward(3,false)}inp.disabled=true},true));}
+function startSudoku(){openGame('Sudoku Studio','Sudoku Studio · Easy grid');const solution=[5,3,4,6,7,8,9,1,2,6,7,2,1,9,5,3,4,8,1,9,8,3,4,2,5,6,7,8,5,9,7,6,1,4,2,3,4,2,6,8,5,3,7,9,1,7,1,3,9,2,4,8,5,6,9,6,1,5,3,7,2,8,4,2,8,7,4,1,9,6,3,5,3,4,5,2,8,6,1,7,9];const puzzle=solution.map((v,i)=>[0,1,4,7,9,12,14,17,20,22,25,27,29,31,34,36,39,41,43,46,48,50,52,55,57,59,62,64,67,69,72,74,77,79].includes(i)?0:v);const grid=node('div','mv-sudoku');const inputs=[];puzzle.forEach((v,i)=>{const inp=node('input');inp.inputMode='numeric';inp.maxLength=1;inp.setAttribute('aria-label','Sudoku cell '+(i+1));if(v){inp.value=v;inp.disabled=true}else{inp.addEventListener('input',()=>{inp.value=inp.value.replace(/[^1-9]/g,'').slice(0,1)})}inputs.push(inp);grid.append(inp)});body.append(node('div','mv-arena-note','Fill every empty cell. Each row, column and 3×3 box must contain 1–9 without repeats.'));body.append(grid);body.append(btn('Check my grid',()=>{let ok=true;inputs.forEach((inp,i)=>{const val=Number(inp.value);const good=val===solution[i];if(!good){ok=false;inp.style.background='#3a2021'}else inp.style.background=inp.disabled?'#1b2920':'#1c3923'});const f=feedback(ok?'<strong>Grid complete!</strong> You checked every cell accurately.':'Not complete yet. Red cells need a second look — use row, column and box logic.');if(ok){reward(35,true);coach('Excellent patience. Sudoku rewards checking constraints systematically, not rushing.')}},true))}
+function startMemory(){openGame('Memory Matrix','Memory Matrix · Match the pairs');const icons=['🌙','⚡','🌿','🎯','💎','🚀','🧩','🎵'];let vals=[...icons,...icons].sort(()=>Math.random()-.5),open=[],matched=new Set(),moves=0;const grid=node('div','mv-memory-grid');body.append(node('div','mv-arena-note','Flip two cards at a time. Find all eight pairs with as few moves as possible.'));const moveText=node('p','mv-arena-note','Moves: 0');body.append(moveText);body.append(grid);vals.forEach((v,i)=>{const b=node('button','mv-memory-card','?');b.type='button';b.addEventListener('click',()=>{if(matched.has(i)||open.includes(i)||open.length===2)return;b.textContent=v;b.classList.add('revealed');open.push(i);if(open.length===2){moves++;moveText.textContent='Moves: '+moves;if(vals[open[0]]===vals[open[1]]){open.forEach(j=>matched.add(j));open=[];if(matched.size===vals.length){feedback('<strong>Matrix mastered!</strong> You matched every pair in '+moves+' moves.');reward(Math.max(10,80-moves*2),true);coach('Great recall. Next round, name each symbol aloud as you flip it to combine visual and verbal memory.')}}else{const old=[...open];setTimeout(()=>{old.forEach(j=>{grid.children[j].textContent='?';grid.children[j].classList.remove('revealed')});open=[]},650)}}});grid.append(b)})}
+const patterns=[{seq:[2,4,8,16],ans:'32',why:'Each number doubles.'},{seq:[1,4,9,16],ans:'25',why:'These are square numbers: 1², 2², 3², 4², then 5².'},{seq:[3,6,11,18],ans:'27',why:'Add 3, then 5, then 7, then 9.'},{seq:[20,17,14,11],ans:'8',why:'Subtract 3 each time.'},{seq:[2,3,5,8,12],ans:'17',why:'The increments rise by 1: +1, +2, +3, +4, then +5.'}];
+function startLogic(){const p=patterns[Math.floor(Math.random()*patterns.length)];openGame('Pattern Breaker','Pattern Breaker · Find the rule');body.append(node('div','mv-kicker','FIND THE PATTERN'));body.append(node('div','mv-question','What number comes next?'));const row=node('div','mv-sequence');p.seq.forEach(v=>row.append(node('span','',v)));row.append(node('span','','?'));body.append(row);const inp=node('input','mv-input');inp.inputMode='numeric';inp.placeholder='Your next number';body.append(inp);body.append(btn('Reveal the rule',()=>{const ok=inp.value.trim()===p.ans;feedback((ok?'<strong>Exactly right!</strong> ':'<strong>Keep training.</strong> ')+p.why);reward(ok?15:4,ok);coach('Say the rule in your own words before moving to another sequence. Explaining a pattern makes the strategy easier to reuse.')},true))}
+const typingTexts=['Clear communication turns good ideas into useful action.','Consistent practice builds confidence over time.','A curious mind asks better questions and learns faster.'];
+function startTyping(){const phrase=typingTexts[Math.floor(Math.random()*typingTexts.length)];openGame('FlowType','FlowType · Type with clarity');body.append(node('div','mv-kicker','TYPE THE SENTENCE EXACTLY'));body.append(node('div','mv-question',phrase));const inp=node('input','mv-input');inp.placeholder='Start typing here…';body.append(inp);const res=node('div','mv-feedback','Your timer begins on the first keystroke.');body.append(res);let began=0,done=false;inp.addEventListener('input',()=>{if(!began)began=Date.now();if(inp.value===phrase&&!done){done=true;const sec=Math.max(.1,(Date.now()-began)/1000),wpm=Math.round(phrase.split(' ').length/sec*60);res.innerHTML='<strong>Sentence complete!</strong><br>Time: '+sec.toFixed(1)+'s · Estimated speed: '+wpm+' WPM';reward(Math.max(5,Math.min(30,wpm)),true);coach('Nice typing. Accuracy first, then speed. Read the sentence aloud once to connect typing practice with spoken fluency.')}})}
+function startReaction(){openGame('Reflex Reactor','Reflex Reactor · Reaction test');const pad=node('button','mv-reaction-pad','Tap to begin');pad.type='button';body.append(pad);const res=node('div','mv-feedback','Wait for the panel to turn lime green, then tap as quickly as you can. Tapping early counts as a false start.');body.append(res);let state='idle',timer=0,started=0;pad.addEventListener('click',()=>{if(state==='idle'){state='wait';pad.textContent='Wait for green…';pad.classList.remove('ready');timer=setTimeout(()=>{state='go';started=performance.now();pad.classList.add('ready');pad.textContent='TAP NOW!'},900+Math.random()*2600)}else if(state==='wait'){clearTimeout(timer);state='idle';pad.textContent='False start — try again';res.textContent='Patience is part of the test. Tap to restart.'}else if(state==='go'){const ms=Math.round(performance.now()-started);state='idle';pad.classList.remove('ready');pad.textContent=ms+' ms · Again?';res.innerHTML='<strong>'+ms+' ms</strong> reaction time. Try three rounds and compare your average.';reward(10,ms<400);if(data.bestReaction===null||ms<data.bestReaction)data.bestReaction=ms;save();coach(ms<250?'Very quick response. Repeat to see whether it is consistent.':'Try to stay relaxed and respond to the signal, not anticipate it.')}})}
+function startNumbers(){let a=2+Math.floor(Math.random()*18),b=2+Math.floor(Math.random()*12),op=Math.random()<.5?'+':'×',answer=op==='+'?a+b:a*b;openGame('Number Ninja','Number Ninja · Mental maths');body.append(node('div','mv-kicker','CALCULATE WITHOUT A CALCULATOR'));body.append(node('div','mv-question',a+' '+op+' '+b+' = ?'));const inp=node('input','mv-input');inp.inputMode='numeric';inp.placeholder='Your answer';body.append(inp);body.append(btn('Lock answer',()=>{const ok=Number(inp.value)===answer;feedback((ok?'<strong>Correct — nice mental maths!</strong> ':'<strong>Not quite.</strong> ')+a+' '+op+' '+b+' = '+answer+'. Try breaking multiplication into smaller chunks next time.');reward(ok?12:3,ok);coach(ok?'Good. Increase the challenge only when accuracy feels comfortable.':'Work it out in small steps, then try another round. Speed follows accuracy.')},true))}
+const vocab=[{w:'resilient',d:'Able to recover after difficulty.',clue:'A person who bounces back after setbacks is…'},{w:'curious',d:'Eager to learn or know more.',clue:'Someone who asks thoughtful questions is…'},{w:'precise',d:'Exact and accurate.',clue:'Instructions with no ambiguity are…'},{w:'improve',d:'To make or become better.',clue:'The goal of deliberate practice is to…'}];
+function startWord(){const item=vocab[Math.floor(Math.random()*vocab.length)];openGame('Word Detective','Word Detective · Vocabulary');body.append(node('div','mv-kicker','SOLVE THE CLUE'));body.append(node('div','mv-question',item.clue));const inp=node('input','mv-input');inp.placeholder='Type the word…';body.append(inp);body.append(btn('Check clue',()=>{const ok=inp.value.trim().toLowerCase()===item.w;feedback((ok?'<strong>Case solved!</strong> ':'<strong>Answer: '+item.w+'.</strong> ')+item.d);reward(ok?12:3,ok);coach('Use “'+item.w+'” in a sentence about something real in your life. Personal examples make vocabulary stick.')},true))}
+const launch={quiz:startQuiz,english:startEnglish,sudoku:startSudoku,memory:startMemory,logic:startLogic,typing:startTyping,reaction:startReaction,numbers:startNumbers,word:startWord};
+root.querySelectorAll('[data-mv-game]').forEach(card=>card.addEventListener('click',()=>launch[card.dataset.mvGame]?.()));
+$('mvClose').addEventListener('click',()=>{arena.classList.remove('open');body.innerHTML=''});
+$('mvExplore').addEventListener('click',()=>$('mvGameGrid').scrollIntoView({behavior:'smooth',block:'start'}));
+$('mvDailyStart').addEventListener('click',startQuiz);
+root.querySelectorAll('[data-mv-filter]').forEach(b=>b.addEventListener('click',()=>{root.querySelectorAll('[data-mv-filter]').forEach(x=>x.classList.toggle('active',x===b));root.querySelectorAll('[data-mv-game]').forEach(c=>c.hidden=b.dataset.mvFilter!=='all'&&c.dataset.mvCategory!==b.dataset.mvFilter)}));
+renderStats();
+})();
+</script>
 </section>
-<section class="real-games-section" aria-labelledby="realGamesHeading">
-          <div class="real-games-heading"><div><span class="real-games-kicker">NEXORA GAME DISCOVERY</span><h3 id="realGamesHeading">Find your next <span>favourite game.</span></h3><p>Browse the game collection, search by name, and open supported games in the NEXORA player.</p></div><span class="real-games-live">NEXORA PLAY</span></div>
-          <label class="real-games-search"><span>⌕</span><input id="realGamesSearch" type="search" placeholder="Find a real game…" autocomplete="off" aria-label="Search real web games"/></label>
-          <div class="real-games-category"><h4>🏃 Runner & Adventure</h4><div class="real-games-grid">
-            <a class="real-game-card" href="https://poki.com/en/g/subway-surfers" target="_blank" rel="noopener noreferrer" data-real-title="Subway Surfers endless runner" aria-label="Play Subway Surfers on Poki"><span class="real-game-art art-subway"><i>🚆</i><b>SUBWAY<br/>SURFERS</b></span><span class="real-game-info"><b>Subway Surfers</b><small>NEXORA in-app arcade version</small><em>PLAY IN NEXORA</em></span></a>
-            <a class="real-game-card" href="https://poki.com/en/g/temple-run-2" target="_blank" rel="noopener noreferrer" data-real-title="Temple Run 2 runner adventure" aria-label="Play Temple Run 2 on Poki"><span class="real-game-art art-temple"><i>🗿</i><b>TEMPLE<br/>RUN 2</b></span><span class="real-game-info"><b>Temple Run 2</b><small>NEXORA in-app arcade version</small><em>PLAY IN NEXORA</em></span></a>
-            <a class="real-game-card" href="https://poki.com/en/g/level-devil" target="_blank" rel="noopener noreferrer" data-real-title="Level Devil platform adventure traps" aria-label="Play Level Devil on Poki"><span class="real-game-art art-devil"><i>😈</i><b>LEVEL<br/>DEVIL</b></span><span class="real-game-info"><b>Level Devil</b><small>NEXORA platform challenge</small><em>PLAY IN NEXORA</em></span></a>
-          </div></div>
-          <div class="real-games-category"><h4>🏎️ Racing & Driving</h4><div class="real-games-grid">
-            <a class="real-game-card" href="https://poki.com/en/g/hill-climb-racing-lite" target="_blank" rel="noopener noreferrer" data-real-title="Hill Climb Racing Lite hill car" aria-label="Play Hill Climb Racing Lite on Poki"><span class="real-game-art art-hill"><i>🚙</i><b>HILL CLIMB<br/>RACING</b></span><span class="real-game-info"><b>Hill Climb Racing Lite</b><small>NEXORA in-app arcade version</small><em>PLAY IN NEXORA</em></span></a>
-            <a class="real-game-card" href="https://poki.com/en/g/drive-mad" target="_blank" rel="noopener noreferrer" data-real-title="Drive Mad physics car racing" aria-label="Play Drive Mad on Poki"><span class="real-game-art art-drive"><i>🏁</i><b>DRIVE<br/>MAD</b></span><span class="real-game-info"><b>Drive Mad</b><small>NEXORA driving challenge</small><em>PLAY IN NEXORA</em></span></a>
-            <a class="real-game-card" href="https://www.crazygames.com/game/moto-x3m" target="_blank" rel="noopener noreferrer" data-real-title="Moto X3M motorcycle stunt racing" aria-label="Play Moto X3M on CrazyGames"><span class="real-game-art art-moto"><i>🏍️</i><b>MOTO<br/>X3M</b></span><span class="real-game-info"><b>Moto X3M</b><small>NEXORA in-app arcade version</small><em>PLAY IN NEXORA</em></span></a>
-          </div></div>
-          <div class="real-games-category"><h4>⚔️ Multiplayer & Competition</h4><div class="real-games-grid">
-            <a class="real-game-card" href="https://poki.com/en/g/smash-karts" target="_blank" rel="noopener noreferrer" data-real-title="Smash Karts multiplayer battle racing" aria-label="Play Smash Karts on Poki"><span class="real-game-art art-karts"><i>💥</i><b>SMASH<br/>KARTS</b></span><span class="real-game-info"><b>Smash Karts</b><small>NEXORA arcade challenge</small><em>PLAY IN NEXORA</em></span></a>
-          </div></div>
-          <div class="real-games-category"><h4>🧠 Brain & Puzzle</h4><div class="real-games-grid">
-            <a class="real-game-card" href="https://www.crazygames.com/game/2048" target="_blank" rel="noopener noreferrer" data-real-title="2048 number merge puzzle" aria-label="Play 2048 on CrazyGames"><span class="real-game-art art-2048"><i>🔢</i><b>2048</b></span><span class="real-game-info"><b>2048</b><small>NEXORA in-app arcade version</small><em>PLAY IN NEXORA</em></span></a>
-          </div></div>
-          <div class="real-games-category"><h4>🌐 Explore more games</h4><div class="real-games-grid real-games-portals">
-            <a class="real-game-card" href="https://www.crazygames.com/" target="_blank" rel="noopener noreferrer" data-real-title="CrazyGames all games browser arcade portal"><span class="real-game-art art-crazy"><i>🎮</i><b>CRAZYGAMES</b></span><span class="real-game-info"><b>CrazyGames library</b><small>Explore thousands of browser games</small><em>OPEN LIBRARY ↗</em></span></a>
-            <a class="real-game-card" href="https://poki.com/" target="_blank" rel="noopener noreferrer" data-real-title="Poki all games browser arcade portal"><span class="real-game-art art-poki"><i>🕹️</i><b>POKI</b></span><span class="real-game-info"><b>Poki library</b><small>Discover more original web games</small><em>OPEN LIBRARY ↗</em></span></a>
-          </div></div>
-          <p class="real-games-note">NEXORA keeps the arcade interface in one place. Some third-party publishers block embedded gameplay, so not every external title can run inside this player.</p>
-          <div class="real-games-empty" id="realGamesEmpty" hidden>No matching games. Try another name.</div>
-        </section>
-      <section id="nexoraEmbeddedGameModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Nexora game player">
-        <header class="neg-top"><span class="neg-brand">NEXORA / PLAY</span><span class="neg-name" id="negGameName">Loading game…</span><button type="button" id="negFullscreen">⛶ Fullscreen</button><button type="button" id="negClose">✕ Close</button></header>
-        <div class="neg-frame-wrap"><iframe id="negGameFrame" title="Game player" allow="autoplay; fullscreen; gamepad; clipboard-read; clipboard-write" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-        <footer class="neg-help"><span>Games that allow embedding can play here. If a publisher blocks embedding, that game needs an approved in-app version to work inside NEXORA.</span><a id="negOfficialLink" href="#" target="_blank" rel="noopener noreferrer">Official play ↗</a></footer>
-      </section>
-<script id="nexora-arcade-dashboard-behaviour">
-(function(){
- const root=document.getElementById('page-games');if(!root||root.dataset.nxaDashReady==='1')return;root.dataset.nxaDashReady='1';
- const search=root.querySelector('#nxaSearch'), chips=Array.from(root.querySelectorAll('[data-nxa-filter]')), cards=Array.from(root.querySelectorAll('.real-game-card:not(.real-games-portals .real-game-card)')), groups=Array.from(root.querySelectorAll('.real-games-category'));
- function normalize(s){return (s||'').toLowerCase()}
- function apply(filter,query){
-  let shown=0;
-  cards.forEach(card=>{
-   const title=normalize((card.dataset.realTitle||'')+' '+card.innerText);
-   const href=normalize(card.getAttribute('href'));
-   let ok=!query||title.includes(query);
-   if(filter==='racing')ok=ok&&/hill|drive mad|moto|racing|kart/.test(title);
-   if(filter==='adventure')ok=ok&&/subway|temple|level devil/.test(title);
-   if(filter==='puzzle')ok=ok&&/2048|puzzle|brain/.test(title);
-   if(filter==='multiplayer')ok=ok&&/smash karts|multiplayer/.test(title);
-   if(filter==='trending')ok=ok&&/subway|temple|hill climb|drive mad|moto x3m|2048|smash karts/.test(title);
-   if(filter==='originals')ok=false;
-   card.hidden=!ok;if(ok)shown++;
-  });
-  groups.forEach(g=>{g.hidden=!g.querySelector('.real-game-card:not([hidden])')});
-  const empty=root.querySelector('#realGamesEmpty');if(empty){empty.hidden=shown!==0;empty.textContent=filter==='originals'?'NEXORA Originals are listed in the arcade below. Try the NEXORA Original Arcade section.':'No matching games. Try another name or category.'}
- }
- if(search)search.addEventListener('input',()=>apply(root.querySelector('.nxa-chips .active')?.dataset.nxaFilter||'all',normalize(search.value.trim())));
- chips.forEach(chip=>chip.addEventListener('click',()=>{chips.forEach(c=>c.classList.toggle('active',c===chip));if(search)search.value='';apply(chip.dataset.nxaFilter,'');const target=root.querySelector('.real-games-section');if(target)target.scrollIntoView({behavior:'smooth',block:'start'})}));
- const realSearch=root.querySelector('#realGamesSearch');if(realSearch&&search){realSearch.addEventListener('input',()=>{search.value=realSearch.value;apply(root.querySelector('.nxa-chips .active')?.dataset.nxaFilter||'all',normalize(realSearch.value.trim()))})}
- const start=root.querySelector('#nxaStartPlaying');if(start)start.addEventListener('click',()=>{const section=root.querySelector('.real-games-section');if(section)section.scrollIntoView({behavior:'smooth',block:'start'})});
- function findCard(name){return cards.find(c=>normalize(c.innerText).includes(normalize(name)))}
- root.querySelectorAll('[data-nxa-open]').forEach(btn=>btn.addEventListener('click',()=>{const card=findCard(btn.dataset.nxaOpen);if(card)card.click();else {const hub=root.querySelector('#nexoraGameHub');if(hub)hub.scrollIntoView({behavior:'smooth'})}}));
- // Sync favourite/recent quick-access buttons with available game cards; clicking opens the same in-app player.
- const favHost=root.querySelector('#nxaFavourites');
- if(favHost){favHost.querySelectorAll('[data-nxa-open]').forEach(btn=>{btn.title='Open '+btn.dataset.nxaOpen})}
-})();
-</script>
-<script id="nexora-real-games-script">
-(function(){
-  const root=document.getElementById('page-games');
-  if(!root||root.dataset.realGamesReady==='1')return;
-  root.dataset.realGamesReady='1';
-  const search=root.querySelector('#realGamesSearch');
-  const cards=Array.from(root.querySelectorAll('.real-game-card'));
-  const groups=Array.from(root.querySelectorAll('.real-games-category'));
-  const empty=root.querySelector('#realGamesEmpty');
-  if(!search)return;
-  search.addEventListener('input',function(){
-    const q=search.value.trim().toLowerCase();let count=0;
-    cards.forEach(function(card){
-      const match=!q||((card.dataset.realTitle||'')+' '+card.innerText).toLowerCase().includes(q);
-      card.hidden=!match;if(match)count++;
-    });
-    groups.forEach(function(group){group.hidden=!group.querySelector('.real-game-card:not([hidden])')});
-    empty.hidden=count!==0;
-  });
-})();
-</script>
-<script id="nexora-embedded-game-player">
-(function(){
- const modal=document.getElementById('nexoraEmbeddedGameModal');
- const frame=document.getElementById('negGameFrame');
- const title=document.getElementById('negGameName');
- const official=document.getElementById('negOfficialLink');
- const close=document.getElementById('negClose');
- const fullscreen=document.getElementById('negFullscreen');
- if(!modal||!frame||modal.dataset.ready==='1')return;
- modal.dataset.ready='1';
- let lastFocus=null;
- const wrap=modal.querySelector('.neg-frame-wrap');
- const native=document.createElement('div');native.id='nexaNativeGame';native.innerHTML='<div class="nng-toolbar"><span class="nng-tag">NEXORA ORIGINAL PLAY</span><span class="nng-score" id="nngScore">SCORE · 0</span><button type="button" class="nng-restart" id="nngRestart">↻ Restart</button></div><canvas id="nngCanvas" aria-label="Playable NEXORA arcade game"></canvas><div class="nng-controls"><button type="button" data-nng="left">◀</button><button type="button" class="primary" data-nng="jump">JUMP / MOVE</button><button type="button" data-nng="right">▶</button></div><p class="nng-help" id="nngHelp">Tap JUMP or press Space. Use the arrows to move. Avoid obstacles and beat your score.</p>';
- if(wrap&&!document.getElementById('nexaNativeGame'))wrap.appendChild(native);
- const canvas=native.querySelector('#nngCanvas'),ctx=canvas.getContext('2d'),scoreEl=native.querySelector('#nngScore'),helpEl=native.querySelector('#nngHelp');
- let raf=0,gameName='',mode='runner',score=0,player={x:65,y:0,vy:0},obstacles=[],last=0,alive=true,hold={left:false,right:false},worldW=800,worldH=420,tiles=[],tileScore=0;
- function resize(){const r=canvas.getBoundingClientRect();const d=Math.min(window.devicePixelRatio||1,2);worldW=Math.max(320,r.width);worldH=Math.max(250,r.height);canvas.width=Math.round(worldW*d);canvas.height=Math.round(worldH*d);ctx.setTransform(d,0,0,d,0,0)}
- function pickMode(name){const n=name.toLowerCase();if(n.includes('2048'))return'puzzle';if(/hill climb|drive mad|moto|racing|kart/.test(n))return'drive';if(/level devil|temple run|subway/.test(n))return'runner';return'runner'}
- function reset(){cancelAnimationFrame(raf);score=0;alive=true;last=0;player={x:70,y:worldH-82,vy:0};obstacles=[];hold={left:false,right:false};tiles=[];tileScore=0;if(mode==='puzzle'){tiles=Array(16).fill(0);addTile();addTile();helpEl.textContent='2048 puzzle · Use arrow keys or the controls to combine matching tiles.'}else{helpEl.textContent=mode==='drive'?'Steer left and right to dodge traffic. Survive as long as you can.':'Tap JUMP or press Space to leap over obstacles. Use arrows to move.'}drawStart();raf=requestAnimationFrame(loop)}
- function addTile(){const empty=tiles.map((v,i)=>v?null:i).filter(v=>v!==null);if(empty.length)tiles[empty[Math.floor(Math.random()*empty.length)]]=Math.random()<.88?2:4}
- function moveTiles(dir){if(mode!=='puzzle'||!alive)return;let changed=false;for(let line=0;line<4;line++){let ids=[];for(let j=0;j<4;j++){let x=dir==='left'?line*4+j:dir==='right'?line*4+3-j:dir==='up'?j*4+line:(3-j)*4+line;ids.push(x)}let vals=ids.map(i=>tiles[i]).filter(Boolean);for(let k=0;k<vals.length-1;k++){if(vals[k]===vals[k+1]){vals[k]*=2;tileScore+=vals[k];vals.splice(k+1,1)}}while(vals.length<4)vals.push(0);ids.forEach((id,j)=>{if(tiles[id]!==vals[j])changed=true;tiles[id]=vals[j]})}if(changed)addTile();score=tileScore;scoreEl.textContent='SCORE · '+score;drawStart()}
- function drawStart(){ctx.clearRect(0,0,worldW,worldH);ctx.fillStyle='#0d1510';ctx.fillRect(0,0,worldW,worldH);if(mode==='puzzle'){const gap=8,size=Math.min((worldW-32-gap*3)/4,(worldH-32-gap*3)/4),ox=(worldW-(size*4+gap*3))/2,oy=(worldH-(size*4+gap*3))/2;for(let i=0;i<16;i++){const x=ox+(i%4)*(size+gap),y=oy+Math.floor(i/4)*(size+gap),v=tiles[i];ctx.fillStyle=v?'#'+({2:'263b2b',4:'34542d',8:'527b25',16:'78a92b',32:'9bdc31',64:'b9ff38',128:'c7f75d',256:'d8ff91',512:'e6ffc0',1024:'f0ffd9',2048:'ffffff'}[v]||'b9ff38'):'#19221b';roundRect(x,y,size,size,10);ctx.fill();if(v){ctx.fillStyle=v>=32?'#11170b':'#eff8e9';ctx.font='bold '+Math.min(28,size*.32)+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(v,x+size/2,y+size/2)}}return}
- const grad=ctx.createLinearGradient(0,0,worldW,worldH);grad.addColorStop(0,'#14261a');grad.addColorStop(1,'#0b1010');ctx.fillStyle=grad;ctx.fillRect(0,0,worldW,worldH);ctx.strokeStyle='#243b29';ctx.lineWidth=1;for(let x=0;x<worldW;x+=38){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,worldH);ctx.stroke()}for(let y=0;y<worldH;y+=38){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(worldW,y);ctx.stroke()}const ground=worldH-42;ctx.fillStyle='#1c2d20';ctx.fillRect(0,ground,worldW,42);ctx.fillStyle='#b9ff38';ctx.fillRect(0,ground,worldW,3);ctx.fillStyle='#b9ff38';ctx.font='bold 12px system-ui';ctx.fillText(mode==='drive'?'NEXORA ROAD RUN':'NEXORA RUN',18,25);ctx.fillStyle='#dff7d4';ctx.font='bold 23px system-ui';ctx.fillText(''+gameName,18,58);ctx.fillStyle='#dce8dc';ctx.font='12px system-ui';ctx.fillText(alive?'Avoid hazards · collect points':'GAME OVER — tap Restart',18,80);ctx.fillStyle='#b9ff38';ctx.fillRect(player.x,player.y,30,36);ctx.fillStyle='#10170d';ctx.fillRect(player.x+7,player.y+8,5,5);ctx.fillRect(player.x+19,player.y+8,5,5);obstacles.forEach(o=>{ctx.fillStyle=o.color;roundRect(o.x,o.y,o.w,o.h,6);ctx.fill()})}
- function roundRect(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
- function loop(t){if(!alive)return;if(!last)last=t;const dt=Math.min((t-last)/16.67,2);last=t;if(mode!=='puzzle'){const ground=worldH-42;player.y+=player.vy*dt;player.vy+=.75*dt;if(player.y>ground-36){player.y=ground-36;player.vy=0}if(hold.left)player.x=Math.max(5,player.x-5*dt);if(hold.right)player.x=Math.min(worldW-35,player.x+5*dt);if(Math.random()<.025*dt)obstacles.push({x:worldW+20,y:ground-(mode==='drive'?45:25+Math.random()*28),w:mode==='drive'?28:20+Math.random()*20,h:mode==='drive'?45:25+Math.random()*28,color:mode==='drive'?'#ff6d53':'#a875ff'});obstacles.forEach(o=>o.x-=(mode==='drive'?5:4)*dt);obstacles=obstacles.filter(o=>o.x+o.w>0);for(const o of obstacles){if(player.x<o.x+o.w&&player.x+30>o.x&&player.y<o.y+o.h&&player.y+36>o.y){alive=false;break}}if(alive)score+=Math.max(1,Math.floor(dt));scoreEl.textContent='SCORE · '+score;drawStart()}raf=requestAnimationFrame(loop)}
- function jump(){if(mode==='puzzle'){moveTiles('up');return}if(!alive)return;if(player.y>=worldH-42-36)player.vy=-13}
- function act(dir){if(mode==='puzzle'){moveTiles(dir);return}if(dir==='left')hold.left=true;if(dir==='right')hold.right=true;if(dir==='jump')jump()}
- function release(dir){if(dir==='left')hold.left=false;if(dir==='right')hold.right=false}
- native.querySelectorAll('[data-nng]').forEach(b=>{const d=b.dataset.nng;b.addEventListener('pointerdown',e=>{e.preventDefault();act(d)});b.addEventListener('pointerup',()=>release(d));b.addEventListener('pointerleave',()=>release(d));b.addEventListener('pointercancel',()=>release(d));});
- native.querySelector('#nngRestart').addEventListener('click',reset);
- window.addEventListener('keydown',keyDown);window.addEventListener('keyup',keyUp);
- function keyDown(e){if(!modal.classList.contains('open'))return;const map={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',' ':'jump'};const d=map[e.key];if(d){e.preventDefault();act(d)}}
- function keyUp(e){const map={ArrowLeft:'left',ArrowRight:'right'};if(map[e.key])release(map[e.key])}
- window.addEventListener('resize',resize);
- function launchNative(card){gameName=card.querySelector('.real-game-info b')?.textContent||'NEXORA Arcade';mode=pickMode(gameName);title.textContent=gameName+' · NEXORA PLAY';frame.style.display='none';native.style.display='flex';resize();reset()}
- function stopNative(){cancelAnimationFrame(raf);alive=false;hold={left:false,right:false};native.style.display='none';frame.style.display='none'}
 
- function openGame(card){
-   const url=card.getAttribute('href');
-   if(!url)return;
-   lastFocus=card;
-   title.textContent=card.querySelector('.real-game-info b')?.textContent||'Nexora Game';
-   official.href=url;
-   modal.classList.add('open');modal.setAttribute('aria-hidden','false');
-   document.body.style.overflow='hidden';
-   frame.src="about:blank";launchNative(card);
-   close.focus({preventScroll:true});
- }
- function closeGame(){
-   stopNative();modal.classList.remove('open');modal.setAttribute('aria-hidden','true');
-   frame.src='about:blank';document.body.style.overflow='';
-   if(lastFocus)lastFocus.focus({preventScroll:true});
- }
- document.querySelectorAll('#page-games .real-game-card:not(.real-games-portals .real-game-card)').forEach(card=>{
-   card.addEventListener('click',e=>{e.preventDefault();openGame(card)});
- });
- close.addEventListener('click',closeGame);
- modal.addEventListener('click',e=>{if(e.target===modal)closeGame()});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeGame()});
- fullscreen.addEventListener('click',async()=>{
-   try{if(frame.requestFullscreen)await frame.requestFullscreen();else if(modal.requestFullscreen)await modal.requestFullscreen()}catch(e){}
- });
-})();
-</script>
-      <div class="games-hero">
-        <div><div class="games-kicker">NEXORA ARCADE</div><h2>Your next challenge starts here.</h2><p>Solo play, smart AI opponents and mini challenges — all in one place.</p></div>
-        <div class="games-hero-icon" aria-hidden="true">🎮</div>
-      </div>
-
-
-      <section class="nexora-gamehub" id="nexoraGameHub">
-        <div class="hub-hero">
-          <div class="hub-hero-copy"><div class="hub-eyebrow"><span class="hub-pulse"></span> NEXORA ORIGINAL ARCADE</div><h2>ENTER THE <span>PLAYVERSE.</span></h2><p>Big runs. Close calls. New high scores. Pick your world and make it yours.</p><div class="hub-hero-stats"><span>✦ <b id="hubGameCount">13</b> ARCADE GAMES</span><span>◉ LOCAL SCOREBOARD</span><span>♫ ORIGINAL SOUND</span></div></div>
-          <div class="hub-orbit" aria-hidden="true"><div class="hub-orbit-ring ring-a"></div><div class="hub-orbit-ring ring-b"></div><div class="hub-orbit-core">N<span>✦</span></div><i class="hub-orbit-star star-a">✦</i><i class="hub-orbit-star star-b">✧</i><i class="hub-orbit-star star-c">✦</i></div>
-        </div>
-        <div class="hub-tools"><label class="hub-search"><span>⌕</span><input id="hubSearch" type="search" placeholder="Search 13 games…" autocomplete="off" aria-label="Search arcade games"/><kbd>⌘ K</kbd></label><button id="hubMusicToggle" class="hub-tool-button" aria-pressed="false">♫ Music <span>OFF</span></button><button id="hubSoundToggle" class="hub-tool-button" aria-pressed="true">◖ Sound <span>ON</span></button></div>
-        <div class="hub-filter-row" id="hubFilters"><button class="hub-filter selected" data-hub-filter="all">✦ All games</button><button class="hub-filter" data-hub-filter="runner">🏃 Endless run</button><button class="hub-filter" data-hub-filter="racing">🏁 Racing</button><button class="hub-filter" data-hub-filter="action">⚡ Action</button><button class="hub-filter" data-hub-filter="sports">🏆 Sports</button><button class="hub-filter" data-hub-filter="puzzle">🧠 Brain & puzzle</button><span class="hub-results" id="hubResults">12 WORLDS</span></div>
-        <div class="hub-section-head"><div><span class="hub-section-kicker">PICK YOUR NEXT ADVENTURE</span><h3>Game worlds <span>for you.</span></h3></div><span class="hub-section-note">TAP TO ENTER ↗</span></div>
-        <div class="hub-game-grid" id="hubGameGrid">
-          <button class="hub-game-card game-runner" data-title="Neon Rush Endless Runner Subway" data-category="runner" data-game="runner"><span class="hub-card-art"><span class="hub-art-badge">01 · FAN FAVOURITE</span><span class="hub-art-sun"></span><span class="hub-runner-skyline">▥ ▤ ▥ ▦ ▥ ▤ ▥</span><span class="hub-runner-track"></span><span class="hub-art-character">🏃</span><span class="hub-art-coin coin-one">◉</span><span class="hub-art-coin coin-two">◉</span><span class="hub-art-title">NEON<br/>RUSH</span></span><span class="hub-card-info"><span><b>Neon Rush</b><small>Dash · Jump · Dodge</small></span><span class="hub-card-play">▶</span></span><span class="hub-card-meta"><span>♾ ENDLESS RUN</span><span>BEST <b data-best-for="runner">0</b></span></span></button>
-          <button class="hub-game-card game-temple" data-title="Temple Escape Run Adventure" data-category="runner" data-game="temple"><span class="hub-card-art"><span class="hub-art-badge">ANCIENT WORLD</span><span class="temple-moon">☾</span><span class="temple-pillars">▥　▥　▥</span><span class="temple-path"></span><span class="temple-gem">◆</span><span class="hub-art-character">🏃🏻</span><span class="hub-art-title">TEMPLE<br/>ESCAPE</span></span><span class="hub-card-info"><span><b>Temple Escape</b><small>Explore · Survive · Escape</small></span><span class="hub-card-play">▶</span></span><span class="hub-card-meta"><span>🗿 ADVENTURE RUN</span><span>BEST <b data-best-for="temple">0</b></span></span></button>
-          <button class="hub-game-card game-hill" data-title="Hill Climb Racing Offroad" data-category="racing" data-game="hill"><span class="hub-card-art"><span class="hill-sun">☀</span><span class="hill-mountains"></span><span class="hill-ground"></span><span class="hill-car">🚙</span><span class="hub-art-title">HILL<br/>CLIMBER</span><span class="hub-art-badge">OFF-ROAD CHALLENGE</span></span><span class="hub-card-info"><span><b>Hill Climber</b><small>Drive · Balance · Boost</small></span><span class="hub-card-play">▶</span></span><span class="hub-card-meta"><span>🏁 PHYSICS RACING</span><span>BEST <b data-best-for="hill">0</b></span></span></button>
-          <button class="hub-game-card game-space" data-title="Galaxy Defender Space Shooter" data-category="action" data-game="space"><span class="hub-card-art"><span class="space-stars">✦　·　✧　·　✦<br/>·　✦　·　✧　·</span><span class="space-planet"></span><span class="space-ship">🚀</span><span class="hub-art-title">GALAXY<br/>DEFENDER</span><span class="hub-art-badge">DEFEND THE GALAXY</span></span><span class="hub-card-info"><span><b>Galaxy Defender</b><small>Shoot · Survive · Score</small></span><span class="hub-card-play">▶</span></span><span class="hub-card-meta"><span>🚀 SPACE ACTION</span><span>BEST <b data-best-for="space">0</b></span></span></button>
-          <button class="hub-game-card game-pong" data-title="Neon Pong Sports" data-category="sports" data-game="pong"><span class="hub-card-art"><span class="pong-lines"></span><span class="pong-paddle paddle-left"></span><span class="pong-paddle paddle-right"></span><span class="pong-ball"></span><span class="hub-art-title">NEON<br/>PONG</span><span class="hub-art-badge">YOU VS AI</span></span><span class="hub-card-info"><span><b>Neon Pong</b><small>Reflexes · Timing · Focus</small></span><span class="hub-card-play">▶</span></span><span class="hub-card-meta"><span>🏓 SPORTS DUEL</span><span>BEST <b data-best-for="pong">0</b></span></span></button>
-          <button class="hub-game-card game-brick" data-title="Brick Breaker Arcade" data-category="action" data-game="brick"><span class="hub-card-art"><span class="brick-wall"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="brick-ball"></span><span class="brick-paddle"></span><span class="hub-art-title">BRICK<br/>BREAKER</span><span class="hub-art-badge">CLASSIC REWIRED</span></span><span class="hub-card-info"><span><b>Brick Breaker</b><small>Break every brick</small></span><span class="hub-card-play">▶</span></span><span class="hub-card-meta"><span>💥 ARCADE CLASSIC</span><span>BEST <b data-best-for="brick">0</b></span></span></button>
-          <button class="hub-game-card game-platform" data-title="Sky Hopper Platform Jump" data-category="action" data-game="platform"><span class="hub-card-art"><span class="sky-cloud cloud-one"></span><span class="sky-cloud cloud-two"></span><span class="sky-platform p-one"></span><span class="sky-platform p-two"></span><span class="sky-platform p-three"></span><span class="sky-player">🧑‍🚀</span><span class="hub-art-title">SKY<br/>HOPPER</span><span class="hub-art-badge">REACH THE SKY</span></span><span class="hub-card-info"><span><b>Sky Hopper</b><small>Jump · Land · Climb</small></span><span class="hub-card-play">▶</span></span><span class="hub-card-meta"><span>☁️ PLATFORM ADVENTURE</span><span>BEST <b data-best-for="platform">0</b></span></span></button>
-          <button class="hub-game-card game-dodge" data-title="Cyber Dodge Survival" data-category="action" data-game="dodge"><span class="hub-card-art"><span class="dodge-beam beam-one"></span><span class="dodge-beam beam-two"></span><span class="dodge-beam beam-three"></span><span class="dodge-player">◆</span><span class="hub-art-title">CYBER<br/>DODGE</span><span class="hub-art-badge">DON'T GET HIT</span></span><span class="hub-card-info"><span><b>Cyber Dodge</b><small>Move fast · Stay alive</small></span><span class="hub-card-play">▶</span></span><span class="hub-card-meta"><span>⚡ SURVIVAL</span><span>BEST <b data-best-for="dodge">0</b></span></span></button>
-          <button class="hub-game-card game-hoops" data-title="Hoop Dreams Basketball" data-category="sports" data-game="hoops"><span class="hub-card-art"><span class="hoop-backboard"></span><span class="hoop-ring"></span><span class="hoop-ball">🏀</span><span class="hub-art-title">HOOP<br/>DREAMS</span><span class="hub-art-badge">TIME YOUR SHOT</span></span><span class="hub-card-info"><span><b>Hoop Dreams</b><small>Aim · Release · Score</small></span><span class="hub-card-play">▶</span></span><span class="hub-card-meta"><span>🏀 SPORTS CHALLENGE</span><span>BEST <b data-best-for="hoops">0</b></span></span></button>
-          <button class="hub-game-card game-memory" data-title="Memory Matrix Brain Puzzle" data-category="puzzle" data-game="memory"><span class="hub-card-art"><span class="matrix-tiles"><i>✦</i><i>?</i><i>◈</i><i>?</i><i>?</i><i>✦</i><i>?</i><i>◈</i><i>?</i></span><span class="hub-art-title">MEMORY<br/>MATRIX</span><span class="hub-art-badge">TRAIN YOUR BRAIN</span></span><span class="hub-card-info"><span><b>Memory Matrix</b><small>Remember · Match · Win</small></span><span class="hub-card-play">▶</span></span><span class="hub-card-meta"><span>🧠 BRAIN TRAINING</span><span>BEST <b data-best-for="memory">0</b></span></span></button>
-          <button class="hub-game-card game-reaction" data-title="Reflex Rush Reaction Test" data-category="puzzle" data-game="reaction"><span class="hub-card-art"><span class="reaction-rings"></span><span class="reaction-bolt">ϟ</span><span class="hub-art-title">REFLEX<br/>RUSH</span><span class="hub-art-badge">MILLISECONDS MATTER</span></span><span class="hub-card-info"><span><b>Reflex Rush</b><small>Focus · React · Repeat</small></span><span class="hub-card-play">▶</span></span><span class="hub-card-meta"><span>⚡ REACTION TEST</span><span>BEST <b data-best-for="reaction">0</b></span></span></button>
-          <button class="hub-game-card game-quiz" data-title="Brain Blitz Quiz Knowledge" data-category="puzzle" data-game="quiz"><span class="hub-card-art"><span class="quiz-orbit">?</span><span class="quiz-sparks">✦　✧　✦</span><span class="hub-art-title">BRAIN<br/>BLITZ</span><span class="hub-art-badge">5 QUESTIONS · ONE CHALLENGE</span></span><span class="hub-card-info"><span><b>Brain Blitz</b><small>Logic · Knowledge · Speed</small></span><span class="hub-card-play">▶</span></span><span class="hub-card-meta"><span>🧠 QUIZ ARENA</span><span>BEST <b data-best-for="quiz">0</b></span></span></button>
-          <button class="hub-game-card game-racer" data-title="Turbo Lane Racer Driving" data-category="racing" data-game="racer"><span class="hub-card-art"><span class="turbo-road"></span><span class="turbo-car">🏎️</span><span class="hub-art-title">TURBO<br/>LANE</span><span class="hub-art-badge">CHASE THE DISTANCE</span></span><span class="hub-card-info"><span><b>Turbo Lane</b><small>Steer · Dodge · Speed</small></span><span class="hub-card-play">▶</span></span><span class="hub-card-meta"><span>🏎️ ARCADE RACING</span><span>BEST <b data-best-for="racer">0</b></span></span></button>
-        </div>
-        <div class="hub-empty" id="hubEmpty" hidden>No games found. Try another name or category.</div>
-        <div class="hub-bottom-grid"><div class="hub-panel"><div class="hub-panel-kicker">YOUR ARCADE PROFILE</div><h3>Every run counts.</h3><p>Your high scores stay on this device, so you can keep beating your own records.</p><div class="hub-profile-stats"><span><small>GAMES PLAYED</small><b id="hubPlayed">0</b></span><span><small>PERSONAL BEST</small><b id="hubBest">0</b></span><span><small>WINS</small><b id="hubWins">0</b></span></div></div><div class="hub-panel hub-leaderboard"><div class="hub-panel-kicker">🏆 LOCAL LEADERBOARD</div><h3>Hall of fame</h3><div id="hubLeaderboard"><p>Play a game to claim your first spot.</p></div></div></div>
-
-        
-
-
-
-        <p class="hub-disclaimer">NEXORA PLAYVERSE · ORIGINAL MINI-GAMES · SCORES STORED LOCALLY ON THIS DEVICE</p>
-      </section>
-      <section id="arcadeGameModal" class="arcade-game-modal" aria-hidden="true">
-        <div class="arcade-game-shell">
-          <header class="arcade-game-topbar"><button id="arcadeExit" class="arcade-exit">← <span>ARCADE</span></button><div class="arcade-live-title"><span class="arcade-live-dot"></span><span id="arcadeLiveName">NEON RUSH</span><small id="arcadeLiveMode">ENDLESS RUN</small></div><div class="arcade-top-stats"><span> SCORE <b id="arcadeLiveScore">0</b></span><span> BEST <b id="arcadeLiveBest">0</b></span><button id="arcadePause" aria-label="Pause game">Ⅱ</button><button id="arcadeAudio" aria-label="Toggle game sound" aria-pressed="true">♫</button></div></header>
-          <div class="arcade-stage" id="arcadeStage"><canvas id="arcadeCanvas" width="960" height="540" aria-label="Arcade game play area"></canvas><div id="arcadeCountdown" class="arcade-countdown" hidden>3</div><div id="arcadePauseScreen" class="arcade-pause-screen" hidden><div class="arcade-pause-card"><span>⏸</span><h2>Take a breather.</h2><p>Your run is paused.</p><button id="arcadeResume" class="arcade-primary">RESUME RUN ▶</button></div></div><div id="arcadeResult" class="arcade-result" hidden><div class="arcade-confetti" id="arcadeConfetti"></div><div class="arcade-result-card"><div id="arcadeResultIcon" class="arcade-result-icon">🏆</div><div id="arcadeResultKicker" class="arcade-result-kicker">RUN COMPLETE</div><h2 id="arcadeResultTitle">NEW PERSONAL BEST!</h2><p id="arcadeResultMessage">That was a great run.</p><div class="arcade-result-score"><small>FINAL SCORE</small><strong id="arcadeFinalScore">0</strong><span id="arcadeBestLine">PERSONAL BEST · 0</span></div><div class="arcade-result-actions"><button id="arcadeReplay" class="arcade-primary">PLAY AGAIN ↻</button><button id="arcadeBackHub" class="arcade-secondary">BACK TO ARCADE</button></div><div class="arcade-result-foot">EVERY TRY MAKES YOU BETTER ✦</div></div></div></div>
-          <footer class="arcade-game-footer"><div><span class="arcade-footer-label">CONTROLS</span><span id="arcadeControlsText">← → Move · SPACE Jump</span></div><div class="arcade-touch-controls" id="arcadeTouchControls"><button data-control="left">←</button><button data-control="jump">↑ / JUMP</button><button data-control="right">→</button><button data-control="action">● ACTION</button></div><div class="arcade-footer-tip">TIP <span id="arcadeTip">Keep moving and watch the path.</span></div></footer>
-        </div>
-      </section>
-
-      <div class="arcade-controlbar">
-        <div class="arcade-live"><span class="arcade-live-dot"></span><span>ARCADE ONLINE</span><small>YOUR PLAY ZONE</small></div>
-        <label class="arcade-search"><span>⌕</span><input id="arcadeSearch" type="search" placeholder="Find a game…" aria-label="Search games"/></label>
-        <div class="arcade-actions"><button id="arcadeMusic" type="button" aria-pressed="false">♫ Ambient: Off</button><button id="arcadeSfx" type="button" aria-pressed="true">🔊 Sound: On</button><button id="arcadeFullscreen" type="button">⛶ Fullscreen</button></div>
-      </div>
-      <div class="arcade-categories" role="group" aria-label="Filter games">
-        <button class="arcade-filter active" data-filter="all">✦ All games</button><button class="arcade-filter" data-filter="strategy">♟ Strategy</button><button class="arcade-filter" data-filter="brain">🧠 Brain</button><button class="arcade-filter" data-filter="arcade">🕹 Arcade</button><button class="arcade-filter" data-filter="memory">🃏 Memory</button>
-        <span class="arcade-count" id="arcadeCount">13 GAMES</span>
-      </div>
-      <div class="games-grid">
-        <article class="game-card"><div class="game-card-top"><span class="game-icon">⭕</span><span class="game-tag">VS COMPUTER</span></div><h2>Tic Tac Toe</h2><p>Can you beat the AI? You play X; the computer plays O.</p><div class="ttt-status" id="tttStatus" aria-live="polite">Your turn · X</div><div class="ttt-board" id="tttBoard" role="group" aria-label="Tic Tac Toe board"></div><button class="btn btn-primary" id="tttRestart" type="button">↻ New round</button></article>
-        <article class="game-card"><div class="game-card-top"><span class="game-icon">♟️</span><span class="game-tag">VS COMPUTER</span></div><h2>Chess</h2><p>Play a full chess game against a computer opponent.</p><div class="game-preview chess-preview"><span>♜ ♞ ♝ ♛ ♚ ♝ ♞ ♜</span><span>♟ ♟ ♟ ♟ ♟ ♟ ♟ ♟</span><span>♙ ♙ ♙ ♙ ♙ ♙ ♙ ♙</span><span>♖ ♘ ♗ ♕ ♔ ♗ ♘ ♖</span></div><a class="btn btn-primary games-link" href="https://www.chess.com/play/computer" target="_blank" rel="noopener noreferrer">Play Chess vs Computer ↗</a><small class="game-footnote">Opens the chess game in a new tab.</small></article>
-        <article class="game-card"><div class="game-card-top"><span class="game-icon">🧠</span><span class="game-tag">QUICK QUIZ</span></div><h2>Brain Quiz</h2><p>Answer general knowledge, logic and business questions.</p><div class="quiz-progress" id="quizProgress">Question 1 of 5</div><h3 id="quizQuestion">Loading question…</h3><div id="quizOptions" class="quiz-options"></div><p id="quizFeedback" class="quiz-feedback" aria-live="polite"></p><button class="btn btn-secondary" id="quizNext" type="button" disabled>Next question →</button></article>
-        <article class="game-card"><div class="game-card-top"><span class="game-icon">🏎️</span><span class="game-tag">REACTION GAME</span></div><h2>Mini Racer</h2><p>Dodge the barriers. Use the lane buttons or keyboard arrows.</p><div class="racer-arena" id="racerArena"><div class="racer-lane-lines"></div><div class="racer-obstacle" id="racerObstacle" hidden>▰</div><div class="racer-car" id="racerCar">🏎️</div><div class="racer-overlay" id="racerOverlay">Ready to race?</div></div><div class="racer-stats"><span>Score <strong id="racerScore">0</strong></span><span>Best <strong id="racerBest">0</strong></span></div><div class="racer-controls"><button type="button" id="racerLeft" aria-label="Move left">← Left</button><button type="button" id="racerStart">Start race</button><button type="button" id="racerRight" aria-label="Move right">Right →</button></div></article>
-        <article class="game-card"><div class="game-card-top"><span class="game-icon">🃏</span><span class="game-tag">MEMORY</span></div><h2>Memory Match</h2><p>Find all matching pairs with as few moves as possible.</p><div class="memory-stats">Moves: <strong id="memoryMoves">0</strong> · Pairs: <strong id="memoryPairs">0/6</strong></div><div class="memory-board" id="memoryBoard"></div><button class="btn btn-secondary" id="memoryRestart" type="button">Shuffle cards ↻</button></article>
-
-        <article class="game-card arcade-extra" data-game="strategy" data-title="2048 number puzzle brain strategy">
-          <div class="game-card-top"><span class="game-icon">🔢</span><span class="game-tag">NUMBER STRATEGY</span></div><h2>2048</h2><p>Slide the tiles, combine matching numbers and reach 2048. Use arrow keys or swipe.</p>
-          <div class="g2048-top"><span>Score <strong id="g2048Score">0</strong></span><button id="g2048Restart" type="button">↻ Restart</button></div><div id="g2048Board" class="g2048-board" role="grid" aria-label="2048 puzzle board"></div><div id="g2048Status" class="arcade-game-status">Join the numbers. Reach 2048!</div>
-        </article>
-        <article class="game-card arcade-extra" data-game="arcade" data-title="snake retro arcade">
-          <div class="game-card-top"><span class="game-icon">🐍</span><span class="game-tag">RETRO ARCADE</span></div><h2>Neon Snake</h2><p>Eat the glowing dots, grow longer and avoid the walls and your tail.</p>
-          <div class="snake-wrap"><canvas id="snakeCanvas" width="300" height="300" aria-label="Snake game board"></canvas><div id="snakeOverlay" class="snake-overlay">READY PLAYER ONE</div></div><div class="snake-score">Score <strong id="snakeScore">0</strong><span>Best <strong id="snakeBest">0</strong></span></div>
-          <div class="snake-controls"><button id="snakeUp">↑</button><div><button id="snakeLeft">←</button><button id="snakeStart">Start</button><button id="snakeRight">→</button></div><button id="snakeDown">↓</button></div>
-        </article>
-        <article class="game-card arcade-extra" data-game="arcade" data-title="reaction time reflex speed test">
-          <div class="game-card-top"><span class="game-icon">⚡</span><span class="game-tag">REFLEX TEST</span></div><h2>Reaction Lab</h2><p>Wait for the panel to turn green, then tap as quickly as you can. Early taps count as a false start.</p>
-          <button id="reactionPad" class="reaction-pad" type="button"><span id="reactionIcon">⚡</span><strong id="reactionText">Start reaction test</strong><small id="reactionSub">Test your reflexes</small></button><div class="reaction-results"><span>Last <strong id="reactionLast">—</strong></span><span>Best <strong id="reactionBest">—</strong></span></div><button id="reactionReset" class="btn btn-secondary" type="button">Reset best</button>
-        </article>
-      </div>
-    </section>
-
-    <section class="page" id="page-music">
+<section class="page" id="page-music">
       <div class="page-heading"><div class="music-hero-kicker">♫ YOUR PERSONAL SOUNDTRACK</div><div class="eyebrow">TUNE IN · ZONE OUT</div><h1>Find your frequency.</h1><p class="subtitle">One click to match your mood. Discover focus beats, gym energy, Hindi favourites and late-night chill — all in one clean music space.</p><div class="music-vibe-visual" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
       <div class="panel" style="margin-bottom:14px;background:radial-gradient(ellipse at 100% 0%,rgba(30,215,96,.08),transparent 38%),linear-gradient(135deg,#10251e,#101827);border-color:#28513f">
         <div class="panel-heading"><div><div class="eyebrow" style="color:#83e9a8">PICK A MOOD · PRESS PLAY</div><h2 style="margin-top:5px">What’s the vibe?</h2><p>Choose a mood below or search the library. Your selection opens in the player — no complicated setup.</p></div><span style="font-size:26px;color:#1ed760">♫</span></div>
