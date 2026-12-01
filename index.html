@@ -4695,3 +4695,61 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var timer=setInterval(function(){placeCloudSync();if(++tries>=20)clearInterval(timer);},250);
 })();
 </script>
+
+
+<!-- NEXORA installed-PWA update prompt: preserves local data and lets users refresh deliberately. -->
+<style id="nexora-pwa-update-style">
+#nexora-pwa-update-notice{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2147483000;width:min(92vw,420px);box-sizing:border-box;display:none;align-items:center;gap:12px;padding:13px 14px;border:1px solid #6178ff;border-radius:16px;background:#101a30;color:#fff;box-shadow:0 12px 40px #0008;font:14px system-ui,sans-serif}
+#nexora-pwa-update-notice .npu-copy{flex:1;line-height:1.35}
+#nexora-pwa-update-notice .npu-copy small{display:block;color:#b9c7e5;margin-top:3px}
+#nexora-pwa-update-notice button{border:0;border-radius:10px;padding:10px 12px;background:#7185ff;color:#fff;font-weight:700;white-space:nowrap}
+</style>
+<div id="nexora-pwa-update-notice" role="status" aria-live="polite">
+  <div class="npu-copy"><strong>NEXORA update ready</strong><small>Refresh to use the latest version. Your saved data will not be cleared.</small></div>
+  <button id="nexora-pwa-update-apply" type="button">Update</button>
+</div>
+<script id="nexora-pwa-update-manager">
+(function(){
+  if(!('serviceWorker' in navigator) || location.protocol!=='https:') return;
+  var notice,apply,waitingWorker,reloading=false;
+  function showUpdate(reg){
+    waitingWorker=reg.waiting;
+    if(!waitingWorker || !notice) return;
+    notice.style.display='flex';
+  }
+  function watchRegistration(reg){
+    if(reg.waiting && navigator.serviceWorker.controller) showUpdate(reg);
+    reg.addEventListener('updatefound',function(){
+      var worker=reg.installing;
+      if(!worker) return;
+      worker.addEventListener('statechange',function(){
+        if(worker.state==='installed' && navigator.serviceWorker.controller) showUpdate(reg);
+      });
+    });
+  }
+  function init(){
+    notice=document.getElementById('nexora-pwa-update-notice');
+    apply=document.getElementById('nexora-pwa-update-apply');
+    if(!notice||!apply) return;
+    apply.addEventListener('click',function(){
+      if(waitingWorker) waitingWorker.postMessage({type:'NEXORA_FORCE_ACTIVATE'});
+      apply.disabled=true;apply.textContent='Updating…';
+    });
+    navigator.serviceWorker.addEventListener('controllerchange',function(){
+      if(reloading) return;
+      reloading=true;
+      location.reload();
+    });
+    navigator.serviceWorker.register('./service-worker.js',{scope:'./',updateViaCache:'none'})
+      .then(function(reg){
+        watchRegistration(reg);
+        var check=function(){if(document.visibilityState==='visible') reg.update().catch(function(){});};
+        check();
+        document.addEventListener('visibilitychange',check);
+        window.addEventListener('focus',check);
+      }).catch(function(){});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,{once:true});
+  else init();
+})();
+</script>
