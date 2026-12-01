@@ -1278,7 +1278,28 @@ body{overflow-x:hidden}
 }
 </style>
 
-</head>
+<style id="nexora-inapp-arcade-v1">
+#nexoraEmbeddedGameModal .neg-frame-wrap{position:relative;display:flex;flex:1;min-height:0;padding:12px;background:#080b0f!important}
+#nexoraEmbeddedGameModal #negGameFrame{display:none!important}
+#nexaNativeGame{display:flex;flex:1;min-height:0;flex-direction:column;gap:10px;width:100%;max-width:1100px;margin:0 auto;color:#f5f7f4}
+#nexaNativeGame .nng-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#nexaNativeGame .nng-tag{font-size:10px;letter-spacing:1.6px;color:#b9ff38;font-weight:900}
+#nexaNativeGame .nng-score{font-size:12px;color:#d6e1d8;border:1px solid #303a34;border-radius:10px;padding:7px 11px;background:#121815}
+#nexaNativeGame canvas{display:block;width:100%;flex:1;min-height:220px;max-height:calc(100dvh - 220px);border:1px solid #2b3930;border-radius:16px;background:#0d1510;touch-action:none}
+#nexaNativeGame .nng-controls{display:flex;justify-content:center;align-items:center;gap:10px;padding-bottom:4px}
+#nexaNativeGame .nng-controls button,#nexaNativeGame .nng-restart{border:1px solid #38443a;border-radius:12px;background:#172019;color:#eff6ed;padding:12px 18px;font-weight:800;min-width:54px;touch-action:manipulation}
+#nexaNativeGame .nng-controls button.primary,#nexaNativeGame .nng-restart{background:#b9ff38;border-color:#b9ff38;color:#11170b}
+#nexaNativeGame .nng-help{text-align:center;color:#95a397;font-size:11px;margin:0}
+@media(max-width:600px){#nexoraEmbeddedGameModal .neg-frame-wrap{padding:7px}#nexaNativeGame canvas{min-height:250px;max-height:calc(100dvh - 230px)}#nexaNativeGame .nng-controls button{padding:12px 15px;min-width:50px}}
+</style>
+<style id="nexora-remove-old-game-chrome">
+#page-games .real-games-heading{display:none!important}
+#page-games .real-games-section{margin-top:0!important}
+#page-games .real-games-note{display:none!important}
+#page-games .real-game-info small{font-size:10px!important}
+#page-games .real-game-info em{font-size:10px!important}
+#page-games .nxa-hero{min-height:250px}
+</style></head>
 <body>
 <div id="nexora-mobile-splash-v1" aria-label="Welcome to NEXORA">
   <div class="nms-stars" aria-hidden="true"></div>
@@ -1856,6 +1877,32 @@ body{overflow-x:hidden}
  if(!modal||!frame||modal.dataset.ready==='1')return;
  modal.dataset.ready='1';
  let lastFocus=null;
+ const wrap=modal.querySelector('.neg-frame-wrap');
+ const native=document.createElement('div');native.id='nexaNativeGame';native.innerHTML='<div class="nng-toolbar"><span class="nng-tag">NEXORA ORIGINAL PLAY</span><span class="nng-score" id="nngScore">SCORE · 0</span><button type="button" class="nng-restart" id="nngRestart">↻ Restart</button></div><canvas id="nngCanvas" aria-label="Playable NEXORA arcade game"></canvas><div class="nng-controls"><button type="button" data-nng="left">◀</button><button type="button" class="primary" data-nng="jump">JUMP / MOVE</button><button type="button" data-nng="right">▶</button></div><p class="nng-help" id="nngHelp">Tap JUMP or press Space. Use the arrows to move. Avoid obstacles and beat your score.</p>';
+ if(wrap&&!document.getElementById('nexaNativeGame'))wrap.appendChild(native);
+ const canvas=native.querySelector('#nngCanvas'),ctx=canvas.getContext('2d'),scoreEl=native.querySelector('#nngScore'),helpEl=native.querySelector('#nngHelp');
+ let raf=0,gameName='',mode='runner',score=0,player={x:65,y:0,vy:0},obstacles=[],last=0,alive=true,hold={left:false,right:false},worldW=800,worldH=420,tiles=[],tileScore=0;
+ function resize(){const r=canvas.getBoundingClientRect();const d=Math.min(window.devicePixelRatio||1,2);worldW=Math.max(320,r.width);worldH=Math.max(250,r.height);canvas.width=Math.round(worldW*d);canvas.height=Math.round(worldH*d);ctx.setTransform(d,0,0,d,0,0)}
+ function pickMode(name){const n=name.toLowerCase();if(n.includes('2048'))return'puzzle';if(/hill climb|drive mad|moto|racing|kart/.test(n))return'drive';if(/level devil|temple run|subway/.test(n))return'runner';return'runner'}
+ function reset(){cancelAnimationFrame(raf);score=0;alive=true;last=0;player={x:70,y:worldH-82,vy:0};obstacles=[];hold={left:false,right:false};tiles=[];tileScore=0;if(mode==='puzzle'){tiles=Array(16).fill(0);addTile();addTile();helpEl.textContent='2048 puzzle · Use arrow keys or the controls to combine matching tiles.'}else{helpEl.textContent=mode==='drive'?'Steer left and right to dodge traffic. Survive as long as you can.':'Tap JUMP or press Space to leap over obstacles. Use arrows to move.'}drawStart();raf=requestAnimationFrame(loop)}
+ function addTile(){const empty=tiles.map((v,i)=>v?null:i).filter(v=>v!==null);if(empty.length)tiles[empty[Math.floor(Math.random()*empty.length)]]=Math.random()<.88?2:4}
+ function moveTiles(dir){if(mode!=='puzzle'||!alive)return;let changed=false;for(let line=0;line<4;line++){let ids=[];for(let j=0;j<4;j++){let x=dir==='left'?line*4+j:dir==='right'?line*4+3-j:dir==='up'?j*4+line:(3-j)*4+line;ids.push(x)}let vals=ids.map(i=>tiles[i]).filter(Boolean);for(let k=0;k<vals.length-1;k++){if(vals[k]===vals[k+1]){vals[k]*=2;tileScore+=vals[k];vals.splice(k+1,1)}}while(vals.length<4)vals.push(0);ids.forEach((id,j)=>{if(tiles[id]!==vals[j])changed=true;tiles[id]=vals[j]})}if(changed)addTile();score=tileScore;scoreEl.textContent='SCORE · '+score;drawStart()}
+ function drawStart(){ctx.clearRect(0,0,worldW,worldH);ctx.fillStyle='#0d1510';ctx.fillRect(0,0,worldW,worldH);if(mode==='puzzle'){const gap=8,size=Math.min((worldW-32-gap*3)/4,(worldH-32-gap*3)/4),ox=(worldW-(size*4+gap*3))/2,oy=(worldH-(size*4+gap*3))/2;for(let i=0;i<16;i++){const x=ox+(i%4)*(size+gap),y=oy+Math.floor(i/4)*(size+gap),v=tiles[i];ctx.fillStyle=v?'#'+({2:'263b2b',4:'34542d',8:'527b25',16:'78a92b',32:'9bdc31',64:'b9ff38',128:'c7f75d',256:'d8ff91',512:'e6ffc0',1024:'f0ffd9',2048:'ffffff'}[v]||'b9ff38'):'#19221b';roundRect(x,y,size,size,10);ctx.fill();if(v){ctx.fillStyle=v>=32?'#11170b':'#eff8e9';ctx.font='bold '+Math.min(28,size*.32)+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(v,x+size/2,y+size/2)}}return}
+ const grad=ctx.createLinearGradient(0,0,worldW,worldH);grad.addColorStop(0,'#14261a');grad.addColorStop(1,'#0b1010');ctx.fillStyle=grad;ctx.fillRect(0,0,worldW,worldH);ctx.strokeStyle='#243b29';ctx.lineWidth=1;for(let x=0;x<worldW;x+=38){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,worldH);ctx.stroke()}for(let y=0;y<worldH;y+=38){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(worldW,y);ctx.stroke()}const ground=worldH-42;ctx.fillStyle='#1c2d20';ctx.fillRect(0,ground,worldW,42);ctx.fillStyle='#b9ff38';ctx.fillRect(0,ground,worldW,3);ctx.fillStyle='#b9ff38';ctx.font='bold 12px system-ui';ctx.fillText(mode==='drive'?'NEXORA ROAD RUN':'NEXORA RUN',18,25);ctx.fillStyle='#dff7d4';ctx.font='bold 23px system-ui';ctx.fillText(''+gameName,18,58);ctx.fillStyle='#dce8dc';ctx.font='12px system-ui';ctx.fillText(alive?'Avoid hazards · collect points':'GAME OVER — tap Restart',18,80);ctx.fillStyle='#b9ff38';ctx.fillRect(player.x,player.y,30,36);ctx.fillStyle='#10170d';ctx.fillRect(player.x+7,player.y+8,5,5);ctx.fillRect(player.x+19,player.y+8,5,5);obstacles.forEach(o=>{ctx.fillStyle=o.color;roundRect(o.x,o.y,o.w,o.h,6);ctx.fill()})}
+ function roundRect(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
+ function loop(t){if(!alive)return;if(!last)last=t;const dt=Math.min((t-last)/16.67,2);last=t;if(mode!=='puzzle'){const ground=worldH-42;player.y+=player.vy*dt;player.vy+=.75*dt;if(player.y>ground-36){player.y=ground-36;player.vy=0}if(hold.left)player.x=Math.max(5,player.x-5*dt);if(hold.right)player.x=Math.min(worldW-35,player.x+5*dt);if(Math.random()<.025*dt)obstacles.push({x:worldW+20,y:ground-(mode==='drive'?45:25+Math.random()*28),w:mode==='drive'?28:20+Math.random()*20,h:mode==='drive'?45:25+Math.random()*28,color:mode==='drive'?'#ff6d53':'#a875ff'});obstacles.forEach(o=>o.x-=(mode==='drive'?5:4)*dt);obstacles=obstacles.filter(o=>o.x+o.w>0);for(const o of obstacles){if(player.x<o.x+o.w&&player.x+30>o.x&&player.y<o.y+o.h&&player.y+36>o.y){alive=false;break}}if(alive)score+=Math.max(1,Math.floor(dt));scoreEl.textContent='SCORE · '+score;drawStart()}raf=requestAnimationFrame(loop)}
+ function jump(){if(mode==='puzzle'){moveTiles('up');return}if(!alive)return;if(player.y>=worldH-42-36)player.vy=-13}
+ function act(dir){if(mode==='puzzle'){moveTiles(dir);return}if(dir==='left')hold.left=true;if(dir==='right')hold.right=true;if(dir==='jump')jump()}
+ function release(dir){if(dir==='left')hold.left=false;if(dir==='right')hold.right=false}
+ native.querySelectorAll('[data-nng]').forEach(b=>{const d=b.dataset.nng;b.addEventListener('pointerdown',e=>{e.preventDefault();act(d)});b.addEventListener('pointerup',()=>release(d));b.addEventListener('pointerleave',()=>release(d));b.addEventListener('pointercancel',()=>release(d));});
+ native.querySelector('#nngRestart').addEventListener('click',reset);
+ window.addEventListener('keydown',keyDown);window.addEventListener('keyup',keyUp);
+ function keyDown(e){if(!modal.classList.contains('open'))return;const map={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',' ':'jump'};const d=map[e.key];if(d){e.preventDefault();act(d)}}
+ function keyUp(e){const map={ArrowLeft:'left',ArrowRight:'right'};if(map[e.key])release(map[e.key])}
+ window.addEventListener('resize',resize);
+ function launchNative(card){gameName=card.querySelector('.real-game-info b')?.textContent||'NEXORA Arcade';mode=pickMode(gameName);title.textContent=gameName+' · NEXORA PLAY';frame.style.display='none';native.style.display='flex';resize();reset()}
+ function stopNative(){cancelAnimationFrame(raf);alive=false;hold={left:false,right:false};native.style.display='none';frame.style.display='none'}
+
  function openGame(card){
    const url=card.getAttribute('href');
    if(!url)return;
@@ -1864,11 +1911,11 @@ body{overflow-x:hidden}
    official.href=url;
    modal.classList.add('open');modal.setAttribute('aria-hidden','false');
    document.body.style.overflow='hidden';
-   frame.src=url;
+   frame.src="about:blank";launchNative(card);
    close.focus({preventScroll:true});
  }
  function closeGame(){
-   modal.classList.remove('open');modal.setAttribute('aria-hidden','true');
+   stopNative();modal.classList.remove('open');modal.setAttribute('aria-hidden','true');
    frame.src='about:blank';document.body.style.overflow='';
    if(lastFocus)lastFocus.focus({preventScroll:true});
  }
