@@ -4452,6 +4452,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls',panel.id);
   toggle.innerHTML='<span class="nmt-left"><span class="nmt-lines" aria-hidden="true"><i></i><i></i><i></i></span><span>EXPLORE</span></span>';
   sidebar.insertBefore(toggle,panel);
+  /* Keep the drawer outside sidebar stacking contexts so it can sit above the backdrop. */
+  if(panel.parentNode!==document.body)document.body.appendChild(panel);
   var shade=document.getElementById('nexora-mobile-drawer-shade');
   if(!shade){shade=document.createElement('div');shade.id='nexora-mobile-drawer-shade';shade.setAttribute('aria-hidden','true');document.body.appendChild(shade);}
   function closeMenu(){
@@ -4540,5 +4542,38 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  .app>.sidebar #nexora-mobile-category-panel .nav-label{margin-bottom:14px!important}
  .app>.sidebar #nexora-mobile-category-panel .nav-btn{width:100%!important;min-height:48px!important;text-align:left!important}
  .app>.sidebar>.nexora-mobile-menu-toggle{position:relative!important;z-index:2!important}
+}
+</style>
+<style id="nexora-mobile-drawer-layer-hotfix">
+@media screen and (max-width:760px), (pointer:coarse) and (hover:none) {
+  body>#nexora-mobile-category-panel {
+    position:fixed!important;z-index:1000001!important;
+    left:0!important;top:0!important;bottom:0!important;
+    width:min(84vw,360px)!important;height:100vh!important;height:100dvh!important;
+    max-height:100vh!important;max-height:100dvh!important;
+    box-sizing:border-box!important;overflow-y:auto!important;overflow-x:hidden!important;
+    margin:0!important;padding:84px 16px 24px!important;
+    border:0!important;border-right:1px solid rgba(91,220,255,.22)!important;
+    border-radius:0 20px 20px 0!important;
+    background:linear-gradient(160deg,#0b1629 0%,#111a31 100%)!important;
+    box-shadow:24px 0 70px rgba(0,0,0,.45)!important;
+    display:block!important;visibility:hidden!important;pointer-events:none!important;
+    transform:translateX(-105%)!important;
+    transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility .28s!important;
+    filter:none!important;backdrop-filter:none!important;opacity:1!important;
+  }
+  body>#nexora-mobile-category-panel.nexora-drawer-open {
+    visibility:visible!important;pointer-events:auto!important;transform:translateX(0)!important;
+  }
+  body>#nexora-mobile-category-panel nav,
+  body>#nexora-mobile-category-panel .nav {
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;
+    gap:9px!important;max-height:none!important;overflow:visible!important;
+  }
+  body>#nexora-mobile-category-panel .nav-btn {
+    display:flex!important;width:100%!important;min-height:48px!important;
+    white-space:normal!important;text-align:left!important;pointer-events:auto!important;
+  }
+  #nexora-mobile-drawer-shade {z-index:1000000!important;backdrop-filter:none!important}
 }
 </style>
