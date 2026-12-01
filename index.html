@@ -4471,46 +4471,53 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script id="nexora-mobile-navigation-final-script">
 (function(){
   function setupNexoraMobile(){
-    var mobile=window.matchMedia&&window.matchMedia('(max-width:760px)').matches;
+    if(!(window.matchMedia&&window.matchMedia('(max-width:760px)').matches))return;
     var sidebar=document.querySelector('.app>.sidebar');
-    if(!sidebar||!mobile)return;
-    var panel=Array.prototype.slice.call(sidebar.children).find(function(el){return el.querySelector&&el.querySelector('nav,.nav');});
-    if(panel)panel.id='nexora-mobile-category-panel';
-    var toggle=sidebar.querySelector('.nexora-mobile-menu-toggle');
-    if(!toggle){
+    if(!sidebar)return;
+    var panel=Array.prototype.slice.call(sidebar.children).find(function(el){return el.querySelector&&el.querySelector('nav.nav,nav,.nav');});
+    if(!panel)return;
+    panel.id='nexora-mobile-category-panel';
+    var old=sidebar.querySelector('.nexora-mobile-menu-toggle');
+    var toggle;
+    if(old){
+      toggle=old.cloneNode(true);
+      old.parentNode.replaceChild(toggle,old);
+    }else{
       toggle=document.createElement('button');
-      toggle.type='button';toggle.className='nexora-mobile-menu-toggle';
-      toggle.innerHTML='<span class="nmt-left"><span class="nmt-lines" aria-hidden="true"><i></i><i></i><i></i></span><span>EXPLORE</span></span><span class="nmt-count">MENU</span>';
-      if(panel)sidebar.insertBefore(toggle,panel);
-      else sidebar.insertBefore(toggle,sidebar.children[1]||null);
     }
-    if(!toggle.dataset.nexoraBound){
-      toggle.dataset.nexoraBound='1';
-      toggle.setAttribute('aria-controls','nexora-mobile-category-panel');
-      toggle.addEventListener('click',function(){
-        var open=sidebar.classList.toggle('mobile-categories-open');
-        toggle.setAttribute('aria-expanded',String(open));
-        var count=toggle.querySelector('.nmt-count');if(count)count.textContent=open?'CLOSE':'MENU';
-      });
-      sidebar.querySelectorAll('.nav-btn[data-page]').forEach(function(btn){
-        btn.addEventListener('click',function(){
-          sidebar.classList.remove('mobile-categories-open');
-          toggle.setAttribute('aria-expanded','false');
-          var count=toggle.querySelector('.nmt-count');if(count)count.textContent='MENU';
-        });
-      });
-    }
-    sidebar.classList.remove('mobile-categories-open');
+    toggle.type='button';
+    toggle.className='nexora-mobile-menu-toggle';
     toggle.setAttribute('aria-expanded','false');
-    var count=toggle.querySelector('.nmt-count');if(count)count.textContent='MENU';
-    if(typeof window.openPage==='function')window.openPage('dashboard');
-    else if(typeof window.navigate==='function')window.navigate('dashboard');
+    toggle.setAttribute('aria-controls','nexora-mobile-category-panel');
+    toggle.innerHTML='<span class="nmt-left"><span class="nmt-lines" aria-hidden="true"><i></i><i></i><i></i></span><span>EXPLORE</span></span>';
+    sidebar.insertBefore(toggle,panel);
+    function closeMenu(){
+      sidebar.classList.remove('mobile-categories-open');
+      toggle.setAttribute('aria-expanded','false');
+      panel.style.setProperty('display','none','important');
+    }
+    toggle.addEventListener('click',function(ev){
+      ev.preventDefault();
+      ev.stopPropagation();
+      var open=toggle.getAttribute('aria-expanded')!=='true';
+      sidebar.classList.toggle('mobile-categories-open',open);
+      toggle.setAttribute('aria-expanded',String(open));
+      panel.style.setProperty('display',open?'block':'none','important');
+    });
+    panel.querySelectorAll('.nav-btn[data-page]').forEach(function(btn){
+      btn.addEventListener('click',closeMenu);
+    });
+    closeMenu();
     var splash=document.getElementById('nexora-mobile-splash-v1');
     if(splash&&!splash.dataset.nexoraTimed){
       splash.dataset.nexoraTimed='1';
-      splash.style.display='flex';splash.classList.remove('nms-exit');
+      splash.style.display='flex';
+      splash.classList.remove('nms-exit');
       window.setTimeout(function(){splash.classList.add('nms-exit');},4350);
-      window.setTimeout(function(){splash.style.display='none';},5100);
+      window.setTimeout(function(){
+        splash.style.display='none';
+        document.documentElement.classList.remove('nexora-mobile-boot');
+      },5100);
     }
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setupNexoraMobile,{once:true});
