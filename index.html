@@ -4248,3 +4248,26 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 
+
+
+<style id="nexora-mobile-last-resort-fix">
+/* Last-loaded mobile overrides, including installed mobile browsers with a coarse pointer. */
+@media (max-width:760px), (pointer:coarse) and (hover:none) {
+  html,body{width:100%;max-width:100%;overflow-x:hidden}
+  .app{display:block!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important}
+  .sidebar{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;display:flex!important;flex-direction:column!important;overflow:visible!important;padding:12px!important;gap:10px!important}
+  .sidebar>div:nth-child(2){width:100%!important;min-width:0!important}
+  .sidebar nav,.sidebar .nav{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;width:100%!important;max-width:100%!important;overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important;gap:7px!important}
+  .sidebar nav .nav-btn,.sidebar .nav .nav-btn{display:inline-flex!important;flex:0 0 auto!important;width:auto!important;max-width:none!important;min-width:max-content!important;white-space:nowrap!important;font-size:13px!important;padding:10px 13px!important}
+  .sidebar .side-bottom,.sidebar .side-footer{display:none!important}
+  body> .app>main, .app>main{display:block!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:16px 12px 28px!important}
+  .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .content-grid,.practice-layout,.journal-layout,.report-layout{grid-template-columns:minmax(0,1fr)!important}
+  .panel{min-width:0!important}
+}
+@media (max-width:420px) {
+  .app>main{padding:13px 10px 24px!important}
+  .sidebar{padding:10px!important}
+  .sidebar nav .nav-btn,.sidebar .nav .nav-btn{font-size:12px!important;padding:9px 11px!important}
+}
+</style>
