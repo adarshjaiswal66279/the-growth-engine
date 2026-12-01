@@ -1311,7 +1311,17 @@ body{overflow-x:hidden}
 #page-games .real-game-info small{font-size:10px!important}
 #page-games .real-game-info em{font-size:10px!important}
 #page-games .nxa-hero{min-height:250px}
-</style></head>
+</style>
+<style id="nexora-startup-flash-fix">
+@media(max-width:760px){
+ #nexora-mobile-splash-v1 .nms-wordmark,
+ #nexora-mobile-splash-v1 .nms-line,
+ #nexora-mobile-splash-v1 .nms-welcome,
+ #nexora-mobile-splash-v1 .nms-tagline{display:none!important;visibility:hidden!important;opacity:0!important}
+ #nexora-mobile-splash-v1{animation:none!important}
+}
+</style>
+</head>
 <body>
 <div id="nexora-mobile-splash-v1" aria-label="Welcome to NEXORA">
   <div class="nms-stars" aria-hidden="true"></div>
