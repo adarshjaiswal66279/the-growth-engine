@@ -2,10 +2,56 @@
   "schemaVersion": 1,
   "source": "Jobicy public remote jobs API",
   "scope": "India-located roles and globally unrestricted remote roles; worldwide eligibility must be verified",
-  "generatedAt": "2026-12-01T02:11:18+00:00",
+  "generatedAt": "2026-12-01T08:45:23+00:00",
   "windowNote": "Closed listings confirmed by the source status endpoint are removed. Unknown or unavailable status is labelled unverified, not falsely marked closed.",
-  "jobCount": 1,
+  "jobCount": 3,
   "jobs": [
+    {
+      "id": "154189",
+      "type": "jobs",
+      "cost": "all",
+      "title": "Director of Creative Strategy",
+      "company": "Superside",
+      "desc": "Superside is hiring a Director of Creative Strategy to lead and evolve our Strategy function. You'll shape how strategy drives creative excellence across the business, leading a team of strategists while partnering with executive customers and internal leaders to solve complex business challenges through insight-driven creativity. You'll define the future of strategy at Superside, building&hellip;",
+      "source": "Jobicy",
+      "tag": "Worldwide remote · active on last check",
+      "url": "https://jobicy.com/jobs/154189-director-of-creative-strategy",
+      "location": "Anywhere",
+      "employmentType": "Full-Time",
+      "level": "Director",
+      "date": "2026-12-01T02:51:07+00:00",
+      "salaryMin": null,
+      "salaryMax": null,
+      "salaryCurrency": "",
+      "salaryPeriod": "",
+      "tags": [
+        "Marketing & Sales"
+      ],
+      "availability": "active"
+    },
+    {
+      "id": "152057",
+      "type": "jobs",
+      "cost": "all",
+      "title": "Multigres Engineer",
+      "company": "Supabase",
+      "desc": "Supabase is the Postgres development platform, built by developers for developers. We provide a complete backend solution including Database, Auth, Storage, Edge Functions, Realtime, and Vector Search. All services are deeply integrated and designed for growth. We're looking for an engineer to help build the future of distributed Postgres. You'll work on Multigres, our open-source&hellip;",
+      "source": "Jobicy",
+      "tag": "Worldwide remote · active on last check",
+      "url": "https://jobicy.com/jobs/152057-multigres-engineer",
+      "location": "Anywhere",
+      "employmentType": "Full-Time",
+      "level": "Any",
+      "date": "2026-12-01T02:50:13+00:00",
+      "salaryMin": null,
+      "salaryMax": null,
+      "salaryCurrency": "",
+      "salaryPeriod": "",
+      "tags": [
+        "Software Engineering"
+      ],
+      "availability": "active"
+    },
     {
       "id": "151889",
       "type": "jobs",
