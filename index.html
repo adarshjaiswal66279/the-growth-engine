@@ -2148,6 +2148,18 @@ renderStats();
 
 <section class="page" id="page-music">
       <div class="page-heading"><div class="music-hero-kicker">♫ YOUR PERSONAL SOUNDTRACK</div><div class="eyebrow">TUNE IN · ZONE OUT</div><h1>Find your frequency.</h1><p class="subtitle">One click to match your mood. Discover focus beats, gym energy, Hindi favourites and late-night chill — all in one clean music space.</p><div class="music-vibe-visual" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+      <div class="panel" id="spotifyConnectPanel" style="margin-bottom:14px;border:1px solid rgba(30,215,96,.32);background:linear-gradient(135deg,rgba(30,215,96,.09),rgba(16,24,39,.96))">
+        <div class="panel-heading"><div><div class="eyebrow" style="color:#1ed760">OPTIONAL ACCOUNT CONNECTION</div><h2 style="margin-top:5px">Your Spotify, inside Nexora</h2><p>Connect to browse your Spotify playlists here. Playback stays in Spotify’s official player.</p></div><span style="font-size:28px;color:#1ed760">♫</span></div>
+        <div id="spotifyConnectSetup" style="display:grid;gap:10px">
+          <label for="spotifyClientId">Spotify Client ID <span style="color:var(--muted);font-weight:400">(from Spotify Developer Dashboard)</span></label>
+          <input id="spotifyClientId" type="text" autocomplete="off" spellcheck="false" placeholder="Paste your Spotify Client ID" style="width:100%">
+          <div style="font-size:12px;color:var(--muted);line-height:1.65">Add this exact redirect URI in your Spotify app settings:</div>
+          <code id="spotifyRedirectUri" style="display:block;overflow-wrap:anywhere;padding:10px;border-radius:10px;background:rgba(0,0,0,.2);font-size:12px"></code>
+          <div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn btn-primary" id="spotifyConnectBtn" type="button">Connect Spotify</button><a class="btn btn-light" href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener noreferrer">Developer Dashboard ↗</a></div>
+          <p id="spotifyConnectStatus" role="status" style="margin:0;font-size:12px;color:var(--muted)">Optional. Uses Spotify Authorization Code with PKCE; no client secret is requested or stored.</p>
+        </div>
+        <div id="spotifyAccountPanel" hidden style="display:grid;gap:10px"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><strong id="spotifyAccountName">Connected to Spotify</strong><div id="spotifyAccountSub" style="font-size:12px;color:var(--muted);margin-top:4px">Your playlists</div></div><button class="btn btn-light" id="spotifyDisconnectBtn" type="button">Disconnect</button></div><input id="spotifyPlaylistSearch" type="search" placeholder="Search your playlists…" aria-label="Search your Spotify playlists"><div id="spotifyUserPlaylists" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:9px"></div><button class="btn btn-light" id="spotifyLoadMoreBtn" type="button" hidden>Load more playlists</button></div>
+      </div>
       <div class="panel" style="margin-bottom:14px;background:radial-gradient(ellipse at 100% 0%,rgba(30,215,96,.08),transparent 38%),linear-gradient(135deg,#10251e,#101827);border-color:#28513f">
         <div class="panel-heading"><div><div class="eyebrow" style="color:#83e9a8">PICK A MOOD · PRESS PLAY</div><h2 style="margin-top:5px">What’s the vibe?</h2><p>Choose a mood below or search the library. Your selection opens in the player — no complicated setup.</p></div><span style="font-size:26px;color:#1ed760">♫</span></div>
         <div class="music-quick-row"><button class="btn music-quick" data-music-id="chill">☁️ Chill</button><button class="btn music-quick" data-music-id="focus">🧠 Focus</button><button class="btn music-quick" data-music-id="gym">⚡ Gym</button><button class="btn music-quick" data-music-id="bollywood">🎬 Hindi hits</button><button class="btn music-quick" data-music-id="punjabi">🎧 Punjabi</button><button class="btn music-quick" data-music-id="romantic">💚 Romantic</button></div>
@@ -2380,6 +2392,74 @@ const expandedMusicItems=musicCollections.flatMap(c=>c.terms.map((term,i)=>{cons
   document.querySelectorAll('.music-quick').forEach(b=>b.addEventListener('click',()=>musicLoad(musicLibrary.find(x=>x.id===b.dataset.musicId))));
   document.getElementById('musicResetBtn').addEventListener('click',()=>musicLoad(musicLibrary.find(x=>x.id==='india')));
   try{const saved=localStorage.getItem('adarshGrowthLabMusicId');if(saved&&musicLibrary.some(x=>x.id===saved))musicLoad(musicLibrary.find(x=>x.id===saved));else musicLoad(musicLibrary[0]);}catch(e){musicLoad(musicLibrary[0]);}
+
+  // Optional Spotify account connection: Authorization Code with PKCE; no client secret in browser.
+  (function initSpotifyAccountConnection(){
+    const $=id=>document.getElementById(id);
+    const clientInput=$('spotifyClientId'), setup=$('spotifyConnectSetup'), account=$('spotifyAccountPanel');
+    const status=$('spotifyConnectStatus'), redirect=$('spotifyRedirectUri'), list=$('spotifyUserPlaylists');
+    if(!clientInput||!setup||!account||!status||!redirect||!list)return;
+    const redirectUri=location.origin+location.pathname;
+    redirect.textContent=redirectUri;
+    let accessToken=sessionStorage.getItem('nexoraSpotifyAccessToken')||'';
+    let playlistData=[], nextUrl=null;
+    try{clientInput.value=localStorage.getItem('nexoraSpotifyClientId')||''}catch(e){}
+    const setStatus=(msg,error=false)=>{status.textContent=msg;status.style.color=error?'#ff9b9b':'var(--muted)'};
+    function safeText(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+    async function sha256(s){return new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))}
+    function base64url(bytes){let b='';bytes.forEach(x=>b+=String.fromCharCode(x));return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+    function randomString(n=64){const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,x=>('0'+x.toString(16)).slice(-2)).join('')}
+    async function connect(){
+      const clientId=clientInput.value.trim();
+      if(!/^[a-f0-9]{20,40}$/i.test(clientId)){setStatus('Enter a valid Spotify Client ID from your Developer Dashboard.',true);return}
+      if(!window.isSecureContext||!crypto.subtle){setStatus('Spotify connection needs a secure HTTPS page.',true);return}
+      try{localStorage.setItem('nexoraSpotifyClientId',clientId)}catch(e){}
+      const verifier=randomString(48),state=randomString(24),challenge=base64url(await sha256(verifier));
+      sessionStorage.setItem('nexoraSpotifyVerifier',verifier);sessionStorage.setItem('nexoraSpotifyState',state);
+      sessionStorage.setItem('nexoraSpotifyClientPending',clientId);
+      const params=new URLSearchParams({client_id:clientId,response_type:'code',redirect_uri:redirectUri,scope:'user-read-private playlist-read-private playlist-read-collaborative',state,code_challenge_method:'S256',code_challenge:challenge});
+      location.href='https://accounts.spotify.com/authorize?'+params.toString();
+    }
+    async function api(url){const r=await fetch(url,{headers:{Authorization:'Bearer '+accessToken}});if(r.status===401){accessToken='';sessionStorage.removeItem('nexoraSpotifyAccessToken');throw new Error('Spotify session expired. Connect again.')}if(!r.ok)throw new Error('Spotify API returned '+r.status+'. Check app access and permissions.');return r.json()}
+    function renderPlaylists(){
+      const q=($('spotifyPlaylistSearch').value||'').trim().toLowerCase();
+      const items=playlistData.filter(p=>(p.name+' '+(p.owner?.display_name||'')).toLowerCase().includes(q));
+      list.innerHTML=items.map(p=>'<button type="button" class="music-album-card" data-spotify-user-playlist="'+safeText(p.id)+'"><span class="music-album-art art-2"><span class="album-orbit"></span><span class="album-glyph">♫</span></span><span class="music-album-copy"><strong>'+safeText(p.name)+'</strong><small>'+safeText(p.owner?.display_name||'Spotify playlist')+'</small><em>▶ OPEN IN PLAYER</em></span></button>').join('')||'<p style="font-size:12px;color:var(--muted)">No playlists match this search.</p>';
+      list.querySelectorAll('[data-spotify-user-playlist]').forEach(b=>b.addEventListener('click',()=>{const p=playlistData.find(x=>x.id===b.dataset.spotifyUserPlaylist);if(!p)return;musicLoad({id:'user-'+p.id,title:p.name,desc:'Your Spotify playlist · '+(p.owner?.display_name||'Spotify'),url:'https://open.spotify.com/playlist/'+p.id});document.getElementById('spotifyPlayerWrap').scrollIntoView({behavior:'smooth',block:'center'});}));
+      $('spotifyLoadMoreBtn').hidden=!nextUrl;
+    }
+    async function loadPlaylists(reset=false){
+      try{
+        const data=await api(reset?'https://api.spotify.com/v1/me/playlists?limit=50':'https://api.spotify.com/v1/me/playlists?limit=50&offset='+playlistData.length);
+        playlistData=reset?(data.items||[]):playlistData.concat(data.items||[]);nextUrl=data.next||null;renderPlaylists();
+      }catch(e){setStatus(e.message,true)}
+    }
+    async function finishOAuth(){
+      const params=new URLSearchParams(location.search),code=params.get('code'),returnedState=params.get('state'),error=params.get('error');
+      if(!code&&!error)return;
+      history.replaceState({},document.title,location.pathname+location.hash);
+      if(error){setStatus('Spotify authorization was cancelled or denied.',true);return}
+      const expected=sessionStorage.getItem('nexoraSpotifyState'),verifier=sessionStorage.getItem('nexoraSpotifyVerifier'),clientId=sessionStorage.getItem('nexoraSpotifyClientPending');
+      if(!expected||returnedState!==expected||!verifier||!clientId){setStatus('Spotify sign-in could not be verified. Please connect again.',true);return}
+      try{
+        setStatus('Finishing secure Spotify sign-in…');
+        const body=new URLSearchParams({client_id:clientId,grant_type:'authorization_code',code,redirect_uri:redirectUri,code_verifier:verifier});
+        const r=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});
+        const token=await r.json();if(!r.ok||!token.access_token)throw new Error(token.error_description||'Could not get Spotify access token.');
+        accessToken=token.access_token;sessionStorage.setItem('nexoraSpotifyAccessToken',accessToken);
+        sessionStorage.removeItem('nexoraSpotifyVerifier');sessionStorage.removeItem('nexoraSpotifyState');
+        const me=await api('https://api.spotify.com/v1/me');
+        setup.hidden=true;account.hidden=false;$('spotifyAccountName').textContent='Connected: '+(me.display_name||me.id||'Spotify user');$('spotifyAccountSub').textContent='Your Spotify playlists · connection lasts for this browser session';
+        setStatus('');await loadPlaylists(true);
+      }catch(e){setStatus(e.message||'Spotify connection failed. Check Client ID and redirect URI.',true)}
+    }
+    $('spotifyConnectBtn').addEventListener('click',connect);
+    $('spotifyDisconnectBtn').addEventListener('click',()=>{accessToken='';playlistData=[];nextUrl=null;sessionStorage.removeItem('nexoraSpotifyAccessToken');sessionStorage.removeItem('nexoraSpotifyVerifier');sessionStorage.removeItem('nexoraSpotifyState');sessionStorage.removeItem('nexoraSpotifyClientPending');account.hidden=true;setup.hidden=false;list.innerHTML='';setStatus('Disconnected. Your Spotify access token was removed from this session.')});
+    $('spotifyPlaylistSearch').addEventListener('input',renderPlaylists);
+    $('spotifyLoadMoreBtn').addEventListener('click',()=>{if(nextUrl)loadPlaylists(false)});
+    finishOAuth();
+    if(accessToken){setup.hidden=true;account.hidden=false;api('https://api.spotify.com/v1/me').then(me=>{$('spotifyAccountName').textContent='Connected: '+(me.display_name||me.id||'Spotify user');$('spotifyAccountSub').textContent='Your Spotify playlists · current browser session';return loadPlaylists(true)}).catch(e=>{setup.hidden=false;account.hidden=true;setStatus(e.message,true)})}
+  })();
 
   document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
   document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.goto)));
