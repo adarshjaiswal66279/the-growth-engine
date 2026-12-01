@@ -1,6 +1,6 @@
 /* NEXORA PWA service worker.
    Network-first for pages so published updates take priority; cached page is an offline fallback. */
-const CACHE_NAME = "growth-engine-pwa-v6";
+const CACHE_NAME = "growth-engine-pwa-v7";
 const APP_SHELL = ["./", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", (event) => {
@@ -60,5 +60,12 @@ self.addEventListener("fetch", (event) => {
         return response;
       }))
     );
+  }
+});
+
+// Allow the user to apply a ready update from the in-app update prompt.
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "NEXORA_FORCE_ACTIVATE") {
+    self.skipWaiting();
   }
 });
