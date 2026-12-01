@@ -5530,8 +5530,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   updateDock('dashboard');
   // Reveal the app only after the splash is already in place; short, low-motion welcome.
   const splash=document.getElementById('nexora-mobile-splash-v1');
-  if(splash){splash.style.display='none';splash.classList.add('nms-exit')}
-  document.documentElement.classList.remove('nexora-mobile-boot');
+  if(splash && window.matchMedia('(max-width:760px)').matches){
+   splash.classList.remove('nms-exit');
+   splash.style.display='flex';
+   splash.style.visibility='visible';
+   document.documentElement.classList.add('nexora-mobile-boot');
+   window.setTimeout(()=>{splash.classList.add('nms-exit');document.documentElement.classList.remove('nexora-mobile-boot')},2000);
+   window.setTimeout(()=>{splash.style.display='none'},2650);
+  }else{if(splash)splash.style.display='none';document.documentElement.classList.remove('nexora-mobile-boot');}
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
 })();
@@ -5650,11 +5656,26 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 
 
-<!-- Disable the standalone startup splash: open Nexora directly on the app. -->
-<style id="nexora-disable-startup-splash">
-#nexora-mobile-splash-v1{display:none!important;visibility:hidden!important;pointer-events:none!important}
-html.nexora-mobile-boot .app{visibility:visible!important}
+
+<!-- Two-second animated logo-only launch; no welcome copy. -->
+<style id="nexora-logo-only-launch-v2">
+@media(max-width:760px){
+ #nexora-mobile-splash-v1{display:flex;opacity:1;visibility:visible;overflow:hidden;background:radial-gradient(circle at 50% 48%,#14294a 0%,#071426 52%,#030914 100%)}
+ #nexora-mobile-splash-v1 .nms-stars{display:block;opacity:.65;animation:nmsStarDrift 2s linear infinite}
+ #nexora-mobile-splash-v1 .nms-content{animation:nmsLogoEntrance .7s cubic-bezier(.16,1,.3,1) both!important}
+ #nexora-mobile-splash-v1 .nms-orbit{width:190px;height:190px;animation:nmsLogoPulse 1.2s ease-in-out infinite!important;box-shadow:0 0 50px #36dfff38,inset 0 0 45px #7865ff2b}
+ #nexora-mobile-splash-v1 .nms-orbit:before{width:225px;height:78px;animation:nmsLogoSpin 2s linear infinite!important}
+ #nexora-mobile-splash-v1 .nms-orbit:after{width:242px;height:92px;animation:nmsLogoSpin 2.6s linear infinite reverse!important}
+ #nexora-mobile-splash-v1 .nms-orbit svg{width:118px;height:118px;animation:nmsLogoFloat .8s ease-in-out infinite alternate!important;filter:drop-shadow(0 0 20px #48ddff99)}
+ #nexora-mobile-splash-v1 .nms-wordmark,#nexora-mobile-splash-v1 .nms-line,#nexora-mobile-splash-v1 .nms-welcome,#nexora-mobile-splash-v1 .nms-tagline{display:none!important}
+ #nexora-mobile-splash-v1:before{content:"";position:absolute;inset:-30%;pointer-events:none;background:linear-gradient(110deg,transparent 35%,#6fe9ff20 47%,#b9a6ff24 51%,transparent 65%);transform:translateX(-100%);animation:nmsLogoSweep 1.6s ease-in-out both}
+ #nexora-mobile-splash-v1:after{content:"";position:absolute;width:280px;height:280px;border:1px solid #57ddff24;border-radius:50%;box-shadow:0 0 85px #3d8dff15,inset 0 0 70px #9c7dff10;pointer-events:none;animation:nmsLogoRing 2s ease-out both}
+ #nexora-mobile-splash-v1 .nms-content{z-index:1}
+}
+@keyframes nmsLogoEntrance{0%{opacity:0;transform:scale(.55) translateY(22px);filter:blur(8px)}65%{opacity:1;transform:scale(1.06) translateY(0);filter:blur(0)}100%{opacity:1;transform:scale(1)}}
+@keyframes nmsLogoPulse{0%,100%{transform:scale(.97);filter:brightness(1)}50%{transform:scale(1.04);filter:brightness(1.25)}}
+@keyframes nmsLogoSpin{from{transform:rotate(-38deg)}to{transform:rotate(322deg)}}
+@keyframes nmsLogoSweep{0%{transform:translateX(-110%);opacity:0}20%{opacity:1}100%{transform:translateX(110%);opacity:0}}
+@keyframes nmsLogoRing{0%{transform:scale(.5);opacity:0}35%{opacity:.7}100%{transform:scale(1.35);opacity:0}}
+@media(prefers-reduced-motion:reduce){#nexora-mobile-splash-v1 .nms-content,#nexora-mobile-splash-v1 .nms-orbit,#nexora-mobile-splash-v1 .nms-orbit:before,#nexora-mobile-splash-v1 .nms-orbit:after,#nexora-mobile-splash-v1 .nms-orbit svg{animation:none!important}}
 </style>
-<script id="nexora-disable-startup-splash-script">
-(function(){document.documentElement.classList.remove('nexora-mobile-boot');var splash=document.getElementById('nexora-mobile-splash-v1');if(splash){splash.style.setProperty('display','none','important');splash.style.setProperty('visibility','hidden','important');}})();
-</script>
