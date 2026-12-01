@@ -1968,7 +1968,61 @@ const vocab=[{w:'resilient',d:'Able to recover after difficulty.',clue:'A person
 function startWord(){const item=vocab[Math.floor(Math.random()*vocab.length)];openGame('Word Detective','Word Detective · Vocabulary');body.append(node('div','mv-kicker','SOLVE THE CLUE'));body.append(node('div','mv-question',item.clue));const inp=node('input','mv-input');inp.placeholder='Type the word…';body.append(inp);body.append(btn('Check clue',()=>{const ok=inp.value.trim().toLowerCase()===item.w;feedback((ok?'<strong>Case solved!</strong> ':'<strong>Answer: '+item.w+'.</strong> ')+item.d);reward(ok?12:3,ok);coach('Use “'+item.w+'” in a sentence about something real in your life. Personal examples make vocabulary stick.')},true))}
 
 const examSets={"cat":{"title":"Quant & LRDI Lab","tag":"CAT aptitude","qs":[["A product rises by 20%, then falls by 20%. Final price vs original?",["Same","4% lower","4% higher","2% lower"],1,"100 × 1.2 × 0.8 = 96, so the final price is 4% lower."],["5 workers finish a job in 12 days. At the same rate, 10 workers need…",["3 days","5 days","6 days","24 days"],2,"Workers × days stays constant: 5 × 12 = 10 × days, so 6 days."],["Next term: 4, 9, 19, 39, __",["59","69","79","80"],2,"Each term doubles and adds 1: 39 × 2 + 1 = 79."],["40 students; 60% are girls. How many boys?",["12","16","20","24"],1,"Girls = 24; boys = 40 − 24 = 16."],["A train travels 150 km in 2.5 hours. Average speed?",["50 km/h","55 km/h","60 km/h","65 km/h"],2,"Speed = distance ÷ time = 150 ÷ 2.5 = 60 km/h."]]},"upsc":{"title":"Policy & Prelims","tag":"UPSC analysis","qs":[["What makes a public-policy claim more credible?",["A viral post","One anecdote","Reliable evidence and multiple perspectives","A confident speaker"],2,"Sound analysis weighs evidence, context, trade-offs and affected groups."],["Which courts can exercise judicial review in India?",["Only district courts","Supreme Court and High Courts","NITI Aayog","Finance Commission"],1,"The Supreme Court and High Courts can review laws and executive action within their constitutional jurisdiction."],["A report gives a statistic but no source or method. First step?",["Accept it if precise","Reject every statistic","Find the original data and methodology","Share it quickly"],2,"Check provenance, date, definitions, sample and methodology."],["Wetlands can be important because they…",["Only decorate landscapes","Support biodiversity and help moderate floods","Always increase pollution","Have no role in water systems"],1,"Wetlands can support habitats, water filtration and flood moderation; effects vary by location."]]},"life":{"title":"Everyday Survival","tag":"Life skills","qs":[["A caller says your bank account will be blocked unless you share an OTP. Safest response?",["Share it quickly","Ask them to repeat your name","Never share it; contact the bank via an official channel","Send a screenshot"],2,"Never disclose OTPs or PINs. End the call and contact the bank independently."],["Income ₹20,000; essentials ₹12,000; planned savings ₹3,000. What remains?",["₹2,000","₹5,000","₹8,000","₹15,000"],1,"₹20,000 − ₹12,000 − ₹3,000 = ₹5,000, before irregular costs."],["You smell gas at home. What should you do?",["Turn lights on to inspect","Use a flame to find the leak","Avoid switches/flames, leave and call emergency help from outside","Keep cooking"],2,"Avoid ignition sources, evacuate and call local gas emergency help from a safe location."],["A stranger sends a fee link to release a prize. Best response?",["Pay to test it","Share card details","Do not use the link; verify independently","Forward it to friends"],2,"Unexpected prize fees are a common scam signal. Never share banking credentials."]]},"critical":{"title":"Bias Buster","tag":"Critical thinking","qs":[["“Two founders left college, so leaving college causes success.” Main flaw?",["Too short","Anecdotes confused with causation; failures are ignored","Uses a number","Too much evidence"],1,"This is survivorship bias and weak causal inference: visible successes omit many failures."],["Many five-star reviews appeared on one day with similar wording. Best next step?",["Trust them blindly","Assume all are fake","Inspect patterns and seek independent evidence","Buy immediately"],2,"Coordinated timing is a signal to investigate, not proof by itself."],["Which is strongest evidence for a study method?",["One friend’s experience","An influencer clip","Well-designed, relevant and replicated studies","A confident headline"],2,"Study design, controls, replication and relevance matter more than confidence."],["“Agree with me or you do not care about the team.” This is…",["False dilemma and emotional pressure","Balanced comparison","Verified fact","Statistical sample"],0,"It limits options unfairly and uses emotion instead of addressing the plan."]]},"data":{"title":"Chart Detective","tag":"Data interpretation","qs":[["Sales rise from 120 to 150 units. Percentage increase?",["20%","25%","30%","35%"],1,"Increase is 30; 30 ÷ 120 × 100 = 25%."],["Revenue rises from ₹80,000 to ₹1,00,000. Absolute increase?",["₹10,000","₹15,000","₹20,000","₹25,000"],2,"₹1,00,000 − ₹80,000 = ₹20,000."],["Teams finish 8, 12, 10 and 10 tasks. Average?",["8","9","10","12"],2,"Total 40 tasks divided by 4 teams = 10."],["30% of a ₹40,000 budget is allocated to rent. Amount?",["₹8,000","₹10,000","₹12,000","₹14,000"],2,"0.30 × ₹40,000 = ₹12,000."]]}};
-function startExam(key){const set=examSets[key];openGame(set.tag,set.title+' · 100-level campaign');let level=mvLevel(key),idx=0,score=0;function show(){body.innerHTML='';const q=mvQuestion(key,level,idx);body.append(node('div','mv-kicker',set.tag.toUpperCase()+' · LEVEL '+level+'/100 · QUESTION '+(idx+1)+'/5'));body.append(node('div','mv-question',q.q));const grid=node('div','mv-answer-grid');body.append(grid);const f=node('div','mv-feedback','Choose the strongest answer, then read the explanation.');body.append(f);let locked=false;q.a.forEach((answer,i)=>{const b=node('button','mv-answer',String.fromCharCode(65+i)+'. '+answer);b.addEventListener('click',()=>{if(locked)return;locked=true;const ok=i===q.c;if(ok)score++;mvReact(ok);grid.querySelectorAll('button').forEach((x,j)=>{x.disabled=true;if(j===q.c)x.classList.add('correct');else if(j===i)x.classList.add('wrong')});f.innerHTML='<strong>'+(ok?'Correct!':'Review the reasoning')+'</strong><br>'+q.e;const row=node('div','mv-nextrow');row.append(node('small','','Level score: '+score+'/'+(idx+1)));row.append(btn(idx===4?'Finish level →':'Next question →',()=>{if(idx<4){idx++;show()}else{const passed=score>=3;if(passed&&level<100)mvSetLevel(key,level+1);reward(score*10+5,passed);body.innerHTML='';body.append(node('div','mv-kicker',passed?'LEVEL COMPLETE · '+(level===100?'CAMPAIGN MASTERED':'NEXT LEVEL UNLOCKED'):'LEVEL COMPLETE · REPLAY TO MASTER'));body.append(node('div','mv-question',score+'/5 correct'));feedback('Earned '+(score*10+5)+' XP. Difficulty rises as you advance. '+(passed?'Next challenge unlocked.':'Score at least 3/5 to unlock the next level.'));body.append(btn(passed&&level<100?'Continue to level '+(level+1)+' →':'Retry level '+level+' ↻',()=>startExam(key),true))}},true));body.append(row)});grid.append(b)}show()}function startCAT(){startExam('cat')}function startUPSC(){startExam('upsc')}function startLife(){startExam('life')}function startCritical(){startExam('critical')}function startData(){startExam('data')}
+function startExam(key){
+ const set=examSets[key];
+ if(!set)return;
+ openGame(set.tag,set.title+' · 100-level campaign');
+ let level=mvLevel(key),idx=0,score=0;
+ function finishLevel(){
+  const passed=score>=3;
+  if(passed&&level<100)mvSetLevel(key,level+1);
+  reward(score*10+5,passed);
+  body.innerHTML='';
+  body.append(node('div','mv-kicker',passed?'LEVEL COMPLETE · '+(level===100?'CAMPAIGN MASTERED':'NEXT LEVEL UNLOCKED'):'LEVEL COMPLETE · REPLAY TO MASTER'));
+  body.append(node('div','mv-question',score+'/5 correct'));
+  feedback('Earned '+(score*10+5)+' XP. Difficulty rises as you advance. '+(passed?'Next challenge unlocked.':'Score at least 3/5 to unlock the next level.'));
+  const again=btn(passed&&level<100?'Continue to level '+(level+1)+' →':'Retry level '+level+' ↻',function(){
+   if(passed&&level<100){level++;idx=0;score=0;} else {idx=0;score=0;}
+   show();
+  },true);
+  body.append(again);
+ }
+ function show(){
+  body.innerHTML='';
+  const q=mvQuestion(key,level,idx);
+  body.append(node('div','mv-kicker',set.tag.toUpperCase()+' · LEVEL '+level+'/100 · QUESTION '+(idx+1)+'/5'));
+  body.append(node('div','mv-question',q.q));
+  const grid=node('div','mv-answer-grid');
+  body.append(grid);
+  const f=node('div','mv-feedback','Choose the strongest answer, then read the explanation.');
+  body.append(f);
+  let locked=false;
+  q.a.forEach(function(answer,i){
+   const b=btn(String.fromCharCode(65+i)+'. '+answer,function(){
+    if(locked)return;
+    locked=true;
+    const ok=i===q.c;
+    if(ok)score++;
+    mvReact(ok);
+    grid.querySelectorAll('button').forEach(function(x,j){
+     x.disabled=true;
+     if(j===q.c)x.classList.add('correct');
+     else if(j===i)x.classList.add('wrong');
+    });
+    f.innerHTML='<strong>'+(ok?'Correct!':'Review the reasoning')+'</strong><br>'+q.e;
+    const row=node('div','mv-nextrow');
+    row.append(node('small','','Level score: '+score+'/'+(idx+1)));
+    row.append(btn(idx===4?'Finish level →':'Next question →',function(){
+     if(idx<4){idx++;show();}else{finishLevel();}
+    },true));
+    body.append(row);
+   });
+   b.classList.add('mv-answer');
+   grid.append(b);
+  });
+ }
+ show();
+}function startCAT(){startExam('cat')}function startUPSC(){startExam('upsc')}function startLife(){startExam('life')}function startCritical(){startExam('critical')}function startData(){startExam('data')}
 const launch={quiz:startQuiz,english:startEnglish,sudoku:startSudoku,memory:startMemory,logic:startLogic,typing:startTyping,reaction:startReaction,numbers:startNumbers,word:startWord,cat:startCAT,upsc:startUPSC,life:startLife,critical:startCritical,data:startData};
 const stageControls=node('div','mv-stage-tools');const sound=btn('♫ Music & sounds: ON',()=>{mvSoundOn=!mvSoundOn;sound.textContent=mvSoundOn?'♫ Music & sounds: ON':'♫ Music & sounds: OFF';if(mvSoundOn){mvTone('start');if(arena.classList.contains('open'))mvMusicStart()}else mvMusicStop()});const fs=btn('⛶ Fullscreen',async()=>{try{if(!document.fullscreenElement){await arena.requestFullscreen?.()}else{await document.exitFullscreen?.()}}catch(e){}});stageControls.append(sound,fs);$('mvClose').parentElement.appendChild(stageControls);root.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.classList.contains('mv-answer')&&b!==sound&&b!==fs&&b.id!=='mvClose')mvTone('click')});
 root.querySelectorAll('[data-mv-game]').forEach(card=>card.addEventListener('click',()=>launch[card.dataset.mvGame]?.()));
