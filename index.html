@@ -1175,6 +1175,8 @@ body{overflow-x:hidden}
 #nexoraEmbeddedGameModal button,#nexoraEmbeddedGameModal a{background:#26262e!important;border-color:#42424c!important;color:#fff!important}
 #nexoraEmbeddedGameModal .neg-help{background:#19191f!important;color:#b5b5c0!important;border-color:#303039!important}
 @media(max-width:600px){#page-games .real-games-heading{align-items:flex-start!important;flex-direction:column!important}#page-games .real-games-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}#page-games .real-game-art{min-height:104px!important}#page-games .real-game-info{padding:10px!important}#page-games .real-games-section{padding:14px!important}#page-games .games-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}#page-games .game-card{padding:12px!important}#page-games .hub-hero{padding:20px!important}}
+#page-games .real-games-portals{display:none!important}
+#nexoraEmbeddedGameModal #negOfficialLink{display:none!important}
 </style>
 
 </head>
@@ -1677,7 +1679,7 @@ body{overflow-x:hidden}
       <section id="nexoraEmbeddedGameModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Nexora game player">
         <header class="neg-top"><span class="neg-brand">NEXORA / PLAY</span><span class="neg-name" id="negGameName">Loading game…</span><button type="button" id="negFullscreen">⛶ Fullscreen</button><button type="button" id="negClose">✕ Close</button></header>
         <div class="neg-frame-wrap"><iframe id="negGameFrame" title="Game player" allow="autoplay; fullscreen; gamepad; clipboard-read; clipboard-write" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-        <footer class="neg-help"><span>This game is attempting to load inside NEXORA. Some publishers block embedding, so in-app play is not guaranteed.</span><a id="negOfficialLink" href="#" target="_blank" rel="noopener noreferrer">Official play ↗</a></footer>
+        <footer class="neg-help"><span>Games that allow embedding can play here. If a publisher blocks embedding, that game needs an approved in-app version to work inside NEXORA.</span><a id="negOfficialLink" href="#" target="_blank" rel="noopener noreferrer">Official play ↗</a></footer>
       </section>
 <script id="nexora-real-games-script">
 (function(){
