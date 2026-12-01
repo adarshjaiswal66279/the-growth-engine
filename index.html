@@ -2898,6 +2898,55 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 #nexoraTaskExtraFields [hidden], .nexora-completion-backdrop [hidden]{display:none!important}
 #nexoraTaskExtraFields .planner-field[hidden]{display:none!important}
 </style>
+
+
+<!-- NEXORA planner task-save safety fallback -->
+<script>
+(function(){
+  if(window.__nexoraTaskSaveFallbackV1)return;
+  window.__nexoraTaskSaveFallbackV1=true;
+  document.addEventListener('click',function(ev){
+    const btn=ev.target&&ev.target.closest?ev.target.closest('#addPlannerTask'):null;
+    if(!btn)return;
+    ev.preventDefault();
+    ev.stopImmediatePropagation();
+    const $=id=>document.getElementById(id);
+    const rawTitle=($('plannerTaskInput')?.value||'').trim();
+    const category=$('plannerTaskCategory')?.value||'Study';
+    const due=$('plannerTaskDue')?.value||'';
+    const time=$('plannerTaskTime')?.value||'';
+    const subject=($('nexoraTaskSubject')?.value||'').trim();
+    const chapter=($('nexoraTaskChapter')?.value||'').trim();
+    const description=($('nexoraTaskDescription')?.value||'').trim();
+    const studyLike=['study','practice'].includes(String(category).toLowerCase());
+    if(!rawTitle&&!studyLike){alert('Write a task first.');return}
+    if(studyLike&&!rawTitle&&!subject&&!chapter){alert('Add a subject or chapter name.');return}
+    const title=rawTitle||(chapter||subject);
+    try{
+      const key='growthEngineFocusPlannerV1';
+      const data=JSON.parse(localStorage.getItem(key)||'{}');
+      if(!Array.isArray(data.tasks))data.tasks=[];
+      const editId=btn.dataset.editId;
+      if(editId){
+        const task=data.tasks.find(t=>t.id===editId);
+        if(!task){alert('This task could not be found. Refresh the page and try again.');return}
+        task.title=title;task.category=category;task.due=due;task.time=time;
+        task.subject=studyLike?subject:'';task.chapter=studyLike?chapter:'';task.description=description;
+        delete btn.dataset.editId;
+      }else{
+        data.tasks.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),title,category,due,time,done:false,subject:studyLike?subject:'',chapter:studyLike?chapter:'',description});
+      }
+      localStorage.setItem(key,JSON.stringify(data));
+      btn.textContent='✓ Create task';
+      location.reload();
+    }catch(err){
+      alert('Task save failed. Your existing data has not been cleared. Please send a screenshot of this message.');
+      console.error('NEXORA task fallback save failed',err);
+    }
+  },true);
+})();
+</script>
+
 </body>
 </html>
 
