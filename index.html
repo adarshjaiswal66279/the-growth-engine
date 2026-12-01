@@ -1996,6 +1996,7 @@ function mvMusicStart(profile){
    g.gain.exponentialRampToValueAtTime(p.vol*(beat%4===0?1.15:1),now+0.025);
    g.gain.exponentialRampToValueAtTime(0.0001,now+(p.step/1000)*0.82);
    o.connect(g);g.connect(ac.destination);o.start(now);o.stop(now+(p.step/1000)*0.86);
+   if(beat%2===0){const bass=ac.createOscillator(),bg=ac.createGain();bass.type='sine';bass.frequency.setValueAtTime(hz/2,now);bg.gain.setValueAtTime(0.0001,now);bg.gain.exponentialRampToValueAtTime(p.vol*0.24,now+0.035);bg.gain.exponentialRampToValueAtTime(0.0001,now+(p.step/1000)*0.72);bass.connect(bg);bg.connect(ac.destination);bass.start(now);bass.stop(now+(p.step/1000)*0.76)}
    beat++;
   },p.step);
  }catch(e){}
