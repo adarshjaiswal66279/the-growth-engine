@@ -1179,6 +1179,105 @@ body{overflow-x:hidden}
 #nexoraEmbeddedGameModal #negOfficialLink{display:none!important}
 </style>
 
+<style id="nexora-premium-arcade-v2">
+#page-games{background:#080b0f!important;color:#f5f7f8!important;padding:clamp(10px,2vw,26px)!important}
+#page-games .nexora-arcade-dashboard{--nxa-lime:#b9ff38;--nxa-line:#28313a;color:#f4f7f2;margin:0 0 22px;padding:clamp(14px,2vw,26px);border:1px solid #202a2d;border-radius:25px;background:radial-gradient(ellipse at 75% 4%,#163222 0,transparent 35%),linear-gradient(145deg,#0c1114,#080b0f 65%);box-shadow:0 22px 60px #0005;overflow:hidden}
+#page-games .nxa-topline{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;gap:12px}
+#page-games .nxa-brand{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:950;letter-spacing:1.5px}
+#page-games .nxa-brand small{display:block;color:#8e9a92;font-size:8px;letter-spacing:1.8px;margin-top:2px}
+#page-games .nxa-mark{display:grid;place-items:center;width:37px;height:37px;border-radius:12px;color:#10150b;background:linear-gradient(145deg,#d7ff7e,#8ce900);font-size:24px;font-weight:1000;font-style:italic;box-shadow:0 0 24px #aaff3740}
+#page-games .nxa-status{font-size:9px;letter-spacing:1.5px;color:#a9b5aa;border:1px solid #2b3b30;border-radius:30px;padding:8px 11px;white-space:nowrap}
+#page-games .nxa-status i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#b9ff38;box-shadow:0 0 9px #b9ff38;margin-right:6px}
+#page-games .nxa-hero{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(200px,.9fr);min-height:240px;border:1px solid #31523a;border-radius:21px;overflow:hidden;background:linear-gradient(110deg,#101b14 0%,#14251a 50%,#09100c 100%);box-shadow:inset 0 0 45px #80ff1610}
+#page-games .nxa-hero-copy{padding:clamp(20px,3.3vw,42px);position:relative;z-index:2}
+#page-games .nxa-eyebrow{font-size:9px;letter-spacing:2px;color:#b9ff38;font-weight:900}
+#page-games .nxa-hero h2{font-size:clamp(28px,4.2vw,48px);line-height:.98;letter-spacing:-1.5px;margin:13px 0 12px;font-weight:950}
+#page-games .nxa-hero h2 strong{font-size:1.16em;font-style:italic;letter-spacing:-2px}
+#page-games .nxa-hero h2 strong span{color:#b9ff38}
+#page-games .nxa-hero p{max-width:430px;color:#b6c4b8;font-size:13px;margin:0 0 19px}
+#page-games .nxa-primary{border:0;border-radius:11px;background:linear-gradient(120deg,#d6ff75,#9aff00);color:#10160a;padding:12px 17px;font-size:12px;font-weight:900;box-shadow:0 0 25px #9eff0030}
+#page-games .nxa-primary:hover{transform:translateY(-1px);filter:brightness(1.05)}
+#page-games .nxa-hero-meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:21px;color:#a1b2a4;font-size:9px}
+#page-games .nxa-hero-art{position:relative;min-height:230px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at center,#244b25 0%,#102218 36%,transparent 68%)}
+#page-games .nxa-glow{position:absolute;width:210px;height:210px;border-radius:50%;background:#8dff20;filter:blur(75px);opacity:.2}
+#page-games .nxa-orbit{position:absolute;width:235px;height:135px;border:1px solid #a8ff4544;border-radius:50%;transform:rotate(-25deg);box-shadow:0 0 28px #7fff2515}
+#page-games .nxa-orbit.o2{width:180px;height:250px;transform:rotate(42deg);border-color:#b8ff382c}
+#page-games .nxa-controller{position:relative;z-index:1;font-size:clamp(85px,11vw,135px);filter:drop-shadow(0 15px 20px #0009) drop-shadow(0 0 23px #9bff3945);transform:rotate(-12deg)}
+#page-games .nxa-spark{position:absolute;color:#c8ff76;text-shadow:0 0 15px #b9ff38;font-size:23px}.nxa-spark.s1{top:18%;left:22%}.nxa-spark.s2{right:15%;top:27%;font-size:30px}.nxa-spark.s3{bottom:17%;left:29%}
+#page-games .nxa-art-label{position:absolute;bottom:14px;right:17px;font-size:8px;letter-spacing:2px;color:#b4c5b2;text-align:right}.nxa-art-label b{display:block;color:#b9ff38;font-size:11px;margin-top:3px}
+#page-games .nxa-search{display:flex;align-items:center;gap:12px;margin:18px 0 13px;padding:0 17px;height:51px;border:1px solid #303941;border-radius:15px;background:#101519;box-shadow:inset 0 1px #ffffff06}
+#page-games .nxa-search>span{font-size:27px;color:#b9ff38;line-height:1}
+#page-games .nxa-search input{min-width:0;flex:1;border:0;outline:0;background:transparent;color:#f5f7f8;font-size:13px}
+#page-games .nxa-search input::placeholder{color:#78847d}
+#page-games .nxa-search kbd{border:1px solid #344039;color:#8c9b90;border-radius:7px;padding:3px 7px;font-size:11px}
+#page-games .nxa-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 1px 12px;scrollbar-width:thin}
+#page-games .nxa-chips button{white-space:nowrap;border:1px solid #303a40;border-radius:30px;padding:9px 13px;background:#11171b;color:#c8d1ca;font-size:11px;font-weight:750}
+#page-games .nxa-chips button.active,#page-games .nxa-chips button:hover{background:#b9ff38;color:#10160a;border-color:#b9ff38;box-shadow:0 0 18px #b9ff3825}
+#page-games .nxa-quick-panels{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:5px 0 24px}
+#page-games .nxa-mini-panel{min-width:0;border:1px solid #283139;border-radius:15px;padding:13px 14px;background:linear-gradient(145deg,#11171b,#0c1013)}
+#page-games .nxa-panel-title{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:850;font-size:12px}
+#page-games .nxa-panel-title>span{font-size:8px;letter-spacing:1px;color:#849187}
+#page-games .nxa-mini-items{display:flex;gap:9px;margin-top:12px;overflow-x:auto}
+#page-games .nxa-mini-items button{flex:1;min-width:70px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 5px;border:1px solid #2a3439;border-radius:11px;background:#171e22;color:#b9ff38;font-size:23px}
+#page-games .nxa-mini-items button span{font-size:9px;color:#dce3dd;text-align:center;white-space:normal}
+#page-games .nxa-mini-items button:hover{border-color:#b9ff38;background:#1b2819}
+#page-games .nxa-section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:12px}
+#page-games .nxa-section-head h3{font-size:clamp(21px,2.4vw,28px);margin:4px 0 0;letter-spacing:-.6px}
+#page-games .nxa-section-head h3 span{color:#b9ff38}
+#page-games .nxa-section-head>span{font-size:8px;letter-spacing:1.2px;color:#859187}
+#page-games .real-games-section{margin:0!important;padding:clamp(14px,2vw,24px)!important;border:1px solid #273139!important;border-radius:21px!important;background:linear-gradient(145deg,#11171b,#0b0f12)!important;box-shadow:0 18px 45px #0003!important;color:#f4f7f2!important}
+#page-games .real-games-heading h3{color:#f4f7f2!important;font-size:clamp(24px,3vw,34px)!important}
+#page-games .real-games-heading h3 span{color:#b9ff38!important}
+#page-games .real-games-heading p,#page-games .real-games-note{color:#9ba89e!important}
+#page-games .real-games-kicker{color:#b9ff38!important}
+#page-games .real-games-search{display:none!important}
+#page-games .real-games-category{margin-top:20px!important}
+#page-games .real-games-category h4{color:#eaf1eb!important;font-size:15px!important}
+#page-games .real-games-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
+#page-games .real-game-card{min-width:0!important;overflow:hidden!important;border:1px solid #2c383d!important;border-radius:15px!important;background:#11171b!important;box-shadow:0 7px 18px #0002!important;transition:transform .18s,border-color .18s,box-shadow .18s!important}
+#page-games .real-game-card:hover{transform:translateY(-3px)!important;border-color:#b9ff38!important;box-shadow:0 10px 26px #b9ff3814!important}
+#page-games .real-game-art{min-height:100px!important;border-radius:0!important;position:relative;overflow:hidden}
+#page-games .real-game-info{padding:12px!important}
+#page-games .real-game-info b{color:#f4f7f2!important;font-size:13px!important}
+#page-games .real-game-info small{color:#8f9d93!important}
+#page-games .real-game-info em{color:#b9ff38!important}
+#page-games .real-games-portals{display:none!important}
+#page-games .games-hero,#page-games .nexora-gamehub{margin-top:20px}
+@media(max-width:800px){
+ #page-games{padding:9px!important}
+ #page-games .nexora-arcade-dashboard{padding:12px;border-radius:18px}
+ #page-games .nxa-hero{grid-template-columns:minmax(0,1fr) 115px;min-height:230px}
+ #page-games .nxa-hero-copy{padding:19px 12px}
+ #page-games .nxa-hero h2{font-size:27px;letter-spacing:-1px}
+ #page-games .nxa-hero p{font-size:11px}
+ #page-games .nxa-hero-art{min-height:220px}
+ #page-games .nxa-controller{font-size:78px}
+ #page-games .nxa-orbit{width:140px;height:95px}
+ #page-games .nxa-orbit.o2{width:110px;height:175px}
+ #page-games .nxa-hero-meta{gap:7px;font-size:8px}
+ #page-games .nxa-hero-meta span:last-child{display:none}
+ #page-games .nxa-quick-panels{grid-template-columns:1fr;gap:9px;margin-bottom:20px}
+ #page-games .nxa-section-head>span{display:none}
+ #page-games .real-games-heading{align-items:flex-start!important;flex-direction:column!important}
+ #page-games .real-games-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ #page-games .real-game-art{min-height:90px!important}
+ #page-games .real-game-info{padding:9px!important}
+ #page-games .real-game-info b{font-size:11px!important}
+ #page-games .real-game-info small{font-size:9px!important}
+ #page-games .real-game-info em{font-size:9px!important}
+ #page-games .nxa-mini-items button{min-width:0}
+}
+@media(max-width:390px){
+ #page-games .nxa-hero{grid-template-columns:minmax(0,1fr) 82px}
+ #page-games .nxa-hero-copy{padding:16px 9px}
+ #page-games .nxa-hero h2{font-size:23px}
+ #page-games .nxa-controller{font-size:61px}
+ #page-games .nxa-status{font-size:7px;padding:6px}
+ #page-games .nxa-panel-title{font-size:11px}
+ #page-games .nxa-panel-title>span{display:none}
+}
+</style>
+
 </head>
 <body>
 <div id="nexora-mobile-splash-v1" aria-label="Welcome to NEXORA">
@@ -1650,7 +1749,18 @@ body{overflow-x:hidden}
       </div>
 
       <!-- NEXORA GAME BROWSER: shown at the top so it is easy to find -->
-        <section class="real-games-section" aria-labelledby="realGamesHeading">
+        <section class="nexora-arcade-dashboard" aria-label="NEXORA gaming dashboard">
+  <div class="nxa-topline"><div class="nxa-brand"><span class="nxa-mark">N</span><span>NEXORA <small>PLAY · EXPLORE · ENJOY</small></span></div><span class="nxa-status"><i></i> ARCADE ONLINE</span></div>
+  <div class="nxa-hero">
+    <div class="nxa-hero-copy"><span class="nxa-eyebrow">YOUR NEXT LEVEL STARTS HERE</span><h2>WELCOME TO<br/><strong>NEX<span>ORA</span></strong></h2><p>Discover your next obsession. One portal, endless ways to play.</p><button type="button" class="nxa-primary" id="nxaStartPlaying">▶ &nbsp; Explore games</button><div class="nxa-hero-meta"><span>✦ Curated picks</span><span>◉ Quick access</span><span>⌁ Built for every screen</span></div></div>
+    <div class="nxa-hero-art" aria-hidden="true"><div class="nxa-glow"></div><div class="nxa-orbit o1"></div><div class="nxa-orbit o2"></div><div class="nxa-controller">🎮</div><span class="nxa-spark s1">✦</span><span class="nxa-spark s2">✧</span><span class="nxa-spark s3">✦</span><div class="nxa-art-label">PLAY YOUR WAY <b>LEVEL UP</b></div></div>
+  </div>
+  <label class="nxa-search"><span>⌕</span><input id="nxaSearch" type="search" placeholder="Search games, genres, adventures…" autocomplete="off" aria-label="Search all NEXORA games"/><kbd>⌕</kbd></label>
+  <div class="nxa-chips" aria-label="Filter games by category"><button class="active" data-nxa-filter="all">▦ All Games</button><button data-nxa-filter="trending">🔥 Trending</button><button data-nxa-filter="racing">🏁 Racing</button><button data-nxa-filter="adventure">⛰ Adventure</button><button data-nxa-filter="puzzle">🧩 Puzzle</button><button data-nxa-filter="multiplayer">👥 Multiplayer</button><button data-nxa-filter="originals">✦ NEXORA Originals</button></div>
+  <div class="nxa-quick-panels"><div class="nxa-mini-panel"><div class="nxa-panel-title">❤️ Your favourites <span>QUICK ACCESS</span></div><div class="nxa-mini-items" id="nxaFavourites"><button type="button" data-nxa-open="Subway Surfers">🚆<span>Subway Surfers</span></button><button type="button" data-nxa-open="Drive Mad">🏎️<span>Drive Mad</span></button><button type="button" data-nxa-open="2048">🔢<span>2048</span></button></div></div><div class="nxa-mini-panel"><div class="nxa-panel-title">◷ Recently played <span>YOUR ARCADE</span></div><div class="nxa-mini-items" id="nxaRecent"><button type="button" data-nxa-open="Temple Run 2">🗿<span>Temple Run 2</span></button><button type="button" data-nxa-open="Moto X3M">🏍️<span>Moto X3M</span></button><button type="button" data-nxa-open="Hill Climb Racing Lite">🚙<span>Hill Climb Racing</span></button></div></div></div>
+  <div class="nxa-section-head"><div><span class="nxa-eyebrow">PICK UP THE PACE</span><h3>Trending games <span>↗</span></h3></div><span>FIND YOUR NEXT FAVOURITE</span></div>
+</section>
+<section class="real-games-section" aria-labelledby="realGamesHeading">
           <div class="real-games-heading"><div><span class="real-games-kicker">NEXORA GAME DISCOVERY</span><h3 id="realGamesHeading">Find your next <span>favourite game.</span></h3><p>Browse the game collection, search by name, and open supported games in the NEXORA player.</p></div><span class="real-games-live">NEXORA PLAY</span></div>
           <label class="real-games-search"><span>⌕</span><input id="realGamesSearch" type="search" placeholder="Find a real game…" autocomplete="off" aria-label="Search real web games"/></label>
           <div class="real-games-category"><h4>🏃 Runner & Adventure</h4><div class="real-games-grid">
@@ -1681,6 +1791,39 @@ body{overflow-x:hidden}
         <div class="neg-frame-wrap"><iframe id="negGameFrame" title="Game player" allow="autoplay; fullscreen; gamepad; clipboard-read; clipboard-write" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
         <footer class="neg-help"><span>Games that allow embedding can play here. If a publisher blocks embedding, that game needs an approved in-app version to work inside NEXORA.</span><a id="negOfficialLink" href="#" target="_blank" rel="noopener noreferrer">Official play ↗</a></footer>
       </section>
+<script id="nexora-arcade-dashboard-behaviour">
+(function(){
+ const root=document.getElementById('page-games');if(!root||root.dataset.nxaDashReady==='1')return;root.dataset.nxaDashReady='1';
+ const search=root.querySelector('#nxaSearch'), chips=Array.from(root.querySelectorAll('[data-nxa-filter]')), cards=Array.from(root.querySelectorAll('.real-game-card:not(.real-games-portals .real-game-card)')), groups=Array.from(root.querySelectorAll('.real-games-category'));
+ function normalize(s){return (s||'').toLowerCase()}
+ function apply(filter,query){
+  let shown=0;
+  cards.forEach(card=>{
+   const title=normalize((card.dataset.realTitle||'')+' '+card.innerText);
+   const href=normalize(card.getAttribute('href'));
+   let ok=!query||title.includes(query);
+   if(filter==='racing')ok=ok&&/hill|drive mad|moto|racing|kart/.test(title);
+   if(filter==='adventure')ok=ok&&/subway|temple|level devil/.test(title);
+   if(filter==='puzzle')ok=ok&&/2048|puzzle|brain/.test(title);
+   if(filter==='multiplayer')ok=ok&&/smash karts|multiplayer/.test(title);
+   if(filter==='trending')ok=ok&&/subway|temple|hill climb|drive mad|moto x3m|2048|smash karts/.test(title);
+   if(filter==='originals')ok=false;
+   card.hidden=!ok;if(ok)shown++;
+  });
+  groups.forEach(g=>{g.hidden=!g.querySelector('.real-game-card:not([hidden])')});
+  const empty=root.querySelector('#realGamesEmpty');if(empty){empty.hidden=shown!==0;empty.textContent=filter==='originals'?'NEXORA Originals are listed in the arcade below. Try the NEXORA Original Arcade section.':'No matching games. Try another name or category.'}
+ }
+ if(search)search.addEventListener('input',()=>apply(root.querySelector('.nxa-chips .active')?.dataset.nxaFilter||'all',normalize(search.value.trim())));
+ chips.forEach(chip=>chip.addEventListener('click',()=>{chips.forEach(c=>c.classList.toggle('active',c===chip));if(search)search.value='';apply(chip.dataset.nxaFilter,'');const target=root.querySelector('.real-games-section');if(target)target.scrollIntoView({behavior:'smooth',block:'start'})}));
+ const realSearch=root.querySelector('#realGamesSearch');if(realSearch&&search){realSearch.addEventListener('input',()=>{search.value=realSearch.value;apply(root.querySelector('.nxa-chips .active')?.dataset.nxaFilter||'all',normalize(realSearch.value.trim()))})}
+ const start=root.querySelector('#nxaStartPlaying');if(start)start.addEventListener('click',()=>{const section=root.querySelector('.real-games-section');if(section)section.scrollIntoView({behavior:'smooth',block:'start'})});
+ function findCard(name){return cards.find(c=>normalize(c.innerText).includes(normalize(name)))}
+ root.querySelectorAll('[data-nxa-open]').forEach(btn=>btn.addEventListener('click',()=>{const card=findCard(btn.dataset.nxaOpen);if(card)card.click();else {const hub=root.querySelector('#nexoraGameHub');if(hub)hub.scrollIntoView({behavior:'smooth'})}}));
+ // Sync favourite/recent quick-access buttons with available game cards; clicking opens the same in-app player.
+ const favHost=root.querySelector('#nxaFavourites');
+ if(favHost){favHost.querySelectorAll('[data-nxa-open]').forEach(btn=>{btn.title='Open '+btn.dataset.nxaOpen})}
+})();
+</script>
 <script id="nexora-real-games-script">
 (function(){
   const root=document.getElementById('page-games');
