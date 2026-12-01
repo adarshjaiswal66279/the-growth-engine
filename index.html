@@ -4563,6 +4563,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   .nexora-drawer-links{display:grid;gap:6px}
   .nexora-drawer-link{display:flex;align-items:center;gap:12px;width:100%;min-height:53px;padding:8px 11px;border:1px solid transparent;border-radius:13px;background:transparent;color:#edf5ff;text-align:left;font-size:14px;font-weight:750}
   .nexora-drawer-link:active,.nexora-drawer-link:focus-visible{background:#1a304b;border-color:#3b6484;outline:none}
+  .nexora-drawer-link[hidden],.nexora-drawer-links[hidden],.nexora-drawer-group-label[hidden],.nexora-drawer-no-results[hidden]{display:none!important}
+  .nexora-drawer-no-results{padding:18px 12px;text-align:center;color:#9cafc6;font-size:13px;border:1px dashed #3b4b63;border-radius:12px}
   .nexora-drawer-icon{display:grid;place-items:center;flex:0 0 36px;height:36px;border-radius:11px;background:#1a2d45;color:#82e5f8;font-size:18px}
   .nexora-drawer-link small{display:block;margin-top:3px;color:#9cafc6;font-size:11px;font-weight:500}
   .nexora-mobile-dock{position:fixed;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:1001;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:7px;border:1px solid #2b405b;border-radius:20px;background:rgba(10,21,38,.97);box-shadow:0 10px 36px #0006}
@@ -4606,6 +4608,22 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   drawer.innerHTML='<div class="nexora-mobile-drawer-backdrop"></div><aside class="nexora-mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="Explore NEXORA"><div class="nexora-drawer-heading"><div><strong>Explore NEXORA</strong><small>Choose a section to open</small></div><button class="nexora-drawer-close" type="button" aria-label="Close menu">×</button></div><input class="nexora-drawer-search" type="search" placeholder="Find a section…" aria-label="Find a section"><div class="nexora-drawer-items"></div></aside>';
   document.body.appendChild(drawer);
   const holder=drawer.querySelector('.nexora-drawer-items');
+  const searchAliases={
+   dashboard:'overview home today',
+   practice:'speaking practice english communication coach',
+   productivity:'focus foc timer pomodoro tasks planner to do',
+   expenses:'spending budget money finance',
+   opportunities:'seo search engine optimization marketing internship jobs career',
+   talkcoach:'talk speaking voice interview confidence english',
+   news:'reports current affairs headlines',
+   learning:'skills courses learning goals',
+   revision:'study revise memory remember',
+   review:'mistakes corrections notebook',
+   path:'roadmap plan 30 day goals',
+   phrases:'vocabulary words expressions english',
+   journal:'notes diary reflection',
+   music:'spotify songs playlists audio'
+  };
   const groups=[['MAIN','Start here'],['TOOLS','Daily tools'],['LEARN','Learning & growth'],['PERSONAL','Personal space']];
   groups.forEach(([key,title])=>{
    const groupItems=items.filter(i=>i.group===key);
@@ -4613,13 +4631,26 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    const list=document.createElement('div');list.className='nexora-drawer-links';list.dataset.group=key;
    groupItems.forEach(item=>{
     const b=document.createElement('button');b.type='button';b.className='nexora-drawer-link';b.dataset.page=item.id;
+    b.dataset.searchTerms=(item.name+' '+item.desc+' '+(searchAliases[item.id]||'')).toLowerCase();
     b.innerHTML='<span class="nexora-drawer-icon">'+item.icon+'</span><span>'+item.name+'<small>'+item.desc+'</small></span>';
     b.addEventListener('click',()=>{const target=original(item.id);if(target)target.click();closeDrawer();updateDock(item.id);});
     list.appendChild(b);
    });holder.appendChild(list);
   });
   const search=drawer.querySelector('.nexora-drawer-search');
-  search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();holder.querySelectorAll('.nexora-drawer-link').forEach(b=>{b.hidden=!b.textContent.toLowerCase().includes(q)});holder.querySelectorAll('.nexora-drawer-links').forEach(list=>{list.hidden=!list.querySelector('.nexora-drawer-link:not([hidden])')});holder.querySelectorAll('.nexora-drawer-group-label').forEach(label=>{const list=label.nextElementSibling;label.hidden=!list||list.hidden});});
+  const noResults=document.createElement('div');noResults.className='nexora-drawer-no-results';noResults.textContent='No matching options. Try another word.';noResults.hidden=true;holder.appendChild(noResults);
+  search.addEventListener('input',()=>{
+   const q=search.value.trim().toLowerCase().replace(/[\\s-]+/g,'');
+   let matches=0;
+   holder.querySelectorAll('.nexora-drawer-link').forEach(b=>{
+    const terms=(b.dataset.searchTerms||b.textContent).toLowerCase().replace(/[\\s-]+/g,'');
+    const found=!q||terms.includes(q);
+    b.hidden=!found;if(found)matches++;
+   });
+   holder.querySelectorAll('.nexora-drawer-links').forEach(list=>{list.hidden=!list.querySelector('.nexora-drawer-link:not([hidden])')});
+   holder.querySelectorAll('.nexora-drawer-group-label').forEach(label=>{const list=label.nextElementSibling;label.hidden=!list||list.hidden});
+   noResults.hidden=matches>0;
+  });
   const dock=document.createElement('nav');dock.className='nexora-mobile-dock';dock.setAttribute('aria-label','Quick navigation');
   const quick=[['dashboard','⌂','Home'],['productivity','◷','Focus'],['practice','✦','Practice'],['music','♫','Music'],['explore','☰','Explore']];
   quick.forEach(([id,icon,label])=>{const b=document.createElement('button');b.type='button';b.className='nexora-dock-btn';b.dataset.page=id;b.innerHTML='<span>'+icon+'</span>'+label;b.addEventListener('click',()=>{if(id==='explore'){openDrawer();return}const target=original(id);if(target)target.click();updateDock(id)});dock.appendChild(b)});
