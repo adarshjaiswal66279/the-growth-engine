@@ -3922,7 +3922,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <style id="nexora-cloud-sync-styles">
-#nexoraCloudLauncher{position:fixed;right:18px;bottom:18px;z-index:99998;border:1px solid #6c7cff;background:#151c35;color:#fff;border-radius:999px;padding:12px 16px;font:600 13px system-ui;box-shadow:0 8px 30px #0005;cursor:pointer}
+#nexoraCloudLauncher{position:fixed;right:18px;bottom:18px;z-index:99998;border:1px solid #6c7cff;background:#151c35;color:#fff;border-radius:999px;padding:12px 16px;font:600 13px system-ui;box-shadow:0 8px 30px #0005;cursor:pointer;transition:background .25s,box-shadow .25s,border-color .25s}#nexoraCloudLauncher.ncs-syncing{border-color:#66d9ff;box-shadow:0 0 0 4px #66d9ff30,0 0 24px #66d9ff70;animation:ncsPulse 1s ease-in-out infinite alternate}#nexoraCloudLauncher.ncs-synced{background:#123d32;border-color:#55e6ad;box-shadow:0 0 0 4px #55e6ad22,0 0 24px #55e6ad66}#nexoraCloudLauncher.ncs-error{background:#4a2028;border-color:#ff7d8b}#nexoraSyncToast{position:fixed;right:18px;bottom:76px;z-index:100000;padding:10px 14px;border-radius:12px;background:#123d32;border:1px solid #55e6ad;color:#d9ffef;font:700 12px system-ui;box-shadow:0 8px 28px #0006;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .25s,transform .25s}#nexoraSyncToast.ncs-visible{opacity:1;transform:translateY(0)}@keyframes ncsPulse{from{box-shadow:0 0 0 2px #66d9ff20,0 0 12px #66d9ff35}to{box-shadow:0 0 0 5px #66d9ff40,0 0 28px #66d9ff90}}
 #nexoraCloudPanel{position:fixed;right:18px;bottom:76px;z-index:99999;width:min(360px,calc(100vw - 28px));max-height:80vh;overflow:auto;background:#10182c;color:#f6f7ff;border:1px solid #354366;border-radius:18px;padding:18px;box-shadow:0 18px 60px #0008;font:14px/1.45 system-ui;display:none}
 #nexoraCloudPanel h3{margin:0 0 8px;font-size:18px}#nexoraCloudPanel p{color:#c1c9df;margin:7px 0 12px}
 #nexoraCloudPanel input{width:100%;box-sizing:border-box;margin:6px 0;padding:11px;border-radius:9px;border:1px solid #475575;background:#0b1223;color:#fff;font:14px system-ui}
@@ -3961,6 +3961,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <p id="nexoraCloudStatus" role="status">Cloud sync is not connected yet.</p>
   <p class="ncs-note">Your app data is stored under your signed-in Firebase user. SMS limits or charges may apply. Keep your phone number private.</p>
 </section>
+<div id="nexoraSyncToast" role="status" aria-live="polite">✓ Cloud sync complete</div>
 <script id="nexora-cloud-sync-script">
 (function(){
   'use strict';
@@ -3979,8 +3980,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var panel=$('nexoraCloudPanel'), launcher=$('nexoraCloudLauncher'), status=$('nexoraCloudStatus');
   var auth=null, db=null, confirmation=null, verifier=null, currentUid=null, remoteApply=false, listener=null, lastValues={};
   var nativeSet=Storage.prototype.setItem, nativeRemove=Storage.prototype.removeItem;
-  var syncTimer=null, initialized=false;
+  var syncTimer=null, initialized=false, toastTimer=null;
   function say(msg){if(status)status.textContent=msg;}
+  function syncVisual(state,msg){if(!launcher)return;launcher.classList.remove('ncs-syncing','ncs-synced','ncs-error');if(state==='syncing'){launcher.classList.add('ncs-syncing');launcher.textContent='☁️ Syncing…';}else if(state==='synced'){launcher.classList.add('ncs-synced');launcher.textContent='✓ Synced';var toast=$('nexoraSyncToast');if(toast){toast.textContent='✓ '+(msg||'Cloud sync complete');toast.classList.add('ncs-visible');clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove('ncs-visible');},2600);}setTimeout(function(){if(launcher.classList.contains('ncs-synced')){launcher.classList.remove('ncs-synced');launcher.textContent='☁️ Cloud Sync';}},3200);}else if(state==='error'){launcher.classList.add('ncs-error');launcher.textContent='⚠ Sync issue';}else{launcher.textContent='☁️ Cloud Sync';}}
   function keyId(key){return encodeURIComponent(key).replace(/\./g,'%2E');}
   function dataRef(key){return db.collection('users').doc(currentUid).collection('appData').doc(keyId(key));}
   function isInternalKey(key){return key.indexOf('__nexoraCloud')===0;}
@@ -4006,19 +4008,21 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   function snapshotLocal(){var out={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&!isInternalKey(k))out[k]=localStorage.getItem(k);}return out;}
   async function writeKey(key,value){
     if(!currentUid||remoteApply||isInternalKey(key))return;
-    if(value===null){await dataRef(key).delete();delete lastValues[key];return;}
-    if(lastValues[key]===value)return;
+    if(value===null){await dataRef(key).delete();delete lastValues[key];return true;}
+    if(lastValues[key]===value)return false;
     await dataRef(key).set({key:key,value:value,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
-    lastValues[key]=value;
+    lastValues[key]=value;return true;
   }
   async function syncLocal(){
     if(!currentUid||remoteApply)return;
-    var local=snapshotLocal(), keys=Object.keys(local);
+    var local=snapshotLocal(), keys=Object.keys(local), changed=0;
+    if(keys.some(function(k){return lastValues[k]!==local[k];}))syncVisual('syncing');
     for(var i=0;i<keys.length;i++){
       var k=keys[i];
-      try{await writeKey(k,local[k]);}catch(e){say('Some data could not sync: '+(e.message||e));return;}
+      try{if(await writeKey(k,local[k]))changed++;}catch(e){say('Some data could not sync: '+(e.message||e));syncVisual('error');return;}
     }
-    say('Sync complete · '+keys.length+' saved items/sections checked.');
+    if(changed){say('✓ Sync complete · '+changed+' item(s) uploaded just now.');syncVisual('synced',changed+' change(s) saved to cloud');}
+    else say('✓ Cloud is up to date · '+keys.length+' saved items/sections checked.');
   }
   function scheduleSync(){
     if(!currentUid||remoteApply)return;
