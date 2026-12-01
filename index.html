@@ -1954,6 +1954,7 @@ function reward(points,wasCorrect){data.xp+=points;data.wins++;if(wasCorrect!==n
 let mvSoundOn=true;let mvAudio=null;let mvMusicTimer=null;let mvMusicStep=0;let mvMusicProfile='Brain Arena';
 function mvGetAudio(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;mvAudio=mvAudio||new AC();if(mvAudio.state==='suspended')mvAudio.resume();return mvAudio}
 function mvTone(kind){if(!mvSoundOn)return;try{const ac=mvGetAudio();if(!ac)return;const now=ac.currentTime;const notes=kind==='good'?[660,880,1100,1320]:kind==='bad'?[240,180]:kind==='click'?[520]:[420,620];notes.forEach((hz,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=kind==='bad'?'triangle':'sine';const d=kind==='good'?0.07:0.085;o.frequency.setValueAtTime(hz,now+i*d);g.gain.setValueAtTime(0.0001,now+i*d);g.gain.exponentialRampToValueAtTime(kind==='click'?0.035:0.075,now+i*d+0.018);g.gain.exponentialRampToValueAtTime(0.0001,now+i*d+0.16);o.connect(g);g.connect(ac.destination);o.start(now+i*d);o.stop(now+i*d+0.18)})}catch(e){}}
+function mvMusicStop(){if(mvMusicTimer){clearInterval(mvMusicTimer);mvMusicTimer=null}if(mvAudio&&mvAudio.state==='running'){try{const now=mvAudio.currentTime;const gain=mvAudio.createGain();gain.gain.setValueAtTime(0.0001,now);gain.connect(mvAudio.destination)}catch(e){}}}
 function mvMusicStart(profile){
  if(!mvSoundOn||mvMusicTimer)return;
  mvMusicProfile=profile||mvMusicProfile||'Brain Arena';
