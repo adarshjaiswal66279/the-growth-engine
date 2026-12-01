@@ -4641,3 +4641,57 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
 })();
 </script>
+
+
+<!-- Mobile polish: keep Cloud Sync inside Explore instead of floating over the home screen. -->
+<style id="nexora-mobile-cloud-sync-placement">
+@media screen and (max-width:760px), (pointer:coarse) and (hover:none) {
+  #nexoraCloudLauncher {
+    position: static !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-height: 44px !important;
+    margin: 14px 0 4px !important;
+    padding: 11px 14px !important;
+    border-radius: 12px !important;
+    box-sizing: border-box !important;
+    box-shadow: none !important;
+    animation: none !important;
+    font-size: 13px !important;
+  }
+  #nexoraCloudPanel {
+    position: fixed !important;
+    left: 50% !important;
+    right: auto !important;
+    top: 50% !important;
+    bottom: auto !important;
+    transform: translate(-50%,-50%) !important;
+    width: min(92vw, 390px) !important;
+    max-height: 78dvh !important;
+    overflow-y: auto !important;
+    z-index: 100020 !important;
+    box-sizing: border-box !important;
+  }
+}
+</style>
+<script id="nexora-mobile-cloud-sync-placement-script">
+(function(){
+  function placeCloudSync(){
+    if(!window.matchMedia('(max-width:760px), (pointer:coarse) and (hover:none)').matches) return;
+    var launcher=document.getElementById('nexoraCloudLauncher');
+    var drawer=document.querySelector('.nexora-mobile-drawer-panel');
+    var items=drawer&&drawer.querySelector('.nexora-drawer-items');
+    if(!launcher||!drawer||!items||launcher.dataset.movedToExplore==='yes') return;
+    launcher.dataset.movedToExplore='yes';
+    launcher.setAttribute('aria-label','Open Cloud Sync settings');
+    items.insertAdjacentElement('afterend',launcher);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',placeCloudSync,{once:true});
+  else placeCloudSync();
+  document.addEventListener('DOMContentLoaded',placeCloudSync,{once:true});
+  var tries=0;
+  var timer=setInterval(function(){placeCloudSync();if(++tries>=20)clearInterval(timer);},250);
+})();
+</script>
