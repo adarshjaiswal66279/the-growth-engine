@@ -4912,9 +4912,27 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   repeatBtn.textContent='↻ Repeat: '+(repeat?'On':'Off');repeatBtn.setAttribute('aria-pressed',String(repeat));
  }
  function playAt(i,autoplay){
-  if(!tracks.length)return;index=Math.max(0,Math.min(i,tracks.length-1));
-  audio.src=urls[index];audio.load();now.textContent='Selected: '+label(tracks[index])+' · '+(index+1)+' of '+tracks.length;
-  render();if(autoplay)audio.play().catch(()=>{now.textContent='Tap Play on the audio controls to start: '+label(tracks[index])});
+  if(!tracks.length)return;
+  index=Math.max(0,Math.min(i,tracks.length-1));
+  const selected=tracks[index],source=urls[index];
+  audio.pause();audio.removeAttribute('src');audio.src=source;audio.muted=false;audio.volume=1;
+  now.textContent='Loading: '+label(selected)+' · '+(index+1)+' of '+tracks.length;
+  render();
+  if(autoplay){
+   // Start playback directly in the user's tap handler; avoid an extra load() call
+   // that can consume transient mobile-browser user activation.
+   const attempt=audio.play();
+   if(attempt&&typeof attempt.then==='function')attempt.then(()=>{
+    now.textContent='Now playing: '+label(selected)+' · '+(index+1)+' of '+tracks.length;
+    render();
+   }).catch(err=>{
+    const reason=err&&err.name==='NotAllowedError'?'Tap the large Play control below to allow playback.':err&&err.name==='NotSupportedError'?'This audio format is not supported by your browser. Try an MP3 or AAC file.':'Could not play this file. Try another audio file.';
+    now.textContent=reason+' ('+label(selected)+')';
+   });
+  }else{
+   audio.load();
+   now.textContent='Ready: '+label(selected)+' · press Play on the audio controls.';
+  }
  }
  function moveNext(){
   if(!tracks.length)return;
@@ -4933,7 +4951,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  next.addEventListener('click',moveNext);
  shuffleBtn.addEventListener('click',()=>{shuffle=!shuffle;render()});
  repeatBtn.addEventListener('click',()=>{repeat=!repeat;render()});
- audio.addEventListener('ended',moveNext);audio.addEventListener('play',render);audio.addEventListener('pause',render);
+ audio.addEventListener('ended',moveNext);audio.addEventListener('play',()=>{now.textContent='Now playing: '+(tracks[index]?label(tracks[index]):'Local audio');render()});audio.addEventListener('pause',render);audio.addEventListener('error',()=>{const e=audio.error;now.textContent=e&&e.code===4?'This audio format/codec is not supported. Please try an MP3 or AAC file.':'Audio could not be decoded. Try another file.'});
  window.addEventListener('pagehide',()=>urls.forEach(u=>URL.revokeObjectURL(u)),{once:true});render();
 })();
 </script>
