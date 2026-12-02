@@ -1783,7 +1783,7 @@ body{overflow-x:hidden}
       <p class="planner-note" style="margin-top:14px">Listings and course prices change frequently. This hub links to live provider searches and official course catalogs; it does not claim to be a real-time feed or endorse every result. Some platforms require sign-in.</p>
     </section>
 
-    
+
     <section class="page" id="page-games">
 <style id="nexora-mindverse-styles">
 #page-games{--mv-lime:#baff39;--mv-bg:#080d11;--mv-card:#11191e;--mv-line:#26343a;color:#eef6f0}
@@ -1914,7 +1914,7 @@ body{overflow-x:hidden}
   <button class="mv-game" data-mv-game="reaction" data-mv-category="speed"><span class="mv-art reaction"><i>⚡</i></span><span class="mv-game-copy"><span class="mv-type">REFLEX · ATTENTION</span><h4>Reflex Reactor</h4><p>Wait for the signal, then react as fast as you can.</p><span class="mv-game-foot"><span>Milliseconds</span><b>PLAY ↗</b></span></span></button>
   <button class="mv-game" data-mv-game="numbers" data-mv-category="logic"><span class="mv-art numbers"><i>➕</i></span><span class="mv-game-copy"><span class="mv-type">MENTAL MATH · SPEED</span><h4>Number Ninja</h4><p>Quick calculations that get harder as you improve.</p><span class="mv-game-foot"><span>Beat your best</span><b>PLAY ↗</b></span></span></button>
   <button class="mv-game" data-mv-game="word" data-mv-category="english"><span class="mv-art word"><i>🔤</i></span><span class="mv-game-copy"><span class="mv-type">VOCABULARY · WORD PLAY</span><h4>Word Detective</h4><p>Guess the hidden word from a clue and learn its meaning.</p><span class="mv-game-foot"><span>Clue by clue</span><b>PLAY ↗</b></span></span></button>
- 
+
   <button class="mv-game" data-mv-game="cat" data-mv-category="competitive"><span class="mv-badge">CAT MODE</span><span class="mv-art logic"><i>📊</i></span><span class="mv-game-copy"><span class="mv-type">CAT · APTITUDE</span><h4>Quant & LRDI Lab</h4><p>Percentages, ratios, sequences, arrangements and data interpretation.</p><span class="mv-game-foot"><span>Timed practice</span><b>PLAY ↗</b></span></span></button>
   <button class="mv-game" data-mv-game="upsc" data-mv-category="competitive"><span class="mv-badge">CIVIL SERVICES</span><span class="mv-art quiz"><i>🏛️</i></span><span class="mv-game-copy"><span class="mv-type">UPSC · ANALYSIS</span><h4>Policy & Prelims</h4><p>Constitution basics, public policy, environment and evidence-based reasoning.</p><span class="mv-game-foot"><span>Concept checks</span><b>PLAY ↗</b></span></span></button>
   <button class="mv-game" data-mv-game="life" data-mv-category="life"><span class="mv-badge">REAL WORLD</span><span class="mv-art numbers"><i>🧭</i></span><span class="mv-game-copy"><span class="mv-type">LIFE SKILLS · DECISIONS</span><h4>Everyday Survival</h4><p>Scams, budgeting, emergencies, digital safety and practical decisions.</p><span class="mv-game-foot"><span>Choose wisely</span><b>PLAY ↗</b></span></span></button>
@@ -2187,6 +2187,51 @@ renderStats();
     #page-music #spotifyHubResults button,#page-music #spotifyUserPlaylists button{background:#1c2920!important;color:#effff3!important;border-color:#34483a!important}
     #page-music .panel{color:var(--ink)}
     @media(max-width:680px){#page-music .music-feature-grid{grid-template-columns:1fr}#page-music .music-searchbar{grid-template-columns:1fr}#page-music .music-searchbar button{width:100%}#page-music .music-title{letter-spacing:-1.3px}#page-music .music-library-grid{grid-template-columns:1fr}}
+
+    /* Artist discovery: Spotify-inspired browse grid, scoped only to Music. */
+    #page-music .artist-discovery{margin:28px 0 10px;padding:20px;border-radius:22px;background:linear-gradient(145deg,#151b17,#0c100e);border:1px solid #29372e}
+    #page-music .artist-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+    #page-music .artist-head h2{font-size:clamp(20px,3vw,27px);color:#f7fff9;margin:5px 0}
+    #page-music .artist-head p{font-size:11px;color:#9eafa3}
+    #page-music .artist-tools{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+    #page-music .artist-tools input{flex:1;min-width:190px;border:1px solid #34483a;background:#202923;color:white;border-radius:999px;padding:12px 15px}
+    #page-music .artist-filter{border:1px solid #34483a;background:#18231c;color:#dce9df;border-radius:999px;padding:9px 14px;font-size:11px;cursor:pointer}
+    #page-music .artist-filter.active{background:#1ed760;color:#06280f;border-color:#1ed760;font-weight:900}
+    #page-music .artist-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+    #page-music .artist-card{min-width:0;text-align:left;padding:12px 9px;border:1px solid transparent;background:#171e19;border-radius:14px;color:#f6fff8;cursor:pointer;transition:.18s}
+    #page-music .artist-card:hover{background:#222d25;border-color:#3b5943;transform:translateY(-2px)}
+    #page-music .artist-photo{width:min(100%,118px);aspect-ratio:1;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,#315d40,#202b23);color:#caffd6;font-size:28px;font-weight:900}
+    #page-music .artist-photo img{width:100%;height:100%;object-fit:cover;display:block}
+    #page-music .artist-card strong{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+    #page-music .artist-card small{display:block;margin-top:4px;font-size:9px;color:#98a99d;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    #page-music .artist-pagination{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:16px;color:#9eafa3;font-size:11px}
+    #page-music .artist-pagination button{border:1px solid #34483a;background:#1b271f;color:#effff3;border-radius:999px;padding:8px 14px}
+    #page-music .artist-detail{margin-top:18px;padding:17px;border:1px solid #35513d;border-radius:17px;background:linear-gradient(145deg,#17231b,#0c120e);color:#f5fff7}
+    #page-music .artist-detail-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+    #page-music .artist-detail-head img{width:76px;height:76px;object-fit:cover;border-radius:50%;border:2px solid #1ed760}
+    #page-music .artist-detail-head h3{margin:0 0 5px;font-size:20px}
+    #page-music .artist-detail-head p{margin:0;color:#a6b8aa;font-size:11px}
+    #page-music .artist-detail-actions{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+    #page-music .artist-detail-actions button,#page-music .artist-album button{border:1px solid #3b5943;background:#1c2a20;color:#effff3;border-radius:9px;padding:8px 11px;cursor:pointer;font-size:11px}
+    #page-music .artist-album-list{display:grid;gap:9px}
+    #page-music .artist-album{border:1px solid #2d4032;border-radius:12px;padding:11px;background:#111a14}
+    #page-music .artist-album-top{display:flex;align-items:center;gap:10px}
+    #page-music .artist-album-top img{width:54px;height:54px;object-fit:cover;border-radius:7px}
+    #page-music .artist-album-top strong{display:block;font-size:12px}
+    #page-music .artist-album-top small{display:block;color:#9eafa3;font-size:10px;margin-top:4px}
+    #page-music .nexora-artist-player{margin:12px 0;padding:12px;border:1px solid rgba(30,215,96,.35);border-radius:12px;background:#101a14}
+    #page-music .nexora-artist-player strong{display:block;color:#f4fff7;margin-bottom:7px;font-size:12px}
+    #page-music .nexora-artist-player audio{width:100%;height:38px}
+    #page-music .nexora-artist-player iframe{display:block;width:100%;height:152px;border:0;border-radius:9px;background:#080d0a}
+    #page-music .artist-track button{border:1px solid #2c6844;background:#1ed760;color:#07130b;border-radius:7px;padding:6px 10px;font-weight:800;font-size:10px;cursor:pointer}
+    #page-music .artist-track-list{display:grid;gap:5px;margin:10px 0 0 64px}
+    #page-music .artist-track{display:grid;grid-template-columns:25px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 8px;border-radius:8px;background:#18231b;color:#eaf5ed;font-size:11px}
+    #page-music .artist-track button{border:0;background:transparent;color:#1ed760;font-size:11px;cursor:pointer}
+    #page-music .artist-detail-status{font-size:11px;line-height:1.65;color:#a9b9ad;margin:8px 0}
+    #page-music .artist-photo img{background:#202923}
+    @media(max-width:560px){#page-music .artist-detail{padding:12px}#page-music .artist-track-list{margin-left:0}#page-music .artist-detail-actions{margin-left:0;width:100%}}
+    @media(max-width:900px){#page-music .artist-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    @media(max-width:560px){#page-music .artist-discovery{padding:13px}#page-music .artist-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}#page-music .artist-card{padding:9px 5px}#page-music .artist-card strong{font-size:10px}}
   </style>
   <div class="music-shell">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
@@ -2194,6 +2239,14 @@ renderStats();
       <div aria-hidden="true" style="width:110px;height:110px;border:1px solid #1ed76066;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 55px #1ed76020;position:relative;flex-shrink:0"><div style="width:72px;height:72px;border:1px solid #1ed760;border-radius:50%;display:grid;place-items:center;color:#1ed760;font-size:34px">♫</div><span style="position:absolute;width:9px;height:9px;background:#1ed760;border-radius:50%;right:5px;top:19px"></span></div>
     </div>
     <div class="music-searchbar"><input id="musicLibrarySearch" type="search" placeholder="Search moods, mixes, focus, gym, Hindi…" autocomplete="off" aria-label="Search music collections"><button class="music-green-btn" type="button" onclick="document.getElementById('musicLibrarySearch').dispatchEvent(new Event('input'))">Find a vibe ↗</button></div>
+    <section class="artist-discovery" aria-label="Browse singers and artists">
+      <div class="artist-head"><div><div class="music-eyebrow">DISCOVER YOUR NEXT FAVOURITE</div><h2>Artists for every mood</h2><p>Browse Indian and international singers. Select an artist to explore their Spotify albums and songs. </p></div><strong id="artistTotal" style="color:#1ed760;font-size:12px">500 artists</strong></div>
+      <div class="artist-tools"><div class="nexora-smart-search-wrap"><input id="artistSearch" type="search" placeholder="Search any artist or song… e.g. Arijit / Samjhawan" aria-label="Search artists and songs" autocomplete="off" aria-autocomplete="list" aria-controls="nexoraMusicSuggestions"><div id="nexoraMusicSuggestions" class="nexora-music-suggestions" role="listbox" hidden></div></div><button class="artist-filter active" data-artist-filter="all">All artists</button><button class="artist-filter" data-artist-filter="indian">Indian</button><button class="artist-filter" data-artist-filter="international">International</button></div>
+      <div id="artistGrid" class="artist-grid" aria-live="polite"></div>
+      <section id="artistDetail" class="artist-detail" hidden aria-live="polite"></section>
+      <div class="artist-pagination"><button id="artistPrev" type="button">← Previous</button><span id="artistPageLabel">Page 1</span><button id="artistNext" type="button">Next →</button></div>
+      <p class="music-status-note" style="margin-top:10px">Artist photos load from Spotify or Wikimedia. Connect Spotify to browse the artist’s available discography here; Spotify availability and API limits apply.</p>
+    </section>
     <div class="music-eyebrow" style="margin-bottom:10px">CHOOSE YOUR MOMENT</div>
     <div class="music-mood-row">
       <button class="btn music-quick" data-music-id="focus">◉ Deep focus</button><button class="btn music-quick" data-music-id="chill">☁ Chill</button><button class="btn music-quick" data-music-id="gym">⚡ Gym energy</button><button class="btn music-quick" data-music-id="bollywood">♫ Hindi hits</button><button class="btn music-quick" data-music-id="punjabi">♬ Punjabi</button><button class="btn music-quick" data-music-id="romantic">♡ Romantic</button>
@@ -2206,7 +2259,7 @@ renderStats();
     <div class="music-feature-grid">
       <div class="panel music-player-panel" style="padding:17px;border-radius:18px">
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px"><div style="width:45px;height:45px;border-radius:13px;background:#1ed760;color:#062d16;display:grid;place-items:center;font-size:25px">♫</div><div><div class="music-eyebrow">OFFICIAL SPOTIFY PLAYER</div><h2 id="musicNowTitle" style="margin-top:4px;color:#f7fff9">Trending in India</h2></div></div>
-        <div id="spotifyPlayerWrap" style="border-radius:13px;overflow:hidden;background:#101010;min-height:352px"><iframe id="spotifyPlayer" title="Spotify official music player" src="https://open.spotify.com/embed/playlist/37i9dQZEVXbLZ52XmnySJg?utm_source=generator" width="100%" height="352" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" style="display:block;border:0" allowfullscreen></iframe></div>
+        <div id="spotifyPlayerWrap" style="border-radius:13px;overflow:hidden;background:#101010;min-height:352px"><iframe id="spotifyPlayer" title="Spotify official music player" src="https://open.spotify.com/embed/playlist/37i9dQZEVXbLZ52XmnySJg?utm_source=generator" width="100%" height="352" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" style="display:block;border:0" allowfullscreen></iframe></div>
         <p class="music-status-note" style="margin-top:11px">Playback is provided by Spotify’s official embed. Full playback and some features depend on Spotify, your account and browser.</p>
       </div>
       <div style="display:grid;gap:13px">
@@ -2235,6 +2288,232 @@ renderStats();
     </div>
   </div>
 </section>
+<script id="tge-artist-discovery-script">
+(function(){
+ 'use strict';
+ const root=document.getElementById('page-music');if(!root||root.dataset.artistInit)return;root.dataset.artistInit='1';
+ const indian=`Arijit Singh,Shreya Ghoshal,Sonu Nigam,Sunidhi Chauhan,Shaan,K K,Kumar Sanu,Udit Narayan,Alka Yagnik,Anuradha Paudwal,Abhijeet Bhattacharya,Sukhwinder Singh,Mohit Chauhan,Atif Aslam,Shankar Mahadevan,Sonu Kakkar,Neha Kakkar,Tulsi Kumar,Armaan Malik,Asees Kaur,Jubin Nautiyal,Darshan Raval,Ankit Tiwari,Palak Muchhal,Monali Thakur,Harshdeep Kaur,Benny Dayal,Vishal Dadlani,Shekhar Ravjiani,Neeti Mohan,Kanika Kapoor,Mika Singh,Badshah,Yo Yo Honey Singh,Raftaar,Diljit Dosanjh,Guru Randhawa,AP Dhillon,Shubh,Karan Aujla,Ammy Virk,Bohemia,Parmish Verma, Jazzy B,Gippy Grewal,Amrinder Gill,Satinder Sartaaj,Sunanda Sharma,Nimrat Khaira, Sidhu Moose Wala, B Praak, Jass Manak, Harrdy Sandhu, Ranjit Bawa, Sharry Mann, Gurdas Maan, Babbu Maan, Ninja, Sajjan Adeeb, Jordan Sandhu, Mankirt Aulakh, Kaka, R Nait, Prem Dhillon, Khan Bhaini, Gulzar, A R Rahman, Ilaiyaraaja, Anirudh Ravichander, Sid Sriram, S P Balasubrahmanyam, K S Chithra, S Janaki, P Susheela, Yesudas, Hariharan, Karthik, Vijay Yesudas, Chinmayi, Shweta Mohan, Haricharan, Benny Dayal, D Imman, Yuvan Shankar Raja, G V Prakash Kumar, Santhosh Narayanan, Harris Jayaraj, Saindhavi, Andrea Jeremiah, Suchitra, Bombay Jayashri, Shreya Ghoshal Tamil, T M Soundararajan, P Jayachandran, S P Charan, Ghantasala, S P Sailaja, K J Yesudas, S P B Charan, K S Chithra Malayalam, K J Yesudas Malayalam, Vijay Prakash, Sonu Kakkar, Armaan Malik Telugu, Sid Sriram Telugu, Mangli, Anurag Kulkarni, Geetha Madhuri, Sunitha Upadrashta, S P B Telugu, K S Chithra Telugu, Shankar-Ehsaan-Loy, Amit Trivedi, Pritam, Vishal-Shekhar, Sachin-Jigar, Mithoon, Sajid-Wajid, Himesh Reshammiya, Amaal Mallik, Rochak Kohli, Tanishk Bagchi, Devi Sri Prasad, Thaman S, M M Keeravani, Bappi Lahiri, R D Burman, S D Burman, Lata Mangeshkar, Asha Bhosle, Kishore Kumar, Mohammed Rafi, Mukesh, Manna Dey, Hemant Kumar, Talat Mahmood, Geeta Dutt, Shamshad Begum, Jagjit Singh, Pankaj Udhas, Ghulam Ali, Mehdi Hassan, Abida Parveen, Rahat Fateh Ali Khan, Nusrat Fateh Ali Khan, Kailash Kher, Rabbi Shergill, Lucky Ali, Adnan Sami, Roop Kumar Rathod, Javed Ali, Rekha Bhardwaj, Suresh Wadkar, Kavita Krishnamurti, Sapna Mukherjee, Shalmali Kholgade, Shashaa Tirupati, Jonita Gandhi, Dhvani Bhanushali, Akasa Singh, Nikhita Gandhi, Anuv Jain, Prateek Kuhad, When Chai Met Toast, The Local Train, Agam, Ritviz, King, MC Stan, Divine, Emiway Bantai, Ikka, Dino James, Fotty Seven, KR$NA, Seedhe Maut, Prabh Deep, Hanumankind, Brodha V, Vijay Antony, Arivu, Dhee, Anthony Daasan, Sean Roldan, Pradeep Kumar, Govind Vasantha, Sathyaprakash, Haricharan, Kunal Ganjawala, Karthik, Sukhwinder Singh Punjabi, Richa Sharma, Shilpa Rao, Shreya Jain, Aakanksha Sharma, Raghav Chaitanya, Sachet Tandon, Parampara Tandon, Stebin Ben, Yasser Desai, Vishal Mishra, Anirudh Sharma, Mitraz, Raghav Meattle, Lisa Mishra, Shirley Setia, Sanam Puri, Samar Puri, Darshan Raval Gujarati, Aditya Narayan, Shaan Bengali, Rupankar Bagchi, Anupam Roy, Nachiketa Chakraborty, Somlata Acharyya Chowdhury, Iman Chakraborty, Arko, Papon, Zubeen Garg, Joi Barua, Angaraag Mahanta, Bhupen Hazarika, Shalmali, Sona Mohapatra, Raghu Dixit, Swarathma, Agam, Falguni Pathak, Daler Mehndi, Sukhbir, Hans Raj Hans, Richa Sharma, Ila Arun, Malini Awasthi, Shubha Mudgal, Kaushiki Chakraborty, Shankar Tucker, Rahul Vellal, Bombay S Jayashri, Aruna Sairam, T M Krishna, Sanjay Subrahmanyan, Ranjani-Gayatri, Sudha Ragunathan, Unnikrishnan, O S Arun, Sikkil Gurucharan, Abhishek Raghuram, Mahesh Kale, Ajay-Atul, Avadhoot Gupte, Bela Shende, Swapnil Bandodkar, Vaishali Samant, Rahul Deshpande, Shankar Mahadevan Marathi, Suresh Bhatia, Aarya Ambekar, Anand Shinde, Milind Ingle, Kunal Ganjawala Marathi, Shashank Ketkar, Sumeet Tappoo, Sukhwinder, Jasleen Royal, Anushka Shankar, Prasoon Joshi, Swanand Kirkire, Babul Supriyo, Kumar Vishwas, Mohan Kannan, Ankur Tewari, Nikhil D'Souza, Clinton Cerejo, Ash King, Benny Dayal Malayalam, Jassie Gift, Vineeth Sreenivasan, K S Harisankar, Sithara Krishnakumar, Anne Amie, Job Kurian, Sooraj Santhosh, Gopi Sundar, M Jayachandran, Bijibal, Rimi Tomy, Manjari, K J Yesudas, Vijay Antony Tamil, T Rajendar, Dhee Tamil, S P B Charan, K S Chithra Kannada, Vijay Prakash Kannada, Sonu Nigam Kannada, Raghu Dixit Kannada, Vasishta N Simha, Chandan Shetty, Arjun Janya, Charan Raj, Vasuki Vaibhav, Sanjith Hegde, Aishwarya Rangarajan, Ananya Bhat, Kailash Kher Kannada, C Ashwath, Mysore Ananthaswamy, B Jayashree, Shankar Nag`.split(',').map(x=>x.trim()).filter(Boolean);
+ const global=`Michael Jackson,Madonna,Elton John,Freddie Mercury,David Bowie,Whitney Houston,Mariah Carey,Celine Dion,Adele,Beyonce,Rihanna,Taylor Swift,Billie Eilish,Lady Gaga,Ariana Grande,Bruno Mars,Justin Bieber,Ed Sheeran,Harry Styles,The Weeknd,Drake,Kendrick Lamar,Eminem,Kanye West,Jay-Z,Snoop Dogg,2Pac,The Notorious B.I.G.,50 Cent,Usher,Chris Brown,John Legend,Sam Smith,Shawn Mendes,Charlie Puth,Justin Timberlake,Adam Levine,Sting,Phil Collins,George Michael,Stevie Wonder,Aretha Franklin,Tina Turner,Diana Ross,Janet Jackson,Prince,Marvin Gaye,Ray Charles,Frank Sinatra,Elvis Presley,Johnny Cash,Bob Dylan,Paul McCartney,John Lennon,George Harrison,Ringo Starr,Mick Jagger,David Gilmour,Robert Plant,Ozzy Osbourne,Freddie Mercury,Chris Martin,Thom Yorke,Bono,The Edge,Hayley Williams,Chester Bennington,Corey Taylor,Serj Tankian,Avril Lavigne,Alanis Morissette,Shakira,Jennifer Lopez,Enrique Iglesias,Ricky Martin,Julio Iglesias,Juanes,Maluma,J Balvin,Bad Bunny,Daddy Yankee,Karol G,Ozuna,Anitta,Camila Cabello,Selena Gomez,Demi Lovato,Miley Cyrus,Christina Aguilera,Britney Spears,Katy Perry,P!nk,Sheryl Crow,Lana Del Rey,Lorde,Dua Lipa,Charli XCX,Olivia Rodrigo,Sabrina Carpenter,Chappell Roan,Doja Cat,Megan Thee Stallion,Cardi B,Nicki Minaj,Lizzo,SZA,Frank Ocean,Tyler the Creator,Travis Scott,Post Malone,Lil Wayne,Lil Nas X,Future,Metro Boomin,Anderson .Paak,Childish Gambino,Pharrell Williams, will.i.am,Alicia Keys,John Mayer,Jason Mraz,James Blunt,James Arthur,Lewis Capaldi,George Ezra,Tom Odell,Passenger,James Bay,Calum Scott,Michael Buble,Andrea Bocelli,Luciano Pavarotti,Enya,Enrique Iglesias,Julieta Venegas,Rosalia,Manu Chao,Stromae,Angèle,Zaz,Édith Piaf,Charles Aznavour,Serge Gainsbourg,Christine and the Queens,Helene Fischer,Herbert Grönemeyer,Nena,Peter Maffay,Anastacia,Scorpions,Tokio Hotel,Sezen Aksu,Tarkan,Sertab Erener,Amr Diab, Nancy Ajram, Fairuz, Umm Kulthum, Abdel Halim Hafez,Cheb Khaled,Saad Lamjarred,Angham,Elissa,Assala Nasri,Shreya Ghoshal,PSY,G-Dragon,Taeyang,Jungkook,Jimin,V,BTS,RM,Suga,Jin,J-Hope,Blackpink,Jennie,Lisa,Rosé,Jisoo,IU,Taeyeon,BoA,Lee Hi,Jay Park,Jackson Wang,Eric Nam,NewJeans,Hanni,Danielle,Minji,Haerin,Hyein,Stray Kids,Bang Chan,Felix,Hyunjin,ATEEZ,Hongjoong,Seonghwa,The Rose,Woosung,Joji,Rich Brian,NIKI,Stephanie Poetri,Agnez Mo,Anggun,Isyana Sarasvati, Tulus, Raisa, Afgan, Noah, Iwan Fals, Chrisye, Vidi Aldiano, Yuna, Siti Nurhaliza, Aina Abdul, Faizal Tahir, Sheila Majid, Zee Avi, Kunto Aji, Mahalini, Lyodra, Tiara Andini, Pamungkas, Hindia, Dewa 19, Ariel Noah, Afgan, Isyana, Fatin Shidqia, Sarah Geronimo, Regine Velasquez, Lea Salonga, Morissette, Gary Valenciano, Bamboo, KZ Tandingan, Zack Tabudlo, Ben&Ben, Moira Dela Torre, Bruno Major, Laufey, Keshi, Beabadoobee, Rex Orange County, Troye Sivan, Conan Gray, Alec Benjamin, Benson Boone, Teddy Swims, Hozier, Noah Kahan, Zach Bryan, Morgan Wallen, Luke Combs, Chris Stapleton, Dolly Parton, Shania Twain, Carrie Underwood, Taylor Swift, Kacey Musgraves, Beyoncé, Alicia Keys, Erykah Badu, Lauryn Hill, Jill Scott, Mary J. Blige, Brandy, Monica, Toni Braxton, Luther Vandross, Lionel Richie, Diana Krall, Norah Jones, Amy Winehouse, Duffy, Florence Welch, Florence + The Machine, Ellie Goulding, Jessie J, FKA twigs, Grimes, Björk, Sia, Kylie Minogue, Robbie Williams, Gary Barlow, Adele, Lewis Capaldi, Rag'n'Bone Man, Seal, Sam Fender, Yungblud, Damon Albarn, Alex Turner, Arctic Monkeys, Alex Turner, Dave Grohl, Kurt Cobain, Eddie Vedder, Thom Yorke, Brandon Flowers, Julian Casablancas, Jack White, Karen O, Beth Gibbons, Lana Del Rey, Halsey, Kesha, Gwen Stefani, Fergie, Natasha Bedingfield, Leona Lewis, Joss Stone, Emeli Sandé, Birdy, Gabrielle Aplin, AURORA, Sigrid, Zara Larsson, Robyn, Tove Lo, MØ, Lykke Li, Anouk, Duncan Laurence, Måneskin, Damiano David, Victoria De Angelis, Måneskin, Mahmood, Marco Mengoni, Laura Pausini, Eros Ramazzotti, Zucchero, Andrea Bocelli, Giorgia, Elisa, Mina, Adriano Celentano, Fedez, Sfera Ebbasta, Blanco, Mahmood, Shakira, Thalia, Gloria Estefan, Celia Cruz, Marc Anthony, Luis Fonsi, Carlos Vives, Sebastián Yatra, Feid, Rauw Alejandro, Anuel AA, Wisin, Yandel, Don Omar, Nicky Jam, Becky G, Natti Natasha, Becky Hill, Jax Jones, Calvin Harris, David Guetta, Avicii, Kygo, Martin Garrix, Zedd, Marshmello, Alan Walker, Swedish House Mafia, Tiësto, Armin van Buuren, Afrojack, Diplo, Major Lazer, Steve Aoki, deadmau5, Skrillex, Porter Robinson, Madeon, ODESZA, Flume, Fred again.., Peggy Gou, Black Coffee, Burna Boy, Wizkid, Davido, Tems, Ayra Starr, Rema, Yemi Alade, Tiwa Savage, Omah Lay, Asake, Fela Kuti, Angelique Kidjo, Youssou N'Dour, Salif Keita, Diamond Platnumz, Ali Kiba, Sauti Sol, Sho Madjozi, Master KG, Tyla, Miriam Makeba, Hugh Masekela, Oliver Mtukudzi, Aṣa, Sarkodie, Stonebwoy, Shatta Wale, Koffee, Sean Paul, Shaggy, Bob Marley, Peter Tosh, Jimmy Cliff, Beenie Man, Vybz Kartel, Chronixx, Protoje`.split(',').map(x=>x.trim()).filter(Boolean);
+ const unique=(arr)=>[...new Set(arr)];
+ const data=[...unique(indian).slice(0,250).map(name=>({name,region:'indian'})),...unique(global).slice(0,250).map(name=>({name,region:'international'}))];
+ const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ let filter='all',page=0,shown=[],activeArtist=null;const perPage=24,photoCache=new Map();
+ const token=()=>sessionStorage.getItem('nexoraSpotifyAccessToken')||'';
+ const api=async url=>{const t=token();if(!t)throw new Error('Connect Spotify below to load this artist’s catalogue.');const r=await fetch(url,{headers:{Authorization:'Bearer '+t}});if(!r.ok){let msg='';try{const j=await r.json();msg=j.error?.message||''}catch(e){}if(r.status===401)throw new Error('Your Spotify session expired. Reconnect Spotify below.');if(r.status===403)throw new Error('Spotify has denied catalogue access for this app/account. Check your Spotify Developer app access and try again.');if(r.status===429)throw new Error('Spotify rate limit reached. Wait a little and try again.');throw new Error('Spotify API error '+r.status+'. '+msg)}return r.json()};
+ const artistKey=n=>n.toLocaleLowerCase().replace(/[^a-z0-9]/g,'');
+ async function getPhoto(name,el){
+   if(photoCache.has(name)){const src=photoCache.get(name);if(src)putPhoto(el,name,src);return}
+   let src='';
+   // Prefer a real artist portrait from Wikipedia/Wikimedia; Spotify is optional.
+   if(token()){
+     try{const q=encodeURIComponent('artist:'+name);const r=await fetch('https://api.spotify.com/v1/search?q='+q+'&type=artist&limit=5&market=IN',{headers:{Authorization:'Bearer '+token()}});if(r.ok){const j=await r.json();const matches=j.artists?.items||[];const a=matches.find(x=>artistKey(x.name)===artistKey(name))||matches[0];src=a?.images?.[0]?.url||''}}catch(e){}
+   }
+   if(!src){
+     try{const q=encodeURIComponent(name+' singer musician');const u='https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch='+q+'&gsrlimit=6&prop=pageimages&piprop=thumbnail&pithumbsize=500&format=json&origin=*';const r=await fetch(u,{mode:'cors'});if(r.ok){const j=await r.json();const pages=Object.values(j.query?.pages||{});const exact=pages.find(x=>artistKey(x.title)===artistKey(name));const best=exact||pages.find(x=>x.thumbnail?.source)||pages[0];src=best?.thumbnail?.source||''}}catch(e){}
+   }
+   if(!src){
+     try{const q=encodeURIComponent(name+' musician singer');const u='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+q+'&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url&iiurlwidth=500&format=json&origin=*';const r=await fetch(u,{mode:'cors'});if(r.ok){const j=await r.json();const files=Object.values(j.query?.pages||{});const best=files.find(x=>/\.(jpg|jpeg|png|webp)$/i.test(x.title||''));src=best?.imageinfo?.[0]?.thumburl||best?.imageinfo?.[0]?.url||''}}catch(e){}
+   }
+   photoCache.set(name,src);if(src)putPhoto(el,name,src);
+ }
+ function putPhoto(el,name,src){if(!el?.isConnected)return;const img=new Image();img.alt=name;img.loading='lazy';img.referrerPolicy='no-referrer';img.src=src;img.onerror=()=>{img.remove();el.textContent=name.split(/\s+/).map(x=>x[0]).slice(0,2).join('')};el.replaceChildren(img)}
+ function render(){const q=$('artistSearch').value.trim().toLowerCase();shown=data.filter(a=>(filter==='all'||a.region===filter)&&(!q||a.name.toLowerCase().includes(q)));const pages=Math.max(1,Math.ceil(shown.length/perPage));page=Math.min(page,pages-1);$('artistGrid').innerHTML=shown.slice(page*perPage,(page+1)*perPage).map(a=>`<button class="artist-card" type="button" data-artist-name="${esc(a.name)}"><span class="artist-photo" data-photo-name="${esc(a.name)}">${esc(a.name.split(/\s+/).map(x=>x[0]).slice(0,2).join(''))}</span><strong>${esc(a.name)}</strong><small>${a.region==='indian'?'Indian artist':'International'}</small></button>`).join('')||'<p class="music-status-note">No artists found. Try another spelling.</p>';$('artistPageLabel').textContent=`Page ${page+1} of ${pages} · ${shown.length} results`;$('artistPrev').disabled=page===0;$('artistNext').disabled=page>=pages-1;$('artistTotal').textContent=`${data.length} artists listed`;
+   const photoEls=[...$('artistGrid').querySelectorAll('[data-photo-name]')];(async()=>{for(let i=0;i<photoEls.length;i+=3){await Promise.all(photoEls.slice(i,i+3).map(el=>getPhoto(el.dataset.photoName,el)))}})();
+   // Capture artist-card clicks before legacy handlers can navigate away.
+   if(!document.documentElement.dataset.tgeArtistClickGuard){document.documentElement.dataset.tgeArtistClickGuard='1';document.addEventListener('click',ev=>{const card=ev.target.closest('#page-music [data-artist-name], #page-music .artist-card, #page-music a[href*="/artist/"]');if(!card)return;const name=card.dataset.artistName||card.getAttribute('data-name')||card.querySelector('strong,h3,.artist-name')?.textContent?.trim()||card.textContent.trim();if(!name)return;ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();const clean=name.split('\n')[0].trim();if(clean)openArtist(clean)},true)};
+ }
+ function status(msg){const el=$('artistDetailStatus');if(el)el.textContent=msg}
+ function artistPanel(name,subtitle,photo){const panel=$('artistDetail');panel.hidden=false;panel.innerHTML=`<div class="artist-detail-head">${photo?`<img src="${esc(photo)}" alt="${esc(name)}">`:''}<div><h3>${esc(name)}</h3><p>${esc(subtitle||'Artist discography')}</p></div><div class="artist-detail-actions"><button type="button" id="artistCloseDetail">Close ×</button></div></div><p class="artist-detail-status" id="artistDetailStatus" role="status">Loading songs…</p><div id="nexoraArtistPlayer" class="nexora-artist-player" hidden></div><div class="artist-album-list" id="artistAlbumList"></div>`;
+   $('artistCloseDetail').onclick=()=>{panel.hidden=true;panel.innerHTML=''};panel.scrollIntoView({behavior:'smooth',block:'nearest'});return panel}
+ function itunesJSONP(url){return new Promise((resolve,reject)=>{
+   const callback='tgeItunesCallback_'+Date.now()+'_'+Math.random().toString(36).slice(2);
+   const script=document.createElement('script');let settled=false;
+   const cleanup=()=>{if(settled)return;settled=true;clearTimeout(timer);try{delete window[callback]}catch(e){window[callback]=undefined}script.onerror=null;script.remove()};
+   const timer=setTimeout(()=>{cleanup();reject(new Error('Music catalogue timed out. Please try again in a moment.'))},12000);
+   window[callback]=(data)=>{cleanup();resolve(data||{})};
+   script.async=true;script.onerror=()=>{cleanup();reject(new Error('Music catalogue could not be reached. Please check your internet connection and try again.'))};
+   script.src=url+(url.includes('?')?'&':'?')+'callback='+encodeURIComponent(callback);
+   document.head.appendChild(script);
+ })}
+ let publicQueue=[];
+ let spotifyEmbedApiPromise=null;
+ let spotifyEmbedController=null;
+ let spotifyPlaybackRun=0;
+ function ensureSpotifyEmbedApi(){
+   if(window.SpotifyIframeAPI)return Promise.resolve(window.SpotifyIframeAPI);
+   if(spotifyEmbedApiPromise)return spotifyEmbedApiPromise;
+   spotifyEmbedApiPromise=new Promise((resolve,reject)=>{
+     const previous=window.onSpotifyIframeApiReady;
+     window.onSpotifyIframeApiReady=(api)=>{window.SpotifyIframeAPI=api;try{if(typeof previous==='function')previous(api)}catch(e){}resolve(api)};
+     let script=document.querySelector('script[data-nexora-spotify-iframe-api]');
+     if(!script){script=document.createElement('script');script.src='https://open.spotify.com/embed/iframe-api/v1';script.async=true;script.dataset.nexoraSpotifyIframeApi='1';script.onerror=()=>{spotifyEmbedApiPromise=null;reject(new Error('Spotify player API could not load.'))};document.head.appendChild(script)}
+     if(window.SpotifyIframeAPI)resolve(window.SpotifyIframeAPI);
+     setTimeout(()=>{if(!window.SpotifyIframeAPI){spotifyEmbedApiPromise=null;reject(new Error('Spotify player API timed out.'))}},15000);
+   });
+   return spotifyEmbedApiPromise;
+ }
+ function spotifySongUrl(title,artist,spotifyId){
+   return spotifyId ? 'https://open.spotify.com/track/'+encodeURIComponent(spotifyId) : 'https://open.spotify.com/search/'+encodeURIComponent((title||'')+' '+(artist||''));
+ }
+ function playPublicQueueItem(index){
+   if(index<0||index>=publicQueue.length)return;
+   const t=publicQueue[index];
+   playArtistTrack({title:t.trackName,artist:t.artistName,previewUrl:t.previewUrl,queue:publicQueue,queueIndex:index,spotifyId:t.spotifyId||null});
+ }
+ async function playSpotifyQueueItem(queue,index,host,run){
+   if(run!==spotifyPlaybackRun||!Array.isArray(queue)||index<0||index>=queue.length)return;
+   const target=host.querySelector('#nexoraSpotifyEmbedTarget');if(!target)return;
+   const state={index,advancing:false,lastPosition:0,lastTrackId:String(queue[index]?.id||'')};
+   try{
+     const api=await ensureSpotifyEmbedApi();if(run!==spotifyPlaybackRun)return;
+     api.createController(target,{uri:'spotify:track:'+queue[index].id,width:'100%',height:152},(controller)=>{
+       if(run!==spotifyPlaybackRun)return;
+       spotifyEmbedController=controller;
+       controller.addListener('playback_update',(event)=>{
+         if(run!==spotifyPlaybackRun||state.advancing)return;
+         const d=event&&event.data||{};
+         const position=Number(d.position||0),duration=Number(d.duration||0);
+         const paused=Boolean(d.paused??d.isPaused);
+         // Spotify's iframe reports the ended track as paused at (or very near) its duration.
+         // Use a near-end guard as some embed versions omit the paused flag on the final update.
+         const ended=duration>0&&position>=duration-900&&(paused||position>=duration-250);
+         if(position>0)state.lastPosition=position;
+         if(!ended)return;
+         if(state.index+1<queue.length){
+           state.advancing=true;
+           const nextIndex=state.index+1;
+           const next=queue[nextIndex];
+           state.index=nextIndex;
+           state.lastTrackId=String(next.id);
+           const note=host.querySelector('[data-spotify-queue-status]');
+           if(note)note.textContent='Loading next song: '+(next.name||'Next track');
+           try{controller.loadUri('spotify:track:'+next.id);}
+           catch(loadError){state.advancing=false;if(note)note.textContent='Could not load the next song. Use the album track list.';return;}
+           // Give the new Spotify item time to load before requesting playback.
+           setTimeout(()=>{
+             if(run!==spotifyPlaybackRun)return;
+             try{controller.play();}catch(e){}
+             state.lastPosition=0;
+             state.advancing=false;
+             if(note)note.textContent='Now playing: '+(next.name||'Next track')+' · auto-next is on';
+           },900);
+         }else{
+           const note=host.querySelector('[data-spotify-queue-status]');
+           if(note)note.textContent='Album finished. Choose another album to keep listening.';
+         }
+       });
+     });
+   }catch(e){const note=host.querySelector('[data-spotify-queue-status]');if(note)note.textContent='Spotify player could not start. Use the Spotify link above.';}
+ }
+ function playArtistTrack({title,artist,previewUrl,spotifyId,queue,queueIndex}){
+   const host=$('nexoraArtistPlayer');if(!host)return;
+   const run=++spotifyPlaybackRun;spotifyEmbedController=null;
+   host.hidden=false;
+   const safeTitle=esc(title||'Selected song'),safeArtist=esc(artist||activeArtist||'Artist');
+   const spotifyUrl=spotifySongUrl(title,artist,spotifyId);
+   const spotifyLink=`<a href="${esc(spotifyUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;margin-top:10px;color:#1ed760;font-weight:800;text-decoration:none">Double tap to listen full song on Spotify ↗</a>`;
+   if(spotifyId){
+     host.innerHTML=`<strong>▶ ${safeTitle} · ${safeArtist}</strong><div id="nexoraSpotifyEmbedTarget" style="width:100%;min-height:152px;margin-top:8px"></div>${spotifyLink}<small data-spotify-queue-status style="display:block;color:#9ab2a2;margin-top:5px">Full playback depends on Spotify account, region and eligibility. Next song from this album will be queued automatically when Spotify reports the track has ended.</small>`;
+     if(Array.isArray(queue)&&queue.length&&Number.isInteger(queueIndex))playSpotifyQueueItem(queue,queueIndex,host,run);
+     else playSpotifyQueueItem([{id:spotifyId,name:title}],0,host,run);
+   }else if(previewUrl){
+     // Keep one audio element alive and advance through the artist-wide preview queue.
+     // Replacing the element on every ended event can lose autoplay permission on mobile browsers.
+     const playableQueue=Array.isArray(queue)&&queue.length?queue.filter(t=>t&&t.previewUrl):[];
+     let currentIndex=Number.isInteger(queueIndex)?queueIndex:0;
+     const current=playableQueue[currentIndex]||null;
+     host.innerHTML=`<strong data-preview-title>▶ ${safeTitle} · ${safeArtist}</strong><audio id="nexoraArtistAudio" controls autoplay preload="auto" playsinline src="${esc(previewUrl)}">Your browser does not support audio playback.</audio>${spotifyLink}<small data-preview-status style="display:block;color:#9ab2a2;margin-top:5px">30-second preview playing in Nexora. The next available song by this artist will start automatically.</small>`;
+     const audio=host.querySelector('#nexoraArtistAudio');
+     if(audio){
+       audio.addEventListener('ended',()=>{
+         if(currentIndex+1<playableQueue.length){
+           currentIndex++;
+           const next=playableQueue[currentIndex];
+           const nextTitle=next.trackName||next.name||'Next song';
+           const nextArtist=next.artistName||artist||activeArtist||'Artist';
+           const titleEl=host.querySelector('[data-preview-title]');
+           const statusEl=host.querySelector('[data-preview-status]');
+           if(titleEl)titleEl.textContent='▶ '+nextTitle+' · '+nextArtist;
+           if(statusEl)statusEl.textContent='Now loading next song: '+nextTitle;
+           audio.src=next.previewUrl;
+           audio.load();
+           const playNext=()=>audio.play().then(()=>{if(statusEl)statusEl.textContent='Now playing: '+nextTitle+' · next song will play automatically';}).catch(()=>{if(statusEl)statusEl.textContent='Tap Play to start '+nextTitle+'; your browser blocked automatic playback.';});
+           playNext();
+         }else{
+           const note=host.querySelector('[data-preview-status]');
+           if(note)note.textContent='All available artist previews finished. Open Spotify above for full songs.';
+         }
+       });
+       audio.play().catch(()=>{const note=host.querySelector('[data-preview-status]');if(note)note.textContent='Tap Play to start the preview.';});
+     }
+   }else{
+     host.innerHTML=`<strong>${safeTitle}</strong>${spotifyLink}<small style="display:block;color:#9ab2a2;margin-top:5px">No preview is available in Nexora. Open the full track on Spotify using the link above.</small>`;
+   }
+   host.scrollIntoView({behavior:'smooth',block:'nearest'});
+ }
+ async function loadPublicArtistCatalogue(name){
+   status('Loading songs inside this page…');
+   const searchUrl='https://itunes.apple.com/search?term='+encodeURIComponent(name)+'&entity=musicArtist&limit=10&country=IN';
+   const searchData=await itunesJSONP(searchUrl);const artists=searchData.results||[];
+   const key=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+   const artist=artists.find(a=>key(a.artistName)===key(name))||artists[0];
+   if(!artist?.artistId)throw new Error('Is artist ke songs public catalogue mein nahi mile. Kisi doosre spelling se search karke dekho.');
+   const lookupUrl='https://itunes.apple.com/lookup?id='+encodeURIComponent(artist.artistId)+'&entity=song&limit=200&country=IN';
+   const lookupData=await itunesJSONP(lookupUrl);const tracks=(lookupData.results||[]).filter(t=>t.wrapperType==='track'&&t.kind==='song');
+   const list=$('artistAlbumList');
+   if(!tracks.length){status('Is artist ke songs public catalogue mein available nahi hain.');return}
+   list.innerHTML=`<div class="artist-album"><strong>${tracks.length} songs found</strong><p class="artist-detail-status">Songs available in the public music catalogue. Full Spotify discography may differ.</p></div><div class="artist-track-list">${tracks.map((t,i)=>`<div class="artist-track"><span>${i+1}</span><span><strong>${esc(t.trackName||'Untitled')}</strong><small style="display:block;color:#93a699;margin-top:2px">${esc(t.collectionName||'Single')} · ${esc(t.primaryGenreName||'Music')}</small></span><button type="button" data-public-play="${i}">▶ Play</button><a href="https://open.spotify.com/search/${encodeURIComponent((t.trackName||'')+' '+(t.artistName||''))}" target="_blank" rel="noopener noreferrer" style="font-size:10px;color:#1ed760;font-weight:800;text-decoration:none">Full song ↗</a></div>`).join('')}</div>`;
+   list.querySelectorAll('[data-public-play]').forEach(b=>b.addEventListener('click',()=>{const t=tracks[Number(b.dataset.publicPlay)];/* Queue every available preview for this artist, not just tracks from the same album. */const queue=tracks.filter(x=>x&&x.previewUrl);const idx=queue.findIndex(x=>String(x.trackId)===String(t.trackId));publicQueue=queue;playPublicQueueItem(Math.max(0,idx));}));
+   status(`${tracks.length} songs loaded. Select Play to listen in Nexora; when one preview ends, the next available preview by this artist is queued automatically.`);
+ }
+ async function getAllPages(url,itemsKey){let all=[],next=url;while(next){const pageData=await api(next);all=all.concat(pageData[itemsKey]||[]);next=pageData.next||null}return all}
+ async function mapPool(items,limit,fn){let index=0;const workers=Array.from({length:Math.min(limit,items.length)},async()=>{while(index<items.length){const i=index++;await fn(items[i],i)}});await Promise.all(workers)}
+ async function openArtist(name){activeArtist=name;const local=shown.find(x=>x.name===name)||data.find(x=>x.name===name);const panel=artistPanel(name,local?.region==='indian'?'Indian artist':'International artist',photoCache.get(name));
+   if(!token()){try{await loadPublicArtistCatalogue(name)}catch(e){status(e.message||'Could not load songs for this artist.')}return}
+   try{
+     status('Searching Spotify for the exact artist…');const q=encodeURIComponent('artist:'+name);const sr=await api('https://api.spotify.com/v1/search?q='+q+'&type=artist&limit=10&market=IN');const matches=sr.artists?.items||[];const artist=matches.find(a=>artistKey(a.name)===artistKey(name))||matches[0];if(!artist)throw new Error('Spotify did not return a matching artist. Try opening the artist on Spotify.');
+     panel.querySelector('.artist-detail-head p').textContent=(artist.genres||[]).slice(0,3).join(' · ')||'Spotify artist';if(artist.images?.[0]?.url){const im=new Image();im.src=artist.images[0].url;im.alt=name;im.loading='lazy';im.referrerPolicy='no-referrer';im.onerror=()=>{};panel.querySelector('.artist-detail-head').prepend(im)}
+     status('Loading all albums, singles and featured releases…');const albums=await getAllPages('https://api.spotify.com/v1/artists/'+artist.id+'/albums?include_groups=album,single,compilation,appears_on&market=IN&limit=10','items');
+     const dedup=[...new Map(albums.filter(a=>a&&a.id).map(a=>[a.id,a])).values()];if(!dedup.length){status('No albums were returned for this artist in the India market.');return}
+     const list=$('artistAlbumList');list.innerHTML=dedup.map((a,i)=>`<article class="artist-album" data-album-id="${esc(a.id)}"><div class="artist-album-top">${a.images?.[0]?.url?`<img src="${esc(a.images[0].url)}" alt="${esc(a.name)} cover" loading="lazy">`:''}<div style="min-width:0;flex:1"><strong>${esc(a.name)}</strong><small>${esc(a.album_type||'release')} · ${esc(a.release_date||'')} · ${a.total_tracks||0} tracks</small></div><button type="button" data-load-album="${esc(a.id)}">Show songs</button></div><div class="artist-track-list" id="albumTracks-${esc(a.id)}" hidden></div></article>`).join('');
+     status(`${dedup.length} Spotify releases found. Loading the songs from every release…`);
+     await loadAllArtistTracks(dedup);
+   }catch(e){status('Spotify catalogue access failed. Trying the public music catalogue…');try{await loadPublicArtistCatalogue(name)}catch(fallbackError){status((fallbackError.message||'Could not load songs.')+' Spotify error: '+(e.message||'API request failed'));}}
+ }
+ async function loadAllArtistTracks(albums){let done=0,total=0,failed=0;const allSeen=new Set();const list=$('artistAlbumList');
+   await mapPool(albums,3,async album=>{const out=$('albumTracks-'+album.id);if(!out)return;out.hidden=false;try{const tracks=await getAllPages('https://api.spotify.com/v1/albums/'+album.id+'/tracks?limit=50&market=IN','items');const uniqueTracks=tracks.filter(t=>t&&t.id&&!allSeen.has(t.id));uniqueTracks.forEach(t=>allSeen.add(t.id));total+=uniqueTracks.length;out.innerHTML=uniqueTracks.map((t,i)=>`<div class="artist-track"><span>${i+1}</span><span><strong>${esc(t.name)}</strong><small style="display:block;color:#93a699;margin-top:2px">${esc((t.artists||[]).map(a=>a.name).join(', '))} · ${Math.floor((t.duration_ms||0)/60000)}:${String(Math.floor(((t.duration_ms||0)%60000)/1000)).padStart(2,'0')}</small></span><button type="button" data-play-track="${esc(t.id)}">▶ Play</button><a href="https://open.spotify.com/track/${esc(t.id)}" target="_blank" rel="noopener noreferrer" style="font-size:10px;color:#1ed760;font-weight:800;text-decoration:none">Full song ↗</a></div>`).join('')||'<p class="artist-detail-status">No tracks returned for this release.</p>';out.querySelectorAll('[data-play-track]').forEach(b=>b.addEventListener('click',()=>{const row=b.closest('.artist-track');const title=row?.querySelector('strong')?.textContent||'Selected song';const artist=row?.querySelector('small')?.textContent?.split(' · ')[0]||activeArtist;const trackIndex=uniqueTracks.findIndex(track=>String(track.id)===String(b.dataset.playTrack));playArtistTrack({title,artist,spotifyId:b.dataset.playTrack,queue:uniqueTracks,queueIndex:Math.max(0,trackIndex)})}));}catch(e){failed++;out.innerHTML=`<p class="artist-detail-status">Could not load this release: ${esc(e.message||'Spotify API error')}</p>`}done++;status(`Loading complete discography… ${done}/${albums.length} releases checked · ${total} unique songs found${failed?` · ${failed} releases could not be loaded`:''}`)});
+   status(`Discography loaded: ${albums.length} releases checked · ${total} unique songs displayed${failed?` · ${failed} releases were unavailable or blocked by Spotify`:''}.`);
+ }
+ async function loadAlbumTracks(albumId,button){const out=$('albumTracks-'+albumId);if(!out)return;if(!out.hidden){out.hidden=true;button.textContent='Show songs';return}out.hidden=false;out.innerHTML='<div class="artist-detail-status">Loading complete tracklist…</div>';button.textContent='Hide songs';try{const tracks=await getAllPages('https://api.spotify.com/v1/albums/'+albumId+'/tracks?limit=50&market=IN','items');out.innerHTML=tracks.map((t,i)=>`<div class="artist-track"><span>${i+1}</span><span><strong>${esc(t.name)}</strong><small style="display:block;color:#93a699;margin-top:2px">${esc((t.artists||[]).map(a=>a.name).join(', '))} · ${Math.floor((t.duration_ms||0)/60000)}:${String(Math.floor(((t.duration_ms||0)%60000)/1000)).padStart(2,'0')}</small></span><button type="button" data-play-track="${esc(t.id)}">▶ Play</button></div>`).join('')||'<p class="artist-detail-status">No tracks available for this release.</p>';out.querySelectorAll('[data-play-track]').forEach(b=>b.addEventListener('click',()=>{const row=b.closest('.artist-track');const trackIndex=tracks.findIndex(track=>String(track.id)===String(b.dataset.playTrack));playArtistTrack({title:row?.querySelector('strong')?.textContent||'Selected song',artist:row?.querySelector('small')?.textContent?.split(' · ')[0]||activeArtist,spotifyId:b.dataset.playTrack,queue:tracks,queueIndex:Math.max(0,trackIndex)})}))}catch(e){out.innerHTML=`<p class="artist-detail-status">${esc(e.message||'Could not load tracks.')}</p>`}}
+ const searchBox=$('artistSearch'),suggestions=$('nexoraMusicSuggestions');
+ const suggestionStyle=document.createElement('style');suggestionStyle.textContent=`#page-music .nexora-smart-search-wrap{position:relative;flex:1;min-width:220px}#page-music .nexora-smart-search-wrap>input{width:100%;box-sizing:border-box}#page-music .nexora-music-suggestions{position:absolute;z-index:1000;top:calc(100% + 7px);left:0;right:0;max-height:360px;overflow:auto;background:#101a17;border:1px solid #31533b;border-radius:13px;box-shadow:0 18px 40px #000b;padding:6px}#page-music .nexora-suggest-heading{padding:8px 10px 5px;color:#91a89a;font-size:9px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase}#page-music .nexora-suggest-item{display:flex;width:100%;align-items:center;gap:10px;text-align:left;border:0;border-radius:9px;background:transparent;color:#eef7ef;padding:10px;cursor:pointer}#page-music .nexora-suggest-item:hover,#page-music .nexora-suggest-item:focus{background:#1d3022;outline:1px solid #b9ff3855}#page-music .nexora-suggest-icon{width:32px;height:32px;flex:none;display:grid;place-items:center;border-radius:9px;background:#203322;color:#b9ff38;font-size:15px}#page-music .nexora-suggest-item strong{display:block;font-size:12px}#page-music .nexora-suggest-item small{display:block;color:#91a397;font-size:10px;margin-top:3px}#page-music .nexora-suggest-empty{padding:12px;color:#9aa99d;font-size:11px}@media(max-width:600px){#page-music .nexora-smart-search-wrap{min-width:100%;flex-basis:100%}#page-music .nexora-music-suggestions{max-height:55vh}}`;
+ root.appendChild(suggestionStyle);
+ let suggestTimer=null,suggestRun=0;
+ function closeSuggestions(){suggestions.hidden=true;suggestions.innerHTML=''}
+ function renderSuggestions(artistMatches,songMatches){
+   const bits=[];
+   if(artistMatches.length){bits.push('<div class="nexora-suggest-heading">Artists</div>'+artistMatches.slice(0,7).map(a=>`<button type="button" class="nexora-suggest-item" role="option" data-suggest-artist="${esc(a.name)}"><span class="nexora-suggest-icon">♫</span><span><strong>${esc(a.name)}</strong><small>${a.region==='indian'?'Indian artist':'International artist'}</small></span></button>`).join(''))}
+   if(songMatches.length){bits.push('<div class="nexora-suggest-heading">Songs</div>'+songMatches.slice(0,8).map(t=>`<button type="button" class="nexora-suggest-item" role="option" data-suggest-song="${esc(t.trackId)}"><span class="nexora-suggest-icon">▶</span><span><strong>${esc(t.trackName||'Unknown song')}</strong><small>${esc(t.artistName||'Unknown artist')}${t.collectionName?' · '+esc(t.collectionName):''}</small></span></button>`).join(''))}
+   suggestions.innerHTML=bits.join('')||'<div class="nexora-suggest-empty">No exact match yet. Try another spelling or keep typing.</div>';
+   suggestions.hidden=false;
+   suggestions.querySelectorAll('[data-suggest-artist]').forEach(b=>b.addEventListener('click',()=>{const name=b.dataset.suggestArtist;searchBox.value=name;closeSuggestions();page=0;render();openArtist(name)}));
+   suggestions.querySelectorAll('[data-suggest-song]').forEach(b=>b.addEventListener('click',()=>{const track=songMatches.find(t=>String(t.trackId)===b.dataset.suggestSong);if(!track)return;searchBox.value=track.trackName||'';closeSuggestions();const artistName=track.artistName||'Unknown artist';openArtist(artistName);setTimeout(()=>playArtistTrack({title:track.trackName||'Selected song',artist:artistName,previewUrl:track.previewUrl||null,spotifyId:track.spotifyId||null}),350)}));
+ }
+ searchBox.addEventListener('input',()=>{
+   page=0;render();const q=searchBox.value.trim();clearTimeout(suggestTimer);const run=++suggestRun;
+   if(q.length<2){closeSuggestions();return}
+   const norm=q.toLocaleLowerCase();const artistMatches=data.filter(a=>a.name.toLocaleLowerCase().includes(norm)).sort((a,b)=>Number(!a.name.toLocaleLowerCase().startsWith(norm))-Number(!b.name.toLocaleLowerCase().startsWith(norm)));
+   renderSuggestions(artistMatches,[]);
+   suggestTimer=setTimeout(async()=>{
+     try{const url='https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&entity=song&limit=10&country=IN';const result=await itunesJSONP(url);if(run!==suggestRun||searchBox.value.trim()!==q)return;const songs=(result.results||[]).filter(t=>t.wrapperType==='track'&&t.kind==='song');renderSuggestions(artistMatches,songs)}catch(e){if(run===suggestRun)renderSuggestions(artistMatches,[])}
+   },280);
+ });
+ searchBox.addEventListener('focus',()=>{if(searchBox.value.trim().length>=2&&!suggestions.innerHTML)searchBox.dispatchEvent(new Event('input'))});
+ searchBox.addEventListener('keydown',e=>{if(e.key==='Escape')closeSuggestions();if(e.key==='ArrowDown'){const first=suggestions.querySelector('button');if(first){e.preventDefault();first.focus()}}});
+ document.addEventListener('click',e=>{if(!e.target.closest('.nexora-smart-search-wrap'))closeSuggestions()});
+ document.querySelectorAll('[data-artist-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.artistFilter;page=0;document.querySelectorAll('[data-artist-filter]').forEach(x=>x.classList.toggle('active',x===b));render()}));$('artistPrev').addEventListener('click',()=>{page=Math.max(0,page-1);render()});$('artistNext').addEventListener('click',()=>{page++;render()});render();
+})();
+</script>
     <section class="page" id="page-revision">
       <div class="page-heading"><div><div class="eyebrow">LEARN · RECALL · RETAIN</div><h1>Revision intelligence</h1><p class="subtitle">A flexible revision command centre. Set your own intervals, move dates when life happens, and build a clear report of what you actually remember.</p></div><button class="btn btn-primary" id="riExportBtn" type="button">Export report ↗</button></div>
       <div class="ri-hero"><div><div class="ri-kicker"><span class="ri-live"></span> YOUR PERSONAL MEMORY SYSTEM</div><h2>Don't follow a rigid timetable.<br><span>Follow your memory.</span></h2><p>Choose when to revise each topic. After every session, your confidence and results help you decide the next step — not a fixed rule.</p></div><div class="ri-orbit" aria-hidden="true"><div class="ri-orbit-core">R<span>∞</span></div><i></i><b></b><em></em></div></div>
@@ -4296,6 +4575,99 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   }
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setupFreeSpotify,{once:true});else setupFreeSpotify();
+})();
+</script>
+
+
+<style id="nexora-music-restructure-v2">
+#page-music .music-shell{display:flex;flex-direction:column}
+#page-music .artist-discovery{order:1;margin-top:18px}
+#page-music #nexoraMoodHub{order:2;margin:18px 0 8px;padding:18px;border:1px solid #2b4434;border-radius:22px;background:linear-gradient(145deg,#142019,#0a100c)}
+#page-music #nexoraMoodHub .nmh-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+#page-music #nexoraMoodHub .nmh-tile{position:relative;min-height:92px;text-align:left;overflow:hidden;border:1px solid #ffffff1b;border-radius:15px;padding:13px;color:#fff;font-weight:850;font-size:13px;cursor:pointer;background:linear-gradient(135deg,var(--tile-a),var(--tile-b));transition:transform .18s,border-color .18s}
+#page-music #nexoraMoodHub .nmh-tile:hover{transform:translateY(-3px);border-color:#ffffff80}
+#page-music #nexoraMoodHub .nmh-tile span{display:block;font-size:25px;margin-bottom:8px}
+#page-music #nexoraMoodHub .nmh-tile small{display:block;font-size:9px;opacity:.78;font-weight:600;margin-top:4px}
+#page-music .music-feature-grid{order:4;margin-top:18px}
+#page-music .music-connect-panel{order:5}
+#page-music .music-shell>.music-section-label:has(#musicNowDescription){order:3}
+#page-music #nexoraSpotifyRefresh{order:6;margin-top:18px}
+#nexoraMusicWelcome{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 45%,#173c28 0%,#08110c 48%,#030605 100%);color:#f6fff8;opacity:0;visibility:hidden;transition:none!important}
+#nexoraMusicWelcome.nmw-show{opacity:1;visibility:visible}
+#nexoraMusicWelcome .nmw-content{text-align:center;position:relative;z-index:2;padding:24px;animation:nmwPop .8s both}
+#nexoraMusicWelcome .nmw-kicker{font-size:10px;letter-spacing:5px;color:#8af5aa;font-weight:900}
+#nexoraMusicWelcome h1{font-size:clamp(34px,8vw,76px);line-height:1.02;letter-spacing:-2px;margin:17px 0;text-shadow:0 0 32px #1ed76070}
+#nexoraMusicWelcome p{font-size:12px;letter-spacing:3px;color:#b7d8c1}
+#nexoraMusicWelcome .nmw-disc{width:clamp(115px,22vw,180px);aspect-ratio:1;border-radius:50%;margin:0 auto 25px;border:2px solid #1ed760;display:grid;place-items:center;background:repeating-radial-gradient(circle,#14251a 0 7px,#080e0a 8px 14px);box-shadow:0 0 30px #1ed76060,0 0 100px #1ed76030;animation:nmwSpin .9s linear infinite}
+#nexoraMusicWelcome .nmw-disc b{width:38%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#1ed760;color:#06210f;font-size:clamp(25px,5vw,40px)}
+#nexoraMusicWelcome .nmw-notes{position:absolute;inset:0;pointer-events:none}
+#nexoraMusicWelcome .nmw-notes i{position:absolute;font-style:normal;font-size:clamp(22px,5vw,46px);color:#75f49b;opacity:0;animation:nmwFloat 1.6s ease-in-out infinite}
+#nexoraMusicWelcome .nmw-notes i:nth-child(1){left:12%;top:72%;animation-delay:0s}#nexoraMusicWelcome .nmw-notes i:nth-child(2){left:80%;top:65%;animation-delay:.6s}#nexoraMusicWelcome .nmw-notes i:nth-child(3){left:22%;top:20%;animation-delay:1.2s}#nexoraMusicWelcome .nmw-notes i:nth-child(4){left:72%;top:18%;animation-delay:1.8s}#nexoraMusicWelcome .nmw-notes i:nth-child(5){left:48%;top:82%;animation-delay:2.4s}
+#nexoraMusicWelcome .nmw-eq{display:flex;justify-content:center;align-items:center;gap:5px;height:25px;margin-top:22px}
+#nexoraMusicWelcome .nmw-eq i{width:4px;border-radius:9px;background:#1ed760;animation:nmwEq .22s ease-in-out infinite alternate}#nexoraMusicWelcome .nmw-eq i:nth-child(2n){animation-delay:.2s}#nexoraMusicWelcome .nmw-eq i:nth-child(3n){animation-delay:.4s}
+@keyframes nmwSpin{to{transform:rotate(360deg)}}@keyframes nmwFloat{0%{transform:translate3d(-30px,45px,0) rotate(-35deg) scale(.5);opacity:0}25%{opacity:1}60%{transform:translate3d(35px,-35px,0) rotate(35deg) scale(1.45);opacity:.95}100%{transform:translate3d(-15px,-150px,0) rotate(100deg) scale(.7);opacity:0}}@keyframes nmwEq{from{height:4px;transform:scaleY(.55)}to{height:34px;transform:scaleY(1.15)}}@keyframes nmwPop{0%{transform:scale(.25) rotate(-12deg);opacity:0;filter:blur(12px)}55%{transform:scale(1.12) rotate(3deg);opacity:1;filter:blur(0)}75%{transform:scale(.96) rotate(-2deg)}100%{transform:scale(1) rotate(0);opacity:1}}
+@media(max-width:600px){#page-music #nexoraMoodHub .nmh-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#page-music .artist-discovery{padding:14px}}
+</style>
+<div id="nexoraMusicWelcome" aria-hidden="true"><div class="nmw-rings"><i></i><i></i><i></i><i></i></div><div class="nmw-streaks"></div><div class="nmw-notes"><i>♫</i><i>♪</i><i>♬</i><i>🎵</i><i>🎶</i></div><div class="nmw-content"><div class="nmw-disc"><b>♫</b></div><div class="nmw-kicker">YOUR PERSONAL SOUND SPACE</div><h1>WELCOME TO<br><span style="color:#1ed760">NEXORA MUSIC</span></h1><p>FEEL THE BEAT · FIND YOUR VIBE</p><div class="nmw-eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+
+<style id="nexora-music-welcome-motion-v3">
+#nexoraMusicWelcome{background:radial-gradient(circle at 50% 48%,#1d6537 0%,#0b2113 27%,#050b07 66%,#010302 100%);isolation:isolate}
+#nexoraMusicWelcome:before,#nexoraMusicWelcome:after{content:"";position:absolute;inset:-45%;pointer-events:none;z-index:0;background:conic-gradient(from 0deg,transparent 0 8%,#1ed76020 10%,transparent 14% 28%,#b9ff3820 31%,transparent 36% 55%,#1ed76022 60%,transparent 66%);animation:nmwSpin 2.4s linear infinite}
+#nexoraMusicWelcome:after{animation-direction:reverse;animation-duration:3.1s;filter:blur(18px);opacity:.7}
+#nexoraMusicWelcome .nmw-rings{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:1}
+#nexoraMusicWelcome .nmw-rings i{position:absolute;width:min(78vw,560px);aspect-ratio:1;border:1px solid #61ff9a55;border-radius:50%;box-shadow:0 0 28px #1ed76025,inset 0 0 25px #1ed76018;animation:nmwPulse 1.25s ease-out infinite}
+#nexoraMusicWelcome .nmw-rings i:nth-child(2){animation-delay:.3s;border-style:dashed}
+#nexoraMusicWelcome .nmw-rings i:nth-child(3){animation-delay:.6s;width:min(100vw,720px);border-color:#c1ff4a40}
+#nexoraMusicWelcome .nmw-rings i:nth-child(4){animation-delay:.9s;width:min(120vw,900px);border-color:#1ed76030}
+#nexoraMusicWelcome .nmw-content{animation:nmwPop .65s cubic-bezier(.16,1,.3,1) both}
+#nexoraMusicWelcome .nmw-disc{animation:nmwSpin .72s linear infinite,nmwDiscPulse .55s ease-in-out infinite alternate;box-shadow:0 0 35px #1ed760aa,0 0 100px #1ed76070,0 0 180px #1ed76035}
+#nexoraMusicWelcome h1{animation:nmwTitle .85s .15s both;text-shadow:0 0 12px #1ed760,0 0 35px #1ed760aa,0 0 75px #1ed76080}
+#nexoraMusicWelcome .nmw-kicker,#nexoraMusicWelcome p{animation:nmwText .7s .25s both}
+#nexoraMusicWelcome .nmw-notes i{animation-duration:1.25s;font-size:clamp(28px,6vw,58px);text-shadow:0 0 18px #1ed760}
+#nexoraMusicWelcome .nmw-notes i:nth-child(odd){animation-direction:reverse}
+#nexoraMusicWelcome .nmw-eq{height:42px;gap:6px}
+#nexoraMusicWelcome .nmw-eq i{width:5px;box-shadow:0 0 12px #1ed760}
+@keyframes nmwPulse{0%{transform:scale(.25);opacity:0}25%{opacity:.85}100%{transform:scale(1.45);opacity:0}}
+@keyframes nmwDiscPulse{from{transform:scale(.88) rotate(0)}to{transform:scale(1.12) rotate(180deg)}}
+@keyframes nmwTitle{0%{opacity:0;letter-spacing:12px;transform:translateY(35px) scale(.7);filter:blur(10px)}60%{opacity:1;letter-spacing:-1px;transform:translateY(-5px) scale(1.06);filter:blur(0)}100%{opacity:1;letter-spacing:-2px;transform:translateY(0) scale(1)}}
+@keyframes nmwText{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#nexoraMusicWelcome *{animation-duration:1.8s!important}}
+</style>
+
+<script id="nexora-music-restructure-script">
+(()=>{
+ const page=document.getElementById('page-music');if(!page||page.dataset.nexoraRestructured==='yes')return;page.dataset.nexoraRestructured='yes';
+ const shell=page.querySelector('.music-shell');if(!shell)return;
+ const artist=shell.querySelector('.artist-discovery');
+ const search=shell.querySelector('.music-searchbar');
+ // Put artist discovery directly below the music hero, ahead of search and mood browsing.
+ if(artist){const hero=search?.previousElementSibling;if(hero&&hero!==artist)hero.insertAdjacentElement('afterend',artist);else shell.prepend(artist)}
+ // Mood hub: tiles intentionally trigger the existing category controls, preserving all catalogue/player logic.
+ const hub=document.createElement('section');hub.id='nexoraMoodHub';hub.innerHTML='<div class="music-section-label" style="margin:0 0 14px"><div><div class="music-eyebrow">SOUNDTRACK YOUR MOMENT</div><h2 style="font-size:22px;margin:5px 0;color:#f7fff9">Explore by mood</h2><p style="font-size:11px;color:#a7b7ac">Choose a vibe and let Nexora set the mood</p></div><span style="font-size:10px;color:#83eaa0">NEXORA MOODS</span></div><div class="nmh-grid"></div>';
+ const moods=[
+  ['GYM & WORKOUT','💪','energy','High-energy training mixes','#783b19','#24130e'],['NIGHT LOFI','🌙','lofi-night','Late-night mellow beats','#283b70','#11182d'],['SAD & HEARTBREAK','💔','mood','For the feels','#71314b','#25121c'],['MOTIVATION','🚀','motivation','Push harder, go further','#6c3c16','#24170d'],['RELAX & CHILL','🌿','chill','Slow down and breathe','#1c654b','#0c211a'],['INSTRUMENTAL','🎹','instrumental','Music without words','#3b4779','#151a30'],['LOVE & ROMANCE','❤️','romantic','Songs for every love story','#82364c','#2a111b'],['90s & RETRO','📻','india','Golden-era favourites','#806126','#28200e'],['STUDY & FOCUS','🧠','study','Deep work, no distractions','#225b67','#0e2028'],['PARTY & DANCE','🎉','energy','Turn the volume up','#6a2e79','#25112d'],['HINDI HITS','🎬','india','Popular Indian sounds','#7a3e26','#2b1710'],['PUNJABI BEATS','🎧','punjabi','Desi groove and energy','#286047','#10231a']
+ ];
+ const grid=hub.querySelector('.nmh-grid');moods.forEach(([name,emoji,id,desc,a,b])=>{const btn=document.createElement('button');btn.type='button';btn.className='nmh-tile';btn.style.setProperty('--tile-a',a);btn.style.setProperty('--tile-b',b);btn.innerHTML='<span>'+emoji+'</span>'+name+'<small>'+desc+'</small>';btn.addEventListener('click',()=>{const quick=[...page.querySelectorAll('.music-quick')].find(x=>x.dataset.musicId===id);const filter=[...page.querySelectorAll('.music-collection-filter')].find(x=>x.dataset.musicCollection===id);if(quick)quick.click();else if(filter)filter.click();const library=page.querySelector('#musicLibraryGrid');if(library)library.scrollIntoView({behavior:'smooth',block:'nearest'})});grid.appendChild(btn)});
+ const artistAnchor=artist||search||shell.firstElementChild;if(artistAnchor)artistAnchor.insertAdjacentElement('afterend',hub);else shell.prepend(hub);
+ // Keep category collection controls immediately under mood tiles.
+ const collectionLabel=[...shell.querySelectorAll('.music-section-label')].find(x=>x.textContent.includes('Made for your mood'));
+ const filters=shell.querySelector('#musicCollectionFilters'),library=shell.querySelector('#musicLibraryGrid');
+ if(collectionLabel){hub.appendChild(collectionLabel);if(filters)hub.appendChild(filters);if(library)hub.appendChild(library)}else{if(filters)hub.appendChild(filters);if(library)hub.appendChild(library)}
+ // Move official Spotify player and account panel to the very bottom of the Music shell.
+ const nowLabel=[...shell.querySelectorAll('.music-section-label')].find(x=>x.querySelector('#musicNowDescription'));
+ const feature=shell.querySelector('.music-feature-grid');const connect=shell.querySelector('.music-connect-panel');
+ if(nowLabel)shell.appendChild(nowLabel);if(feature)shell.appendChild(feature);if(connect)shell.appendChild(connect);
+ // Spotify Web Player information card is inserted by its existing integration script; move it last once ready.
+ const refresh=page.querySelector('#nexoraSpotifyRefresh');if(refresh)shell.appendChild(refresh);
+ const welcome=document.getElementById('nexoraMusicWelcome');let timer=null,wasVisible=false;
+ function showWelcome(){if(!welcome)return;clearTimeout(timer);welcome.classList.add('nmw-show');welcome.setAttribute('aria-hidden','false');timer=setTimeout(()=>{welcome.classList.remove('nmw-show');welcome.setAttribute('aria-hidden','true')},3000)}
+ function isVisible(){return !!(page.getClientRects().length&&getComputedStyle(page).display!=='none'&&getComputedStyle(page).visibility!=='hidden')}
+ const observer=new MutationObserver(()=>{const visible=isVisible();if(visible&&!wasVisible&&!welcome.classList.contains('nmw-show'))showWelcome();wasVisible=visible});observer.observe(document.documentElement,{attributes:true,attributeFilter:['class','style','hidden'],subtree:true});
+ // Start the opaque intro synchronously in the capture phase, before the app's navigation click handlers run.
+ document.addEventListener('click',e=>{const link=e.target.closest('a,button,[role="button"]');if(!link)return;const target=(link.getAttribute('href')||'')+' '+(link.dataset.page||'')+' '+(link.dataset.target||'')+' '+(link.id||'')+' '+(link.textContent||'');if(/page-music|music/i.test(target)){showWelcome()}},true);
+ if(isVisible()){showWelcome();wasVisible=true}
+ // The dynamic Spotify information card may be injected after this script; relocate it when it appears.
+ const cardObserver=new MutationObserver(()=>{const card=page.querySelector('#nexoraSpotifyRefresh');if(card&&card.parentElement!==shell)shell.appendChild(card)});cardObserver.observe(page,{childList:true,subtree:true});
 })();
 </script>
 
