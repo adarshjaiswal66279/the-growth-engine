@@ -2441,7 +2441,16 @@ renderStats();
      });
    }catch(e){const note=host.querySelector('[data-spotify-queue-status]');if(note)note.textContent='Spotify player could not start. Use the Spotify link above.';}
  }
- function playArtistTrack({title,artist,previewUrl,spotifyId,queue,queueIndex}){
+ function playArtistTrack(opts){
+   const title=opts?.title||'Selected song';
+   const artist=opts?.artist||activeArtist||'Artist';
+   if(typeof window.nexoraPlayFullTrack==='function'){
+     window.nexoraPlayFullTrack(title,artist);
+     return;
+   }
+   const host=$('nexoraArtistPlayer');
+   if(host){host.hidden=false;host.innerHTML='<p>Opening the full-length player…</p>';}
+ }){
    if(typeof window.nexoraPlayFullTrack==='function'){window.nexoraPlayFullTrack(title,artist||activeArtist||'');return;}
    const host=$('nexoraArtistPlayer');if(!host)return;
    const run=++spotifyPlaybackRun;spotifyEmbedController=null;
