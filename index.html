@@ -2474,6 +2474,16 @@ renderStats();
    const run=++spotifyPlaybackRun;spotifyEmbedController=null;
    host.hidden=false;
    const safeTitle=esc(title||'Selected song'),safeArtist=esc(artist||activeArtist||'Artist');
+   // Route every artist-catalogue Play action to the in-page YouTube full-length player.
+   // This intentionally avoids Spotify/iTunes 30-second previews and external redirects.
+   if(typeof window.nexoraPlayFullTrack==='function'){
+     const artistQueue=Array.isArray(queue)&&queue.length?queue:null;
+     window.nexoraArtistAutoQueue={artist:artist||activeArtist||'Artist',tracks:artistQueue||[],index:Number.isInteger(queueIndex)?queueIndex:0};
+     host.innerHTML=`<strong>▶ ${safeTitle} · ${safeArtist}</strong><small style="display:block;color:#9ab2a2;margin-top:7px">Finding the full-length version on YouTube… Playback will stay inside NEXORA.</small>`;
+     window.nexoraPlayFullTrack(title||'Selected song',artist||activeArtist||'Artist');
+     host.scrollIntoView({behavior:'smooth',block:'nearest'});
+     return;
+   }
    const spotifyUrl=spotifySongUrl(title,artist,spotifyId);
    const spotifyLink=`<a href="${esc(spotifyUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;margin-top:10px;color:#1ed760;font-weight:800;text-decoration:none">Double tap to listen full song on Spotify ↗</a>`;
    if(spotifyId){
