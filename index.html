@@ -2814,8 +2814,14 @@ const expandedMusicItems=musicCollections.flatMap(c=>c.terms.map((term,i)=>{cons
     if(hub&&!hub.querySelector('#nexoraMiniPlayerBar'))hub.insertAdjacentHTML('afterbegin','<div id="nexoraMiniPlayerBar"><span>♫ NEXORA MINI PLAYER</span><button type="button" id="nexoraMiniMin" aria-label="Minimize player">−</button><button type="button" id="nexoraMiniClose" aria-label="Close player">×</button></div>');
     window.nexoraOpenMiniPlayer=function(){
       if(!hub)return;
-      hub.classList.add('nexora-mini-open');
+      // Return the hub to its original DOM location before opening the floating dock.
+      if(typeof window.nexoraUnmountYouTubeHub==='function')window.nexoraUnmountYouTubeHub();
+      // Artist-view mounting adds inline !important positioning that overrides the dock CSS.
+      hub.removeAttribute('style');
       hub.hidden=false;
+      hub.removeAttribute('hidden');
+      hub.classList.remove('nexora-mini-collapsed');
+      hub.classList.add('nexora-mini-open');
       if(!results.children.length)search('Trending songs India official music videos');
     };
     document.getElementById('nexoraMiniMin')?.addEventListener('click',()=>hub?.classList.toggle('nexora-mini-collapsed'));
