@@ -2808,12 +2808,20 @@ const expandedMusicItems=musicCollections.flatMap(c=>c.terms.map((term,i)=>{cons
       }
     }
     const hub=document.getElementById('nexoraYouTubeHub');
+    // Detach the floating player from #page-music: inactive page containers can hide
+    // fixed-position descendants on mobile/PWA. Keep it directly under <body>.
+    if(hub&&hub.parentElement!==document.body)document.body.appendChild(hub);
     if(hub&&!hub.querySelector('#nexoraMiniPlayerBar'))hub.insertAdjacentHTML('afterbegin','<div id="nexoraMiniPlayerBar"><span>♫ NEXORA MINI PLAYER</span><button type="button" id="nexoraMiniMin" aria-label="Minimize player">−</button><button type="button" id="nexoraMiniClose" aria-label="Close player">×</button></div>');
     window.nexoraPlayNextYouTubeResult=function(){const q=window.nexoraYouTubeResultsQueue||[];const ix=(Number(window.nexoraYouTubeCurrentIndex)||0)+1;if(q[ix]){window.nexoraYouTubeCurrentIndex=ix;play(q[ix]);status.textContent='Playing next YouTube result';}else status.textContent='End of this YouTube results list';};
     window.nexoraOpenMiniPlayer=function(){
       if(!hub)return;
+      if(hub.parentElement!==document.body)document.body.appendChild(hub);
+      hub.hidden=false;hub.removeAttribute('hidden');
+      hub.classList.remove('nexora-mini-collapsed');
       hub.classList.add('nexora-mini-open');
-      hub.hidden=false;
+      hub.style.setProperty('display','flex','important');
+      hub.style.setProperty('position','fixed','important');
+      hub.style.setProperty('z-index','100200','important');
       if(!results.children.length)search('Trending songs India official music videos');
     };
     document.getElementById('nexoraMiniMin')?.addEventListener('click',()=>hub?.classList.toggle('nexora-mini-collapsed'));
