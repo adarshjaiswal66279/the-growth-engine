@@ -2621,12 +2621,23 @@ renderStats();
    $('gpayImportStatus').textContent='SMS scan complete. '+importState.rows.length+' new transaction(s) ready for review.';
    $('gpayImportPreview').scrollIntoView({behavior:'smooth',block:'start'});
  });
- window.addEventListener('nexora-sms-inbox-updated',()=>{
-   if(window.NexoraSmsBridge&&window.NexoraSmsBridge.postMessage){
-     const status=$('smsExpenseSyncStatus');if(status)status.textContent='New SMS detected. Updating debit transaction preview…';
-     window.NexoraSmsBridge.postMessage('scan_sms');
-   }
- });
+ function importSmsPayloadFromUrl(){
+   const marker='#nexoraSmsImport=';if(!location.hash.startsWith(marker))return;
+   try{
+     const encoded=location.hash.slice(marker.length).replace(/-/g,'+').replace(/_/g,'/');
+     const binary=atob(encoded),bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+     const messages=JSON.parse(new TextDecoder().decode(bytes));
+     const known=new Set(data.items.map(x=>x.sourceKey).filter(Boolean));
+     const rows=(Array.isArray(messages)?messages:[]).map(parseSmsExpenseMessage).filter(Boolean).filter(x=>!known.has(x.sourceKey));
+     const seen=new Set();importState.rows=rows.filter(x=>{if(seen.has(x.sourceKey))return false;seen.add(x.sourceKey);return true});
+     renderImportPreview();
+     $('smsExpenseSyncStatus').textContent=importState.rows.length+' new debit SMS transaction(s) imported from your phone. Review/edit below, then tap Save selected expenses.';
+     $('gpayImportStatus').textContent='Phone SMS scan complete. '+importState.rows.length+' new transaction(s) ready for review.';
+     history.replaceState(null,'',location.pathname+location.search);
+     setTimeout(()=>$('gpayImportPreview').scrollIntoView({behavior:'smooth',block:'start'}),250);
+   }catch(error){$('smsExpenseSyncStatus').textContent='Could not read the SMS import payload. Please scan again from NEXORA SMS Sync.'}
+ }
+ importSmsPayloadFromUrl();
  $('smsExpenseSyncButton')?.addEventListener('click',()=>{
    const status=$('smsExpenseSyncStatus');
    if(!window.NexoraSmsBridge||!window.NexoraSmsBridge.postMessage){status.textContent='Open NEXORA using the Android SMS Sync app. Browser/PWA cannot read SMS.';return}
