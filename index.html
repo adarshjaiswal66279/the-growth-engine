@@ -2301,7 +2301,7 @@ renderStats();
         <button class="music-green-btn" type="submit" style="background:#ff4545;color:#fff">Search songs</button>
       </form>
       <div id="nexoraYTStatus" class="music-status-note" aria-live="polite">Search for a song to see playable results.</div>
-      <div id="nexoraYTResults" style="display:grid;gap:8px;margin-top:12px"></div>
+      <div id="nexoraYTResults" style="display:grid;gap:8px;margin-top:12px;max-height:320px;overflow-y:auto;padding-right:3px"></div>
       <div id="nexoraYTPlayerWrap" hidden style="margin-top:15px;border-radius:14px;overflow:hidden;background:#000">
         <div id="nexoraYTNow" style="padding:10px 12px;color:#fff;font-size:12px;font-weight:800;background:#171a20">Choose a song</div>
         <iframe id="nexoraYTPlayer" title="YouTube full-length music player" width="100%" height="220" src="about:blank" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="display:block;border:0"></iframe>
@@ -2388,7 +2388,8 @@ renderStats();
   };
  function status(msg){const el=$('artistDetailStatus');if(el)el.textContent=msg}
  function artistPanel(name,subtitle,photo){const panel=$('artistDetail');panel.hidden=false;panel.innerHTML=`<div class="artist-detail-head">${photo?`<img src="${esc(photo)}" alt="${esc(name)}">`:''}<div><h3>${esc(name)}</h3><p>${esc(subtitle||'Artist discography')}</p></div><div class="artist-detail-actions"><button type="button" id="artistCloseDetail">Close ×</button></div></div><p class="artist-detail-status" id="artistDetailStatus" role="status">Loading songs…</p><div id="nexoraArtistPlayer" class="nexora-artist-player" hidden></div><div class="artist-album-list" id="artistAlbumList"></div>`;
-   $('artistCloseDetail').onclick=()=>{panel.hidden=true;panel.innerHTML=''};panel.scrollIntoView({behavior:'smooth',block:'nearest'});return panel}
+   if(typeof window.nexoraMountYouTubeHub==='function')window.nexoraMountYouTubeHub(panel);
+   $('artistCloseDetail').onclick=()=>{if(typeof window.nexoraUnmountYouTubeHub==='function')window.nexoraUnmountYouTubeHub();panel.hidden=true;panel.innerHTML=''};panel.scrollIntoView({behavior:'smooth',block:'nearest'});return panel}
  function itunesJSONP(url){return new Promise((resolve,reject)=>{
    const callback='tgeItunesCallback_'+Date.now()+'_'+Math.random().toString(36).slice(2);
    const script=document.createElement('script');let settled=false;
@@ -2481,7 +2482,7 @@ renderStats();
      window.nexoraArtistAutoQueue={artist:artist||activeArtist||'Artist',tracks:artistQueue||[],index:Number.isInteger(queueIndex)?queueIndex:0};
      host.innerHTML=`<strong>▶ ${safeTitle} · ${safeArtist}</strong><small style="display:block;color:#9ab2a2;margin-top:7px">Finding the full-length version on YouTube… Playback will stay inside NEXORA.</small>`;
      window.nexoraPlayFullTrack(title||'Selected song',artist||activeArtist||'Artist');
-     host.scrollIntoView({behavior:'smooth',block:'nearest'});
+     document.getElementById('nexoraYouTubeHub')?.scrollIntoView({behavior:'smooth',block:'center'});
      return;
    }
    const spotifyUrl=spotifySongUrl(title,artist,spotifyId);
@@ -2717,6 +2718,20 @@ const expandedMusicItems=musicCollections.flatMap(c=>c.terms.map((term,i)=>{cons
     const player=document.getElementById('nexoraYTPlayer'),wrap=document.getElementById('nexoraYTPlayerWrap');
     const now=document.getElementById('nexoraYTNow'),external=document.getElementById('nexoraYTExternal');
     if(!form||!input||!results||!status||!player)return;
+    let nexoraYTHomeMarker=null;
+    window.nexoraMountYouTubeHub=function(panel){
+      const hub=document.getElementById('nexoraYouTubeHub');
+      const anchor=document.getElementById('nexoraArtistPlayer');
+      if(!hub||!anchor||hub.parentElement===panel)return;
+      if(!nexoraYTHomeMarker){nexoraYTHomeMarker=document.createComment('NEXORA YouTube hub home');hub.parentNode.insertBefore(nexoraYTHomeMarker,hub);}
+      panel.insertBefore(hub,anchor);
+      hub.style.margin='12px 0 16px';
+      const heading=hub.querySelector('h2');if(heading)heading.textContent='Full-length songs · YouTube player';
+    };
+    window.nexoraUnmountYouTubeHub=function(){
+      const hub=document.getElementById('nexoraYouTubeHub');
+      if(hub&&nexoraYTHomeMarker&&nexoraYTHomeMarker.parentNode){nexoraYTHomeMarker.parentNode.insertBefore(hub,nexoraYTHomeMarker.nextSibling);nexoraYTHomeMarker.remove();nexoraYTHomeMarker=null;hub.style.margin='18px 0 20px';}
+    };
     // Search via current public Invidious instances, then Piped fallbacks.
     // Selected tracks play through YouTube's official embedded player.
     const invidious=['https://inv.nadeko.net','https://invidious.nerdvpn.de','https://yt.chocolatemoo53.com','https://invidious.tiekoetter.com'];
@@ -2754,7 +2769,7 @@ const expandedMusicItems=musicCollections.flatMap(c=>c.terms.map((term,i)=>{cons
       now.textContent=video.title||'Now playing';
       player.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(video.id)+'?autoplay=1&rel=0';
       wrap.hidden=false;
-      // The player stays docked on screen; do not jump away from the song list.
+      // The player and results stay together inside the selected artist panel.
     }
     function normalizeResult(v,source){
       if(source==='invidious')return {id:v.videoId,title:v.title||'Untitled video',uploaderName:v.author||'YouTube',duration:Number.isFinite(v.lengthSeconds)?Math.floor(v.lengthSeconds/60)+':'+String(v.lengthSeconds%60).padStart(2,'0'):'',thumbnail:v.videoThumbnails?.[0]?.url||''};
