@@ -2275,6 +2275,23 @@ renderStats();
     <div id="musicResultCount" class="music-status-note" style="margin-bottom:10px">Loading your collections…</div>
     <div id="musicLibraryGrid" class="music-library-grid"></div>
     <div class="music-section-label"><div><h2>Now playing</h2><p id="musicNowDescription" style="color:#a7c7b3">Choose a mix above to start listening.</p></div><button class="btn btn-light btn-small" id="musicResetBtn" type="button">Reset</button></div>
+    <section id="nexoraAdFreeLocalMusic" class="music-connect-panel" style="margin:18px 0;background:linear-gradient(145deg,#11251f,#101a19);border:1px solid rgba(70,210,160,.32);border-radius:18px;padding:18px">
+      <div class="music-eyebrow" style="color:#72e4b4">NEXORA · AD-FREE LOCAL PLAYER</div>
+      <h2 style="color:#f4fff9;margin:7px 0">Play music from your phone</h2>
+      <p class="music-status-note" style="margin-bottom:13px">Choose audio files stored on your device. Playback stays on this device and uses no YouTube or Spotify player, so this player has no inserted ads.</p>
+      <div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center">
+        <label for="nexoraLocalAudioFiles" class="music-green-btn" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:11px 15px;border-radius:10px;background:#70e3b1;color:#08251b;font-weight:850">＋ Choose music files</label>
+        <input id="nexoraLocalAudioFiles" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac" multiple style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
+        <button id="nexoraLocalPrev" type="button" class="btn btn-light btn-small" disabled>⏮ Previous</button>
+        <button id="nexoraLocalNext" type="button" class="btn btn-light btn-small" disabled>Next ⏭</button>
+        <button id="nexoraLocalShuffle" type="button" class="btn btn-light btn-small" aria-pressed="false" disabled>⇄ Shuffle: Off</button>
+        <button id="nexoraLocalRepeat" type="button" class="btn btn-light btn-small" aria-pressed="false" disabled>↻ Repeat: Off</button>
+      </div>
+      <div id="nexoraLocalNowPlaying" class="music-status-note" aria-live="polite" style="margin:14px 0 8px">No local songs selected yet.</div>
+      <audio id="nexoraLocalAudio" controls preload="metadata" style="width:100%;height:46px;accent-color:#70e3b1"></audio>
+      <div id="nexoraLocalPlaylist" style="display:grid;gap:7px;margin-top:13px"></div>
+      <p class="music-status-note" style="margin-top:11px">Select multiple songs together to create a temporary queue. Your files are not uploaded. Re-select them after refreshing or closing the app.</p>
+    </section>
     <section id="nexoraYouTubeHub" class="music-connect-panel" style="margin:18px 0 20px;background:linear-gradient(145deg,#191b20,#101216);border-color:#343943">
       <div class="music-eyebrow" style="color:#ff7777">NEXORA FULL-LENGTH MUSIC</div>
       <h2 style="color:#fff;margin:7px 0">Play any song</h2>
@@ -4872,6 +4889,52 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   window.addEventListener('scroll',()=>back.classList.toggle('visible',window.scrollY>500),{passive:true});
   document.addEventListener('click',e=>{if(e.target.closest('.nav-btn,[data-goto]'))setTimeout(sync,80)});
   window.addEventListener('resize',sync);sync();
+})();
+</script>
+<script id="NEXORA_LOCAL_AUDIO_PLAYER_V1">
+(function(){
+ if(window.__nexoraLocalAudioReady)return;window.__nexoraLocalAudioReady=true;
+ const input=document.getElementById('nexoraLocalAudioFiles'),audio=document.getElementById('nexoraLocalAudio'),list=document.getElementById('nexoraLocalPlaylist'),now=document.getElementById('nexoraLocalNowPlaying');
+ if(!input||!audio||!list||!now)return;
+ const prev=document.getElementById('nexoraLocalPrev'),next=document.getElementById('nexoraLocalNext'),shuffleBtn=document.getElementById('nexoraLocalShuffle'),repeatBtn=document.getElementById('nexoraLocalRepeat');
+ let tracks=[],index=-1,shuffle=false,repeat=false,urls=[];
+ function label(file){return file.name.replace(/\.[^.]+$/,'')}
+ function render(){
+  list.replaceChildren();
+  tracks.forEach((file,i)=>{
+   const row=document.createElement('div');row.style.cssText='display:flex;align-items:center;gap:10px;padding:9px 11px;border:1px solid '+(i===index?'rgba(112,227,177,.55)':'rgba(255,255,255,.09)')+';border-radius:10px;background:'+(i===index?'rgba(112,227,177,.09)':'rgba(255,255,255,.025)');
+   const title=document.createElement('span');title.textContent=(i+1)+'. '+label(file);title.style.cssText='flex:1;min-width:0;overflow-wrap:anywhere;color:#eaf7ef;font-size:12px;font-weight:700';
+   const play=document.createElement('button');play.type='button';play.textContent=i===index&&!audio.paused?'Playing':'Play';play.className='btn btn-light btn-small';play.addEventListener('click',()=>playAt(i,true));
+   row.append(title,play);list.append(row);
+  });
+  const enabled=tracks.length>0;[prev,next,shuffleBtn,repeatBtn].forEach(b=>b.disabled=!enabled);
+  shuffleBtn.textContent='⇄ Shuffle: '+(shuffle?'On':'Off');shuffleBtn.setAttribute('aria-pressed',String(shuffle));
+  repeatBtn.textContent='↻ Repeat: '+(repeat?'On':'Off');repeatBtn.setAttribute('aria-pressed',String(repeat));
+ }
+ function playAt(i,autoplay){
+  if(!tracks.length)return;index=Math.max(0,Math.min(i,tracks.length-1));
+  audio.src=urls[index];audio.load();now.textContent='Selected: '+label(tracks[index])+' · '+(index+1)+' of '+tracks.length;
+  render();if(autoplay)audio.play().catch(()=>{now.textContent='Tap Play on the audio controls to start: '+label(tracks[index])});
+ }
+ function moveNext(){
+  if(!tracks.length)return;
+  if(repeat){playAt(index,true);return}
+  if(shuffle&&tracks.length>1){let n=index;while(n===index)n=Math.floor(Math.random()*tracks.length);playAt(n,true);return}
+  if(index<tracks.length-1)playAt(index+1,true);
+  else{audio.pause();audio.currentTime=0;now.textContent='Queue finished. Choose a song to play again.';render()}
+ }
+ input.addEventListener('change',()=>{
+  urls.forEach(u=>URL.revokeObjectURL(u));tracks=Array.from(input.files||[]).filter(f=>f.type.startsWith('audio/')||/\.(mp3|m4a|aac|wav|ogg|flac|opus)$/i.test(f.name));
+  urls=tracks.map(f=>URL.createObjectURL(f));index=-1;
+  if(!tracks.length){now.textContent='No supported audio files selected. Try MP3, M4A, WAV, OGG or FLAC.';audio.removeAttribute('src');render();return}
+  now.textContent=tracks.length+' local audio file(s) ready. Select a song below.';playAt(0,false);
+ });
+ prev.addEventListener('click',()=>{if(index>0)playAt(index-1,true);else if(repeat)playAt(tracks.length-1,true)});
+ next.addEventListener('click',moveNext);
+ shuffleBtn.addEventListener('click',()=>{shuffle=!shuffle;render()});
+ repeatBtn.addEventListener('click',()=>{repeat=!repeat;render()});
+ audio.addEventListener('ended',moveNext);audio.addEventListener('play',render);audio.addEventListener('pause',render);
+ window.addEventListener('pagehide',()=>urls.forEach(u=>URL.revokeObjectURL(u)),{once:true});render();
 })();
 </script>
 </body>
