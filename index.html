@@ -2165,7 +2165,7 @@ renderStats();
 </script>
 </section>
 
-<section class="page" id="page-music">
+<section class="page" id="page-music" data-nexora-restructured="yes">
   <style id="nexora-music-redesign-v1">
     #page-music{--mx-green:#1ed760;--mx-bg:#101410;--mx-card:#191f1b;--mx-muted:#a7b2aa;color:#f6fbf7}
     #page-music .music-shell{background:radial-gradient(ellipse at 82% 0%,#1ed76024,transparent 35%),linear-gradient(145deg,#111a14,#090d0b);border:1px solid #26352b;border-radius:26px;padding:clamp(16px,3vw,30px);overflow:hidden}
@@ -2253,18 +2253,26 @@ renderStats();
     @media(max-width:560px){#page-music .artist-discovery{padding:13px}#page-music .artist-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}#page-music .artist-card{padding:9px 5px}#page-music .artist-card strong{font-size:10px}}
   </style>
   <div class="music-shell">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
+<div class="nx-music-hero">
+ <div><div class="nx-music-kicker">NEXORA SOUND SYSTEM · PERSONAL MUSIC SPACE</div>
+ <h1>Your music.<br><span>Your universe.</span></h1>
+ <p>Browse your favourite artists, explore their available song catalogues and keep listening in one compact player while you move around NEXORA.</p>
+ <form class="nx-song-search" id="nexoraQuickSongSearchForm"><input id="nexoraQuickSongSearch" type="search" placeholder="Search any song or singer…" aria-label="Search for a song"><button type="submit">PLAY SEARCH ↗</button></form>
+ <div class="nx-music-shortcuts"><button type="button" data-nx-music-query="Hindi latest full songs">Hindi hits</button><button type="button" data-nx-music-query="Punjabi official full songs">Punjabi</button><button type="button" data-nx-music-query="lofi study music full mix">Study & focus</button><button type="button" data-nx-music-query="English pop full songs">Global pop</button></div>
+ </div><div class="nx-music-orbit" aria-hidden="true"><span>♫</span></div>
+</div>
+    <div class="nx-old-music-hero" style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
       <div><div class="music-eyebrow">NEXORA SOUND · YOUR SPACE</div><h1 class="music-title">Your day.<br><span style="color:#1ed760">Your sound.</span></h1><p class="music-copy">A fresh music lounge for focus sessions, gym energy, late-night calm and the tracks you love. Pick a mood or search the Spotify catalogue, then listen through the official player.</p></div>
       <div aria-hidden="true" style="width:110px;height:110px;border:1px solid #1ed76066;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 55px #1ed76020;position:relative;flex-shrink:0"><div style="width:72px;height:72px;border:1px solid #1ed760;border-radius:50%;display:grid;place-items:center;color:#1ed760;font-size:34px">♫</div><span style="position:absolute;width:9px;height:9px;background:#1ed760;border-radius:50%;right:5px;top:19px"></span></div>
     </div>
     <div class="music-searchbar"><input id="musicLibrarySearch" type="search" placeholder="Search moods, mixes, focus, gym, Hindi…" autocomplete="off" aria-label="Search music collections"><button class="music-green-btn" type="button" onclick="document.getElementById('musicLibrarySearch').dispatchEvent(new Event('input'))">Find a vibe ↗</button></div>
     <section class="artist-discovery" aria-label="Browse singers and artists">
-      <div class="artist-head"><div><div class="music-eyebrow">DISCOVER YOUR NEXT FAVOURITE</div><h2>Artists for every mood</h2><p>Browse Indian and international singers. Select an artist to explore their Spotify albums and songs. </p></div><strong id="artistTotal" style="color:#1ed760;font-size:12px">500 artists</strong></div>
+      <div class="artist-head"><div><div class="music-eyebrow">DISCOVER YOUR NEXT FAVOURITE</div><h2>Artists for every mood</h2><p>Browse the artist catalogue. Tap any artist to open the available songs, then tap Play to launch the NEXORA mini-player. </p></div><strong id="artistTotal" style="color:#1ed760;font-size:12px">500 artists</strong></div>
       <div class="artist-tools"><div class="nexora-smart-search-wrap"><input id="artistSearch" type="search" placeholder="Search any artist or song… e.g. Arijit / Samjhawan" aria-label="Search artists and songs" autocomplete="off" aria-autocomplete="list" aria-controls="nexoraMusicSuggestions"><div id="nexoraMusicSuggestions" class="nexora-music-suggestions" role="listbox" hidden></div></div><button class="artist-filter active" data-artist-filter="all">All artists</button><button class="artist-filter" data-artist-filter="indian">Indian</button><button class="artist-filter" data-artist-filter="international">International</button></div>
       <div id="artistGrid" class="artist-grid" aria-live="polite"></div>
       <section id="artistDetail" class="artist-detail" hidden aria-live="polite"></section>
       <div class="artist-pagination"><button id="artistPrev" type="button">← Previous</button><span id="artistPageLabel">Page 1</span><button id="artistNext" type="button">Next →</button></div>
-      <p class="music-status-note" style="margin-top:10px">Artist photos load from Spotify or Wikimedia. Connect Spotify to browse the artist’s available discography here; Spotify availability and API limits apply.</p>
+      <p class="music-status-note" style="margin-top:10px">Artist catalogue is sourced from publicly available music listings. The number of songs varies by artist and catalogue availability.</p>
     </section>
     <div class="music-eyebrow" style="margin-bottom:10px">CHOOSE YOUR MOMENT</div>
     <div class="music-mood-row">
@@ -2341,6 +2349,21 @@ renderStats();
     </div>
   </div>
 </section>
+<script id="nexora-music-ui-controls">
+(function(){
+ const form=document.getElementById('nexoraQuickSongSearchForm'),input=document.getElementById('nexoraQuickSongSearch');
+ function run(query){
+  const q=String(query||'').trim();if(!q)return;
+  const dock=document.getElementById('nexoraYouTubeHub'),target=document.getElementById('nexoraYTSearchInput'),searchForm=document.getElementById('nexoraYTSearchForm');
+  if(!dock||!target||!searchForm)return;
+  if(typeof window.nexoraOpenMiniPlayer==='function')window.nexoraOpenMiniPlayer();
+  target.value=q;
+  searchForm.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));
+ }
+ if(form&&input)form.addEventListener('submit',e=>{e.preventDefault();run(input.value)});
+ document.querySelectorAll('[data-nx-music-query]').forEach(b=>b.addEventListener('click',()=>run(b.dataset.nxMusicQuery)));
+})();
+</script>
 <script id="tge-artist-discovery-script">
 (function(){
  'use strict';
@@ -2387,7 +2410,7 @@ renderStats();
    }
   };
  function status(msg){const el=$('artistDetailStatus');if(el)el.textContent=msg}
- function artistPanel(name,subtitle,photo){const panel=$('artistDetail');panel.hidden=false;panel.addEventListener('click',ev=>{const b=ev.target.closest('[data-public-play]');if(!b||!panel.contains(b))return;const idx=Number(b.dataset.publicPlay),t=publicQueue[idx];if(!t)return;ev.preventDefault();ev.stopPropagation();playArtistTrack({title:t.trackName||'Selected song',artist:t.artistName||name,queue:publicQueue,queueIndex:idx});},true);panel.innerHTML=`<div class="artist-detail-head">${photo?`<img src="${esc(photo)}" alt="${esc(name)}">`:''}<div><h3>${esc(name)}</h3><p>${esc(subtitle||'Artist discography')}</p></div><div class="artist-detail-actions"><button type="button" id="artistCloseDetail">Close ×</button></div></div><p class="artist-detail-status" id="artistDetailStatus" role="status">Loading songs…</p><div id="nexoraArtistPlayer" class="nexora-artist-player" hidden></div><div class="artist-album-list" id="artistAlbumList"></div>`;
+ function artistPanel(name,subtitle,photo){const panel=$('artistDetail');panel.hidden=false;if(!panel.dataset.playBound){panel.dataset.playBound='1';panel.addEventListener('click',ev=>{const b=ev.target.closest('[data-public-play]');if(!b||!panel.contains(b))return;const idx=Number(b.dataset.publicPlay),t=publicQueue[idx];if(!t)return;ev.preventDefault();ev.stopPropagation();playArtistTrack({title:t.trackName||'Selected song',artist:t.artistName||activeArtist||'Artist',queue:publicQueue,queueIndex:idx});},true);}panel.innerHTML=`<div class="artist-detail-head">${photo?`<img src="${esc(photo)}" alt="${esc(name)}">`:''}<div><h3>${esc(name)}</h3><p>${esc(subtitle||'Artist discography')}</p></div><div class="artist-detail-actions"><button type="button" id="artistCloseDetail">Close ×</button></div></div><p class="artist-detail-status" id="artistDetailStatus" role="status">Loading songs…</p><div id="nexoraArtistPlayer" class="nexora-artist-player" hidden></div><div class="artist-album-list" id="artistAlbumList"></div>`;
    $('artistCloseDetail').onclick=()=>{panel.hidden=true;panel.innerHTML=''};panel.scrollIntoView({behavior:'smooth',block:'nearest'});return panel}
  function itunesJSONP(url){return new Promise((resolve,reject)=>{
    const callback='tgeItunesCallback_'+Date.now()+'_'+Math.random().toString(36).slice(2);
@@ -2525,6 +2548,7 @@ renderStats();
    }
    host.scrollIntoView({behavior:'smooth',block:'nearest'});
  }
+ window.nexoraPlayArtistTrack=playArtistTrack;
  async function loadPublicArtistCatalogue(name){
    status('Loading songs inside this page…');
    const searchUrl='https://itunes.apple.com/search?term='+encodeURIComponent(name)+'&entity=musicArtist&limit=10&country=IN';
@@ -2812,14 +2836,11 @@ const expandedMusicItems=musicCollections.flatMap(c=>c.terms.map((term,i)=>{cons
       status.textContent='Searching YouTube for full-length songs…';results.innerHTML='';
       external.href='https://www.youtube.com/results?search_query='+encodeURIComponent(q);
       let data=null;
-      for(const base of invidious){
-        try{const json=await fetchWithTimeout(base+'/api/v1/search?q='+encodeURIComponent(q)+'&type=video');const found=(Array.isArray(json)?json:[]).map(v=>normalizeResult(v,'invidious')).filter(v=>v.id);if(found.length){data=found;break}}catch(e){}
-      }
-      if(!data){
-        for(const base of piped){
-          try{const json=await fetchWithTimeout(base+'/search?q='+encodeURIComponent(q)+'&filter=videos');const found=(Array.isArray(json)?json:json.items||[]).map(v=>normalizeResult(v,'piped')).filter(v=>v.id);if(found.length){data=found;break}}catch(e){}
-        }
-      }
+      const providers=[
+        ...invidious.map(base=>async()=>{const json=await fetchWithTimeout(base+'/api/v1/search?q='+encodeURIComponent(q)+'&type=video');const found=(Array.isArray(json)?json:[]).map(v=>normalizeResult(v,'invidious')).filter(v=>v.id);if(!found.length)throw new Error('No results');return found;}),
+        ...piped.map(base=>async()=>{const json=await fetchWithTimeout(base+'/search?q='+encodeURIComponent(q)+'&filter=videos');const found=(Array.isArray(json)?json:json.items||[]).map(v=>normalizeResult(v,'piped')).filter(v=>v.id);if(!found.length)throw new Error('No results');return found;})
+      ];
+      try{data=await Promise.any(providers.map(run=>run()))}catch(e){data=null}
       if(!data){
         status.textContent='YouTube search providers are temporarily unavailable. Try the direct YouTube search link below.';
         results.innerHTML='<a href="'+external.href+'" target="_blank" rel="noopener" style="padding:12px;border:1px solid #39404b;border-radius:11px;color:#ff9999">Search “'+safe(q)+'” on YouTube ↗</a>';
@@ -2837,21 +2858,26 @@ const expandedMusicItems=musicCollections.flatMap(c=>c.terms.map((term,i)=>{cons
       }
     }
     const hub=document.getElementById('nexoraYouTubeHub');
-    if(hub&&!hub.querySelector('#nexoraMiniPlayerBar'))hub.insertAdjacentHTML('afterbegin','<div id="nexoraMiniPlayerBar"><span>♫ NEXORA MINI PLAYER</span><button type="button" id="nexoraMiniMin" aria-label="Minimize player">−</button><button type="button" id="nexoraMiniClose" aria-label="Close player">×</button></div>');
+    if(hub&&!hub.querySelector('#nexoraMiniPlayerBar'))hub.insertAdjacentHTML('afterbegin','<div id="nexoraMiniPlayerBar"><span>♫ NEXORA MINI PLAYER</span><button type="button" id="nexoraMiniPrev" aria-label="Previous song">⏮</button><button type="button" id="nexoraMiniNext" aria-label="Next song">⏭</button><button type="button" id="nexoraMiniMin" aria-label="Minimize player">−</button><button type="button" id="nexoraMiniClose" aria-label="Close player">×</button></div>');
     window.nexoraOpenMiniPlayer=function(){
       if(!hub)return;
-      // Return the hub to its original DOM location before opening the floating dock.
-      if(typeof window.nexoraUnmountYouTubeHub==='function')window.nexoraUnmountYouTubeHub();
-      // Artist-view mounting adds inline !important positioning that overrides the dock CSS.
+      // Keep the single player at document level so page panels and mobile scroll containers cannot clip it.
+      if(hub.parentElement!==document.body)document.body.appendChild(hub);
       hub.removeAttribute('style');
       hub.hidden=false;
       hub.removeAttribute('hidden');
       hub.classList.remove('nexora-mini-collapsed');
       hub.classList.add('nexora-mini-open');
-      if(!results.children.length)search('Trending songs India official music videos');
     };
     document.getElementById('nexoraMiniMin')?.addEventListener('click',()=>hub?.classList.toggle('nexora-mini-collapsed'));
     document.getElementById('nexoraMiniClose')?.addEventListener('click',()=>hub?.classList.remove('nexora-mini-open','nexora-mini-collapsed'));
+    document.getElementById('nexoraMiniPrev')?.addEventListener('click',()=>{
+      const q=window.nexoraArtistAutoQueue;if(!q||!Array.isArray(q.tracks)||q.index<=0)return;
+      const index=q.index-1,t=q.tracks[index];if(!t)return;
+      const artist=t.artistName||(t.artists||[]).map(a=>a.name).join(', ')||q.artist||'Artist';
+      window.nexoraPlayArtistTrack?.({title:t.trackName||t.name||'Previous song',artist,queue:q.tracks,queueIndex:index,spotifyId:t.id||null});
+    });
+    document.getElementById('nexoraMiniNext')?.addEventListener('click',()=>window.nexoraPlayNextArtistSong?.());
     window.nexoraPlayFullTrack=async function(title,artist){window.nexoraOpenMiniPlayer();const q=(String(title||'').trim()+' '+String(artist||'').trim()+' official audio').trim();input.value=q;await search(q,{autoPlay:true,title,artist})};
     window.nexoraPlayNextArtistSong=function(){
       const q=window.nexoraArtistAutoQueue;if(!q||!Array.isArray(q.tracks))return;
@@ -2862,7 +2888,7 @@ const expandedMusicItems=musicCollections.flatMap(c=>c.terms.map((term,i)=>{cons
       let button=null;
       if(next.trackName){button=results.closest('#page-music')?.querySelector('[data-public-play="'+nextIndex+'"]')||document.querySelector('[data-public-play="'+nextIndex+'"]')}
       if(next.id){button=[...document.querySelectorAll('[data-play-track]')].find(b=>b.dataset.playTrack===String(next.id))||button}
-      playArtistTrack({title,artist:artistName,spotifyId:next.id||null,queue:q.tracks,queueIndex:nextIndex,row:button?.closest('.artist-track')});
+      window.nexoraPlayArtistTrack?.({title,artist:artistName,spotifyId:next.id||null,queue:q.tracks,queueIndex:nextIndex,row:button?.closest('.artist-track')});
     };
     form.addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(q)search(q)});
   })();
