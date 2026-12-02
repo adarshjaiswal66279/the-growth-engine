@@ -1376,86 +1376,103 @@ body{overflow-x:hidden}
     <div class="topbar"><div class="section-identity"><div class="section-identity-mark">✦</div><div class="section-identity-copy"><div class="section-identity-kicker">NEXORA <span>／ COMMAND CENTER</span></div><div class="breadcrumb" id="breadcrumb">OVERVIEW</div></div></div><div class="top-actions"></div><div class="date-pill" id="todayDate">Today</div><div class="avatar" title="Adarsh">AJ</div></div>
 
     <section class="page active" id="page-dashboard">
-      <div class="hero engine-hero">
-        <div class="engine-hero-copy">
-          <div class="eyebrow"><span class="live-dot"></span> YOUR NEXT LEVEL STARTS HERE</div>
-          <h1>Make every day<br/><span class="gradient-word">count.</span></h1>
-          <p>Practise speaking. Train your thinking. Build real-world skills. Turn small, focused sessions into progress you can see.</p>
-          <div class="engine-rotator" aria-label="Skills to build"><span class="rotator-label">TODAY, BUILD</span><div class="rotator-window"><span>Speaking confidence</span><span>Clearer thinking</span><span>Business instincts</span><span>Everyday fluency</span></div></div>
-          <div class="engine-hero-actions"><button class="btn btn-primary" data-goto="practice">Start a practice session <span>→</span></button><button class="btn engine-secondary-btn" data-goto="path">Explore your 30-day path ↗</button></div>
+  <div class="nexora-overview">
+    <header class="ov-hero">
+      <div class="ov-hero-copy">
+        <div class="ov-eyebrow"><span class="live-dot"></span> YOUR PERSONAL COMMAND CENTRE</div>
+        <h1>Make today <span>count.</span></h1>
+        <p>A clear view of what matters: practise consistently, build useful skills and stay on top of your priorities.</p>
+        <div class="ov-hero-actions">
+          <button class="btn btn-primary" data-goto="practice">Start practising <span>→</span></button>
+          <button class="btn engine-secondary-btn" data-goto="productivity">Plan my day ↗</button>
         </div>
-        <div class="engine-visual" aria-label="Animated growth skills illustration">
-          <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div><div class="visual-core"><div class="core-spark">✦</div><div class="core-title">GROW</div><div class="core-caption">one session at a time</div></div>
-          <div class="float-skill skill-speak"><span>◉</span><div><b>Speak</b><small>Find your voice</small></div></div>
-          <div class="float-skill skill-think"><span>✧</span><div><b>Think</b><small>Structure ideas</small></div></div>
-          <div class="float-skill skill-build"><span>↗</span><div><b>Build</b><small>Useful skills</small></div></div>
-          <div class="visual-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="visual-bottom-chip"><span class="pulse-ring"></span><span><b id="heroDay">Day 1</b><small>of your 30-day journey</small></span><button data-goto="journal" aria-label="Reflect on today">↗</button></div>
-          <div class="spark spark-a">✦</div><div class="spark spark-b">✧</div><div class="spark spark-c">·</div>
+      </div>
+      <div class="ov-hero-focus">
+        <div class="ov-focus-label">YOUR 30-DAY JOURNEY</div>
+        <div class="ov-day-number" id="heroDay">Day 1</div>
+        <div class="ov-day-caption">Keep showing up. Small actions compound.</div>
+        <div class="ov-focus-line"><span></span></div>
+        <button class="ov-text-link" data-goto="path">View your roadmap <span>↗</span></button>
+      </div>
+      <div class="ov-hero-orb" aria-hidden="true"></div>
+    </header>
+
+    <div class="ov-stat-grid">
+      <article class="ov-stat"><span class="ov-stat-label">ROADMAP PROGRESS</span><div class="ov-stat-value" id="statDays">0<span> / 30</span></div><small>Days completed</small><i>▦</i></article>
+      <article class="ov-stat"><span class="ov-stat-label">PRACTICE SESSIONS</span><div class="ov-stat-value" id="statSessions">0</div><small>Answers saved</small><i>✦</i></article>
+      <article class="ov-stat"><span class="ov-stat-label">LESSONS LEARNED</span><div class="ov-stat-value" id="statMistakes">5</div><small>Corrections saved</small><i>↗</i></article>
+      <article class="ov-stat"><span class="ov-stat-label">PHRASES LEARNED</span><div class="ov-stat-value" id="statPhrases">0</div><small>Useful phrases saved</small><i>❝</i></article>
+    </div>
+
+    <div class="ov-main-grid">
+      <article class="ov-card ov-mission-card">
+        <div class="ov-card-heading"><div><span class="ov-kicker">FOCUS FOR TODAY</span><h2 id="missionTitle">Complete one practice answer</h2><p id="missionSummary">A focused session builds momentum.</p></div><span class="ov-status" id="missionStatus">READY</span></div>
+        <p class="ov-mission-description" id="missionDescription">Answer a question, review your feedback and save one lesson.</p>
+        <div class="ov-progress-track"><span id="missionProgressBar" style="width:0%"></span></div>
+        <div class="ov-mission-metrics">
+          <div><strong id="missionPracticeCount">0/1</strong><span>Practice today</span></div>
+          <div><strong id="missionLearningCount">0</strong><span>Learning goals</span></div>
+          <div><strong id="missionWeekCount">0</strong><span>This week</span></div>
         </div>
-        <div class="hero-marquee" aria-hidden="true"><div class="marquee-track"><span>✦ COMMUNICATION</span><span>↗ CONFIDENCE</span><span>◈ BUSINESS THINKING</span><span>✧ CONSISTENCY</span><span>✦ COMMUNICATION</span><span>↗ CONFIDENCE</span><span>◈ BUSINESS THINKING</span><span>✧ CONSISTENCY</span></div></div>
-      </div>
-      <div class="stat-grid">
-        <div class="stat"><div class="stat-top"><span>Roadmap progress</span><div class="stat-icon">▦</div></div><div class="stat-value" id="statDays">0<span style="font-size:14px;color:#8a96a8"> / 30</span></div><div class="stat-caption">days marked complete</div></div>
-        <div class="stat"><div class="stat-top"><span>Practice saved</span><div class="stat-icon">✎</div></div><div class="stat-value" id="statSessions">0</div><div class="stat-caption">answers in your journal</div></div>
-        <div class="stat"><div class="stat-top"><span>Corrections saved</span><div class="stat-icon">↗</div></div><div class="stat-value" id="statMistakes">5</div><div class="stat-caption">mistakes turned into lessons</div></div>
-        <div class="stat"><div class="stat-top"><span>Useful phrases</span><div class="stat-icon">❝</div></div><div class="stat-value" id="statPhrases">0</div><div class="stat-caption">phrases marked as learned</div></div>
-      </div>
-      <div class="content-grid growth-insights-grid">
-        <div class="panel"><div class="panel-heading"><div><h2>Today's mission</h2><p id="missionSummary">A focused session builds momentum.</p></div><span class="eyebrow" id="missionStatus">READY</span></div><h3 id="missionTitle">Complete one practice answer</h3><p id="missionDescription" class="subtitle" style="margin:8px 0 14px">Answer a question, review your feedback and save one lesson.</p><div class="mini-progress"><span id="missionProgressBar" style="width:0%"></span></div><div class="performance-summary" style="margin-top:13px"><div class="performance-metric"><strong id="missionPracticeCount">0/1</strong><span>Practice today</span></div><div class="performance-metric"><strong id="missionLearningCount">0</strong><span>Learning goals</span></div><div class="performance-metric"><strong id="missionWeekCount">0</strong><span>This week</span></div></div><div class="focus-actions" style="margin-top:14px"><button class="btn btn-primary btn-small" data-goto="practice">Start today's mission →</button><button class="btn btn-light btn-small" data-goto="learning">View learning goals</button></div></div>
-        <div class="panel"><div class="panel-heading"><div><h2>Your next step</h2><p>Based on your saved activity</p></div><span>✦</span></div><div class="focus-card"><div class="eyebrow tag">PERSONALISED SUGGESTION</div><h3 id="nextStepTitle">Save your first practice answer</h3><p id="nextStepText" style="margin-top:7px">Your saved answers will help identify what to practise next.</p><div class="focus-actions" style="margin-top:13px"><button class="btn btn-dark btn-small" id="nextStepAction" data-goto="practice">Take the next step →</button></div></div><div class="strength-list" style="margin-top:14px"><div class="strength-row"><span class="strength-label">Interview preparation</span><div class="strength-track"><span id="interviewProgressBar" style="width:0%"></span></div><span class="strength-num" id="interviewProgressLabel">0 saved</span></div><div class="strength-row"><span class="strength-label">Skill development</span><div class="strength-track"><span id="skillProgressBar" style="width:0%"></span></div><span class="strength-num" id="skillProgressLabel">0 goals</span></div></div></div>
-      </div>
-      <div class="panel upcoming-agenda-panel" style="margin-bottom:20px"><div class="panel-heading"><div><h2>Upcoming tasks & reminders</h2><p>Live from your Focus & Planner entries in this browser.</p></div><button class="btn btn-light btn-small" data-goto="productivity">Open planner →</button></div><div class="upcoming-agenda-list" id="upcomingAgendaList"><div class="empty-state">Loading your planner items…</div></div></div>
-      <div class="panel daily-reflection-panel" style="margin:0 0 20px">
-        <div class="panel-heading"><div><h2>Daily reflection</h2><p>Turn today's experience into tomorrow's progress.</p></div><span class="eyebrow" id="reflectionStreak">0 DAY STREAK</span></div>
+        <div class="ov-card-actions"><button class="btn btn-primary btn-small" data-goto="practice">Continue mission →</button><button class="btn btn-light btn-small" data-goto="learning">Learning goals</button></div>
+      </article>
+
+      <article class="ov-card ov-next-card">
+        <div class="ov-card-heading"><div><span class="ov-kicker">RECOMMENDED NEXT STEP</span><h2 id="nextStepTitle">Save your first practice answer</h2><p id="nextStepText">Your saved answers will help identify what to practise next.</p></div><span class="ov-spark">✦</span></div>
+        <button class="btn btn-dark btn-small" id="nextStepAction" data-goto="practice">Take the next step →</button>
+        <div class="ov-skill-progress">
+          <div><span>Interview preparation</span><strong id="interviewProgressLabel">0 saved</strong></div><div class="ov-progress-track"><span id="interviewProgressBar" style="width:0%"></span></div>
+          <div><span>Skill development</span><strong id="skillProgressLabel">0 goals</strong></div><div class="ov-progress-track"><span id="skillProgressBar" style="width:0%"></span></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="ov-main-grid ov-secondary-grid">
+      <article class="ov-card">
+        <div class="ov-card-heading"><div><span class="ov-kicker">YOUR SCHEDULE</span><h2>Upcoming tasks</h2><p>Reminders you've added in Focus & Planner.</p></div><button class="ov-text-link" data-goto="productivity">Open planner ↗</button></div>
+        <div class="upcoming-agenda-list ov-agenda-list" id="upcomingAgendaList"><div class="empty-state">Loading your planner items…</div></div>
+      </article>
+      <article class="ov-card">
+        <div class="ov-card-heading"><div><span class="ov-kicker">CONSISTENCY CHECK</span><h2>Your week</h2><p>Progress from the work you save.</p></div><span class="ov-week-icon">▥</span></div>
+        <div class="ov-week-stats"><div><strong id="perfWeekSessions">0</strong><span>Sessions</span></div><div><strong id="perfActiveDays">0/7</strong><span>Active days</span></div><div><strong id="perfQuestionsDone">0</strong><span>Questions</span></div></div>
+        <div class="ov-chart-title">Saved practice · last 7 days</div>
+        <div class="weekly-chart ov-weekly-chart" id="weeklyPracticeChart" role="img" aria-label="Saved practice sessions for the last seven days"></div>
+        <p class="performance-footnote" id="performanceFootnote">Your chart updates when you save practice answers.</p>
+      </article>
+    </div>
+
+    <div class="ov-main-grid ov-secondary-grid">
+      <article class="ov-card">
+        <div class="ov-card-heading"><div><span class="ov-kicker">DAILY CHECKLIST</span><h2>Today's priorities</h2><p>Tick off the actions you complete.</p></div><strong class="ov-task-count" id="taskCount">0 / 4 done</strong></div>
+        <div class="ov-progress-track"><span id="todayProgressBar" style="width:0%"></span></div>
+        <div class="task-list ov-task-list" id="todayTasks"></div>
+      </article>
+      <article class="ov-card ov-quick-card">
+        <div class="ov-card-heading"><div><span class="ov-kicker">QUICK ACCESS</span><h2>Jump back in</h2><p>Go straight to what you need.</p></div></div>
+        <button class="ov-quick-link" data-goto="practice"><span>◉</span><b>Practice studio</b><small>Speaking, interviews & thinking</small><i>↗</i></button>
+        <button class="ov-quick-link" data-goto="learning"><span>✦</span><b>My learning</b><small>Build skills and track goals</small><i>↗</i></button>
+        <button class="ov-quick-link" data-goto="opportunities"><span>⌁</span><b>Career & opportunities</b><small>Explore internships and next steps</small><i>↗</i></button>
+        <button class="ov-quick-link" data-goto="expenses"><span>₹</span><b>Expense tracker</b><small>Manage your student money</small><i>↗</i></button>
+      </article>
+    </div>
+
+    <details class="ov-reflection">
+      <summary><span><b>Daily reflection</b><small>Capture one lesson and set tomorrow's priority</small></span><span class="ov-reflection-meta" id="reflectionStreak">0 DAY STREAK</span><span class="ov-reflection-chevron">＋</span></summary>
+      <div class="ov-reflection-body">
         <div class="reflection-prompts">
           <label class="reflection-field"><span>✦ What did I learn today?</span><textarea id="reflectionLearned" rows="2" maxlength="600" placeholder="One useful idea, lesson or skill…"></textarea></label>
           <label class="reflection-field"><span>↗ What can I improve?</span><textarea id="reflectionImprove" rows="2" maxlength="600" placeholder="One thing I can do a little better…"></textarea></label>
           <label class="reflection-field"><span>◎ What is tomorrow's priority?</span><textarea id="reflectionPriority" rows="2" maxlength="600" placeholder="The most important next step…"></textarea></label>
         </div>
-        <div class="reflection-footer"><div><strong id="reflectionEntryCount">0 reflections saved</strong><p id="reflectionSaveStatus" class="performance-footnote">Your reflection stays in this browser.</p></div><button class="btn btn-primary btn-small" id="saveDailyReflection" type="button">Save today's reflection →</button></div>
+        <div class="reflection-footer"><div><strong id="reflectionEntryCount">0 reflections saved</strong><p id="reflectionSaveStatus" class="performance-footnote">Your reflection stays in this browser.</p></div><button class="btn btn-primary btn-small" id="saveDailyReflection" type="button">Save reflection →</button></div>
         <div class="reflection-history" id="reflectionHistory"></div>
       </div>
-      <div class="overview-simple panel overview-quest">      <div class="overview-simple panel overview-quest">
-        <div class="quest-glow" aria-hidden="true"></div>
-        <div class="overview-simple-head quest-heading">
-          <div><div class="eyebrow"><span class="live-dot"></span> YOUR PERSONAL GROWTH HUB</div><h2>Pick a mission. Make progress.</h2><p>Your dashboard, your next move. Choose a quick challenge or jump into a tool.</p></div>
-          <div class="quest-level"><span class="level-orbit">✦</span><div><small>YOUR MODE</small><strong>LEVEL UP</strong><span>One step at a time</span></div></div>
-        </div>
-        <div class="overview-action-grid quest-missions">
-          <button class="overview-action mission-card mission-blue" data-mode="english"><span class="mission-top"><span class="overview-action-icon">💬</span><span class="mission-tag">5–10 MIN</span></span><strong>Voice & fluency</strong><small>Speak naturally. Build confidence one answer at a time.</small><b>Start mission <span>↗</span></b><i class="mission-orbit" aria-hidden="true"></i></button>
-          <button class="overview-action mission-card mission-violet" data-mode="interview"><span class="mission-top"><span class="overview-action-icon">🎯</span><span class="mission-tag">THINK SHARPER</span></span><strong>Interviews & debate</strong><small>Structure your thoughts and make your point clearly.</small><b>Start mission <span>↗</span></b><i class="mission-orbit" aria-hidden="true"></i></button>
-          <button class="overview-action mission-card mission-green" data-mode="business"><span class="mission-top"><span class="overview-action-icon">📊</span><span class="mission-tag">REAL-WORLD</span></span><strong>Business instincts</strong><small>Train decision-making with practical situations.</small><b>Start mission <span>↗</span></b><i class="mission-orbit" aria-hidden="true"></i></button>
-        </div>
-        <div class="overview-tool-row">
-          <button class="overview-tool" data-goto="productivity"><span class="tool-symbol">⏱</span><span><strong>Focus sprint</strong><small>Start a distraction-free session</small></span><span class="tool-arrow">↗</span></button>
-          <button class="overview-tool" data-goto="news"><span class="tool-symbol">🌐</span><span><strong>Know the world</strong><small>Explore news and business reports</small></span><span class="tool-arrow">↗</span></button>
-          <button class="overview-tool" data-goto="learning"><span class="tool-symbol">🚀</span><span><strong>Build a skill</strong><small>Organise your learning goals</small></span><span class="tool-arrow">↗</span></button>
-          <button class="overview-tool" data-goto="journal"><span class="tool-symbol">📓</span><span><strong>Your progress log</strong><small>Revisit saved work and reflections</small></span><span class="tool-arrow">↗</span></button>
-        </div>
-        <div class="quest-footer"><div class="quest-footer-icon">✦</div><div><strong>Today's winning formula</strong><p>Choose one mission · practise honestly · save one lesson · come back stronger.</p></div><span class="quest-status"><span class="live-dot"></span> READY WHEN YOU ARE</span></div>
-      </div>
-      <div class="panel performance-panel" aria-labelledby="performanceTitle">
-        <div class="panel-heading"><div><h2 id="performanceTitle">Your performance</h2><p>Track the practice you actually save, not just the time you spend here.</p></div><button class="btn btn-light btn-small" data-goto="journal">Review answers →</button></div>
-        <div class="performance-summary">
-          <div class="performance-metric"><strong id="perfWeekSessions">0</strong><span>Sessions this week</span></div>
-          <div class="performance-metric"><strong id="perfActiveDays">0/7</strong><span>Days practised</span></div>
-          <div class="performance-metric"><strong id="perfQuestionsDone">0</strong><span>Questions completed</span></div>
-        </div>
-        <div class="panel-heading" style="margin-bottom:4px"><div><h3 style="font-size:14px;margin:0">Saved practice · last 7 days</h3></div><span class="eyebrow">Daily trend</span></div>
-        <div class="weekly-chart" id="weeklyPracticeChart" role="img" aria-label="Saved practice sessions for the last seven days"></div>
-        <p class="performance-footnote" id="performanceFootnote">Your chart will update when you save practice answers. Data stays in this browser.</p>
-      </div>
-      <div class="content-grid">
-        <div class="panel"><div class="panel-heading"><div><h2>Today's 35-minute plan</h2><p>Tick each task as you complete it.</p></div><span class="eyebrow" id="taskCount">0 / 4 done</span></div><div class="mini-progress" style="margin-bottom:15px"><span id="todayProgressBar" style="width:0%"></span></div><div class="task-list" id="todayTasks"></div></div>
-        <div class="panel"><div class="panel-heading"><div><h2>Today's focus</h2><p>A little practice goes a long way.</p></div><span>✦</span></div><div class="focus-card"><div class="eyebrow tag">Day 1 · Communication</div><h3>Introduce yourself without memorising</h3><p>Speak about your background, education, interests and ambition. Keep your ideas simple, organised and genuine.</p><div class="focus-actions"><button class="btn btn-dark btn-small" data-goto="practice">Practise now →</button><button class="btn btn-light btn-small" data-goto="review">Review mistakes</button></div></div><h3 style="margin:5px 0 0">Skills we're building</h3><div class="strength-list"><div class="strength-row"><span class="strength-label">Fluency</span><div class="strength-track"><span style="width:25%"></span></div><span class="strength-num">Start</span></div><div class="strength-row"><span class="strength-label">Clear thinking</span><div class="strength-track"><span style="width:30%"></span></div><span class="strength-num">Start</span></div><div class="strength-row"><span class="strength-label">Business sense</span><div class="strength-track"><span style="width:38%"></span></div><span class="strength-num">Start</span></div><div class="strength-row"><span class="strength-label">Confidence</span><div class="strength-track"><span style="width:25%"></span></div><span class="strength-num">Start</span></div></div></div>
-      </div>
-      <div class="panel" style="margin-bottom:20px"><div class="panel-heading"><div><h2>Choose your next activity</h2><p>Switch between the skills you want to practise.</p></div></div><div class="section-grid"><div class="feature-card"><div class="feature-icon">💬</div><h3>Speak English</h3><p>Practise clear sentence structure and everyday conversation without worrying about mistakes.</p><button class="btn btn-ghost" data-mode="english">Open speaking practice →</button></div><div class="feature-card"><div class="feature-icon">🎯</div><h3>Interviews & GDs</h3><p>Build answers with a clear point, a reason, an example and a conclusion.</p><button class="btn btn-ghost" data-mode="interview">Try an interview question →</button></div><div class="feature-card"><div class="feature-icon">📊</div><h3>Business thinking</h3><p>Work through realistic problems involving customers, teams and business decisions.</p><button class="btn btn-ghost" data-mode="business">Solve a business case →</button></div></div></div>
-      <div class="tip-strip"><div class="tip-symbol">✦</div><div><strong>Today's reminder: don't memorise perfect answers.</strong><p>Remember your main points, speak in your own words, and improve one repeated mistake at a time.</p></div></div>
-      <div class="footer-note">Made for your growth, Adarsh · Progress is stored locally in this browser.</div>
-    </section>
+    </details>
+    <footer class="ov-footer">NEXORA · Focus on progress, not perfection.</footer>
+  </div>
+</section>
 
-    <section class="page" id="page-practice">
+<section class="page" id="page-practice">
       <div class="page-heading"><div><div class="eyebrow">Say it in your own words</div><h1>Practice studio</h1><p class="subtitle">Answer first, compare your thinking beside a model answer, then try again without leaving the practice studio.</p></div></div>
       <div class="mode-pills" id="modePills"><button class="pill active" data-mode="english">English speaking</button><button class="pill" data-mode="interview">Interview</button><button class="pill" data-mode="business">Business case</button><button class="pill" data-mode="gd">Group discussion</button><button class="pill" data-mode="awareness">World awareness</button><button class="pill" data-mode="leadership">Leadership</button><button class="pill" data-mode="negotiation">Negotiation</button><button class="pill" data-mode="presentation">Presentation</button><button class="pill" data-mode="finance">Finance basics</button><button class="pill" data-mode="debate">Debate & opinion</button><button class="pill" data-mode="voicePitch">🎙 Voice & pitch</button></div>
       <div class="challenge-toolbar"><div><strong id="questionProgress">Question bank · loading</strong><p id="questionProgressHint">Questions rotate and are not repeated until you finish the category.</p></div><div class="challenge-toolbar-actions"><label class="difficulty-control" for="practiceDifficulty">Difficulty <select id="practiceDifficulty" class="voice-language"><option value="Beginner">Beginner</option><option value="Intermediate" selected>Intermediate</option><option value="Advanced">Advanced</option><option value="All">All levels</option></select></label><button class="btn btn-primary btn-small" id="nextQuestion" type="button">Next question →</button><button class="btn btn-light btn-small" id="surpriseChallenge" type="button">🎲 Surprise me</button><button class="btn btn-light btn-small" id="restartQuestionCycle" type="button">Restart category</button></div></div>
@@ -4665,6 +4682,79 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 
+
+<style id="nexora-overview-clean-redesign-v1">
+#page-dashboard .nexora-overview{display:grid!important;gap:18px;width:100%;color:#edf5ff}
+#page-dashboard .ov-hero{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(220px,.65fr);gap:22px;align-items:center;padding:clamp(22px,3vw,36px);border:1px solid rgba(91,201,255,.22);border-radius:22px;background:radial-gradient(ellipse at 8% 0%,rgba(30,140,255,.19),transparent 38%),radial-gradient(ellipse at 92% 90%,rgba(136,87,255,.18),transparent 40%),linear-gradient(125deg,#091729,#0e1a30 58%,#17172f);box-shadow:0 18px 48px rgba(0,0,0,.2)}
+#page-dashboard .ov-hero:after{content:"";position:absolute;z-index:-1;width:290px;height:290px;right:18%;top:-210px;border:1px solid rgba(100,211,255,.13);border-radius:50%;box-shadow:0 0 0 35px rgba(100,211,255,.025),0 0 0 75px rgba(163,126,255,.025)}
+#page-dashboard .ov-eyebrow,#page-dashboard .ov-kicker{font-size:9px;letter-spacing:1.45px;font-weight:800;color:#78dfff}
+#page-dashboard .ov-hero h1{font-size:clamp(30px,4vw,48px);line-height:1.08;letter-spacing:-1.8px;margin:13px 0 10px;color:#f5f8ff}
+#page-dashboard .ov-hero h1 span{background:linear-gradient(95deg,#6ee5ff,#a99aff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#page-dashboard .ov-hero-copy>p{max-width:580px;margin:0;color:#a9b9d0;font-size:14px;line-height:1.7}
+#page-dashboard .ov-hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:21px}
+#page-dashboard .ov-hero-focus{position:relative;z-index:1;padding:19px;border:1px solid rgba(133,195,255,.19);border-radius:17px;background:rgba(255,255,255,.045);backdrop-filter:blur(8px)}
+#page-dashboard .ov-focus-label{font-size:9px;letter-spacing:1.2px;color:#9baecc;font-weight:800}
+#page-dashboard .ov-day-number{font-size:34px;line-height:1.2;font-weight:800;letter-spacing:-1.4px;margin:9px 0 3px;color:#f5f8ff}
+#page-dashboard .ov-day-caption{font-size:11px;color:#a6b6cd;line-height:1.5}
+#page-dashboard .ov-focus-line{height:4px;background:rgba(255,255,255,.09);border-radius:20px;margin:16px 0 13px;overflow:hidden}
+#page-dashboard .ov-focus-line span{display:block;width:36%;height:100%;background:linear-gradient(90deg,#51d9ff,#a58cff);border-radius:20px}
+#page-dashboard .ov-text-link{border:0;background:none;padding:0;color:#83e5ff;font-weight:700;font-size:11px;cursor:pointer}
+#page-dashboard .ov-text-link span{margin-left:5px}
+#page-dashboard .ov-stat-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#page-dashboard .ov-stat{position:relative;overflow:hidden;min-width:0;padding:17px 18px;border:1px solid rgba(140,169,210,.15);border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));box-shadow:inset 0 1px rgba(255,255,255,.035)}
+#page-dashboard .ov-stat-label{font-size:9px;letter-spacing:1px;color:#9bacc4;font-weight:800}
+#page-dashboard .ov-stat-value{font-size:30px;font-weight:800;letter-spacing:-1px;color:#f2f7ff;margin:7px 0 0}
+#page-dashboard .ov-stat-value span{font-size:13px;color:#91a4bd;font-weight:600}
+#page-dashboard .ov-stat small{font-size:10px;color:#91a4bd}
+#page-dashboard .ov-stat>i{position:absolute;right:15px;top:15px;font-style:normal;font-size:20px;color:#75dfff;opacity:.65}
+#page-dashboard .ov-main-grid{display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:14px}
+#page-dashboard .ov-secondary-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#page-dashboard .ov-card{display:block!important;min-width:0;padding:20px;border:1px solid rgba(140,169,210,.15);border-radius:17px;background:linear-gradient(145deg,rgba(15,29,49,.96),rgba(10,21,38,.96));box-shadow:0 12px 30px rgba(0,0,0,.12)}
+#page-dashboard .ov-card-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+#page-dashboard .ov-card-heading h2{font-size:18px;letter-spacing:-.35px;margin:6px 0 5px;color:#f2f7ff}
+#page-dashboard .ov-card-heading p{font-size:11px;line-height:1.5;color:#98abc4;margin:0}
+#page-dashboard .ov-status{flex-shrink:0;padding:6px 9px;border:1px solid rgba(93,222,186,.2);border-radius:30px;color:#8ce8c5;font-size:9px;letter-spacing:1px}
+#page-dashboard .ov-mission-description{font-size:12px;color:#b0bfd3;line-height:1.6;margin:0 0 14px}
+#page-dashboard .ov-progress-track{height:6px;overflow:hidden;border-radius:20px;background:rgba(255,255,255,.08)}
+#page-dashboard .ov-progress-track>span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#4fdcff,#9a88ff);transition:width .3s}
+#page-dashboard .ov-mission-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+#page-dashboard .ov-mission-metrics>div,#page-dashboard .ov-week-stats>div{display:grid;gap:4px}
+#page-dashboard .ov-mission-metrics strong,#page-dashboard .ov-week-stats strong{font-size:19px;color:#f2f7ff}
+#page-dashboard .ov-mission-metrics span,#page-dashboard .ov-week-stats span{font-size:10px;color:#96a9c1}
+#page-dashboard .ov-card-actions{display:flex;gap:9px;flex-wrap:wrap}
+#page-dashboard .ov-spark,#page-dashboard .ov-week-icon{color:#8ee7ff;font-size:22px}
+#page-dashboard .ov-skill-progress{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;margin-top:18px}
+#page-dashboard .ov-skill-progress>div:nth-child(odd){font-size:10px;color:#a9b9ce}
+#page-dashboard .ov-skill-progress strong{font-size:10px;color:#d5e5fa}
+#page-dashboard .ov-skill-progress .ov-progress-track{grid-column:1/-1;margin-bottom:7px}
+#page-dashboard .ov-agenda-list{min-height:62px}
+#page-dashboard .ov-week-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:4px 0 15px}
+#page-dashboard .ov-chart-title{font-size:10px;color:#b5c5d9;margin:6px 0}
+#page-dashboard .ov-weekly-chart{min-height:110px}
+#page-dashboard .ov-task-count{font-size:10px;color:#8de6ff;white-space:nowrap}
+#page-dashboard .ov-task-list{margin-top:12px}
+#page-dashboard .ov-quick-card{display:flex!important;flex-direction:column;gap:7px}
+#page-dashboard .ov-quick-link{display:grid;grid-template-columns:34px 1fr auto;grid-template-rows:auto auto;align-items:center;gap:2px 10px;width:100%;padding:10px;border:1px solid rgba(255,255,255,.075);border-radius:12px;background:rgba(255,255,255,.025);color:#eef6ff;text-align:left;cursor:pointer}
+#page-dashboard .ov-quick-link:hover{border-color:rgba(105,213,255,.35);background:rgba(91,175,255,.07)}
+#page-dashboard .ov-quick-link>span{grid-row:1/3;display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:rgba(90,183,255,.12);color:#8de5ff;font-size:17px}
+#page-dashboard .ov-quick-link>b{font-size:11px}
+#page-dashboard .ov-quick-link>small{font-size:9px;color:#91a5be}
+#page-dashboard .ov-quick-link>i{grid-column:3;grid-row:1/3;color:#82dfff;font-style:normal}
+#page-dashboard .ov-reflection{border:1px solid rgba(140,169,210,.15);border-radius:16px;background:rgba(12,24,42,.9);overflow:hidden}
+#page-dashboard .ov-reflection summary{display:flex;align-items:center;gap:12px;padding:16px 19px;cursor:pointer;list-style:none}
+#page-dashboard .ov-reflection summary::-webkit-details-marker{display:none}
+#page-dashboard .ov-reflection summary>span:first-child{display:grid;gap:4px;flex:1}
+#page-dashboard .ov-reflection summary b{font-size:12px;color:#edf5ff}
+#page-dashboard .ov-reflection summary small{font-size:10px;color:#95a9c2}
+#page-dashboard .ov-reflection-meta{font-size:9px;color:#83dfff;letter-spacing:.7px}
+#page-dashboard .ov-reflection-chevron{color:#8be4ff;font-size:18px}
+#page-dashboard .ov-reflection[open] .ov-reflection-chevron{transform:rotate(45deg)}
+#page-dashboard .ov-reflection-body{padding:0 18px 18px}
+#page-dashboard .ov-footer{text-align:center;padding:4px 0 12px;color:#71849e;font-size:10px}
+#page-dashboard .ov-stat-grid,#page-dashboard .ov-hero,#page-dashboard .ov-card,#page-dashboard .ov-reflection{box-sizing:border-box}
+@media(max-width:980px){#page-dashboard .ov-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#page-dashboard .ov-main-grid{grid-template-columns:1fr}}
+@media(max-width:620px){#page-dashboard .nexora-overview{gap:12px}#page-dashboard .ov-hero{grid-template-columns:1fr;padding:20px;gap:18px}#page-dashboard .ov-hero h1{font-size:34px}#page-dashboard .ov-hero-focus{max-width:none}#page-dashboard .ov-stat-grid{gap:8px}#page-dashboard .ov-stat{padding:13px}#page-dashboard .ov-stat-value{font-size:25px}#page-dashboard .ov-stat-label{font-size:8px}#page-dashboard .ov-card{padding:15px}#page-dashboard .ov-card-heading h2{font-size:16px}#page-dashboard .ov-reflection summary{padding:14px}}
+</style>
 </body>
 </html>
 
