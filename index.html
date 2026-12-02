@@ -1771,7 +1771,7 @@ body{overflow-x:hidden}
           <p class="planner-muted" style="margin:0 0 10px">Type naturally or speak multiple daily expenses in Hindi, English or Hinglish. NEXORA separates each amount, understands dates and suggests categories — not limited to bank/GPay messages.</p>
           <textarea id="quickExpenseText" rows="3" placeholder="Try: Aaj 33 ka milk, 40 ki sabzi aur 50 travel mein. Ya: Kal 120 lunch, 30 metro. 25/11/2026 ko 200 books..." style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical"></textarea>
           <div class="expense-row" style="margin-top:9px;gap:8px;flex-wrap:wrap"><button class="btn btn-primary btn-small" id="quickExpenseMic" type="button">🎙 Speak expenses</button><button class="btn btn-light btn-small" id="quickExpenseClipboard" type="button">↧ Read clipboard</button><button class="btn btn-light btn-small" id="quickExpenseDetect" type="button">✦ Detect expenses</button></div>
-          <div id="quickExpenseStatus" class="planner-note" aria-live="polite" style="margin-top:8px">Understands Hinglish, multiple expenses, dates and payment modes. Recognized expenses are saved directly to Expense History; edit them there anytime.</div>
+          <div id="quickExpenseStatus" class="planner-note" aria-live="polite" style="margin-top:8px">Understands Hinglish, multiple expenses, dates and payment modes. Recognized expenses are saved directly to Expense History; edit them there anytime.</div><button class="btn btn-light btn-small" id="quickExpenseUndo" type="button" hidden style="margin-top:8px">↶ Undo last batch</button>
         </div>
         <div id="gpayImportPanel">
           <div class="gpay-import-head"><div><div class="planner-section-label" style="margin:0">IMPORT · REVIEW · SAVE</div><h2 style="margin-top:6px">Google Pay statement import</h2><p>Upload a Google Pay PDF statement or a transaction CSV. Check every detected payment, edit its name/category, then save it to your expense history.</p></div><span style="font-size:25px">↧</span></div>
@@ -2593,13 +2593,14 @@ renderStats();
  function smartExpenseCategory(title){
    const t=String(title||'').toLowerCase();
    const rules=[
-    ['Food',/\b(milk|doodh|veg|vegetable|sabzi|sabji|grocery|ration|fruit|food|breakfast|lunch|dinner|snack|chai|tea|coffee|restaurant|swiggy|zomato|pizza|bread|dairy|paneer|egg|anda|juice|water)\b/],
-    ['Transport',/\b(travel|metro|uber|ola|rapido|auto|rickshaw|cab|taxi|bus|train|rail|petrol|diesel|fuel|parking|toll)\b/],
-    ['Shopping',/\b(shopping|clothes|shirt|shoes|amazon|flipkart|myntra|mall|store|purchase|watch|bag)\b/],
-    ['Study',/\b(book|notebook|pen|college|course|exam|study|class|tuition|print|photocopy|stationery)\b/],
-    ['Bills',/\b(electric|electricity|water bill|recharge|mobile bill|broadband|wifi|internet bill)\b/],
-    ['Health',/\b(medicine|medical|doctor|hospital|clinic|pharmacy|tablet|health)\b/],
-    ['Entertainment',/\b(movie|cinema|netflix|spotify|game|concert|subscription)\b/]
+    ['Food',/\b(milk|doodh|दूध|veg|vegetable|sabzi|sabji|सब्जी|grocery|kirana|किराना|ration|राशन|fruit|फल|food|breakfast|lunch|dinner|snack|chai|चाय|tea|coffee|restaurant|swiggy|zomato|pizza|bread|dairy|paneer|egg|anda|अंडा|juice|water)\b/],
+    ['Transport',/\b(travel|metro|मेट्रो|uber|ola|rapido|auto|ऑटो|rickshaw|cab|taxi|bus|train|rail|petrol|पेट्रोल|diesel|डीजल|fuel|parking|toll)\b/],
+    ['Shopping',/\b(shopping|clothes|कपड़े|shirt|shoes|amazon|flipkart|myntra|mall|store|purchase|watch|bag)\b/],
+    ['Study',/\b(book|किताब|notebook|कॉपी|pen|college|course|exam|study|class|tuition|print|photocopy|stationery)\b/],
+    ['Bills',/\b(electric|electricity|बिजली|bijli|water bill|पानी का बिल|recharge|रिचार्ज|mobile bill|broadband|wifi|internet bill)\b/],
+    ['Health',/\b(medicine|दवा|dawai|medical|doctor|डॉक्टर|hospital|clinic|pharmacy|tablet|health)\b/],
+    ['Entertainment',/\b(movie|cinema|netflix|spotify|game|concert|subscription)\b/],
+    ['Personal',/\b(rent|kiraya|किराया|haircut|salon|laundry|धुलाई)\b/]
    ];
    for(const [name,re] of rules)if(re.test(t)){const match=(data.categories||[]).find(c=>String(c).toLowerCase()===name.toLowerCase());return match||name}
    return (data.categories||[]).find(c=>String(c).toLowerCase()==='other')||'Other';
@@ -2610,14 +2611,14 @@ renderStats();
    const chunks=input.split(/\s*(?:,|;|\band\b|\baur\b|और|\bplus\b|\bthen\b|\bphir\b|फिर)\s*/i).map(x=>x.trim()).filter(Boolean);
    const rows=[];let currentDate=dayKey();
    const dateRx=/(?:today|aaj|आज|yesterday|kal|कल|parso|परसों|day before yesterday|\d{4}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}[-/.]\d{1,2}(?:[-/.]\d{2,4})?|\d{1,2}\s+(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)(?:\s+\d{4})?)/i;
-   const amountRx=/(?:₹|rs\.?\s*|inr\s*)?(\d{1,7}(?:,\d{3})*(?:\.\d{1,2})?)\s*(?:rupees?|rs\.?|रुपये|रु)?/i;
+   const amountRx=/(?:₹|rs\.?\s*|inr\s*)?(\d{1,7}(?:,\d{3})*(?:\.\d{1,2})?)\s*(k|thousand|lakh)?\s*(?:rupees?|rs\.?|रुपये|रु)?/i;
    for(let chunk of chunks){
      const dm=chunk.match(dateRx);
      if(dm){currentDate=smartDateISO(dm[0],currentDate);chunk=chunk.replace(dm[0],' ')}
      chunk=chunk.replace(/\b(?:ko|date|dated|on|for)\b/ig,' ').trim();
      const am=chunk.match(amountRx);
      if(!am)continue;
-     const amount=Number(am[1].replace(/,/g,''));
+     const scale=String(am[2]||'').toLowerCase();const amount=Number(am[1].replace(/,/g,''))*(scale==='k'||scale==='thousand'?1000:scale==='lakh'?100000:1);
      if(!Number.isFinite(amount)||amount<=0||amount>100000000)continue;
      let title=(chunk.slice(0,am.index)+' '+chunk.slice(am.index+am[0].length));
      let paymentMethod='';
@@ -2633,16 +2634,26 @@ renderStats();
    if(!rows.length)throw new Error('Expense samajh nahi aaya. Example: “Aaj 33 ka milk, 40 ki sabzi aur 50 travel mein”. Har item ke saath amount aur naam bolna.');
    return rows;
  }
+ let lastSmartBatchIds=[];
  function applyQuickTransaction(){
    const status=$('quickExpenseStatus');
    try{
      const rows=parseNaturalExpenseBatch($('quickExpenseText').value);
      const added=rows.map(x=>({id:Date.now().toString(36)+Math.random().toString(36).slice(2,9),title:x.title,category:x.category,amount:x.amount,date:x.date,paymentMethod:x.paymentMethod||'',source:'smart-capture'}));
-     data.items.push(...added);save();renderAll();
+     data.items.push(...added);lastSmartBatchIds=added.map(x=>x.id);save();renderAll();
+     $('quickExpenseUndo').hidden=false;
      status.textContent='✓ '+added.length+' expense(s) directly added: '+added.map(x=>'₹'+x.amount+' '+x.title+(x.paymentMethod?' · '+x.paymentMethod:'')+' ('+x.date+')').join(' · ');
-     notify(added.length+' expenses added directly to NEXORA.');
+     notify(added.length+' expenses added. Undo is available until the next capture.');
    }catch(err){status.textContent=err.message||'Could not understand those expenses.'}
  }
+ $('quickExpenseUndo').addEventListener('click',()=>{
+   if(!lastSmartBatchIds.length)return;
+   const ids=new Set(lastSmartBatchIds);const before=data.items.length;
+   data.items=data.items.filter(x=>!ids.has(x.id));const removed=before-data.items.length;
+   lastSmartBatchIds=[];$('quickExpenseUndo').hidden=true;save();renderAll();
+   $('quickExpenseStatus').textContent=removed+' expense(s) from the last capture were undone.';
+   notify(removed+' expenses removed from the last capture.');
+ });
  $('quickExpenseDetect').addEventListener('click',applyQuickTransaction);
  $('quickExpenseMic').addEventListener('click',()=>{
    const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
