@@ -2445,6 +2445,8 @@ renderStats();
    const host=$('nexoraArtistPlayer');if(!host)return;
    const safeTitle=esc(title||'Selected song'),safeArtist=esc(artist||activeArtist||'Artist');
    const spotifyUrl=spotifySongUrl(title,artist,spotifyId);
+   if(Array.isArray(queue)&&queue.length)window.nexoraArtistAutoQueue={tracks:queue,index:Number(queueIndex)||0,artist:artist||activeArtist||'Artist'};
+   else window.nexoraArtistAutoQueue=null;
    host.hidden=false;
    // Put playback directly beneath the exact song tapped; never jump to the bottom player.
    let slot=document.getElementById('nexoraInlineSongPlayer');
@@ -2470,7 +2472,7 @@ renderStats();
    const list=$('artistAlbumList');
    if(!tracks.length){status('Is artist ke songs public catalogue mein available nahi hain.');return}
    list.innerHTML=`<div class="artist-album"><strong>${tracks.length} songs found</strong><p class="artist-detail-status">Songs available in the public music catalogue. Full Spotify discography may differ.</p></div><div class="artist-track-list">${tracks.map((t,i)=>`<div class="artist-track"><span>${i+1}</span><span><strong>${esc(t.trackName||'Untitled')}</strong><small style="display:block;color:#93a699;margin-top:2px">${esc(t.collectionName||'Single')} · ${esc(t.primaryGenreName||'Music')}</small></span><button type="button" data-public-play="${i}">▶ Play</button><a href="https://open.spotify.com/search/${encodeURIComponent((t.trackName||'')+' '+(t.artistName||''))}" target="_blank" rel="noopener noreferrer" style="font-size:10px;color:#1ed760;font-weight:800;text-decoration:none">Full song ↗</a></div>`).join('')}</div>`;
-   list.querySelectorAll('[data-public-play]').forEach(b=>b.addEventListener('click',()=>{const t=tracks[Number(b.dataset.publicPlay)];if(!t)return;playArtistTrack({title:t.trackName||'Selected song',artist:t.artistName||name,previewUrl:t.previewUrl||null,spotifyId:null,row:b.closest('.artist-track')});}));
+   list.querySelectorAll('[data-public-play]').forEach(b=>b.addEventListener('click',()=>{const t=tracks[Number(b.dataset.publicPlay)];if(!t)return;playArtistTrack({title:t.trackName||'Selected song',artist:t.artistName||name,previewUrl:t.previewUrl||null,spotifyId:null,queue:tracks,queueIndex:Number(b.dataset.publicPlay),row:b.closest('.artist-track')});}));
    status(`${tracks.length} songs loaded. Select Play to find and play a full-length version inside Nexora.`);
  }
  async function getAllPages(url,itemsKey){let all=[],next=url;while(next){const pageData=await api(next);all=all.concat(pageData[itemsKey]||[]);next=pageData.next||null}return all}
@@ -2727,6 +2729,33 @@ const expandedMusicItems=musicCollections.flatMap(c=>c.terms.map((term,i)=>{cons
     // Selected tracks play through YouTube's official embedded player.
     const invidious=['https://inv.nadeko.net','https://invidious.nerdvpn.de','https://yt.chocolatemoo53.com','https://invidious.tiekoetter.com'];
     const piped=['https://pipedapi.adminforge.de','https://pipedapi.in.projectsegfau.lt'];
+    let ytApiPromise=null,ytPlayerInstance=null;
+    function ensureYouTubeApi(){
+      if(window.YT&&window.YT.Player)return Promise.resolve(window.YT);
+      if(ytApiPromise)return ytApiPromise;
+      ytApiPromise=new Promise((resolve,reject)=>{
+        const previous=window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady=()=>{try{if(typeof previous==='function')previous()}catch(e){};resolve(window.YT)};
+        let script=document.querySelector('script[data-nexora-youtube-iframe-api]');
+        if(!script){script=document.createElement('script');script.src='https://www.youtube.com/iframe_api';script.async=true;script.dataset.nexoraYoutubeIframeApi='1';script.onerror=()=>{ytApiPromise=null;reject(new Error('YouTube player API unavailable'))};document.head.appendChild(script)}
+        setTimeout(()=>{if(!(window.YT&&window.YT.Player)){ytApiPromise=null;reject(new Error('YouTube player API timed out'))}},15000);
+      });
+      return ytApiPromise;
+    }
+    function play(video){
+      if(!video||!video.id)return;
+      now.textContent=video.title||'Now playing';
+      wrap.hidden=false;
+      ensureYouTubeApi().then(YT=>{
+        if(ytPlayerInstance){ytPlayerInstance.loadVideoById(video.id);return;}
+        ytPlayerInstance=new YT.Player(player,{videoId:video.id,playerVars:{autoplay:1,rel:0,playsinline:1},events:{
+          onReady:event=>event.target.playVideo(),
+          onStateChange:event=>{if(event.data===YT.PlayerState.ENDED&&typeof window.nexoraPlayNextArtistSong==='function')window.nexoraPlayNextArtistSong()}
+        }});
+      }).catch(()=>{
+        player.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(video.id)+'?autoplay=1&rel=0';
+      });
+    }
     const safe=t=>String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     function play(video){
       if(!video||!video.id)return;
@@ -2774,6 +2803,17 @@ const expandedMusicItems=musicCollections.flatMap(c=>c.terms.map((term,i)=>{cons
       }
     }
     window.nexoraPlayFullTrack=async function(title,artist){const q=(String(title||'').trim()+' '+String(artist||'').trim()+' official audio').trim();input.value=q;await search(q,{autoPlay:true,title,artist})};
+    window.nexoraPlayNextArtistSong=function(){
+      const q=window.nexoraArtistAutoQueue;if(!q||!Array.isArray(q.tracks))return;
+      const nextIndex=q.index+1;if(nextIndex>=q.tracks.length){status.textContent='Artist song list finished. Choose another song.';return}
+      const next=q.tracks[nextIndex];q.index=nextIndex;
+      const title=next.trackName||next.name||'Next song';
+      const artistName=next.artistName||(next.artists||[]).map(a=>a.name).join(', ')||q.artist||activeArtist||'Artist';
+      let button=null;
+      if(next.trackName){button=results.closest('#page-music')?.querySelector('[data-public-play="'+nextIndex+'"]')||document.querySelector('[data-public-play="'+nextIndex+'"]')}
+      if(next.id){button=[...document.querySelectorAll('[data-play-track]')].find(b=>b.dataset.playTrack===String(next.id))||button}
+      playArtistTrack({title,artist:artistName,spotifyId:next.id||null,queue:q.tracks,queueIndex:nextIndex,row:button?.closest('.artist-track')});
+    };
     form.addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(q)search(q)});
   })();
 
