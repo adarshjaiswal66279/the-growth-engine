@@ -2717,22 +2717,10 @@ const expandedMusicItems=musicCollections.flatMap(c=>c.terms.map((term,i)=>{cons
     const player=document.getElementById('nexoraYTPlayer'),wrap=document.getElementById('nexoraYTPlayerWrap');
     const now=document.getElementById('nexoraYTNow'),external=document.getElementById('nexoraYTExternal');
     if(!form||!input||!results||!status||!player)return;
-    let nexoraYTHomeMarker=null;
-    window.nexoraMountYouTubeHub=function(panel){
-      const hub=document.getElementById('nexoraYouTubeHub');
-      const anchor=document.getElementById('nexoraArtistPlayer');
-      if(!hub||!anchor||!panel)return false;
-      if(!nexoraYTHomeMarker&&hub.parentNode){nexoraYTHomeMarker=document.createComment('NEXORA YouTube hub home');hub.parentNode.insertBefore(nexoraYTHomeMarker,hub);}
-      hub.hidden=false;hub.removeAttribute('hidden');
-      hub.style.cssText+=';display:block!important;visibility:visible!important;position:relative!important;width:100%;max-width:100%;box-sizing:border-box;margin:12px 0 16px;opacity:1!important;';
-      const heading=hub.querySelector('h2');if(heading)heading.textContent='Full-length songs · YouTube player';
-      if(hub.parentElement!==panel)panel.insertBefore(hub,anchor);
-      return true;
-    };
-    window.nexoraUnmountYouTubeHub=function(){
-      const hub=document.getElementById('nexoraYouTubeHub');
-      if(hub&&nexoraYTHomeMarker&&nexoraYTHomeMarker.parentNode){nexoraYTHomeMarker.parentNode.insertBefore(hub,nexoraYTHomeMarker.nextSibling);nexoraYTHomeMarker.remove();nexoraYTHomeMarker=null;hub.style.margin='18px 0 20px';}
-    };
+    // Keep the YouTube hub in its original page-level location. The floating mini-player
+    // uses position:fixed and must not be moved into the hideable artist-detail panel.
+    window.nexoraMountYouTubeHub=function(){return true;};
+    window.nexoraUnmountYouTubeHub=function(){return true;};
     // Search via current public Invidious instances, then Piped fallbacks.
     // Selected tracks play through YouTube's official embedded player.
     const invidious=['https://inv.nadeko.net','https://invidious.nerdvpn.de','https://yt.chocolatemoo53.com','https://invidious.tiekoetter.com'];
