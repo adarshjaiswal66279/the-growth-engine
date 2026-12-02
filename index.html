@@ -2576,40 +2576,81 @@ renderStats();
    e.target.value='';
  });
  $('gpayClearPreview').addEventListener('click',()=>{importState.rows=[];renderImportPreview();$('gpayImportStatus').textContent='Preview cleared.'}); 
- function parseNaturalExpenseBatch(raw){
-   let source=String(raw||'').replace(/\\s+/g,' ').trim();if(!source)throw new Error('Type or speak your expenses first.');
-   let baseDate=dayKey(),dateMatch=source.match(/\\b(today|aaj|आज|yesterday|kal|yesterday|परसों|parso|day before yesterday)\\b/i);
-   if(dateMatch){const w=dateMatch[0].toLowerCase();const d=new Date();if(/yesterday|kal/.test(w))d.setDate(d.getDate()-1);if(/parso|परसों|day before yesterday/.test(w))d.setDate(d.getDate()-2);baseDate=dayKey(d);source=source.replace(dateMatch[0],' ')}
-   const explicit=source.match(/\\b(\\d{1,2}[/-]\\d{1,2}[/-]\\d{2,4}|\\d{4}-\\d{2}-\\d{2})\\b/);
-   if(explicit){const parsed=parseDateValue(explicit[0]);if(parsed)baseDate=parsed;source=source.replace(explicit[0],' ')}
-   const dateTokens=[...source.matchAll(/\\b(today|aaj|आज|yesterday|kal)\\b/ig)];
-   const chunks=source.split(/\\s*(?:,|;|\\band\\b|\\baur\\b|और|\\bplus\\b)\\s*/i).filter(Boolean),rows=[];
-   for(let chunk of chunks){
-     let date=baseDate,dm=chunk.match(/\\b(today|aaj|आज|yesterday|kal|\\d{1,2}[/-]\\d{1,2}[/-]\\d{2,4}|\\d{4}-\\d{2}-\\d{2})\\b/i);
-     if(dm){if(/today|aaj|आज/i.test(dm[0]))date=dayKey();else if(/yesterday|kal/i.test(dm[0])){const d=new Date();d.setDate(d.getDate()-1);date=dayKey(d)}else date=parseDateValue(dm[0])||baseDate;chunk=chunk.replace(dm[0],' ')}
-     const am=chunk.match(/(?:₹|rs\\.?\\s*|inr\\s*)?([0-9][0-9,]*(?:\\.\\d{1,2})?)\\s*(?:rupees?|rs\\.?| रुपये)?/i);
-     if(!am)continue;const amount=Number(am[1].replace(/,/g,''));if(!Number.isFinite(amount)||amount<=0)continue;
-     let title=chunk.replace(am[0],' ').replace(/\\b(?:ka|ke|ki|mein|me|for|spent|on|expense|paid|rupees?|rs\\.?|inr)\\b/ig,' ').replace(/[₹]/g,' ').replace(/\\s+/g,' ').replace(/^[-: ]+|[-: ]+$/g,'').trim();
-     if(!title)continue;
-     title=title.replace(/\\b(veg|veggies|sabzi)\\b/ig,'vegetables').replace(/\\b(doodh)\\b/ig,'milk').slice(0,90);
-     const category=categoryGuess(title);
-     rows.push(makeImportRow(date,title,amount,''));
-   }
-   if(!rows.length)throw new Error('I could not confidently find expense amounts and names. Try: “Aaj 33 ka milk, 40 ki sabzi aur 50 travel”.');
-   const seen=new Set();return rows.filter(x=>{if(!x)return false;const k=x.date+'|'+x.amount+'|'+x.title.toLowerCase();if(seen.has(k))return false;seen.add(k);return true});
+ function smartDateISO(token, fallback){
+   const t=String(token||'').trim().toLowerCase();
+   if(!t)return fallback;
+   if(/^(today|aaj|आज)$/.test(t))return dayKey();
+   if(/^(yesterday|kal|कल)$/.test(t)){const d=new Date();d.setDate(d.getDate()-1);return dayKey(d)}
+   if(/^(parso|परसों|day before yesterday)$/.test(t)){const d=new Date();d.setDate(d.getDate()-2);return dayKey(d)}
+   let m=t.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);
+   if(m)return m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');
+   m=t.match(/^(\d{1,2})[-/.](\d{1,2})(?:[-/.](\d{2,4}))?$/);
+   if(m){let y=m[3]?Number(m[3]):new Date().getFullYear();if(y<100)y+=2000;return y+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0')}
+   m=t.match(/^(\d{1,2})\s+(jan|january|feb|february|mar|march|apr|april|may|jun|june|jul|july|aug|august|sep|sept|september|oct|october|nov|november|dec|december)(?:\s+(\d{4}))?$/i);
+   if(m){const months={jan:1,january:1,feb:2,february:2,mar:3,march:3,apr:4,april:4,may:5,jun:6,june:6,jul:7,july:7,aug:8,august:8,sep:9,sept:9,september:9,oct:10,october:10,nov:11,november:11,dec:12,december:12};return (m[3]||new Date().getFullYear())+'-'+String(months[m[2]]).padStart(2,'0')+'-'+m[1].padStart(2,'0')}
+   return fallback;
  }
- function detectQuickTransaction(raw){
-   const rows=parseNaturalExpenseBatch(raw);if(rows.length!==1)throw new Error('Multiple expenses detected. Use the batch review below.');return rows[0];
+ function smartExpenseCategory(title){
+   const t=String(title||'').toLowerCase();
+   const rules=[
+    ['Food',/milk|doodh|veg|vegetable|sabzi|grocery|ration|fruit|food|breakfast|lunch|dinner|snack|chai|tea|coffee|restaurant|swiggy|zomato|pizza|bread|dairy|paneer|egg|anda/],
+    ['Transport',/travel|metro|uber|ola|rapido|auto|rickshaw|cab|taxi|bus|train|rail|petrol|diesel|fuel|parking|toll/],
+    ['Shopping',/shopping|clothes|shirt|shoes|amazon|flipkart|myntra|mall|store|purchase/],
+    ['Study',/book|notebook|pen|college|course|exam|study|class|tuition|print|photocopy/],
+    ['Bills',/electric|electricity|water bill|recharge|mobile bill|broadband|wifi|internet bill/],
+    ['Health',/medicine|medical|doctor|hospital|clinic|pharmacy|tablet/],
+    ['Entertainment',/movie|cinema|netflix|spotify|game|concert/]
+   ];
+   for(const [name,re] of rules)if(re.test(t)){const match=(data.categories||[]).find(c=>String(c).toLowerCase()===name.toLowerCase());return match||name}
+   return (data.categories||[]).find(c=>String(c).toLowerCase()==='other')||'Other';
+ }
+ function parseNaturalExpenseBatch(raw){
+   const text=String(raw||'').replace(/\n/g,' ').replace(/\s+/g,' ').trim();
+   if(!text)throw new Error('Pehle expense type karo ya mic se bolo.');
+   const splitChunks=text.split(/\s*(?:,|;|\band\b|\baur\b|और|\bplus\b|\bthen\b)\s*/i).map(x=>x.trim()).filter(Boolean);
+   const rows=[];let currentDate=dayKey();
+   const dateRx=/\b(today|aaj|आज|yesterday|kal|कल|parso|परसों|day before yesterday|\d{4}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}[-/.]\d{1,2}(?:[-/.]\d{2,4})?|\d{1,2}\s+(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)(?:\s+\d{4})?)\b/i;
+   for(let chunk of splitChunks){
+     const dm=chunk.match(dateRx);
+     if(dm){currentDate=smartDateISO(dm[0],currentDate);chunk=chunk.replace(dm[0],' ')}
+     chunk=chunk.replace(/\b(?:ko|date|dated|on|for)\b/ig,' ').trim();
+     const amountRx=/(?:₹|rs\.?\s*|inr\s*)?(\d{1,7}(?:,\d{3})*(?:\.\d{1,2})?)\s*(?:rupees?|rs\.?|रुपये|रु)?/i;
+     const am=chunk.match(amountRx);
+     if(!am)continue;
+     const amount=Number(am[1].replace(/,/g,''));
+     if(!Number.isFinite(amount)||amount<=0)continue;
+     let title=chunk.slice(0,am.index)+' '+chunk.slice(am.index+am[0].length);
+     title=title.replace(/\b(?:maine|mene|main|spent|spend|paid|pay|expense|kharch|kharcha|ka|ke|ki|mein|me|par|pe|for|on|rupees?|rs\.?|inr|रुपये|रु|आज|कल)\b/ig,' ');
+     title=title.replace(/[₹:()[\]]/g,' ').replace(/\s+/g,' ').replace(/^[\s.,-]+|[\s.,-]+$/g,'').trim();
+     if(!title)continue;
+     title=title.replace(/\b(?:sabzi|sabji|veggies)\b/ig,'vegetables').replace(/\bdoodh\b/ig,'milk').replace(/\btraveling\b/ig,'travel').slice(0,90);
+     const d=smartDateISO(currentDate,currentDate);
+     rows.push({date:d,title,amount:Math.round(amount*100)/100,category:smartExpenseCategory(title),selected:true});
+   }
+   if(!rows.length)throw new Error('Expense samajh nahi aaya. Example: “Aaj 33 ka milk, 40 ki sabzi aur 50 travel mein”. Har item ke saath amount aur naam bolna.');
+   return rows;
  }
  function applyQuickTransaction(){
+   const status=$('quickExpenseStatus');
    try{
-     const rows=parseNaturalExpenseBatch($('quickExpenseText').value),known=new Set(data.items.map(x=>x.date+'|'+x.amount+'|'+String(x.title).toLowerCase()));
-     importState.rows=rows.filter(x=>!known.has(x.date+'|'+x.amount+'|'+x.title.toLowerCase()));renderImportPreview();
-     $('gpayImportStatus').textContent=importState.rows.length+' expense(s) detected from your text/voice. Review each entry and tap Save selected expenses.';
-     $('quickExpenseStatus').textContent=importState.rows.length+' expense(s) detected. Review date, name, amount and category below — nothing is saved until you confirm.';
-     $('gpayImportPreview').scrollIntoView({behavior:'smooth',block:'start'});notify(importState.rows.length+' expense(s) ready for review.');
-   }catch(err){$('quickExpenseStatus').textContent=err.message||'Could not detect expenses.'}
+     const rows=parseNaturalExpenseBatch($('quickExpenseText').value);
+     const added=rows.map(x=>({id:Date.now().toString(36)+Math.random().toString(36).slice(2,9),title:x.title,category:x.category,amount:x.amount,date:x.date,source:'smart-capture'}));
+     data.items.push(...added);save();renderAll();
+     status.textContent='✓ '+added.length+' expense(s) directly added to your history: '+added.map(x=>'₹'+x.amount+' '+x.title+' ('+x.date+')').join(' · ');
+     notify(added.length+' expenses added directly to NEXORA.');
+   }catch(err){status.textContent=err.message||'Could not understand those expenses.'}
  }
+ $('quickExpenseDetect').addEventListener('click',applyQuickTransaction);
+ $('quickExpenseMic').addEventListener('click',()=>{
+   const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+   if(!Speech){$('quickExpenseStatus').textContent='Voice recognition is not supported in this browser. Type your expenses instead.';return}
+   const rec=new Speech();rec.lang='hi-IN';rec.interimResults=false;rec.maxAlternatives=3;
+   $('quickExpenseStatus').textContent='Listening… Aaram se apne expenses bolo.';
+   rec.onresult=e=>{$('quickExpenseText').value=e.results[0][0].transcript;applyQuickTransaction()};
+   rec.onerror=e=>{$('quickExpenseStatus').textContent='Mic capture failed ('+(e.error||'unknown')+'). Microphone permission allow karo ya type karo.'};
+   try{rec.start()}catch(e){$('quickExpenseStatus').textContent='Microphone permission allow karke dobara try karo.'}
+ });
+ $('quickExpenseClipboard').addEventListener('click',async()=>{try{if(!navigator.clipboard||!navigator.clipboard.readText)throw new Error('Clipboard reading is not supported here. Paste the text instead.');const clip=await navigator.clipboard.readText();if(!clip.trim())throw new Error('Clipboard is empty. Copy the text first.');$('quickExpenseText').value=clip;applyQuickTransaction()}catch(err){$('quickExpenseStatus').textContent=err.message||'Clipboard access was blocked. Paste the text instead.'}});
  $('quickExpenseDetect').addEventListener('click',applyQuickTransaction);
  $('quickExpenseMic').addEventListener('click',()=>{
    const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
