@@ -6181,8 +6181,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    splash.style.display='flex';
    splash.style.visibility='visible';
    document.documentElement.classList.add('nexora-mobile-boot');
-   window.setTimeout(()=>{splash.classList.add('nms-exit');document.documentElement.classList.remove('nexora-mobile-boot')},650);
-   window.setTimeout(()=>{splash.style.display='none'},850);
+   window.setTimeout(()=>{splash.classList.add('nms-exit');document.documentElement.classList.remove('nexora-mobile-boot')},2000);
+   window.setTimeout(()=>{splash.style.display='none'},2650);
   }else{if(splash)splash.style.display='none';document.documentElement.classList.remove('nexora-mobile-boot');}
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
