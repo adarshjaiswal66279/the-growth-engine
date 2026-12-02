@@ -1759,6 +1759,14 @@ body{overflow-x:hidden}
           <div class="expense-field"><label for="expenseDate">Date</label><input id="expenseDate" type="date"></div>
         </div>
         <div class="expense-row" style="margin-top:10px"><button class="btn btn-primary" id="expenseAdd">＋ Add expense</button><input id="expenseNewCategory" maxlength="35" placeholder="Create your own category" style="max-width:230px"><button class="btn btn-light" id="expenseAddCategory">＋ Add category</button><span class="planner-note" style="margin:0">No daily cap or spending warnings.</span></div>
+        <div id="quickExpenseCapture" style="margin:16px 0;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--paper)">
+          <div class="planner-section-label" style="margin:0">QUICK CAPTURE · NO FILE UPLOAD</div>
+          <h3 style="margin:6px 0">Quick transaction capture</h3>
+          <p class="planner-muted" style="margin:0 0 10px">If your payment confirmation text is copied, tap Read clipboard. Or paste the bank/GPay notification below. NEXORA will detect the amount and suggest a category.</p>
+          <textarea id="quickExpenseText" rows="3" placeholder="Paste transaction message here — e.g. Rs. 250 paid to Metro..." style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical"></textarea>
+          <div class="expense-row" style="margin-top:9px;gap:8px"><button class="btn btn-primary btn-small" id="quickExpenseClipboard" type="button">↧ Read clipboard</button><button class="btn btn-light btn-small" id="quickExpenseDetect" type="button">Detect transaction</button></div>
+          <div id="quickExpenseStatus" class="planner-note" aria-live="polite" style="margin-top:8px">No bank login, UPI PIN or OTP is requested. Clipboard access works only after you tap and approve it.</div>
+        </div>
         <div id="gpayImportPanel">
           <div class="gpay-import-head"><div><div class="planner-section-label" style="margin:0">IMPORT · REVIEW · SAVE</div><h2 style="margin-top:6px">Google Pay statement import</h2><p>Upload a Google Pay PDF statement or a transaction CSV. Check every detected payment, edit its name/category, then save it to your expense history.</p></div><span style="font-size:25px">↧</span></div>
           <div class="gpay-upload-row"><input id="gpayStatementFile" type="file" accept=".pdf,.csv,text/csv,application/pdf"><button class="btn btn-light btn-small" id="gpayClearPreview" type="button">Clear preview</button><button class="btn btn-primary btn-small" id="gpaySaveSelected" type="button" disabled>Save selected expenses</button></div>
@@ -2561,7 +2569,27 @@ renderStats();
    }catch(err){importState.rows=[];renderImportPreview();status.textContent=err.message||'Could not read this statement.'}
    e.target.value='';
  });
- $('gpayClearPreview').addEventListener('click',()=>{importState.rows=[];renderImportPreview();$('gpayImportStatus').textContent='Preview cleared.'});
+ $('gpayClearPreview').addEventListener('click',()=>{importState.rows=[];renderImportPreview();$('gpayImportStatus').textContent='Preview cleared.'}); 
+ function detectQuickTransaction(raw){
+   const text=String(raw||'').replace(/\s+/g,' ').trim();if(!text)throw new Error('Paste a payment confirmation first.');
+   const amountMatch=text.match(/(?:₹|INR\s*|Rs\.?\s*)([0-9][0-9,]*(?:\.\d{1,2})?)/i)||text.match(/(?:paid|payment|debited|sent|transferred)[^0-9]{0,25}([0-9][0-9,]*(?:\.\d{1,2})?)/i);
+   if(!amountMatch)throw new Error('Could not detect the amount. Paste the full bank/GPay payment message.');
+   const amount=Number(amountMatch[1].replace(/,/g,''));if(!Number.isFinite(amount)||amount<=0)throw new Error('Detected amount is invalid.');
+   const dateMatch=text.match(/(\d{1,2}[/-]\d{1,2}[/-]\d{2,4}|\d{4}-\d{2}-\d{2})/);
+   let date=dayKey();if(dateMatch){const parsed=parseDateValue(dateMatch[1]);if(parsed)date=parsed}
+   let title=text.replace(amountMatch[0],' ').replace(/\b(?:upi|txn|transaction|ref(?:erence)?\s*(?:no|id)?|utr|rrn|id)\b[:#\s-]*[A-Z0-9-]+/ig,' ').replace(/\s+/g,' ').trim();
+   title=title.replace(/\b(?:your account|a\/c|account|debited|credited|has been|is successful|successfully|available balance|bal(?:ance)?|on)\b/ig,' ').replace(/\s+/g,' ').trim();
+   if(!title||title.length<3)title='UPI payment';
+   title=title.slice(0,90);
+   const category=categoryGuess(title);
+   return {title,amount,date,category};
+ }
+ function applyQuickTransaction(){
+   try{const x=detectQuickTransaction($('quickExpenseText').value);$('expenseTitle').value=x.title;$('expenseAmount').value=x.amount;$('expenseDate').value=x.date;$('expenseCategory').value=data.categories.includes(x.category)?x.category:(data.categories.includes('Other')?'Other':data.categories[0]);$('quickExpenseStatus').textContent='Detected ₹'+x.amount.toFixed(2)+' · '+x.title+' · '+$('expenseCategory').value+'. Check the fields above, then tap Add expense to save.';$('expenseTitle').scrollIntoView({behavior:'smooth',block:'center'});notify('Transaction detected. Review and tap Add expense.')}catch(err){$('quickExpenseStatus').textContent=err.message||'Could not detect transaction.'}
+ }
+ $('quickExpenseDetect').addEventListener('click',applyQuickTransaction);
+ $('quickExpenseClipboard').addEventListener('click',async()=>{try{if(!navigator.clipboard||!navigator.clipboard.readText)throw new Error('Clipboard reading is not supported here. Paste the transaction text in the box instead.');const clip=await navigator.clipboard.readText();if(!clip.trim())throw new Error('Clipboard is empty. Copy the payment message first, then try again.');$('quickExpenseText').value=clip;applyQuickTransaction()}catch(err){$('quickExpenseStatus').textContent=err.message||'Clipboard access was blocked. Paste the message in the box instead.'}});
+
  $('gpaySaveSelected').addEventListener('click',()=>{
    const entries=[...$('gpayImportPreview').querySelectorAll('.gpay-preview-row')],added=[];entries.forEach(el=>{const i=Number(el.dataset.importRow),x=importState.rows[i];if(!x||!el.querySelector('.gpay-select').checked)return;const title=el.querySelector('.gpay-title').value.trim(),date=el.querySelector('.gpay-date').value,amount=Number(el.querySelector('.gpay-amount').value),category=el.querySelector('.gpay-category').value;if(!title||!date||!Number.isFinite(amount)||amount<=0)return;const duplicate=data.items.some(y=>(x.sourceKey&&y.sourceKey===x.sourceKey)||(!x.sourceKey&&y.date===date&&y.amount===amount&&String(y.title).toLowerCase()===title.toLowerCase()));if(!duplicate){added.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),title,category,amount:Math.round(amount*100)/100,date,source:'gpay-import',sourceKey:x.sourceKey})}});
    if(!added.length){notify('No new valid transactions selected.');return}data.items.push(...added);save();importState.rows=[];renderImportPreview();renderAll();$('gpayImportStatus').textContent=added.length+' expense(s) saved to your NEXORA history.';notify(added.length+' GPay transaction(s) imported.');
