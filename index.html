@@ -2597,30 +2597,35 @@ renderStats();
  $('quickExpenseClipboard').addEventListener('click',async()=>{try{if(!navigator.clipboard||!navigator.clipboard.readText)throw new Error('Clipboard reading is not supported here. Paste the transaction text in the box instead.');const clip=await navigator.clipboard.readText();if(!clip.trim())throw new Error('Clipboard is empty. Copy the payment message first, then try again.');$('quickExpenseText').value=clip;applyQuickTransaction()}catch(err){$('quickExpenseStatus').textContent=err.message||'Clipboard access was blocked. Paste the message in the box instead.'}});
 
  function parseSmsExpenseMessage(item){
-   const body=String(item.body||'').replace(/\\s+/g,' ').trim();
-   const amountMatch=body.match(/(?:₹|INR\\s*|Rs\\.?\\s*)([0-9][0-9,]*(?:\\.[0-9]{1,2})?)/i)||body.match(/(?:debited|spent|paid|sent|transferred)[^0-9]{0,30}([0-9][0-9,]*(?:\\.[0-9]{1,2})?)/i);
+   const body=String(item.body||'').replace(/\s+/g,' ').trim();
+   const amountMatch=body.match(/(?:₹|INR\s*|Rs\.?\s*)([0-9][0-9,]*(?:\.[0-9]{1,2})?)/i)||body.match(/(?:debited|spent|paid|sent|transferred)[^0-9]{0,30}([0-9][0-9,]*(?:\.[0-9]{1,2})?)/i);
    if(!amountMatch)return null;
    const amount=Number(amountMatch[1].replace(/,/g,''));if(!Number.isFinite(amount)||amount<=0)return null;
    const date=dayKey(new Date(Number(item.date)||Date.now()));
-   let title=body.replace(amountMatch[0],' ').replace(/\\b(?:upi|txn|transaction|ref(?:erence)?\\s*(?:no|id)?|utr|rrn|id)\\b[:#\\s-]*[A-Z0-9-]+/ig,' ').replace(/\\s+/g,' ').trim();
-   title=title.replace(/\\b(?:your account|a\\/c|account|debited|has been|is successful|successfully|available balance|bal(?:ance)?|on|for)\\b/ig,' ').replace(/\\s+/g,' ').trim();
-   title=title.replace(/^[:;,.\\- ]+|[:;,.\\- ]+$/g,'').slice(0,90)||'UPI payment';
+   let title=body.replace(amountMatch[0],' ').replace(/\b(?:upi|txn|transaction|ref(?:erence)?\s*(?:no|id)?|utr|rrn|id)\b[:#\s-]*[A-Z0-9-]+/ig,' ').replace(/\s+/g,' ').trim();
+   title=title.replace(/\b(?:your account|a\/c|account|debited|has been|is successful|successfully|available balance|bal(?:ance)?|on|for)\b/ig,' ').replace(/\s+/g,' ').trim();
+   title=title.replace(/^[:;,.\- ]+|[:;,.\- ]+$/g,'').slice(0,90)||'UPI payment';
    return makeImportRow(date,title,amount,'sms:'+String(item.id));
  }
+ window.addEventListener('message',event=>{
+   if(!window.NexoraSmsBridge||!event.data)return;
+   const status=$('smsExpenseSyncStatus');
+   if(event.data==='permission_denied'){status.textContent='SMS permission was not granted. Allow SMS access in Android settings and try again.';return}
+   let messages;try{messages=JSON.parse(event.data)}catch(e){return}
+   if(!Array.isArray(messages))return;
+   const known=new Set(data.items.map(x=>x.sourceKey).filter(Boolean));
+   const rows=messages.map(parseSmsExpenseMessage).filter(Boolean).filter(x=>!known.has(x.sourceKey));
+   const seen=new Set();importState.rows=rows.filter(x=>{if(seen.has(x.sourceKey))return false;seen.add(x.sourceKey);return true});
+   renderImportPreview();
+   status.textContent=importState.rows.length+' new debit SMS transaction(s) found. Review/edit below, then tap Save selected expenses.';
+   $('gpayImportStatus').textContent='SMS scan complete. '+importState.rows.length+' new transaction(s) ready for review.';
+   $('gpayImportPreview').scrollIntoView({behavior:'smooth',block:'start'});
+ });
  $('smsExpenseSyncButton')?.addEventListener('click',()=>{
    const status=$('smsExpenseSyncStatus');
-   if(!window.NexoraSmsBridge){status.textContent='Open NEXORA using the Android SMS Sync app. Browser/PWA cannot read SMS.';return}
-   if(!window.NexoraSmsBridge.hasPermission()){status.textContent='SMS permission is needed. Approve it in the Android permission prompt, then scan again.';window.NexoraSmsBridge.requestPermission();return}
-   try{
-     const messages=JSON.parse(window.NexoraSmsBridge.getDebitMessages()||'[]');
-     const known=new Set(data.items.map(x=>x.sourceKey).filter(Boolean));
-     const rows=messages.map(parseSmsExpenseMessage).filter(Boolean).filter(x=>!known.has(x.sourceKey));
-     const seen=new Set();importState.rows=rows.filter(x=>{if(seen.has(x.sourceKey))return false;seen.add(x.sourceKey);return true});
-     renderImportPreview();
-     status.textContent=importState.rows.length+' new debit SMS transaction(s) found. Review/edit below, then tap Save selected expenses.';
-     $('gpayImportStatus').textContent='SMS scan complete. '+importState.rows.length+' new transaction(s) ready for review.';
-     $('gpayImportPreview').scrollIntoView({behavior:'smooth',block:'start'});
-   }catch(error){status.textContent='Could not scan SMS. Check the Android SMS permission and try again.'}
+   if(!window.NexoraSmsBridge||!window.NexoraSmsBridge.postMessage){status.textContent='Open NEXORA using the Android SMS Sync app. Browser/PWA cannot read SMS.';return}
+   status.textContent='Checking your phone inbox for debit/payment messages…';
+   window.NexoraSmsBridge.postMessage('scan_sms');
  });
  $('gpaySaveSelected').addEventListener('click',()=>{
    const entries=[...$('gpayImportPreview').querySelectorAll('.gpay-preview-row')],added=[];entries.forEach(el=>{const i=Number(el.dataset.importRow),x=importState.rows[i];if(!x||!el.querySelector('.gpay-select').checked)return;const title=el.querySelector('.gpay-title').value.trim(),date=el.querySelector('.gpay-date').value,amount=Number(el.querySelector('.gpay-amount').value),category=el.querySelector('.gpay-category').value;if(!title||!date||!Number.isFinite(amount)||amount<=0)return;const duplicate=data.items.some(y=>(x.sourceKey&&y.sourceKey===x.sourceKey)||(!x.sourceKey&&y.date===date&&y.amount===amount&&String(y.title).toLowerCase()===title.toLowerCase()));if(!duplicate){added.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),title,category,amount:Math.round(amount*100)/100,date,source:'gpay-import',sourceKey:x.sourceKey})}});
