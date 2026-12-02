@@ -2443,48 +2443,12 @@ renderStats();
  }
  function playArtistTrack({title,artist,previewUrl,spotifyId,queue,queueIndex}){
    const host=$('nexoraArtistPlayer');if(!host)return;
-   const run=++spotifyPlaybackRun;spotifyEmbedController=null;
-   host.hidden=false;
    const safeTitle=esc(title||'Selected song'),safeArtist=esc(artist||activeArtist||'Artist');
    const spotifyUrl=spotifySongUrl(title,artist,spotifyId);
-   const spotifyLink=`<a href="${esc(spotifyUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;margin-top:10px;color:#1ed760;font-weight:800;text-decoration:none">Double tap to listen full song on Spotify ↗</a>`;
-   if(spotifyId){
-     host.innerHTML=`<strong>▶ ${safeTitle} · ${safeArtist}</strong><div id="nexoraSpotifyEmbedTarget" style="width:100%;min-height:152px;margin-top:8px"></div>${spotifyLink}<small data-spotify-queue-status style="display:block;color:#9ab2a2;margin-top:5px">Full playback depends on Spotify account, region and eligibility. Next song from this album will be queued automatically when Spotify reports the track has ended.</small>`;
-     if(Array.isArray(queue)&&queue.length&&Number.isInteger(queueIndex))playSpotifyQueueItem(queue,queueIndex,host,run);
-     else playSpotifyQueueItem([{id:spotifyId,name:title}],0,host,run);
-   }else if(previewUrl){
-     // Keep one audio element alive and advance through the artist-wide preview queue.
-     // Replacing the element on every ended event can lose autoplay permission on mobile browsers.
-     const playableQueue=Array.isArray(queue)&&queue.length?queue.filter(t=>t&&t.previewUrl):[];
-     let currentIndex=Number.isInteger(queueIndex)?queueIndex:0;
-     const current=playableQueue[currentIndex]||null;
-     host.innerHTML=`<strong data-preview-title>▶ ${safeTitle} · ${safeArtist}</strong><audio id="nexoraArtistAudio" controls autoplay preload="auto" playsinline src="${esc(previewUrl)}">Your browser does not support audio playback.</audio>${spotifyLink}<small data-preview-status style="display:block;color:#9ab2a2;margin-top:5px">30-second preview playing in Nexora. The next available song by this artist will start automatically.</small>`;
-     const audio=host.querySelector('#nexoraArtistAudio');
-     if(audio){
-       audio.addEventListener('ended',()=>{
-         if(currentIndex+1<playableQueue.length){
-           currentIndex++;
-           const next=playableQueue[currentIndex];
-           const nextTitle=next.trackName||next.name||'Next song';
-           const nextArtist=next.artistName||artist||activeArtist||'Artist';
-           const titleEl=host.querySelector('[data-preview-title]');
-           const statusEl=host.querySelector('[data-preview-status]');
-           if(titleEl)titleEl.textContent='▶ '+nextTitle+' · '+nextArtist;
-           if(statusEl)statusEl.textContent='Now loading next song: '+nextTitle;
-           audio.src=next.previewUrl;
-           audio.load();
-           const playNext=()=>audio.play().then(()=>{if(statusEl)statusEl.textContent='Now playing: '+nextTitle+' · next song will play automatically';}).catch(()=>{if(statusEl)statusEl.textContent='Tap Play to start '+nextTitle+'; your browser blocked automatic playback.';});
-           playNext();
-         }else{
-           const note=host.querySelector('[data-preview-status]');
-           if(note)note.textContent='All available artist previews finished. Open Spotify above for full songs.';
-         }
-       });
-       audio.play().catch(()=>{const note=host.querySelector('[data-preview-status]');if(note)note.textContent='Tap Play to start the preview.';});
-     }
-   }else{
-     host.innerHTML=`<strong>${safeTitle}</strong>${spotifyLink}<small style="display:block;color:#9ab2a2;margin-top:5px">No preview is available in Nexora. Open the full track on Spotify using the link above.</small>`;
-   }
+   host.hidden=false;
+   host.innerHTML=`<strong>♫ ${safeTitle} · ${safeArtist}</strong><small style="display:block;color:#9ab2a2;margin-top:6px">Finding the full-length version inside NEXORA…</small><a href="${esc(spotifyUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;margin-top:9px;color:#1ed760;font-weight:800;text-decoration:none">Spotify full track ↗</a>`;
+   if(typeof window.nexoraPlayFullTrack==='function')window.nexoraPlayFullTrack(title||'Selected song',artist||activeArtist||'Artist');
+   else {const note=host.querySelector('small');if(note)note.textContent='Full-length search is loading. Use the Spotify link if it is unavailable.';}
    host.scrollIntoView({behavior:'smooth',block:'nearest'});
  }
  async function loadPublicArtistCatalogue(name){
@@ -2761,7 +2725,7 @@ const expandedMusicItems=musicCollections.flatMap(c=>c.terms.map((term,i)=>{cons
       wrap.hidden=false;
       wrap.scrollIntoView({behavior:'smooth',block:'nearest'});
     }
-    async function search(q){
+    async function search(q,options={}){
       status.textContent='Searching for full songs…';results.innerHTML='';
       external.href='https://www.youtube.com/results?search_query='+encodeURIComponent(q);
       let data=null,lastError=null;
@@ -2792,7 +2756,33 @@ const expandedMusicItems=musicCollections.flatMap(c=>c.terms.map((term,i)=>{cons
         if(!id&&v.url){const m=v.url.match(/[?&]v=([^&]+)/);id=m?m[1]:v.url.split('/').filter(Boolean).pop()}
         play({id,title:v.title});
       }));
+      if(options.autoPlay){
+        const norm=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+        const wanted=norm(options.title),singer=norm(options.artist);
+        const ranked=data.map(v=>{
+          const label=norm((v.title||'')+' '+(v.uploaderName||v.uploader||v.channel||''));
+          let score=0;
+          if(wanted&&label.includes(wanted))score+=110;
+          if(singer&&label.includes(singer))score+=45;
+          if(/official|audio|lyrics|lyric video/.test(label))score+=8;
+          if(/shorts|teaser|trailer|30 sec|30 second|snippet|preview|karaoke|cover version/.test(label))score-=90;
+          const id=v.id||((v.url||'').match(/[?&]v=([^&]+)/)||[])[1]||((v.url||'').split('/').filter(Boolean).pop());
+          return {v,score,id};
+        }).filter(x=>x.id).sort((a,b)=>b.score-a.score);
+        const best=ranked[0];
+        if(best&&best.score>=110){
+          play({id:best.id,title:best.v.title||options.title});
+          status.textContent='Playing a full-length YouTube result for '+(options.title||'your song')+'. If it is not the correct version, choose another result below.';
+        }else{
+          status.textContent='Choose the correct full-length version below. Short previews are not selected automatically.';
+        }
+      }
     }
+    window.nexoraPlayFullTrack=async function(title,artist){
+      const q=(String(title||'').trim()+' '+String(artist||'').trim()+' official audio').trim();
+      input.value=q;
+      await search(q,{autoPlay:true,title,artist});
+    };
     form.addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(q)search(q)});
   })();
 
