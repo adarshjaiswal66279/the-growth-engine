@@ -999,7 +999,9 @@ body{overflow-x:hidden}
 .nexora-hide-todo{display:none!important}.nexora-task-extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:2px 0 12px;padding:13px;border:1px solid #64dfff25;border-radius:15px;background:linear-gradient(135deg,#0f2034aa,#1a1b35aa)}.nexora-task-wide{grid-column:1/-1}.nexora-task-extra [hidden]{display:none!important}.nexora-task-extra input,.nexora-task-extra select,.nexora-task-extra textarea{width:100%;min-width:0}.student-challenge-card{background:radial-gradient(ellipse at 100% 0,#6d5aff32,transparent 40%),radial-gradient(ellipse at 0 100%,#32c6e733,transparent 45%),linear-gradient(135deg,#101d32,#10182a 60%,#1b1b38)!important;border:1px solid #64dfff4d!important;box-shadow:0 18px 50px #02071355!important;animation:nexoraMissionEnter .7s cubic-bezier(.2,.8,.2,1) both}.student-challenge-card:before{content:"";position:absolute;inset:-70% auto auto -15%;width:50%;height:240%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,#ffffff08,transparent);pointer-events:none;animation:nexoraMissionShimmer 9s linear infinite}.student-mission-task{position:relative;margin:6px 0;padding:12px 13px!important;border:1px solid #ffffff12!important;border-radius:12px;background:#ffffff04;transition:transform .2s,border-color .2s,background .2s}.student-mission-task:hover{transform:translateX(4px);border-color:#6de4ff70!important;background:#6de4ff0c}.student-mission-task input{width:18px!important;height:18px!important}.student-mission-task.is-done{background:#45d6a50b;border-color:#4ad9ac40!important}.student-mission-task .mission-more{opacity:.7}.student-challenge-progress{height:7px!important;border-radius:20px;overflow:hidden;background:#ffffff10!important}.student-challenge-progress span{border-radius:20px;background:linear-gradient(90deg,#61e8ff,#a18aff,#5ce4b3)!important;transition:width .7s cubic-bezier(.2,.8,.2,1)!important;box-shadow:0 0 15px #62e5ff66}.nexora-completion-backdrop{position:fixed;inset:0;z-index:999999;background:#030816d9;backdrop-filter:blur(12px);display:grid;place-items:center;padding:18px;animation:nexoraFade .2s ease}.nexora-completion-modal{width:min(520px,100%);max-height:90vh;overflow:auto;border:1px solid #71e5ff55;border-radius:22px;padding:22px;background:radial-gradient(ellipse at 100% 0,#7b65ff22,transparent 48%),linear-gradient(145deg,#14243b,#0b1323);color:#f0f7ff;box-shadow:0 25px 90px #0009;animation:nexoraModalUp .32s cubic-bezier(.2,.8,.2,1)}.nexora-completion-modal h2{margin:6px 0 4px}.nexora-completion-modal p{color:#9db2ce;font-size:12px}.nexora-completion-modal label{display:block;font-size:11px;color:#a9bfd8;margin:12px 0 5px}.nexora-completion-modal select,.nexora-completion-modal input,.nexora-completion-modal textarea{width:100%;padding:11px;border:1px solid #ffffff20;border-radius:10px;background:#0a1525;color:#f3f8ff}.nexora-completion-modal .nexora-modal-actions{display:flex;gap:9px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}.nexora-completion-modal .nexora-modal-actions button{padding:10px 14px;border-radius:10px;border:1px solid #ffffff25;cursor:pointer}.nexora-completion-modal .nexora-modal-save{background:linear-gradient(100deg,#62e7ff,#a8a0ff);color:#071323;font-weight:800;border:0!important}.nexora-modal-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.nexora-modal-wide{grid-column:1/-1}@keyframes nexoraMissionEnter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}@keyframes nexoraMissionShimmer{0%{left:-80%}100%{left:140%}}@keyframes nexoraFade{from{opacity:0}to{opacity:1}}@keyframes nexoraModalUp{from{opacity:0;transform:translateY(15px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}@media(max-width:620px){.nexora-task-extra,.nexora-modal-form-grid{grid-template-columns:1fr}.nexora-task-wide,.nexora-modal-wide{grid-column:auto}.student-challenge-card{padding:14px!important}}
 </style><style id="nexora-mobile-boot-critical">
 @media screen and (max-width:760px) {
-  html.nexora-mobile-boot .app { visibility:hidden!important; }
+  html,body { background:#050b16!important; }
+  /* Keep the app rendered behind the splash to avoid a white first paint. */
+  html.nexora-mobile-boot .app { visibility:visible!important; }
 }
 </style>
 <script id="nexora-mobile-boot-critical-script">
@@ -3725,15 +3727,7 @@ ${verify||'Check the original source, date, supporting data and alternative pers
 @media(max-width:640px){#page-productivity .planner-hero{padding:14px}#page-productivity .planner-clock{font-size:clamp(27px,8vw,38px)}#page-productivity .planner-layout{grid-template-columns:minmax(0,1fr)}#page-productivity .focus-dial{width:155px}#page-productivity .custom-focus-fields{grid-template-columns:1fr 1fr}#page-productivity .custom-focus-fields .btn{grid-column:1/-1}}
 </style>
 
-<script>
-// Register the PWA worker only on the secure GitHub Pages origin.
-if ('serviceWorker' in navigator && location.protocol === 'https:') {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./service-worker.js', { scope: './', updateViaCache: 'none' })
-      .catch((error) => console.warn('NEXORA offline support could not start:', error));
-  });
-}
-</script>
+<!-- PWA registration is handled once by nexora-pwa-update-manager below. -->
 
 <script>
 /* Daily Reflection: a private, browser-local learning habit. */
@@ -6187,8 +6181,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    splash.style.display='flex';
    splash.style.visibility='visible';
    document.documentElement.classList.add('nexora-mobile-boot');
-   window.setTimeout(()=>{splash.classList.add('nms-exit');document.documentElement.classList.remove('nexora-mobile-boot')},2000);
-   window.setTimeout(()=>{splash.style.display='none'},2650);
+   window.setTimeout(()=>{splash.classList.add('nms-exit');document.documentElement.classList.remove('nexora-mobile-boot')},650);
+   window.setTimeout(()=>{splash.style.display='none'},850);
   }else{if(splash)splash.style.display='none';document.documentElement.classList.remove('nexora-mobile-boot');}
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
@@ -6330,4 +6324,22 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 @keyframes nmsLogoSweep{0%{transform:translateX(-110%);opacity:0}20%{opacity:1}100%{transform:translateX(110%);opacity:0}}
 @keyframes nmsLogoRing{0%{transform:scale(.5);opacity:0}35%{opacity:.7}100%{transform:scale(1.35);opacity:0}}
 @media(prefers-reduced-motion:reduce){#nexora-mobile-splash-v1 .nms-content,#nexora-mobile-splash-v1 .nms-orbit,#nexora-mobile-splash-v1 .nms-orbit:before,#nexora-mobile-splash-v1 .nms-orbit:after,#nexora-mobile-splash-v1 .nms-orbit svg{animation:none!important}}
+</style>
+<!-- Mobile startup performance patch: retain the logo splash but remove costly continuous effects. -->
+<style id="nexora-mobile-startup-performance-v1">
+@media(max-width:760px){
+ html,body{background:#050b16!important}
+ #nexora-mobile-splash-v1{background:radial-gradient(circle at 50% 48%,#14294a 0%,#071426 52%,#030914 100%)!important;transition:opacity .16s ease,visibility .16s ease!important}
+ #nexora-mobile-splash-v1 .nms-stars,
+ #nexora-mobile-splash-v1 .nms-content,
+ #nexora-mobile-splash-v1 .nms-orbit,
+ #nexora-mobile-splash-v1 .nms-orbit:before,
+ #nexora-mobile-splash-v1 .nms-orbit:after,
+ #nexora-mobile-splash-v1 .nms-orbit svg,
+ #nexora-mobile-splash-v1:before,
+ #nexora-mobile-splash-v1:after{animation:none!important;filter:none!important}
+ #nexora-mobile-splash-v1 .nms-orbit{width:132px!important;height:132px!important;box-shadow:0 0 28px #36dfff22,inset 0 0 22px #7865ff18!important}
+ #nexora-mobile-splash-v1 .nms-orbit svg{width:82px!important;height:82px!important}
+}
+@media(prefers-reduced-motion:reduce){#nexora-mobile-splash-v1{transition:none!important}}
 </style>
