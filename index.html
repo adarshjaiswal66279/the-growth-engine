@@ -1759,6 +1759,12 @@ body{overflow-x:hidden}
           <div class="expense-field"><label for="expenseDate">Date</label><input id="expenseDate" type="date"></div>
         </div>
         <div class="expense-row" style="margin-top:10px"><button class="btn btn-primary" id="expenseAdd">＋ Add expense</button><input id="expenseNewCategory" maxlength="35" placeholder="Create your own category" style="max-width:230px"><button class="btn btn-light" id="expenseAddCategory">＋ Add category</button><span class="planner-note" style="margin:0">No daily cap or spending warnings.</span></div>
+        <div id="smsExpenseSync" style="margin:16px 0;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--paper)">
+          <div class="planner-section-label" style="margin:0">ANDROID COMPANION · PRIVATE ON-DEVICE IMPORT</div>
+          <h3 style="margin:6px 0">Sync debit SMS from this phone</h3>
+          <p class="planner-muted" style="margin:0 0 10px">In the NEXORA Android app, allow SMS access, then scan your inbox for debit/payment alerts. Detected transactions appear below for review before saving. SMS content is processed on this device and is not uploaded.</p>
+          <div class="expense-row" style="margin-top:9px;gap:8px"><button class="btn btn-primary btn-small" id="smsExpenseSyncButton" type="button">↻ Scan debit SMS</button><span id="smsExpenseSyncStatus" class="planner-note" aria-live="polite">Available in the NEXORA Android companion app.</span></div>
+        </div>
         <div id="quickExpenseCapture" style="margin:16px 0;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--paper)">
           <div class="planner-section-label" style="margin:0">QUICK CAPTURE · NO FILE UPLOAD</div>
           <h3 style="margin:6px 0">Quick transaction capture</h3>
@@ -2590,6 +2596,32 @@ renderStats();
  $('quickExpenseDetect').addEventListener('click',applyQuickTransaction);
  $('quickExpenseClipboard').addEventListener('click',async()=>{try{if(!navigator.clipboard||!navigator.clipboard.readText)throw new Error('Clipboard reading is not supported here. Paste the transaction text in the box instead.');const clip=await navigator.clipboard.readText();if(!clip.trim())throw new Error('Clipboard is empty. Copy the payment message first, then try again.');$('quickExpenseText').value=clip;applyQuickTransaction()}catch(err){$('quickExpenseStatus').textContent=err.message||'Clipboard access was blocked. Paste the message in the box instead.'}});
 
+ function parseSmsExpenseMessage(item){
+   const body=String(item.body||'').replace(/\\s+/g,' ').trim();
+   const amountMatch=body.match(/(?:₹|INR\\s*|Rs\\.?\\s*)([0-9][0-9,]*(?:\\.[0-9]{1,2})?)/i)||body.match(/(?:debited|spent|paid|sent|transferred)[^0-9]{0,30}([0-9][0-9,]*(?:\\.[0-9]{1,2})?)/i);
+   if(!amountMatch)return null;
+   const amount=Number(amountMatch[1].replace(/,/g,''));if(!Number.isFinite(amount)||amount<=0)return null;
+   const date=dayKey(new Date(Number(item.date)||Date.now()));
+   let title=body.replace(amountMatch[0],' ').replace(/\\b(?:upi|txn|transaction|ref(?:erence)?\\s*(?:no|id)?|utr|rrn|id)\\b[:#\\s-]*[A-Z0-9-]+/ig,' ').replace(/\\s+/g,' ').trim();
+   title=title.replace(/\\b(?:your account|a\\/c|account|debited|has been|is successful|successfully|available balance|bal(?:ance)?|on|for)\\b/ig,' ').replace(/\\s+/g,' ').trim();
+   title=title.replace(/^[:;,.\\- ]+|[:;,.\\- ]+$/g,'').slice(0,90)||'UPI payment';
+   return makeImportRow(date,title,amount,'sms:'+String(item.id));
+ }
+ $('smsExpenseSyncButton')?.addEventListener('click',()=>{
+   const status=$('smsExpenseSyncStatus');
+   if(!window.NexoraSmsBridge){status.textContent='Open NEXORA using the Android SMS Sync app. Browser/PWA cannot read SMS.';return}
+   if(!window.NexoraSmsBridge.hasPermission()){status.textContent='SMS permission is needed. Approve it in the Android permission prompt, then scan again.';window.NexoraSmsBridge.requestPermission();return}
+   try{
+     const messages=JSON.parse(window.NexoraSmsBridge.getDebitMessages()||'[]');
+     const known=new Set(data.items.map(x=>x.sourceKey).filter(Boolean));
+     const rows=messages.map(parseSmsExpenseMessage).filter(Boolean).filter(x=>!known.has(x.sourceKey));
+     const seen=new Set();importState.rows=rows.filter(x=>{if(seen.has(x.sourceKey))return false;seen.add(x.sourceKey);return true});
+     renderImportPreview();
+     status.textContent=importState.rows.length+' new debit SMS transaction(s) found. Review/edit below, then tap Save selected expenses.';
+     $('gpayImportStatus').textContent='SMS scan complete. '+importState.rows.length+' new transaction(s) ready for review.';
+     $('gpayImportPreview').scrollIntoView({behavior:'smooth',block:'start'});
+   }catch(error){status.textContent='Could not scan SMS. Check the Android SMS permission and try again.'}
+ });
  $('gpaySaveSelected').addEventListener('click',()=>{
    const entries=[...$('gpayImportPreview').querySelectorAll('.gpay-preview-row')],added=[];entries.forEach(el=>{const i=Number(el.dataset.importRow),x=importState.rows[i];if(!x||!el.querySelector('.gpay-select').checked)return;const title=el.querySelector('.gpay-title').value.trim(),date=el.querySelector('.gpay-date').value,amount=Number(el.querySelector('.gpay-amount').value),category=el.querySelector('.gpay-category').value;if(!title||!date||!Number.isFinite(amount)||amount<=0)return;const duplicate=data.items.some(y=>(x.sourceKey&&y.sourceKey===x.sourceKey)||(!x.sourceKey&&y.date===date&&y.amount===amount&&String(y.title).toLowerCase()===title.toLowerCase()));if(!duplicate){added.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),title,category,amount:Math.round(amount*100)/100,date,source:'gpay-import',sourceKey:x.sourceKey})}});
    if(!added.length){notify('No new valid transactions selected.');return}data.items.push(...added);save();importState.rows=[];renderImportPreview();renderAll();$('gpayImportStatus').textContent=added.length+' expense(s) saved to your NEXORA history.';notify(added.length+' GPay transaction(s) imported.');
