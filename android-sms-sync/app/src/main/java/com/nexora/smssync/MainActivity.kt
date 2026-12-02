@@ -78,13 +78,19 @@ class MainActivity : Activity() {
         Thread {
             try {
                 val messages = scanDebitMessages()
-                val json = messages.toString()
-                val encoded = Base64.encodeToString(json.toByteArray(Charsets.UTF_8), Base64.URL_SAFE or Base64.NO_WRAP or Base64.NO_PADDING)
+                var json = messages.toString()
+                var encoded = Base64.encodeToString(json.toByteArray(Charsets.UTF_8), Base64.URL_SAFE or Base64.NO_WRAP or Base64.NO_PADDING)
+                while (encoded.length > 700000 && messages.length() > 1) {
+                    messages.remove(messages.length() - 1)
+                    json = messages.toString()
+                    encoded = Base64.encodeToString(json.toByteArray(Charsets.UTF_8), Base64.URL_SAFE or Base64.NO_WRAP or Base64.NO_PADDING)
+                }
                 val target = "https://adarshjaiswal66279.github.io/the-growth-engine/#nexoraSmsImport=" + encoded
                 runOnUiThread {
                     status.text = "${messages.length()} debit/payment SMS message(s) found. Opening your existing NEXORA Expense Tracker…"
                     scanButton.isEnabled = true
-                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(target)))
+                    val chromeIntent = Intent(Intent.ACTION_VIEW, Uri.parse(target)).setPackage("com.android.chrome")
+                    try { startActivity(chromeIntent) } catch (_: Exception) { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(target))) }
                 }
             } catch (e: Exception) {
                 runOnUiThread {
