@@ -2592,6 +2592,16 @@ renderStats();
  }
  function smartExpenseCategory(title){
    const t=String(title||'').toLowerCase();
+   const hindiRules=[
+    ['Food',/दूध|सब्जी|किराना|राशन|फल|अंडा|चाय/],
+    ['Transport',/मेट्रो|ऑटो|पेट्रोल|डीजल|बस का किराया/],
+    ['Shopping',/कपड़े|जूते|खरीदारी/],
+    ['Study',/किताब|कॉपी|पढ़ाई|फोटोकॉपी/],
+    ['Bills',/बिजली|पानी का बिल|रिचार्ज/],
+    ['Health',/दवा|डॉक्टर|अस्पताल/],
+    ['Personal',/किराया|धुलाई|नाई/]
+   ];
+   for(const [name,re] of hindiRules)if(re.test(t)){const match=(data.categories||[]).find(c=>String(c).toLowerCase()===name.toLowerCase());return match||name}
    const rules=[
     ['Food',/\b(milk|doodh|दूध|veg|vegetable|sabzi|sabji|सब्जी|grocery|kirana|किराना|ration|राशन|fruit|फल|food|breakfast|lunch|dinner|snack|chai|चाय|tea|coffee|restaurant|swiggy|zomato|pizza|bread|dairy|paneer|egg|anda|अंडा|juice|water)\b/],
     ['Transport',/\b(travel|metro|मेट्रो|uber|ola|rapido|auto|ऑटो|rickshaw|cab|taxi|bus|train|rail|petrol|पेट्रोल|diesel|डीजल|fuel|parking|toll)\b/],
