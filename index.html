@@ -2717,10 +2717,22 @@ const expandedMusicItems=musicCollections.flatMap(c=>c.terms.map((term,i)=>{cons
     const player=document.getElementById('nexoraYTPlayer'),wrap=document.getElementById('nexoraYTPlayerWrap');
     const now=document.getElementById('nexoraYTNow'),external=document.getElementById('nexoraYTExternal');
     if(!form||!input||!results||!status||!player)return;
-    // Keep the YouTube hub in its original page-level location. The floating mini-player
-    // uses position:fixed and must not be moved into the hideable artist-detail panel.
-    window.nexoraMountYouTubeHub=function(){return true;};
-    window.nexoraUnmountYouTubeHub=function(){return true;};
+    let nexoraYTHomeMarker=null;
+    window.nexoraMountYouTubeHub=function(panel){
+      const hub=document.getElementById('nexoraYouTubeHub');
+      const anchor=document.getElementById('nexoraArtistPlayer');
+      if(!hub||!anchor||!panel)return false;
+      if(!nexoraYTHomeMarker&&hub.parentNode){nexoraYTHomeMarker=document.createComment('NEXORA YouTube hub home');hub.parentNode.insertBefore(nexoraYTHomeMarker,hub);}
+      hub.hidden=false;hub.removeAttribute('hidden');
+      hub.style.cssText+=';display:block!important;visibility:visible!important;position:relative!important;width:100%;max-width:100%;box-sizing:border-box;margin:12px 0 16px;opacity:1!important;';
+      const heading=hub.querySelector('h2');if(heading)heading.textContent='Full-length songs · YouTube player';
+      if(hub.parentElement!==panel)panel.insertBefore(hub,anchor);
+      return true;
+    };
+    window.nexoraUnmountYouTubeHub=function(){
+      const hub=document.getElementById('nexoraYouTubeHub');
+      if(hub&&nexoraYTHomeMarker&&nexoraYTHomeMarker.parentNode){nexoraYTHomeMarker.parentNode.insertBefore(hub,nexoraYTHomeMarker.nextSibling);nexoraYTHomeMarker.remove();nexoraYTHomeMarker=null;hub.style.margin='18px 0 20px';}
+    };
     // Search via current public Invidious instances, then Piped fallbacks.
     // Selected tracks play through YouTube's official embedded player.
     const invidious=['https://inv.nadeko.net','https://invidious.nerdvpn.de','https://yt.chocolatemoo53.com','https://invidious.tiekoetter.com'];
@@ -2756,17 +2768,9 @@ const expandedMusicItems=musicCollections.flatMap(c=>c.terms.map((term,i)=>{cons
     function play(video){
       if(!video||!video.id)return;
       now.textContent=video.title||'Now playing';
+      player.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(video.id)+'?autoplay=1&rel=0';
       wrap.hidden=false;
-      ensureYouTubeApi().then(YT=>{
-        if(ytPlayerInstance){ytPlayerInstance.loadVideoById(video.id);return;}
-        ytPlayerInstance=new YT.Player(player,{videoId:video.id,playerVars:{autoplay:1,rel:0,playsinline:1},events:{
-          onReady:event=>event.target.playVideo(),
-          onStateChange:event=>{if(event.data===YT.PlayerState.ENDED){
-            if(window.nexoraArtistAutoQueue&&Array.isArray(window.nexoraArtistAutoQueue.tracks)&&window.nexoraArtistAutoQueue.tracks.length)window.nexoraPlayNextArtistSong();
-            else if(typeof window.nexoraPlayNextYouTubeResult==='function')window.nexoraPlayNextYouTubeResult();
-          }}
-        }});
-      }).catch(()=>{player.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(video.id)+'?autoplay=1&rel=0';});
+      // The player and results stay together inside the selected artist panel.
     }
     function normalizeResult(v,source){
       if(source==='invidious')return {id:v.videoId,title:v.title||'Untitled video',uploaderName:v.author||'YouTube',duration:Number.isFinite(v.lengthSeconds)?Math.floor(v.lengthSeconds/60)+':'+String(v.lengthSeconds%60).padStart(2,'0'):'',thumbnail:v.videoThumbnails?.[0]?.url||''};
@@ -2795,10 +2799,9 @@ const expandedMusicItems=musicCollections.flatMap(c=>c.terms.map((term,i)=>{cons
         results.innerHTML='<a href="'+external.href+'" target="_blank" rel="noopener" style="padding:12px;border:1px solid #39404b;border-radius:11px;color:#ff9999">Search “'+safe(q)+'” on YouTube ↗</a>';
         return;
       }
-      status.textContent=data.length+' YouTube results found · Tap any song to play in the mini-player';
-      window.nexoraYouTubeResultsQueue=data.slice(0,12);window.nexoraYouTubeCurrentIndex=-1;
+      status.textContent=data.length+' YouTube results found · Select a video to play inside NEXORA';
       results.innerHTML=data.slice(0,12).map((v,i)=>'<button type="button" data-yt-index="'+i+'" style="display:flex;align-items:center;gap:11px;text-align:left;padding:9px;border:1px solid #343943;border-radius:11px;background:#191d23;color:#f5f6f8;min-width:0">'+(v.thumbnail?'<img src="'+safe(v.thumbnail)+'" alt="" loading="lazy" style="width:92px;height:54px;object-fit:cover;border-radius:7px">':'')+'<span style="min-width:0"><strong style="display:block;font-size:11px;line-height:1.5">'+safe(v.title)+'</strong><small style="display:block;color:#a6adb8;font-size:10px;margin-top:4px">'+safe(v.uploaderName)+' · '+safe(v.duration||'YouTube video')+'</small></span><b style="margin-left:auto;color:#ff7777">▶</b></button>').join('');
-      results.querySelectorAll('[data-yt-index]').forEach(btn=>btn.addEventListener('click',()=>{const ix=Number(btn.dataset.ytIndex),v=data[ix];if(v){window.nexoraYouTubeCurrentIndex=ix;window.nexoraArtistAutoQueue=null;play(v)}}));
+      results.querySelectorAll('[data-yt-index]').forEach(btn=>btn.addEventListener('click',()=>{const v=data[Number(btn.dataset.ytIndex)];if(v)play(v)}));
       if(options.autoPlay){
         const norm=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(),wanted=norm(options.title),singer=norm(options.artist);
         const ranked=data.map(v=>{const label=norm(v.title+' '+v.uploaderName);let score=0;if(wanted&&label.includes(wanted))score+=110;if(singer&&label.includes(singer))score+=45;if(/official|audio|lyrics|lyric video/.test(label))score+=8;if(/shorts|teaser|trailer|30 sec|30 second|snippet|preview|karaoke|cover version/.test(label))score-=90;return {v,score}}).sort((a,b)=>b.score-a.score);
@@ -2808,20 +2811,11 @@ const expandedMusicItems=musicCollections.flatMap(c=>c.terms.map((term,i)=>{cons
       }
     }
     const hub=document.getElementById('nexoraYouTubeHub');
-    // Detach the floating player from #page-music: inactive page containers can hide
-    // fixed-position descendants on mobile/PWA. Keep it directly under <body>.
-    if(hub&&hub.parentElement!==document.body)document.body.appendChild(hub);
     if(hub&&!hub.querySelector('#nexoraMiniPlayerBar'))hub.insertAdjacentHTML('afterbegin','<div id="nexoraMiniPlayerBar"><span>♫ NEXORA MINI PLAYER</span><button type="button" id="nexoraMiniMin" aria-label="Minimize player">−</button><button type="button" id="nexoraMiniClose" aria-label="Close player">×</button></div>');
-    window.nexoraPlayNextYouTubeResult=function(){const q=window.nexoraYouTubeResultsQueue||[];const ix=(Number(window.nexoraYouTubeCurrentIndex)||0)+1;if(q[ix]){window.nexoraYouTubeCurrentIndex=ix;play(q[ix]);status.textContent='Playing next YouTube result';}else status.textContent='End of this YouTube results list';};
     window.nexoraOpenMiniPlayer=function(){
       if(!hub)return;
-      if(hub.parentElement!==document.body)document.body.appendChild(hub);
-      hub.hidden=false;hub.removeAttribute('hidden');
-      hub.classList.remove('nexora-mini-collapsed');
       hub.classList.add('nexora-mini-open');
-      hub.style.setProperty('display','flex','important');
-      hub.style.setProperty('position','fixed','important');
-      hub.style.setProperty('z-index','100200','important');
+      hub.hidden=false;
       if(!results.children.length)search('Trending songs India official music videos');
     };
     document.getElementById('nexoraMiniMin')?.addEventListener('click',()=>hub?.classList.toggle('nexora-mini-collapsed'));
@@ -2838,7 +2832,7 @@ const expandedMusicItems=musicCollections.flatMap(c=>c.terms.map((term,i)=>{cons
       if(next.id){button=[...document.querySelectorAll('[data-play-track]')].find(b=>b.dataset.playTrack===String(next.id))||button}
       playArtistTrack({title,artist:artistName,spotifyId:next.id||null,queue:q.tracks,queueIndex:nextIndex,row:button?.closest('.artist-track')});
     };
-    form.addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(q){window.nexoraArtistAutoQueue=null;search(q)}});
+    form.addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(q)search(q)});
   })();
 
   function musicLoad(item){if(!item)return;musicPlayer.src=item.url.replace('open.spotify.com/','open.spotify.com/embed/')+'?utm_source=generator&autoplay=1';document.getElementById('musicNowTitle').textContent=item.title;document.getElementById('musicNowTitle').dataset.musicId=item.id;document.getElementById('page-music').classList.add('music-vibe-active');document.getElementById('musicNowDescription').textContent=item.desc;try{localStorage.setItem('adarshGrowthLabMusicId',item.id)}catch(e){};musicGrid.querySelectorAll('[data-music-id]').forEach(b=>{const active=b.dataset.musicId===item.id;b.style.borderColor=active?'#1ed760':'';b.style.boxShadow=active?'0 0 0 1px #1ed760 inset':'';});}
