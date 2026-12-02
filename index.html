@@ -2441,15 +2441,22 @@ renderStats();
      });
    }catch(e){const note=host.querySelector('[data-spotify-queue-status]');if(note)note.textContent='Spotify player could not start. Use the Spotify link above.';}
  }
- function playArtistTrack({title,artist,previewUrl,spotifyId,queue,queueIndex}){
+ function playArtistTrack({title,artist,previewUrl,spotifyId,queue,queueIndex,row}){
    const host=$('nexoraArtistPlayer');if(!host)return;
    const safeTitle=esc(title||'Selected song'),safeArtist=esc(artist||activeArtist||'Artist');
    const spotifyUrl=spotifySongUrl(title,artist,spotifyId);
    host.hidden=false;
-   host.innerHTML=`<strong>♫ ${safeTitle} · ${safeArtist}</strong><small style="display:block;color:#9ab2a2;margin-top:6px">Finding the full-length version inside NEXORA…</small><a href="${esc(spotifyUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;margin-top:9px;color:#1ed760;font-weight:800;text-decoration:none">Spotify full track ↗</a>`;
+   // Put playback directly beneath the exact song tapped; never jump to the bottom player.
+   let slot=document.getElementById('nexoraInlineSongPlayer');
+   if(!slot){slot=document.createElement('div');slot.id='nexoraInlineSongPlayer';slot.className='nexora-inline-song-player';}
+   if(row&&row.isConnected)row.insertAdjacentElement('afterend',slot);else host.appendChild(slot);
+   slot.innerHTML='<div class="nexora-inline-song-title">♫ '+safeTitle+' · '+safeArtist+'</div><a href="'+esc(spotifyUrl)+'" target="_blank" rel="noopener noreferrer" class="nexora-inline-spotify-link">Open full track on Spotify ↗</a>';
+   const statusEl=document.getElementById('nexoraYTStatus'),resultsEl=document.getElementById('nexoraYTResults'),playerEl=document.getElementById('nexoraYTPlayerWrap');
+   if(playerEl)slot.appendChild(playerEl);
+   if(statusEl)slot.appendChild(statusEl);
+   if(resultsEl)slot.appendChild(resultsEl);
    if(typeof window.nexoraPlayFullTrack==='function')window.nexoraPlayFullTrack(title||'Selected song',artist||activeArtist||'Artist');
-   else {const note=host.querySelector('small');if(note)note.textContent='Full-length search is loading. Use the Spotify link if it is unavailable.';}
-   // Keep the song list in place so users can select the next track without losing their position.
+   else {const note=slot.querySelector('.nexora-inline-song-title');if(note)note.textContent+=' · Full-length search is unavailable right now.';}
  }
  async function loadPublicArtistCatalogue(name){
    status('Loading songs inside this page…');
@@ -2481,10 +2488,10 @@ renderStats();
    }catch(e){status('Spotify catalogue access failed. Trying the public music catalogue…');try{await loadPublicArtistCatalogue(name)}catch(fallbackError){status((fallbackError.message||'Could not load songs.')+' Spotify error: '+(e.message||'API request failed'));}}
  }
  async function loadAllArtistTracks(albums){let done=0,total=0,failed=0;const allSeen=new Set();const list=$('artistAlbumList');
-   await mapPool(albums,3,async album=>{const out=$('albumTracks-'+album.id);if(!out)return;out.hidden=false;try{const tracks=await getAllPages('https://api.spotify.com/v1/albums/'+album.id+'/tracks?limit=50&market=IN','items');const uniqueTracks=tracks.filter(t=>t&&t.id&&!allSeen.has(t.id));uniqueTracks.forEach(t=>allSeen.add(t.id));total+=uniqueTracks.length;out.innerHTML=uniqueTracks.map((t,i)=>`<div class="artist-track"><span>${i+1}</span><span><strong>${esc(t.name)}</strong><small style="display:block;color:#93a699;margin-top:2px">${esc((t.artists||[]).map(a=>a.name).join(', '))} · ${Math.floor((t.duration_ms||0)/60000)}:${String(Math.floor(((t.duration_ms||0)%60000)/1000)).padStart(2,'0')}</small></span><button type="button" data-play-track="${esc(t.id)}">▶ Play</button><a href="https://open.spotify.com/track/${esc(t.id)}" target="_blank" rel="noopener noreferrer" style="font-size:10px;color:#1ed760;font-weight:800;text-decoration:none">Full song ↗</a></div>`).join('')||'<p class="artist-detail-status">No tracks returned for this release.</p>';out.querySelectorAll('[data-play-track]').forEach(b=>b.addEventListener('click',()=>{const row=b.closest('.artist-track');const title=row?.querySelector('strong')?.textContent||'Selected song';const artist=row?.querySelector('small')?.textContent?.split(' · ')[0]||activeArtist;const trackIndex=uniqueTracks.findIndex(track=>String(track.id)===String(b.dataset.playTrack));playArtistTrack({title,artist,spotifyId:b.dataset.playTrack,queue:uniqueTracks,queueIndex:Math.max(0,trackIndex)})}));}catch(e){failed++;out.innerHTML=`<p class="artist-detail-status">Could not load this release: ${esc(e.message||'Spotify API error')}</p>`}done++;status(`Loading complete discography… ${done}/${albums.length} releases checked · ${total} unique songs found${failed?` · ${failed} releases could not be loaded`:''}`)});
+   await mapPool(albums,3,async album=>{const out=$('albumTracks-'+album.id);if(!out)return;out.hidden=false;try{const tracks=await getAllPages('https://api.spotify.com/v1/albums/'+album.id+'/tracks?limit=50&market=IN','items');const uniqueTracks=tracks.filter(t=>t&&t.id&&!allSeen.has(t.id));uniqueTracks.forEach(t=>allSeen.add(t.id));total+=uniqueTracks.length;out.innerHTML=uniqueTracks.map((t,i)=>`<div class="artist-track"><span>${i+1}</span><span><strong>${esc(t.name)}</strong><small style="display:block;color:#93a699;margin-top:2px">${esc((t.artists||[]).map(a=>a.name).join(', '))} · ${Math.floor((t.duration_ms||0)/60000)}:${String(Math.floor(((t.duration_ms||0)%60000)/1000)).padStart(2,'0')}</small></span><button type="button" data-play-track="${esc(t.id)}">▶ Play</button><a href="https://open.spotify.com/track/${esc(t.id)}" target="_blank" rel="noopener noreferrer" style="font-size:10px;color:#1ed760;font-weight:800;text-decoration:none">Full song ↗</a></div>`).join('')||'<p class="artist-detail-status">No tracks returned for this release.</p>';out.querySelectorAll('[data-play-track]').forEach(b=>b.addEventListener('click',()=>{const row=b.closest('.artist-track');const title=row?.querySelector('strong')?.textContent||'Selected song';const artist=row?.querySelector('small')?.textContent?.split(' · ')[0]||activeArtist;const trackIndex=uniqueTracks.findIndex(track=>String(track.id)===String(b.dataset.playTrack));playArtistTrack({title,artist,spotifyId:b.dataset.playTrack,queue:uniqueTracks,queueIndex:Math.max(0,trackIndex),row})}));}catch(e){failed++;out.innerHTML=`<p class="artist-detail-status">Could not load this release: ${esc(e.message||'Spotify API error')}</p>`}done++;status(`Loading complete discography… ${done}/${albums.length} releases checked · ${total} unique songs found${failed?` · ${failed} releases could not be loaded`:''}`)});
    status(`Discography loaded: ${albums.length} releases checked · ${total} unique songs displayed${failed?` · ${failed} releases were unavailable or blocked by Spotify`:''}.`);
  }
- async function loadAlbumTracks(albumId,button){const out=$('albumTracks-'+albumId);if(!out)return;if(!out.hidden){out.hidden=true;button.textContent='Show songs';return}out.hidden=false;out.innerHTML='<div class="artist-detail-status">Loading complete tracklist…</div>';button.textContent='Hide songs';try{const tracks=await getAllPages('https://api.spotify.com/v1/albums/'+albumId+'/tracks?limit=50&market=IN','items');out.innerHTML=tracks.map((t,i)=>`<div class="artist-track"><span>${i+1}</span><span><strong>${esc(t.name)}</strong><small style="display:block;color:#93a699;margin-top:2px">${esc((t.artists||[]).map(a=>a.name).join(', '))} · ${Math.floor((t.duration_ms||0)/60000)}:${String(Math.floor(((t.duration_ms||0)%60000)/1000)).padStart(2,'0')}</small></span><button type="button" data-play-track="${esc(t.id)}">▶ Play</button></div>`).join('')||'<p class="artist-detail-status">No tracks available for this release.</p>';out.querySelectorAll('[data-play-track]').forEach(b=>b.addEventListener('click',()=>{const row=b.closest('.artist-track');const trackIndex=tracks.findIndex(track=>String(track.id)===String(b.dataset.playTrack));playArtistTrack({title:row?.querySelector('strong')?.textContent||'Selected song',artist:row?.querySelector('small')?.textContent?.split(' · ')[0]||activeArtist,spotifyId:b.dataset.playTrack,queue:tracks,queueIndex:Math.max(0,trackIndex)})}))}catch(e){out.innerHTML=`<p class="artist-detail-status">${esc(e.message||'Could not load tracks.')}</p>`}}
+ async function loadAlbumTracks(albumId,button){const out=$('albumTracks-'+albumId);if(!out)return;if(!out.hidden){out.hidden=true;button.textContent='Show songs';return}out.hidden=false;out.innerHTML='<div class="artist-detail-status">Loading complete tracklist…</div>';button.textContent='Hide songs';try{const tracks=await getAllPages('https://api.spotify.com/v1/albums/'+albumId+'/tracks?limit=50&market=IN','items');out.innerHTML=tracks.map((t,i)=>`<div class="artist-track"><span>${i+1}</span><span><strong>${esc(t.name)}</strong><small style="display:block;color:#93a699;margin-top:2px">${esc((t.artists||[]).map(a=>a.name).join(', '))} · ${Math.floor((t.duration_ms||0)/60000)}:${String(Math.floor(((t.duration_ms||0)%60000)/1000)).padStart(2,'0')}</small></span><button type="button" data-play-track="${esc(t.id)}">▶ Play</button></div>`).join('')||'<p class="artist-detail-status">No tracks available for this release.</p>';out.querySelectorAll('[data-play-track]').forEach(b=>b.addEventListener('click',()=>{const row=b.closest('.artist-track');const trackIndex=tracks.findIndex(track=>String(track.id)===String(b.dataset.playTrack));playArtistTrack({title:row?.querySelector('strong')?.textContent||'Selected song',artist:row?.querySelector('small')?.textContent?.split(' · ')[0]||activeArtist,spotifyId:b.dataset.playTrack,queue:tracks,queueIndex:Math.max(0,trackIndex),row})}))}catch(e){out.innerHTML=`<p class="artist-detail-status">${esc(e.message||'Could not load tracks.')}</p>`}}
  const searchBox=$('artistSearch'),suggestions=$('nexoraMusicSuggestions');
  const suggestionStyle=document.createElement('style');suggestionStyle.textContent=`#page-music .nexora-smart-search-wrap{position:relative;flex:1;min-width:220px}#page-music .nexora-smart-search-wrap>input{width:100%;box-sizing:border-box}#page-music .nexora-music-suggestions{position:absolute;z-index:1000;top:calc(100% + 7px);left:0;right:0;max-height:360px;overflow:auto;background:#101a17;border:1px solid #31533b;border-radius:13px;box-shadow:0 18px 40px #000b;padding:6px}#page-music .nexora-suggest-heading{padding:8px 10px 5px;color:#91a89a;font-size:9px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase}#page-music .nexora-suggest-item{display:flex;width:100%;align-items:center;gap:10px;text-align:left;border:0;border-radius:9px;background:transparent;color:#eef7ef;padding:10px;cursor:pointer}#page-music .nexora-suggest-item:hover,#page-music .nexora-suggest-item:focus{background:#1d3022;outline:1px solid #b9ff3855}#page-music .nexora-suggest-icon{width:32px;height:32px;flex:none;display:grid;place-items:center;border-radius:9px;background:#203322;color:#b9ff38;font-size:15px}#page-music .nexora-suggest-item strong{display:block;font-size:12px}#page-music .nexora-suggest-item small{display:block;color:#91a397;font-size:10px;margin-top:3px}#page-music .nexora-suggest-empty{padding:12px;color:#9aa99d;font-size:11px}@media(max-width:600px){#page-music .nexora-smart-search-wrap{min-width:100%;flex-basis:100%}#page-music .nexora-music-suggestions{max-height:55vh}}`;
  root.appendChild(suggestionStyle);
@@ -6542,33 +6549,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 
 <style id="nexora-music-sticky-player-v1">
-/* Keep the full-length player in view while the user browses the artist's track list. */
-#nexoraYTPlayerWrap:not([hidden]){
-  position:fixed!important;
-  z-index:100100!important;
-  left:50%!important;
-  right:auto!important;
-  bottom:16px!important;
-  transform:translateX(-50%)!important;
-  width:min(620px,calc(100vw - 28px))!important;
-  margin:0!important;
-  border:1px solid rgba(87,215,255,.35)!important;
-  box-shadow:0 14px 42px rgba(0,0,0,.62)!important;
-  background:#080d16!important;
-}
-#nexoraYTPlayerWrap #nexoraYTNow{
-  padding:8px 12px!important;
-  white-space:nowrap!important;
-  overflow:hidden!important;
-  text-overflow:ellipsis!important;
-}
-#nexoraYTPlayerWrap #nexoraYTPlayer{height:170px!important}
-@media(max-width:760px){
-  #nexoraYTPlayerWrap:not([hidden]){
-    bottom:calc(76px + env(safe-area-inset-bottom,0px))!important;
-    width:calc(100vw - 18px)!important;
-    max-width:520px!important;
-  }
-  #nexoraYTPlayerWrap #nexoraYTPlayer{height:126px!important}
-}
+/* Inline playback sits immediately below the tapped track, within the song list. */
+#nexoraInlineSongPlayer{display:grid;gap:8px;margin:9px 0 14px;padding:12px;border:1px solid rgba(87,215,255,.3);border-radius:13px;background:linear-gradient(135deg,#111d2a,#101713);width:100%;box-sizing:border-box}
+#nexoraInlineSongPlayer .nexora-inline-song-title{font-size:12px;font-weight:850;color:#eafaff}
+#nexoraInlineSongPlayer .nexora-inline-spotify-link{font-size:11px;color:#1ed760;font-weight:800;text-decoration:none}
+#nexoraInlineSongPlayer #nexoraYTPlayerWrap:not([hidden]){position:static!important;left:auto!important;right:auto!important;bottom:auto!important;transform:none!important;width:100%!important;max-width:none!important;margin:0!important;box-shadow:none!important;border:1px solid #303d49!important}
+#nexoraInlineSongPlayer #nexoraYTPlayer{height:190px!important}
+#nexoraInlineSongPlayer #nexoraYTResults{max-height:260px;overflow:auto}
+#nexoraInlineSongPlayer #nexoraYTStatus{font-size:11px}
+@media(max-width:760px){#nexoraInlineSongPlayer #nexoraYTPlayer{height:170px!important}}
 </style>
