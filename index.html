@@ -2304,7 +2304,7 @@ renderStats();
       <div id="nexoraYTResults" style="display:grid;gap:8px;margin-top:12px;max-height:320px;overflow-y:auto;padding-right:3px"></div>
       <div id="nexoraYTPlayerWrap" hidden style="margin-top:15px;border-radius:14px;overflow:hidden;background:#000">
         <div id="nexoraYTNow" style="padding:10px 12px;color:#fff;font-size:12px;font-weight:800;background:#171a20">Choose a song</div>
-        <div id="nexoraYTPlayer" title="YouTube full-length music player" style="width:100%;height:220px;background:#000"></div>
+        <iframe id="nexoraYTPlayer" title="YouTube full-length music player" width="100%" height="220" src="about:blank" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="display:block;border:0"></iframe>
       </div>
       <p class="music-status-note" style="margin-top:10px">Some videos may block embedding or be unavailable in your region. You can open the same search on YouTube if search providers are temporarily unavailable.</p>
       <a id="nexoraYTExternal" href="https://www.youtube.com/" target="_blank" rel="noopener" style="color:#ff8888;font-size:11px">Open YouTube search ↗</a>
@@ -2774,7 +2774,7 @@ const expandedMusicItems=musicCollections.flatMap(c=>c.terms.map((term,i)=>{cons
           ytPlayerInstance.loadVideoById({videoId:video.id});
           return;
         }
-        ytPlayerInstance=new YT.Player('nexoraYTPlayer',{
+        ytPlayerInstance=new YT.Player(player,{
           videoId:video.id,
           width:'100%',
           height:'220',
@@ -2791,7 +2791,11 @@ const expandedMusicItems=musicCollections.flatMap(c=>c.terms.map((term,i)=>{cons
           }
         });
       }).catch(()=>{
-        status.textContent='YouTube player could not initialize. Try selecting the song again.';
+        // Reliable iframe fallback when the IFrame API is blocked or times out.
+        // Keep the same visible player and let the user control playback in YouTube's embed.
+        const src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(video.id)+'?autoplay=1&rel=0&playsinline=1';
+        player.src=src;
+        status.textContent='Playing through the YouTube embedded player. Some videos may block embedding.';
       });
     }
     function normalizeResult(v,source){
