@@ -2,78 +2,98 @@ package com.nexora.smssync
 
 import android.Manifest
 import android.app.Activity
-import android.content.BroadcastReceiver
-import android.content.Context
 import android.content.Intent
-import android.content.IntentFilter
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Bundle
+import android.util.Base64
+import android.view.Gravity
+import android.view.ViewGroup
+import android.widget.Button
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.widget.TextView
 import android.provider.Telephony
-import android.webkit.WebView
-import androidx.webkit.WebViewCompat
-import androidx.webkit.JavaScriptReplyProxy
 import org.json.JSONArray
 import org.json.JSONObject
 
 class MainActivity : Activity() {
-    private lateinit var web: WebView
+    private lateinit var status: TextView
+    private lateinit var scanButton: Button
     private val requestCodeSms = 701
-    private var pendingReply: JavaScriptReplyProxy? = null
-
-    private val smsInboxUpdated = object : BroadcastReceiver() {
-        override fun onReceive(context: Context, intent: Intent) {
-            web.post { web.evaluateJavascript("window.dispatchEvent(new Event('nexora-sms-inbox-updated'))", null) }
-        }
-    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        web = WebView(this)
-        web.settings.javaScriptEnabled = true
-        web.settings.domStorageEnabled = true
-        web.settings.allowFileAccess = false
-        web.settings.allowContentAccess = false
-        web.settings.mixedContentMode = android.webkit.WebSettings.MIXED_CONTENT_NEVER_ALLOW
-        WebViewCompat.addWebMessageListener(
-            web, "NexoraSmsBridge", setOf("https://adarshjaiswal66279.github.io")
-        ) { _, message, _, isMainFrame, replyProxy ->
-            if (!isMainFrame) return@addWebMessageListener
-            if (message.data == "scan_sms") {
-                if (hasSmsPermissions()) replyProxy.postMessage(scanDebitMessages().toString())
-                else {
-                    pendingReply = replyProxy
-                    requestPermissions(arrayOf(Manifest.permission.READ_SMS, Manifest.permission.RECEIVE_SMS), requestCodeSms)
+        val root = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(28, 44, 28, 28)
+            gravity = Gravity.CENTER_HORIZONTAL
+        }
+        val scroll = ScrollView(this)
+        val title = TextView(this).apply {
+            text = "NEXORA SMS Sync"
+            textSize = 26f
+            setTextColor(0xFF17243A.toInt())
+            gravity = Gravity.CENTER
+        }
+        val description = TextView(this).apply {
+            text = "Scan your phone inbox for debit and UPI payment alerts. NEXORA will open your existing Expense Tracker with detected transactions ready for review. SMS stays on your phone."
+            textSize = 16f
+            setTextColor(0xFF536174.toInt())
+            gravity = Gravity.CENTER
+            setPadding(0, 20, 0, 24)
+        }
+        status = TextView(this).apply {
+            text = "Tap below to scan your inbox. The first scan asks for SMS permission."
+            textSize = 14f
+            setTextColor(0xFF536174.toInt())
+            gravity = Gravity.CENTER
+            setPadding(0, 16, 0, 20)
+        }
+        scanButton = Button(this).apply {
+            text = "Scan debit SMS & open NEXORA"
+            textSize = 16f
+            setOnClickListener { beginScan() }
+        }
+        root.addView(title, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+        root.addView(description, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+        root.addView(scanButton, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+        root.addView(status, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+        scroll.addView(root)
+        setContentView(scroll)
+        if (hasSmsPermission()) beginScan()
+    }
+
+    private fun hasSmsPermission() =
+        checkSelfPermission(Manifest.permission.READ_SMS) == PackageManager.PERMISSION_GRANTED
+
+    private fun beginScan() {
+        if (!hasSmsPermission()) {
+            status.text = "Please allow SMS access so NEXORA can read debit transaction alerts."
+            requestPermissions(arrayOf(Manifest.permission.READ_SMS), requestCodeSms)
+            return
+        }
+        scanButton.isEnabled = false
+        status.text = "Scanning inbox for debit/payment messages…"
+        Thread {
+            try {
+                val messages = scanDebitMessages()
+                val json = messages.toString()
+                val encoded = Base64.encodeToString(json.toByteArray(Charsets.UTF_8), Base64.URL_SAFE or Base64.NO_WRAP or Base64.NO_PADDING)
+                val target = "https://adarshjaiswal66279.github.io/the-growth-engine/#nexoraSmsImport=" + encoded
+                runOnUiThread {
+                    status.text = "${messages.length()} debit/payment SMS message(s) found. Opening your existing NEXORA Expense Tracker…"
+                    scanButton.isEnabled = true
+                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(target)))
+                }
+            } catch (e: Exception) {
+                runOnUiThread {
+                    status.text = "Could not read SMS. Check the SMS permission and try again."
+                    scanButton.isEnabled = true
                 }
             }
-        }
-        web.webViewClient = object : android.webkit.WebViewClient() {
-            override fun shouldOverrideUrlLoading(view: WebView, request: android.webkit.WebResourceRequest): Boolean {
-                return request.url.host != "adarshjaiswal66279.github.io"
-            }
-            override fun onPageFinished(view: WebView, url: String) {
-                super.onPageFinished(view, url)
-                if (url.startsWith("https://adarshjaiswal66279.github.io/") && hasSmsPermissions()) {
-                    view.evaluateJavascript("window.dispatchEvent(new Event('nexora-sms-inbox-updated'))", null)
-                }
-            }
-        }
-        setContentView(web)
-        web.loadUrl("https://adarshjaiswal66279.github.io/the-growth-engine/?nativeSms=1")
+        }.start()
     }
-
-    override fun onStart() {
-        super.onStart()
-        registerReceiver(smsInboxUpdated, IntentFilter("com.nexora.smssync.NEW_SMS"))
-    }
-
-    override fun onStop() {
-        try { unregisterReceiver(smsInboxUpdated) } catch (_: Exception) {}
-        super.onStop()
-    }
-
-    private fun hasSmsPermissions(): Boolean =
-        checkSelfPermission(Manifest.permission.READ_SMS) == PackageManager.PERMISSION_GRANTED &&
-        checkSelfPermission(Manifest.permission.RECEIVE_SMS) == PackageManager.PERMISSION_GRANTED
 
     private fun scanDebitMessages(): JSONArray {
         val rows = JSONArray()
@@ -85,7 +105,7 @@ class MainActivity : Activity() {
             val idCol = it.getColumnIndexOrThrow("_id")
             val bodyCol = it.getColumnIndexOrThrow("body")
             val dateCol = it.getColumnIndexOrThrow("date")
-            while (it.moveToNext()) {
+            while (it.moveToNext() && rows.length() < 1500) {
                 val body = it.getString(bodyCol) ?: continue
                 if (!isDebitMessage(body)) continue
                 rows.put(JSONObject().put("id", it.getString(idCol)).put("body", body).put("date", it.getLong(dateCol)))
@@ -96,7 +116,7 @@ class MainActivity : Activity() {
 
     private fun isDebitMessage(body: String): Boolean {
         val s = body.lowercase()
-        val debit = listOf("debited", "debit", "spent", "paid", "sent", "purchase", "payment of", "upi txn", "withdrawn", "transferred")
+        val debit = listOf("debited", "debit", "spent", "paid", "sent", "purchase", "payment of", "upi txn", "withdrawn", "transferred", "transaction of", "withdrawal")
         val credit = listOf("credited", "credit received", "refund", "cashback", "received")
         return debit.any { s.contains(it) } && credit.none { s.contains(it) }
     }
@@ -104,10 +124,8 @@ class MainActivity : Activity() {
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode == requestCodeSms) {
-            val reply = pendingReply
-            pendingReply = null
-            if (hasSmsPermissions() && reply != null) reply.postMessage(scanDebitMessages().toString())
-            else reply?.postMessage("permission_denied")
+            if (hasSmsPermission()) beginScan()
+            else status.text = "SMS permission was not granted. You can allow it in Android Settings and try again."
         }
     }
 }
