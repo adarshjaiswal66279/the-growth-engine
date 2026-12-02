@@ -7,6 +7,7 @@ import android.os.Bundle
 import android.provider.Telephony
 import android.webkit.WebView
 import androidx.webkit.WebViewCompat
+import androidx.webkit.JavaScriptReplyProxy
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -43,10 +44,9 @@ class MainActivity : Activity() {
         }
         setContentView(web)
         web.loadUrl("https://adarshjaiswal66279.github.io/the-growth-engine/?nativeSms=1")
-        if (!hasSmsPermission()) requestPermissions(arrayOf(Manifest.permission.READ_SMS, Manifest.permission.RECEIVE_SMS), requestCodeSms)
     }
 
-    private var pendingReply: androidx.webkit.WebMessagePortCompat? = null
+    private var pendingReply: JavaScriptReplyProxy? = null
     private fun hasSmsPermission() = checkSelfPermission(Manifest.permission.READ_SMS) == PackageManager.PERMISSION_GRANTED
 
     private fun scanDebitMessages(): JSONArray {
@@ -79,8 +79,11 @@ class MainActivity : Activity() {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode == requestCodeSms) {
             val granted = hasSmsPermission()
-            if (granted) web.post {
-                web.evaluateJavascript("window.dispatchEvent(new CustomEvent('nexora-sms-permission-granted'))", null)
+            web.post {
+                val reply = pendingReply
+                pendingReply = null
+                if (granted && reply != null) reply.postMessage(scanDebitMessages().toString())
+                else reply?.postMessage("permission_denied")
             }
         }
     }
