@@ -2621,6 +2621,12 @@ renderStats();
    $('gpayImportStatus').textContent='SMS scan complete. '+importState.rows.length+' new transaction(s) ready for review.';
    $('gpayImportPreview').scrollIntoView({behavior:'smooth',block:'start'});
  });
+ window.addEventListener('nexora-sms-inbox-updated',()=>{
+   if(window.NexoraSmsBridge&&window.NexoraSmsBridge.postMessage){
+     const status=$('smsExpenseSyncStatus');if(status)status.textContent='New SMS detected. Updating debit transaction preview…';
+     window.NexoraSmsBridge.postMessage('scan_sms');
+   }
+ });
  $('smsExpenseSyncButton')?.addEventListener('click',()=>{
    const status=$('smsExpenseSyncStatus');
    if(!window.NexoraSmsBridge||!window.NexoraSmsBridge.postMessage){status.textContent='Open NEXORA using the Android SMS Sync app. Browser/PWA cannot read SMS.';return}
