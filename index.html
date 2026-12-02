@@ -2607,8 +2607,8 @@ renderStats();
    title=title.replace(/^[:;,.\- ]+|[:;,.\- ]+$/g,'').slice(0,90)||'UPI payment';
    return makeImportRow(date,title,amount,'sms:'+String(item.id));
  }
- window.addEventListener('message',event=>{
-   if(!window.NexoraSmsBridge||!event.data)return;
+ window.NexoraSmsBridge?.addEventListener('message',event=>{
+   if(!event.data)return;
    const status=$('smsExpenseSyncStatus');
    if(event.data==='permission_denied'){status.textContent='SMS permission was not granted. Allow SMS access in Android settings and try again.';return}
    let messages;try{messages=JSON.parse(event.data)}catch(e){return}
