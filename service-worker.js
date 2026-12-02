@@ -1,6 +1,6 @@
 /* NEXORA PWA service worker.
    Network-first for pages so published updates take priority; cached page is an offline fallback. */
-const CACHE_NAME = "growth-engine-pwa-v36";
+const CACHE_NAME = "growth-engine-pwa-v37";
 const APP_SHELL = ["./", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", (event) => {
