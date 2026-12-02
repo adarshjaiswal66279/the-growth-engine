@@ -2449,7 +2449,7 @@ renderStats();
    host.innerHTML=`<strong>♫ ${safeTitle} · ${safeArtist}</strong><small style="display:block;color:#9ab2a2;margin-top:6px">Finding the full-length version inside NEXORA…</small><a href="${esc(spotifyUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;margin-top:9px;color:#1ed760;font-weight:800;text-decoration:none">Spotify full track ↗</a>`;
    if(typeof window.nexoraPlayFullTrack==='function')window.nexoraPlayFullTrack(title||'Selected song',artist||activeArtist||'Artist');
    else {const note=host.querySelector('small');if(note)note.textContent='Full-length search is loading. Use the Spotify link if it is unavailable.';}
-   host.scrollIntoView({behavior:'smooth',block:'nearest'});
+   // Keep the song list in place so users can select the next track without losing their position.
  }
  async function loadPublicArtistCatalogue(name){
    status('Loading songs inside this page…');
@@ -2726,7 +2726,7 @@ const expandedMusicItems=musicCollections.flatMap(c=>c.terms.map((term,i)=>{cons
       now.textContent=video.title||'Now playing';
       player.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(video.id)+'?autoplay=1&rel=0';
       wrap.hidden=false;
-      wrap.scrollIntoView({behavior:'smooth',block:'nearest'});
+      // The player stays docked on screen; do not jump away from the song list.
     }
     function normalizeResult(v,source){
       if(source==='invidious')return {id:v.videoId,title:v.title||'Untitled video',uploaderName:v.author||'YouTube',duration:Number.isFinite(v.lengthSeconds)?Math.floor(v.lengthSeconds/60)+':'+String(v.lengthSeconds%60).padStart(2,'0'):'',thumbnail:v.videoThumbnails?.[0]?.url||''};
@@ -6537,5 +6537,38 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   main{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
   .sidebar .nav{display:none!important}
   .sidebar{padding-bottom:12px!important}
+}
+</style>
+
+
+<style id="nexora-music-sticky-player-v1">
+/* Keep the full-length player in view while the user browses the artist's track list. */
+#nexoraYTPlayerWrap:not([hidden]){
+  position:fixed!important;
+  z-index:100100!important;
+  left:50%!important;
+  right:auto!important;
+  bottom:16px!important;
+  transform:translateX(-50%)!important;
+  width:min(620px,calc(100vw - 28px))!important;
+  margin:0!important;
+  border:1px solid rgba(87,215,255,.35)!important;
+  box-shadow:0 14px 42px rgba(0,0,0,.62)!important;
+  background:#080d16!important;
+}
+#nexoraYTPlayerWrap #nexoraYTNow{
+  padding:8px 12px!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}
+#nexoraYTPlayerWrap #nexoraYTPlayer{height:170px!important}
+@media(max-width:760px){
+  #nexoraYTPlayerWrap:not([hidden]){
+    bottom:calc(76px + env(safe-area-inset-bottom,0px))!important;
+    width:calc(100vw - 18px)!important;
+    max-width:520px!important;
+  }
+  #nexoraYTPlayerWrap #nexoraYTPlayer{height:126px!important}
 }
 </style>
