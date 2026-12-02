@@ -2640,9 +2640,22 @@ renderStats();
  importSmsPayloadFromUrl();
  $('smsExpenseSyncButton')?.addEventListener('click',()=>{
    const status=$('smsExpenseSyncStatus');
-   if(!window.NexoraSmsBridge||!window.NexoraSmsBridge.postMessage){status.textContent='Open NEXORA using the Android SMS Sync app. Browser/PWA cannot read SMS.';return}
-   status.textContent='Checking your phone inbox for debit/payment messages…';
-   window.NexoraSmsBridge.postMessage('scan_sms');
+   if(window.NexoraSmsBridge&&window.NexoraSmsBridge.postMessage){
+     status.textContent='Checking your phone inbox for debit/payment messages…';
+     window.NexoraSmsBridge.postMessage('scan_sms');
+     return;
+   }
+   const isAndroid=/Android/i.test(navigator.userAgent);
+   if(!isAndroid){
+     status.textContent='SMS scanning needs the NEXORA SMS Sync Android app. Open this page on your Android phone and tap Scan again.';
+     return;
+   }
+   status.textContent='Opening NEXORA SMS Sync… If it does not open, install the companion APK and try again.';
+   const fallbackTimer=setTimeout(()=>{
+     if(!document.hidden)status.textContent='NEXORA SMS Sync did not open. Make sure the companion APK is installed, then tap Scan debit SMS again.';
+   },1800);
+   window.addEventListener('pagehide',()=>clearTimeout(fallbackTimer),{once:true});
+   location.href='intent://scan#Intent;scheme=nexorasms;package=com.nexora.smssync;S.browser_fallback_url=https%3A%2F%2Fadarshjaiswal66279.github.io%2Fthe-growth-engine%2F%3Fcompanion%3Drequired;end';
  });
  $('gpaySaveSelected').addEventListener('click',()=>{
    const entries=[...$('gpayImportPreview').querySelectorAll('.gpay-preview-row')],added=[];entries.forEach(el=>{const i=Number(el.dataset.importRow),x=importState.rows[i];if(!x||!el.querySelector('.gpay-select').checked)return;const title=el.querySelector('.gpay-title').value.trim(),date=el.querySelector('.gpay-date').value,amount=Number(el.querySelector('.gpay-amount').value),category=el.querySelector('.gpay-category').value;if(!title||!date||!Number.isFinite(amount)||amount<=0)return;const duplicate=data.items.some(y=>(x.sourceKey&&y.sourceKey===x.sourceKey)||(!x.sourceKey&&y.date===date&&y.amount===amount&&String(y.title).toLowerCase()===title.toLowerCase()));if(!duplicate){added.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),title,category,amount:Math.round(amount*100)/100,date,source:'gpay-import',sourceKey:x.sourceKey})}});
