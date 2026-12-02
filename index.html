@@ -4825,6 +4825,98 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 @media(max-width:980px){#page-dashboard .ov-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#page-dashboard .ov-main-grid{grid-template-columns:1fr}}
 @media(max-width:620px){#page-dashboard .nexora-overview{gap:12px}#page-dashboard .ov-hero{grid-template-columns:1fr;padding:20px;gap:18px}#page-dashboard .ov-hero h1{font-size:34px}#page-dashboard .ov-hero-focus{max-width:none}#page-dashboard .ov-stat-grid{gap:8px}#page-dashboard .ov-stat{padding:13px}#page-dashboard .ov-stat-value{font-size:25px}#page-dashboard .ov-stat-label{font-size:8px}#page-dashboard .ov-card{padding:15px}#page-dashboard .ov-card-heading h2{font-size:16px}#page-dashboard .ov-reflection summary{padding:14px}}
 </style>
+
+<script id="nexora-artist-full-playback-fix">
+(function(){
+  'use strict';
+  const hub=document.getElementById('nexoraYouTubeHub')||document.getElementById('nexoraYTSearchForm')?.closest('section');
+  const input=document.getElementById('nexoraYTSearchInput');
+  const status=document.getElementById('nexoraYTStatus');
+  const results=document.getElementById('nexoraYTResults');
+  const player=document.getElementById('nexoraYTPlayer');
+  const wrap=document.getElementById('nexoraYTPlayerWrap');
+  const now=document.getElementById('nexoraYTNow');
+  const external=document.getElementById('nexoraYTExternal');
+  if(!input||!status||!results||!player||!wrap)return;
+  const providers=[
+    {base:'https://inv.nadeko.net',kind:'invidious'},
+    {base:'https://invidious.nerdvpn.de',kind:'invidious'},
+    {base:'https://yt.chocolatemoo53.com',kind:'invidious'},
+    {base:'https://invidious.tiekoetter.com',kind:'invidious'},
+    {base:'https://pipedapi.adminforge.de',kind:'piped'},
+    {base:'https://pipedapi.in.projectsegfau.lt',kind:'piped'}
+  ];
+  const esc=t=>String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let request=0;
+  function getId(v){
+    if(v.videoId)return v.videoId;
+    if(v.id&&/^[\w-]{11}$/.test(v.id))return v.id;
+    const u=String(v.url||'');
+    return (u.match(/[?&]v=([^&]+)/)||[])[1]||(u.match(/\/watch\/([^/?]+)/)||[])[1]||'';
+  }
+  async function searchAndPlay(query){
+    const run=++request;
+    status.textContent='Finding a full-length version…';
+    results.innerHTML='';
+    external.href='https://www.youtube.com/results?search_query='+encodeURIComponent(query);
+    const found=[];
+    for(const p of providers){
+      try{
+        const controller=new AbortController();
+        const timer=setTimeout(()=>controller.abort(),5000);
+        let response;
+        try{response=await fetch(p.base+(p.kind==='invidious'?'/api/v1/search?q=':'/search?q=')+encodeURIComponent(query)+(p.kind==='piped'?'&filter=videos':''),{signal:controller.signal,mode:'cors'});}
+        finally{clearTimeout(timer);}
+        if(!response.ok)continue;
+        const json=await response.json();
+        const arr=Array.isArray(json)?json:(json.items||[]);
+        for(const v of arr){
+          const id=getId(v);
+          if(!id)continue;
+          found.push({id,title:v.title||'YouTube video',channel:v.author||v.uploaderName||v.uploader||v.channel||'YouTube',duration:v.lengthSeconds?new Date(v.lengthSeconds*1000).toISOString().slice(11,19):v.duration||'Full video',thumb:v.videoThumbnails?.[0]?.url||v.thumbnail||v.thumbnailUrl||''});
+        }
+        if(found.length)break;
+      }catch(e){}
+    }
+    if(run!==request)return;
+    const unique=[...new Map(found.map(v=>[v.id,v])).values()].slice(0,12);
+    if(!unique.length){
+      status.textContent='Song search service is not responding right now. Use the YouTube search link below; the in-app player is ready when a playable result is available.';
+      results.innerHTML='<a href="'+esc(external.href)+'" target="_blank" rel="noopener" style="display:block;padding:12px;border:1px solid #39404b;border-radius:10px;color:#ffaaaa">Search this song on YouTube ↗</a>';
+      return;
+    }
+    status.textContent=unique.length+' full-video results found. Tap one to play inside NEXORA.';
+    results.innerHTML=unique.map((v,i)=>'<button type="button" data-nexora-full-result="'+i+'" style="display:flex;align-items:center;gap:10px;text-align:left;padding:9px;border:1px solid #343943;border-radius:11px;background:#191d23;color:#f5f6f8;width:100%;min-width:0">'+(v.thumb?'<img src="'+esc(v.thumb)+'" alt="" loading="lazy" style="width:88px;height:52px;object-fit:cover;border-radius:7px">':'')+'<span style="min-width:0"><strong style="display:block;font-size:12px;line-height:1.4">'+esc(v.title)+'</strong><small style="display:block;color:#a6adb8;font-size:10px;margin-top:4px">'+esc(v.channel)+' · '+esc(v.duration)+'</small></span><b style="margin-left:auto;color:#ff7777">▶</b></button>').join('');
+    results.querySelectorAll('[data-nexora-full-result]').forEach(btn=>btn.addEventListener('click',()=>{
+      const v=unique[Number(btn.dataset.nexoraFullResult)];
+      now.textContent=v.title;
+      player.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(v.id)+'?autoplay=1&rel=0';
+      wrap.hidden=false;
+      wrap.scrollIntoView({behavior:'smooth',block:'nearest'});
+    }));
+    if(run===request&&unique.length===1)results.querySelector('[data-nexora-full-result]')?.click();
+  }
+  window.nexoraPlayFullTrack=function(title,artist){
+    const query=(String(title||'').trim()+' '+String(artist||'').trim()+' official audio').trim();
+    if(!query)return;
+    input.value=query;
+    hub?.scrollIntoView({behavior:'smooth',block:'nearest'});
+    return searchAndPlay(query);
+  };
+  document.addEventListener('click',function(event){
+    const button=event.target.closest('#page-music [data-play-track], #page-music [data-public-play]');
+    if(!button)return;
+    const row=button.closest('.artist-track');
+    const title=row?.querySelector('strong')?.textContent?.trim();
+    const artist=row?.querySelector('small')?.textContent?.split(' · ')[0]?.trim()||'';
+    if(!title)return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    window.nexoraPlayFullTrack(title,artist||document.querySelector('#artistDetail .artist-detail-head h3')?.textContent||'');
+  },true);
+})();
+</script>
+
 </body>
 </html>
 
