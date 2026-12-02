@@ -2716,7 +2716,10 @@ const expandedMusicItems=musicCollections.flatMap(c=>c.terms.map((term,i)=>{cons
     const player=document.getElementById('nexoraYTPlayer'),wrap=document.getElementById('nexoraYTPlayerWrap');
     const now=document.getElementById('nexoraYTNow'),external=document.getElementById('nexoraYTExternal');
     if(!form||!input||!results||!status||!player)return;
-    const endpoints=['https://pipedapi.kavin.rocks','https://pipedapi.adminforge.de','https://pipedapi.in.projectsegfau.lt'];
+    // Search via current public Invidious instances, then Piped fallbacks.
+    // Selected tracks play through YouTube's official embedded player.
+    const invidious=['https://inv.nadeko.net','https://invidious.nerdvpn.de','https://yt.chocolatemoo53.com','https://invidious.tiekoetter.com'];
+    const piped=['https://pipedapi.adminforge.de','https://pipedapi.in.projectsegfau.lt'];
     const safe=t=>String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     function play(video){
       if(!video||!video.id)return;
@@ -2725,64 +2728,45 @@ const expandedMusicItems=musicCollections.flatMap(c=>c.terms.map((term,i)=>{cons
       wrap.hidden=false;
       wrap.scrollIntoView({behavior:'smooth',block:'nearest'});
     }
+    function normalizeResult(v,source){
+      if(source==='invidious')return {id:v.videoId,title:v.title||'Untitled video',uploaderName:v.author||'YouTube',duration:Number.isFinite(v.lengthSeconds)?Math.floor(v.lengthSeconds/60)+':'+String(v.lengthSeconds%60).padStart(2,'0'):'',thumbnail:v.videoThumbnails?.[0]?.url||''};
+      const raw=String(v.url||''),id=v.id||v.videoId||(raw.match(/[?&]v=([^&]+)/)||[])[1]||(raw.match(/youtu\.be\/([^?&/]+)/)||[])[1]||'';
+      return {id,title:v.title||'Untitled video',uploaderName:v.uploaderName||v.uploader||v.channel||'YouTube',duration:v.duration||'',thumbnail:v.thumbnail||v.thumbnailUrl||''};
+    }
+    async function fetchWithTimeout(url){
+      const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),7000);
+      try{const response=await fetch(url,{signal:controller.signal,mode:'cors'});if(!response.ok)throw new Error('Search endpoint unavailable');return await response.json()}
+      finally{clearTimeout(timer)}
+    }
     async function search(q,options={}){
-      status.textContent='Searching for full songs…';results.innerHTML='';
+      status.textContent='Searching YouTube for full-length songs…';results.innerHTML='';
       external.href='https://www.youtube.com/results?search_query='+encodeURIComponent(q);
-      let data=null,lastError=null;
-      for(const base of endpoints){
-        try{
-          const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),6500);
-          const response=await fetch(base+'/search?q='+encodeURIComponent(q)+'&filter=videos',{signal:controller.signal});
-          clearTimeout(timer);
-          if(!response.ok)throw new Error('Search service unavailable');
-          const json=await response.json();
-          const found=(Array.isArray(json)?json:json.items||[]).filter(x=>(x.type==='stream'||x.type==='video'||x.url||x.id)&& (x.url||x.id));
-          if(found.length){data=found;break}
-        }catch(e){lastError=e}
+      let data=null;
+      for(const base of invidious){
+        try{const json=await fetchWithTimeout(base+'/api/v1/search?q='+encodeURIComponent(q)+'&type=video');const found=(Array.isArray(json)?json:[]).map(v=>normalizeResult(v,'invidious')).filter(v=>v.id);if(found.length){data=found;break}}catch(e){}
       }
       if(!data){
-        status.textContent='In-app search service is temporarily unavailable. You can still search YouTube directly below.';
+        for(const base of piped){
+          try{const json=await fetchWithTimeout(base+'/search?q='+encodeURIComponent(q)+'&filter=videos');const found=(Array.isArray(json)?json:json.items||[]).map(v=>normalizeResult(v,'piped')).filter(v=>v.id);if(found.length){data=found;break}}catch(e){}
+        }
+      }
+      if(!data){
+        status.textContent='YouTube search providers are temporarily unavailable. Try the direct YouTube search link below.';
         results.innerHTML='<a href="'+external.href+'" target="_blank" rel="noopener" style="padding:12px;border:1px solid #39404b;border-radius:11px;color:#ff9999">Search “'+safe(q)+'” on YouTube ↗</a>';
         return;
       }
-      status.textContent=data.length+' results found · Select a song to play';
-      results.innerHTML=data.slice(0,12).map((v,i)=>{
-        const id=v.id||((v.url||'').match(/[?&]v=([^&]+)/)||[])[1]||((v.url||'').split('/').filter(Boolean).pop());
-        const thumb=v.thumbnail||v.thumbnailUrl||'';
-        return '<button type="button" data-yt-index="'+i+'" style="display:flex;align-items:center;gap:11px;text-align:left;padding:9px;border:1px solid #343943;border-radius:11px;background:#191d23;color:#f5f6f8;min-width:0">'+(thumb?'<img src="'+safe(thumb)+'" alt="" loading="lazy" style="width:92px;height:54px;object-fit:cover;border-radius:7px">':'')+'<span style="min-width:0"><strong style="display:block;font-size:11px;line-height:1.5">'+safe(v.title||'Untitled video')+'</strong><small style="display:block;color:#a6adb8;font-size:10px;margin-top:4px">'+safe(v.uploaderName||v.uploader||v.channel||'YouTube')+' · '+safe(v.duration||'Full video')+'</small></span><b style="margin-left:auto;color:#ff7777">▶</b></button>';
-      }).join('');
-      results.querySelectorAll('[data-yt-index]').forEach(btn=>btn.addEventListener('click',()=>{
-        const v=data[Number(btn.dataset.ytIndex)];let id=v.id;
-        if(!id&&v.url){const m=v.url.match(/[?&]v=([^&]+)/);id=m?m[1]:v.url.split('/').filter(Boolean).pop()}
-        play({id,title:v.title});
-      }));
+      status.textContent=data.length+' YouTube results found · Select a video to play inside NEXORA';
+      results.innerHTML=data.slice(0,12).map((v,i)=>'<button type="button" data-yt-index="'+i+'" style="display:flex;align-items:center;gap:11px;text-align:left;padding:9px;border:1px solid #343943;border-radius:11px;background:#191d23;color:#f5f6f8;min-width:0">'+(v.thumbnail?'<img src="'+safe(v.thumbnail)+'" alt="" loading="lazy" style="width:92px;height:54px;object-fit:cover;border-radius:7px">':'')+'<span style="min-width:0"><strong style="display:block;font-size:11px;line-height:1.5">'+safe(v.title)+'</strong><small style="display:block;color:#a6adb8;font-size:10px;margin-top:4px">'+safe(v.uploaderName)+' · '+safe(v.duration||'YouTube video')+'</small></span><b style="margin-left:auto;color:#ff7777">▶</b></button>').join('');
+      results.querySelectorAll('[data-yt-index]').forEach(btn=>btn.addEventListener('click',()=>{const v=data[Number(btn.dataset.ytIndex)];if(v)play(v)}));
       if(options.autoPlay){
-        const norm=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-        const wanted=norm(options.title),singer=norm(options.artist);
-        const ranked=data.map(v=>{
-          const label=norm((v.title||'')+' '+(v.uploaderName||v.uploader||v.channel||''));
-          let score=0;
-          if(wanted&&label.includes(wanted))score+=110;
-          if(singer&&label.includes(singer))score+=45;
-          if(/official|audio|lyrics|lyric video/.test(label))score+=8;
-          if(/shorts|teaser|trailer|30 sec|30 second|snippet|preview|karaoke|cover version/.test(label))score-=90;
-          const id=v.id||((v.url||'').match(/[?&]v=([^&]+)/)||[])[1]||((v.url||'').split('/').filter(Boolean).pop());
-          return {v,score,id};
-        }).filter(x=>x.id).sort((a,b)=>b.score-a.score);
+        const norm=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(),wanted=norm(options.title),singer=norm(options.artist);
+        const ranked=data.map(v=>{const label=norm(v.title+' '+v.uploaderName);let score=0;if(wanted&&label.includes(wanted))score+=110;if(singer&&label.includes(singer))score+=45;if(/official|audio|lyrics|lyric video/.test(label))score+=8;if(/shorts|teaser|trailer|30 sec|30 second|snippet|preview|karaoke|cover version/.test(label))score-=90;return {v,score}}).sort((a,b)=>b.score-a.score);
         const best=ranked[0];
-        if(best&&best.score>=110){
-          play({id:best.id,title:best.v.title||options.title});
-          status.textContent='Playing a full-length YouTube result for '+(options.title||'your song')+'. If it is not the correct version, choose another result below.';
-        }else{
-          status.textContent='Choose the correct full-length version below. Short previews are not selected automatically.';
-        }
+        if(best&&best.score>=110){play(best.v);status.textContent='Playing a matching YouTube video inside NEXORA. If this is not the right version, choose another result below.'}
+        else status.textContent='Choose the correct full-length version below. Short previews are not selected automatically.';
       }
     }
-    window.nexoraPlayFullTrack=async function(title,artist){
-      const q=(String(title||'').trim()+' '+String(artist||'').trim()+' official audio').trim();
-      input.value=q;
-      await search(q,{autoPlay:true,title,artist});
-    };
+    window.nexoraPlayFullTrack=async function(title,artist){const q=(String(title||'').trim()+' '+String(artist||'').trim()+' official audio').trim();input.value=q;await search(q,{autoPlay:true,title,artist})};
     form.addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(q)search(q)});
   })();
 
