@@ -2388,9 +2388,7 @@ renderStats();
   };
  function status(msg){const el=$('artistDetailStatus');if(el)el.textContent=msg}
  function artistPanel(name,subtitle,photo){const panel=$('artistDetail');panel.hidden=false;panel.innerHTML=`<div class="artist-detail-head">${photo?`<img src="${esc(photo)}" alt="${esc(name)}">`:''}<div><h3>${esc(name)}</h3><p>${esc(subtitle||'Artist discography')}</p></div><div class="artist-detail-actions"><button type="button" id="artistCloseDetail">Close ×</button></div></div><p class="artist-detail-status" id="artistDetailStatus" role="status">Loading songs…</p><div id="nexoraArtistPlayer" class="nexora-artist-player" hidden></div><div class="artist-album-list" id="artistAlbumList"></div>`;
-   const ytMounted=typeof window.nexoraMountYouTubeHub==='function'&&window.nexoraMountYouTubeHub(panel);
-   if(!ytMounted){const yt=document.getElementById('nexoraYouTubeHub');const anchor=$('nexoraArtistPlayer');if(yt&&anchor){yt.hidden=false;yt.style.display='block';panel.insertBefore(yt,anchor);}}
-   $('artistCloseDetail').onclick=()=>{if(typeof window.nexoraUnmountYouTubeHub==='function')window.nexoraUnmountYouTubeHub();panel.hidden=true;panel.innerHTML=''};panel.scrollIntoView({behavior:'smooth',block:'nearest'});return panel}
+   $('artistCloseDetail').onclick=()=>{panel.hidden=true;panel.innerHTML=''};panel.scrollIntoView({behavior:'smooth',block:'nearest'});return panel}
  function itunesJSONP(url){return new Promise((resolve,reject)=>{
    const callback='tgeItunesCallback_'+Date.now()+'_'+Math.random().toString(36).slice(2);
    const script=document.createElement('script');let settled=false;
@@ -2482,8 +2480,8 @@ renderStats();
      const artistQueue=Array.isArray(queue)&&queue.length?queue:null;
      window.nexoraArtistAutoQueue={artist:artist||activeArtist||'Artist',tracks:artistQueue||[],index:Number.isInteger(queueIndex)?queueIndex:0};
      host.innerHTML=`<strong>▶ ${safeTitle} · ${safeArtist}</strong><small style="display:block;color:#9ab2a2;margin-top:7px">Finding the full-length version on YouTube… Playback will stay inside NEXORA.</small>`;
+     if(typeof window.nexoraOpenMiniPlayer==='function')window.nexoraOpenMiniPlayer();
      window.nexoraPlayFullTrack(title||'Selected song',artist||activeArtist||'Artist');
-     document.getElementById('nexoraYouTubeHub')?.scrollIntoView({behavior:'smooth',block:'center'});
      return;
    }
    const spotifyUrl=spotifySongUrl(title,artist,spotifyId);
@@ -2662,7 +2660,7 @@ renderStats();
   function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
   const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function formatDate(value){try{return new Date(value).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}catch(e){return value}}
-  function navigate(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const names={dashboard:'OVERVIEW',practice:'PRACTICE STUDIO',talkcoach:'TALK & COMMUNICATE',voicelab:'VOICE LAB',news:'NEWS & BUSINESS INTELLIGENCE',learning:'MY LEARNING',review:'MISTAKE NOTEBOOK',path:'30-DAY ROADMAP',phrases:'PHRASE BANK',journal:'MY JOURNAL',music:'MUSIC LOUNGE',games:'GAMES ARCADE',revision:'REVISION INTELLIGENCE',productivity:'FOCUS & PLANNER',expenses:'EXPENSE TRACKER',opportunities:'CAREER & OPPORTUNITIES'};document.getElementById('breadcrumb').textContent=names[page]||'OVERVIEW';window.scrollTo({top:0,behavior:'smooth'});if(page==='dashboard')renderUpcomingAgenda();if(page==='journal')renderJournal();if(page==='practice')renderRecentPractice();if(page==='learning')renderLearningGoals();if(page==='news')renderNewsCards();if(page==='expenses')window.dispatchEvent(new Event('resize'));if(page==='opportunities')renderOpportunityCards()}
+  function navigate(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const names={dashboard:'OVERVIEW',practice:'PRACTICE STUDIO',talkcoach:'TALK & COMMUNICATE',voicelab:'VOICE LAB',news:'NEWS & BUSINESS INTELLIGENCE',learning:'MY LEARNING',review:'MISTAKE NOTEBOOK',path:'30-DAY ROADMAP',phrases:'PHRASE BANK',journal:'MY JOURNAL',music:'MUSIC LOUNGE',games:'GAMES ARCADE',revision:'REVISION INTELLIGENCE',productivity:'FOCUS & PLANNER',expenses:'EXPENSE TRACKER',opportunities:'CAREER & OPPORTUNITIES'};document.getElementById('breadcrumb').textContent=names[page]||'OVERVIEW';window.scrollTo({top:0,behavior:'smooth'});if(page==='dashboard')renderUpcomingAgenda();if(page==='journal')renderJournal();if(page==='practice')renderRecentPractice();if(page==='learning')renderLearningGoals();if(page==='news')renderNewsCards();if(page==='expenses')window.dispatchEvent(new Event('resize'));if(page==='opportunities')renderOpportunityCards();if(page==='music'&&typeof window.nexoraOpenMiniPlayer==='function')window.nexoraOpenMiniPlayer()}
 
   // Music lounge: curated official Spotify embeds; no Client ID or OAuth setup required.
   const musicLibrary = [
@@ -2812,7 +2810,17 @@ const expandedMusicItems=musicCollections.flatMap(c=>c.terms.map((term,i)=>{cons
         else status.textContent='Choose the correct full-length version below. Short previews are not selected automatically.';
       }
     }
-    window.nexoraPlayFullTrack=async function(title,artist){const q=(String(title||'').trim()+' '+String(artist||'').trim()+' official audio').trim();input.value=q;await search(q,{autoPlay:true,title,artist})};
+    const hub=document.getElementById('nexoraYouTubeHub');
+    if(hub&&!hub.querySelector('#nexoraMiniPlayerBar'))hub.insertAdjacentHTML('afterbegin','<div id="nexoraMiniPlayerBar"><span>♫ NEXORA MINI PLAYER</span><button type="button" id="nexoraMiniMin" aria-label="Minimize player">−</button><button type="button" id="nexoraMiniClose" aria-label="Close player">×</button></div>');
+    window.nexoraOpenMiniPlayer=function(){
+      if(!hub)return;
+      hub.classList.add('nexora-mini-open');
+      hub.hidden=false;
+      if(!results.children.length)search('Trending songs India official music videos');
+    };
+    document.getElementById('nexoraMiniMin')?.addEventListener('click',()=>hub?.classList.toggle('nexora-mini-collapsed'));
+    document.getElementById('nexoraMiniClose')?.addEventListener('click',()=>hub?.classList.remove('nexora-mini-open','nexora-mini-collapsed'));
+    window.nexoraPlayFullTrack=async function(title,artist){window.nexoraOpenMiniPlayer();const q=(String(title||'').trim()+' '+String(artist||'').trim()+' official audio').trim();input.value=q;await search(q,{autoPlay:true,title,artist})};
     window.nexoraPlayNextArtistSong=function(){
       const q=window.nexoraArtistAutoQueue;if(!q||!Array.isArray(q.tracks))return;
       const nextIndex=q.index+1;if(nextIndex>=q.tracks.length){status.textContent='Artist song list finished. Choose another song.';return}
@@ -6672,4 +6680,44 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 #nexoraInlineSongPlayer #nexoraYTResults{max-height:260px;overflow:auto}
 #nexoraInlineSongPlayer #nexoraYTStatus{font-size:11px}
 @media(max-width:760px){#nexoraInlineSongPlayer #nexoraYTPlayer{height:170px!important}}
+</style>
+
+
+<style id="nexora-youtube-mini-window-v2">
+/* Compact YouTube-connected player dock: stays visible while browsing music. */
+#nexoraYouTubeHub{display:none!important}
+#nexoraYouTubeHub.nexora-mini-open{
+ display:flex!important;flex-direction:column!important;gap:8px!important;
+ position:fixed!important;z-index:100200!important;right:16px!important;bottom:16px!important;
+ width:min(390px,calc(100vw - 28px))!important;max-height:min(76vh,650px)!important;
+ overflow:hidden!important;margin:0!important;padding:12px!important;
+ border:1px solid rgba(87,215,255,.48)!important;border-radius:18px!important;
+ background:linear-gradient(150deg,#141b27 0%,#080d16 100%)!important;
+ box-shadow:0 18px 60px #000c,0 0 24px #57d7ff20!important;
+ box-sizing:border-box!important;visibility:visible!important;opacity:1!important;
+}
+#nexoraMiniPlayerBar{order:0;display:flex;align-items:center;gap:8px;min-height:30px;color:#a8efff;font-size:10px;font-weight:900;letter-spacing:1.2px}
+#nexoraMiniPlayerBar span{flex:1}
+#nexoraMiniPlayerBar button{width:28px;height:28px;border-radius:9px;border:1px solid #42546a;background:#182638;color:#eaf8ff;font-size:18px;line-height:1}
+#nexoraYouTubeHub.nexora-mini-open>.music-eyebrow{display:none}
+#nexoraYouTubeHub.nexora-mini-open>h2{display:none}
+#nexoraYouTubeHub.nexora-mini-open>p:first-of-type{display:none}
+#nexoraYouTubeHub.nexora-mini-open #nexoraYTPlayerWrap{order:1;display:block!important;flex:none!important;margin:0!important;border-radius:12px!important;overflow:hidden!important}
+#nexoraYouTubeHub.nexora-mini-open #nexoraYTPlayerWrap[hidden]{display:none!important}
+#nexoraYouTubeHub.nexora-mini-open #nexoraYTNow{font-size:11px!important;padding:7px 10px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#nexoraYouTubeHub.nexora-mini-open #nexoraYTPlayer{height:190px!important;width:100%!important}
+#nexoraYouTubeHub.nexora-mini-open #nexoraYTResults{order:2;display:grid!important;gap:6px!important;max-height:190px!important;min-height:70px;overflow-y:auto!important;overscroll-behavior:contain;padding-right:3px!important}
+#nexoraYouTubeHub.nexora-mini-open #nexoraYTStatus{order:3;font-size:10px!important;margin:0!important}
+#nexoraYouTubeHub.nexora-mini-open #nexoraYTSearchForm{order:4;display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:6px!important;margin:0!important}
+#nexoraYouTubeHub.nexora-mini-open #nexoraYTSearchForm input{min-width:0!important;padding:9px!important;font-size:11px!important}
+#nexoraYouTubeHub.nexora-mini-open #nexoraYTSearchForm button{padding:8px 10px!important;font-size:10px!important}
+#nexoraYouTubeHub.nexora-mini-open>p:not(:first-of-type){order:5;font-size:9px!important;margin:0!important}
+#nexoraYouTubeHub.nexora-mini-open>#nexoraYTExternal{order:6;font-size:10px!important}
+#nexoraYouTubeHub.nexora-mini-collapsed{max-height:54px!important;height:54px!important;padding:10px 12px!important}
+#nexoraYouTubeHub.nexora-mini-collapsed>*:not(#nexoraMiniPlayerBar){display:none!important}
+@media(max-width:600px){
+ #nexoraYouTubeHub.nexora-mini-open{right:9px!important;bottom:calc(72px + env(safe-area-inset-bottom,0px))!important;width:calc(100vw - 18px)!important;max-width:440px!important;max-height:66vh!important;padding:10px!important}
+ #nexoraYouTubeHub.nexora-mini-open #nexoraYTPlayer{height:166px!important}
+ #nexoraYouTubeHub.nexora-mini-open #nexoraYTResults{max-height:145px!important}
+}
 </style>
