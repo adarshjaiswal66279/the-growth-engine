@@ -2388,7 +2388,8 @@ renderStats();
   };
  function status(msg){const el=$('artistDetailStatus');if(el)el.textContent=msg}
  function artistPanel(name,subtitle,photo){const panel=$('artistDetail');panel.hidden=false;panel.innerHTML=`<div class="artist-detail-head">${photo?`<img src="${esc(photo)}" alt="${esc(name)}">`:''}<div><h3>${esc(name)}</h3><p>${esc(subtitle||'Artist discography')}</p></div><div class="artist-detail-actions"><button type="button" id="artistCloseDetail">Close ×</button></div></div><p class="artist-detail-status" id="artistDetailStatus" role="status">Loading songs…</p><div id="nexoraArtistPlayer" class="nexora-artist-player" hidden></div><div class="artist-album-list" id="artistAlbumList"></div>`;
-   if(typeof window.nexoraMountYouTubeHub==='function')window.nexoraMountYouTubeHub(panel);
+   const ytMounted=typeof window.nexoraMountYouTubeHub==='function'&&window.nexoraMountYouTubeHub(panel);
+   if(!ytMounted){const yt=document.getElementById('nexoraYouTubeHub');const anchor=$('nexoraArtistPlayer');if(yt&&anchor){yt.hidden=false;yt.style.display='block';panel.insertBefore(yt,anchor);}}
    $('artistCloseDetail').onclick=()=>{if(typeof window.nexoraUnmountYouTubeHub==='function')window.nexoraUnmountYouTubeHub();panel.hidden=true;panel.innerHTML=''};panel.scrollIntoView({behavior:'smooth',block:'nearest'});return panel}
  function itunesJSONP(url){return new Promise((resolve,reject)=>{
    const callback='tgeItunesCallback_'+Date.now()+'_'+Math.random().toString(36).slice(2);
@@ -2722,11 +2723,13 @@ const expandedMusicItems=musicCollections.flatMap(c=>c.terms.map((term,i)=>{cons
     window.nexoraMountYouTubeHub=function(panel){
       const hub=document.getElementById('nexoraYouTubeHub');
       const anchor=document.getElementById('nexoraArtistPlayer');
-      if(!hub||!anchor||hub.parentElement===panel)return;
-      if(!nexoraYTHomeMarker){nexoraYTHomeMarker=document.createComment('NEXORA YouTube hub home');hub.parentNode.insertBefore(nexoraYTHomeMarker,hub);}
-      panel.insertBefore(hub,anchor);
-      hub.style.margin='12px 0 16px';
+      if(!hub||!anchor||!panel)return false;
+      if(!nexoraYTHomeMarker&&hub.parentNode){nexoraYTHomeMarker=document.createComment('NEXORA YouTube hub home');hub.parentNode.insertBefore(nexoraYTHomeMarker,hub);}
+      hub.hidden=false;hub.removeAttribute('hidden');
+      hub.style.cssText+=';display:block!important;visibility:visible!important;position:relative!important;width:100%;max-width:100%;box-sizing:border-box;margin:12px 0 16px;opacity:1!important;';
       const heading=hub.querySelector('h2');if(heading)heading.textContent='Full-length songs · YouTube player';
+      if(hub.parentElement!==panel)panel.insertBefore(hub,anchor);
+      return true;
     };
     window.nexoraUnmountYouTubeHub=function(){
       const hub=document.getElementById('nexoraYouTubeHub');
