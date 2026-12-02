@@ -693,6 +693,20 @@ hr{border:0;border-top:1px solid var(--line)}
 #expenseTracker{margin-top:18px}#expenseTracker .expense-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}#expenseTracker .expense-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:15px 0}#expenseTracker .expense-kpi{border:1px solid #2a405b;background:linear-gradient(140deg,#15243a,#101827);padding:14px;border-radius:14px;min-width:0}#expenseTracker .expense-kpi small{display:block;color:#91a8c4;font-size:10px;letter-spacing:.7px}#expenseTracker .expense-kpi strong{display:block;color:#edf6ff;font-size:clamp(19px,2.4vw,27px);margin-top:6px;font-variant-numeric:tabular-nums}#expenseTracker .expense-form{display:grid;grid-template-columns:1.3fr 1fr .8fr 1fr;gap:9px;align-items:end}#expenseTracker .expense-field{display:flex;flex-direction:column;gap:6px;min-width:0}#expenseTracker .expense-field label{font-size:11px;color:#9fb3ce;font-weight:700}#expenseTracker input,#expenseTracker select{width:100%;min-width:0}#expenseTracker .expense-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#expenseTracker .expense-chart{width:100%;height:245px;display:block;background:#0c1523;border:1px solid #263b55;border-radius:13px}#expenseTracker .expense-flag{padding:10px 12px;border-radius:10px;font-size:12px;font-weight:800;background:#14342c;color:#92f0c4;border:1px solid #28634f}#expenseTracker .expense-flag.over{background:#421d26;color:#ffb2bc;border-color:#963b4c;box-shadow:0 0 18px #ff4f6b20}#expenseTracker .expense-entry{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid #293a52;background:#101b2b;border-radius:11px;min-width:0}#expenseTracker .expense-entry .expense-copy{flex:1;min-width:0}#expenseTracker .expense-entry strong{display:block;font-size:12px;color:#e0ebfa;overflow-wrap:anywhere}#expenseTracker .expense-entry small{display:block;font-size:10px;color:#8198b7;margin-top:3px}#expenseTracker .expense-amount{font-size:13px;font-weight:800;color:#f0f7ff;white-space:nowrap}#expenseTracker .expense-delete{border:0;background:transparent;color:#9aabc1;cursor:pointer;padding:5px}#expenseTracker .expense-delete:hover{color:#ff9eae}@media(max-width:760px){#expenseTracker .expense-form{grid-template-columns:1fr 1fr}#expenseTracker .expense-kpis{grid-template-columns:1fr 1fr}}@media(max-width:460px){#expenseTracker .expense-form{grid-template-columns:1fr}#expenseTracker .expense-kpis{grid-template-columns:1fr}}
 </style>
 
+<style id="nexora-gpay-import-style">
+#gpayImportPanel{margin-top:16px;border:1px solid #29425f;background:linear-gradient(145deg,#101d30,#0c1625);border-radius:16px;padding:16px}
+#gpayImportPanel .gpay-import-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+#gpayImportPanel .gpay-import-head p,#gpayImportPanel .gpay-help{font-size:11px;color:#91a6c2;line-height:1.65;margin-top:5px}
+#gpayImportPanel .gpay-upload-row{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:13px}
+#gpayImportPanel input[type=file]{max-width:100%;font-size:11px;color:#b9cbe0}
+#gpayImportPanel .gpay-preview{display:grid;gap:9px;margin-top:13px}
+#gpayImportPanel .gpay-preview-row{display:grid;grid-template-columns:25px minmax(0,1.2fr) minmax(105px,.7fr) minmax(95px,.55fr) minmax(95px,.55fr);gap:8px;align-items:center;padding:10px;border:1px solid #293d57;border-radius:11px;background:#111e30}
+#gpayImportPanel .gpay-preview-row input,#gpayImportPanel .gpay-preview-row select{width:100%;min-width:0;padding:8px;border:1px solid #344a66;border-radius:8px;background:#0b1524;color:#e7f2ff;font-size:11px}
+#gpayImportPanel .gpay-preview-row input[type=checkbox]{width:16px;height:16px;accent-color:#55dfff}
+#gpayImportPanel .gpay-preview-row small{display:block;color:#7f96b4;font-size:9px;margin-bottom:3px}
+#gpayImportStatus{font-size:11px;color:#a9c0dc;margin-top:9px;line-height:1.5}
+@media(max-width:650px){#gpayImportPanel .gpay-preview-row{grid-template-columns:22px minmax(0,1fr) minmax(90px,.7fr)}#gpayImportPanel .gpay-preview-row .gpay-date-field{grid-column:2}#gpayImportPanel .gpay-preview-row .gpay-amount-field{grid-column:3}#gpayImportPanel .gpay-preview-row .gpay-category-field{grid-column:2/4}}
+</style>
 
 <style id="futuristic-section-header">
 /* Futuristic dynamic header across every workspace section */
@@ -1745,6 +1759,13 @@ body{overflow-x:hidden}
           <div class="expense-field"><label for="expenseDate">Date</label><input id="expenseDate" type="date"></div>
         </div>
         <div class="expense-row" style="margin-top:10px"><button class="btn btn-primary" id="expenseAdd">＋ Add expense</button><input id="expenseNewCategory" maxlength="35" placeholder="Create your own category" style="max-width:230px"><button class="btn btn-light" id="expenseAddCategory">＋ Add category</button><span class="planner-note" style="margin:0">No daily cap or spending warnings.</span></div>
+        <div id="gpayImportPanel">
+          <div class="gpay-import-head"><div><div class="planner-section-label" style="margin:0">IMPORT · REVIEW · SAVE</div><h2 style="margin-top:6px">Google Pay statement import</h2><p>Upload a Google Pay PDF statement or a transaction CSV. Check every detected payment, edit its name/category, then save it to your expense history.</p></div><span style="font-size:25px">↧</span></div>
+          <div class="gpay-upload-row"><input id="gpayStatementFile" type="file" accept=".pdf,.csv,text/csv,application/pdf"><button class="btn btn-light btn-small" id="gpayClearPreview" type="button">Clear preview</button><button class="btn btn-primary btn-small" id="gpaySaveSelected" type="button" disabled>Save selected expenses</button></div>
+          <div id="gpayImportStatus" aria-live="polite">Choose a statement file to begin. This is a manual import, not live GPay syncing.</div>
+          <div id="gpayImportPreview" class="gpay-preview"></div>
+          <p class="gpay-help">Privacy: the file is read in this browser and is not uploaded to NEXORA servers. Re-imports are checked for duplicates where transaction references or matching details are available. Never share your UPI PIN or OTP.</p>
+        </div>
         <div class="planner-layout" style="margin-top:18px;margin-bottom:0;grid-template-columns:minmax(0,1.2fr) minmax(240px,.8fr)">
           <div><div class="planner-card-head" style="margin-top:5px"><div><h2>Spending trends</h2><p class="planner-muted">Daily totals or month-by-month comparison.</p></div><select id="expenseChartMode" aria-label="Chart time range" style="max-width:145px"><option value="daily">Daily · this month</option><option value="monthly">Monthly · 6 months</option></select></div><canvas id="expenseChart" class="expense-chart" aria-label="Expense trend chart"></canvas><p class="planner-note">Compare your spending patterns across the month. Your records stay in this browser.</p></div>
           <div><div class="planner-card-head" style="margin-top:5px"><div><h2>Category breakdown</h2><p class="planner-muted">This month's spending by category.</p></div></div><div id="expenseCategoryBreakdown" class="planner-list"><div class="planner-empty">Add expenses to see your breakdown.</div></div></div>
@@ -2478,6 +2499,74 @@ renderStats();
  function renderBreakdown(){const host=$('expenseCategoryBreakdown'),month=monthKey(dayKey()),totals={};data.items.filter(x=>monthKey(x.date)===month).forEach(x=>totals[x.category]=(totals[x.category]||0)+x.amount);const arr=Object.entries(totals).sort((a,b)=>b[1]-a[1]);if(!arr.length){host.innerHTML='<div class="planner-empty">Add expenses to see your breakdown.</div>';return}const max=arr[0][1];host.innerHTML=arr.map(([c,n])=>`<div class="expense-entry" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px"><strong>${esc(c)}</strong><span class="expense-amount">${money(n)}</span></div><div style="height:5px;background:#26374d;border-radius:9px;overflow:hidden;margin-top:9px"><div style="height:100%;width:${Math.max(2,n/max*100)}%;background:linear-gradient(90deg,#55d8ff,#a58cff);border-radius:9px"></div></div></div>`).join('')}
  function drawChart(){const canvas=$('expenseChart');if(!canvas)return;const rect=canvas.getBoundingClientRect(),w=Math.max(320,rect.width||600),h=245,dpr=window.devicePixelRatio||1;canvas.width=w*dpr;canvas.height=h*dpr;const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);ctx.fillStyle='#0c1523';ctx.fillRect(0,0,w,h);const mode=$('expenseChartMode').value,now=new Date(),vals=[];if(mode==='daily'){const y=now.getFullYear(),m=now.getMonth(),days=new Date(y,m+1,0).getDate();for(let i=1;i<=days;i++){const key=dayKey(new Date(y,m,i)),amount=data.items.filter(x=>x.date===key).reduce((s,x)=>s+x.amount,0);vals.push({label:String(i),amount})}}else{for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1),key=dayKey(d).slice(0,7),amount=data.items.filter(x=>monthKey(x.date)===key).reduce((s,x)=>s+x.amount,0);vals.push({label:d.toLocaleDateString(undefined,{month:'short'}),amount,flag:false})}}
  const pad={l:43,r:12,t:18,b:31},cw=w-pad.l-pad.r,ch=h-pad.t-pad.b,max=Math.max(1,...vals.map(v=>v.amount))*1.12;ctx.font='10px system-ui';ctx.textAlign='right';for(let i=0;i<=4;i++){const y=pad.t+ch*i/4;ctx.strokeStyle='#25364b';ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();ctx.fillStyle='#8196b2';ctx.fillText(i===0?money(max):money(max*(1-i/4)),pad.l-7,y+3)}const step=cw/vals.length,bw=Math.max(2,Math.min(mode==='daily'?13:34,step*.62));vals.forEach((v,i)=>{const bh=Math.max(v.amount?2:0,v.amount/max*ch),x=pad.l+i*step+(step-bw)/2,y=pad.t+ch-bh;const grad=ctx.createLinearGradient(0,y,0,pad.t+ch);grad.addColorStop(0,'#67ddff');grad.addColorStop(1,'#6255c9');ctx.fillStyle=grad;ctx.beginPath();const rr=Math.min(4,bw/2);ctx.roundRect?ctx.roundRect(x,y,bw,bh,[rr,rr,0,0]):ctx.rect(x,y,bw,bh);ctx.fill();if(mode==='monthly'||vals.length<=16||i%3===0){ctx.fillStyle='#93a8c2';ctx.textAlign='center';ctx.fillText(v.label,x+bw/2,h-10)}});}
+
+ const importState={rows:[]};
+ function parseCSV(text){
+   const rows=[];let row=[],cell='',quoted=false;
+   for(let i=0;i<text.length;i++){const ch=text[i],next=text[i+1];if(ch==='"'&&quoted&&next==='"'){cell+='"';i++}else if(ch==='"'){quoted=!quoted}else if((ch===','||ch==='\\t')&&!quoted){row.push(cell);cell=''}else if((ch==='\\n'||ch==='\\r')&&!quoted){if(ch==='\\r'&&next==='\\n')i++;row.push(cell);if(row.some(v=>String(v).trim()))rows.push(row);row=[];cell=''}else cell+=ch}
+   row.push(cell);if(row.some(v=>String(v).trim()))rows.push(row);return rows;
+ }
+ function parseDateValue(v){
+   const s=String(v||'').trim();let m=s.match(/^(\\d{4})[-/](\\d{1,2})[-/](\\d{1,2})/);if(m)return m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');
+   m=s.match(/^(\\d{1,2})[-/](\\d{1,2})[-/](\\d{2,4})/);if(m){let y=Number(m[3]);if(y<100)y+=2000;return y+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0')}
+   const d=new Date(s);if(!Number.isNaN(d.getTime()))return dayKey(d);return '';
+ }
+ function categoryGuess(title){
+   const t=String(title||'').toLowerCase();if(/swiggy|zomato|restaurant|cafe|food|pizza|coffee|grocery|zepto|blinkit/.test(t))return 'Food';
+   if(/metro|uber|ola|rapido|fuel|petrol|bus|rail|irctc|parking/.test(t))return 'Transport';
+   if(/amazon|flipkart|myntra|mall|store|shopping/.test(t))return 'Shopping';
+   if(/college|book|course|exam|udemy|study/.test(t))return 'Study';
+   if(/electric|water|recharge|bill|broadband/.test(t))return 'Bills';
+   return 'Other';
+ }
+ function makeImportRow(date,title,amount,ref){
+   const d=parseDateValue(date),a=Number(String(amount??'').replace(/[₹,\\s]/g,''));
+   if(!d||!Number.isFinite(a)||a<=0)return null;
+   const clean=String(title||'Google Pay payment').replace(/\\s+/g,' ').trim().slice(0,90)||'Google Pay payment';
+   const key=String(ref||'').trim()||[d,a.toFixed(2),clean.toLowerCase()].join('|');
+   return {date:d,title:clean,amount:Math.round(a*100)/100,category:categoryGuess(clean),sourceKey:key,selected:true};
+ }
+ function parseCSVStatement(raw){
+   const rows=parseCSV(raw.replace(/^\\uFEFF/,''));if(rows.length<2)return [];
+   const headers=rows[0].map(x=>String(x).toLowerCase().replace(/[^a-z0-9]/g,''));
+   const find=names=>headers.findIndex(h=>names.some(n=>h.includes(n)));
+   let di=find(['date','transactiondate','paymentdate','timestamp']),ai=find(['amount','debit','paid','transactionamount']),ti=find(['merchant','description','payee','name','details','particulars']),ri=find(['transactionid','upiid','reference','utr','txnid']);
+   if(di<0||ai<0){di=0;ti=1;ai=2}
+   return rows.slice(1).map(r=>makeImportRow(r[di],r[ti>=0?ti:1],r[ai],ri>=0?r[ri]:'')).filter(Boolean);
+ }
+ async function loadPdfJs(){
+   if(window.pdfjsLib)return window.pdfjsLib;
+   await new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';sc.onload=resolve;sc.onerror=()=>reject(new Error('PDF reader could not load. Check your internet connection or use CSV.'));document.head.appendChild(sc)});
+   window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';return window.pdfjsLib;
+ }
+ async function parsePDFStatement(file){
+   const pdfjs=await loadPdfJs(),bytes=await file.arrayBuffer(),pdf=await pdfjs.getDocument({data:bytes}).promise,lines=[];
+   for(let p=1;p<=pdf.numPages;p++){const page=await pdf.getPage(p),tc=await page.getTextContent(),groups=new Map();tc.items.forEach(it=>{const y=Math.round(it.transform[5]/3)*3;groups.set(y,(groups.get(y)||'')+it.str+' ')});[...groups.entries()].sort((a,b)=>b[0]-a[0]).forEach(x=>lines.push(x[1].replace(/\\s+/g,' ').trim()))}
+   const out=[],dateRe=/(\\d{4}[-/]\\d{1,2}[-/]\\d{1,2}|\\d{1,2}[-/]\\d{1,2}[-/]\\d{2,4}|\\d{1,2}\\s+[A-Za-z]{3,9}\\s+\\d{4})/,moneyRe=/(?:₹|INR\\s*|Rs\\.?\\s*)([0-9][0-9,]*(?:\\.\\d{1,2})?)/i;
+   for(const line of lines){const dm=line.match(dateRe),am=line.match(moneyRe);if(!dm||!am)continue;const title=line.replace(dm[0],' ').replace(am[0],' ').replace(/\\b(?:debit|paid|success|successful|completed|credit|upi|google pay)\\b/ig,' ').replace(/\\s+/g,' ').trim();const row=makeImportRow(dm[0],title||'Google Pay payment',am[1],'');if(row)out.push(row)}
+   const seen=new Set();return out.filter(x=>{const k=x.date+'|'+x.amount+'|'+x.title.toLowerCase();if(seen.has(k))return false;seen.add(k);return true});
+ }
+ function renderImportPreview(){
+   const host=$('gpayImportPreview'),saveBtn=$('gpaySaveSelected');if(!host)return;
+   host.innerHTML=importState.rows.map((x,i)=>'<div class="gpay-preview-row" data-import-row="'+i+'"><input type="checkbox" class="gpay-select" '+(x.selected?'checked':'')+' aria-label="Select transaction"><div><small>EXPENSE NAME</small><input class="gpay-title" maxlength="90" value="'+esc(x.title)+'"></div><div class="gpay-date-field"><small>DATE</small><input class="gpay-date" type="date" value="'+esc(x.date)+'"></div><div class="gpay-amount-field"><small>AMOUNT ₹</small><input class="gpay-amount" type="number" min="0.01" step=".01" value="'+x.amount+'"></div><div class="gpay-category-field"><small>CATEGORY</small><select class="gpay-category">'+data.categories.map(c=>'<option value="'+esc(c)+'" '+(c===x.category?'selected':'')+'>'+esc(c)+'</option>').join('')+'</select></div></div>').join('');
+   saveBtn.disabled=!importState.rows.some(x=>x.selected);
+   host.querySelectorAll('.gpay-preview-row').forEach(el=>{const i=Number(el.dataset.importRow);el.querySelector('.gpay-select').addEventListener('change',e=>{importState.rows[i].selected=e.target.checked;saveBtn.disabled=!importState.rows.some(x=>x.selected)});['.gpay-title','.gpay-date','.gpay-amount','.gpay-category'].forEach(sel=>el.querySelector(sel).addEventListener('change',e=>{const k={'.gpay-title':'title','.gpay-date':'date','.gpay-amount':'amount','.gpay-category':'category'}[sel];importState.rows[i][k]=k==='amount'?Number(e.target.value):e.target.value}))});
+ }
+ $('gpayStatementFile').addEventListener('change',async e=>{
+   const file=e.target.files&&e.target.files[0];if(!file)return;const status=$('gpayImportStatus');status.textContent='Reading statement…';
+   try{let rows;if(file.name.toLowerCase().endsWith('.csv'))rows=parseCSVStatement(await file.text());else if(file.name.toLowerCase().endsWith('.pdf'))rows=await parsePDFStatement(file);else throw new Error('Please choose a PDF or CSV statement.');
+     const existing=new Set(data.items.map(x=>x.sourceKey).filter(Boolean));importState.rows=rows.filter(x=>!existing.has(x.sourceKey));renderImportPreview();
+     status.textContent=rows.length+' possible payment(s) detected · '+(rows.length-importState.rows.length)+' already saved or duplicate. Review the name, date, amount and category before saving.';
+     if(!rows.length)status.textContent='No transactions could be confidently detected in this file. Try a CSV export or share a sample with sensitive details hidden so the importer can be adjusted.';
+   }catch(err){importState.rows=[];renderImportPreview();status.textContent=err.message||'Could not read this statement.'}
+   e.target.value='';
+ });
+ $('gpayClearPreview').addEventListener('click',()=>{importState.rows=[];renderImportPreview();$('gpayImportStatus').textContent='Preview cleared.'});
+ $('gpaySaveSelected').addEventListener('click',()=>{
+   const entries=[...$('gpayImportPreview').querySelectorAll('.gpay-preview-row')],added=[];entries.forEach(el=>{const i=Number(el.dataset.importRow),x=importState.rows[i];if(!x||!el.querySelector('.gpay-select').checked)return;const title=el.querySelector('.gpay-title').value.trim(),date=el.querySelector('.gpay-date').value,amount=Number(el.querySelector('.gpay-amount').value),category=el.querySelector('.gpay-category').value;if(!title||!date||!Number.isFinite(amount)||amount<=0)return;const duplicate=data.items.some(y=>(x.sourceKey&&y.sourceKey===x.sourceKey)||(!x.sourceKey&&y.date===date&&y.amount===amount&&String(y.title).toLowerCase()===title.toLowerCase()));if(!duplicate){added.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),title,category,amount:Math.round(amount*100)/100,date,source:'gpay-import',sourceKey:x.sourceKey})}});
+   if(!added.length){notify('No new valid transactions selected.');return}data.items.push(...added);save();importState.rows=[];renderImportPreview();renderAll();$('gpayImportStatus').textContent=added.length+' expense(s) saved to your NEXORA history.';notify(added.length+' GPay transaction(s) imported.');
+ });
+
  function renderAll(){renderKpis();renderHistory();renderPastMonth();renderBreakdown();drawChart()}
  $('expenseDate').value=dayKey();renderCategories();$('expenseAdd').addEventListener('click',()=>{const title=$('expenseTitle').value.trim(),category=$('expenseCategory').value,amount=Number($('expenseAmount').value),date=$('expenseDate').value;if(!Number.isFinite(amount)||amount<=0){notify('Enter an expense amount greater than ₹0.');return}if(!date){notify('Choose the date for this expense.');return}data.items.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),title:title||category,category,amount:Math.round(amount*100)/100,date});save();$('expenseTitle').value='';$('expenseAmount').value='';renderAll();notify('Expense saved.')});
  $('expenseAddCategory').addEventListener('click',()=>{const name=$('expenseNewCategory').value.trim();if(!name){notify('Enter a category name first.');return}if(data.categories.some(c=>c.toLowerCase()===name.toLowerCase())){notify('That category already exists.');return}data.categories.push(name);save();renderCategories();$('expenseCategory').value=name;$('expenseNewCategory').value='';notify('Category created.')});$('expenseNewCategory').addEventListener('keydown',e=>{if(e.key==='Enter')$('expenseAddCategory').click()});$('expenseAmount').addEventListener('keydown',e=>{if(e.key==='Enter')$('expenseAdd').click()});$('expenseChartMode').addEventListener('change',drawChart);$('expensePastMonth').addEventListener('change',renderPastMonth);$('expenseExport').addEventListener('click',()=>{const rows=[['Date','Category','Description','Amount (INR)'],...data.items.map(x=>[x.date,x.category,x.title,x.amount])];const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='growth-engine-expenses.csv';a.click();URL.revokeObjectURL(url)});window.addEventListener('resize',drawChart);renderAll();
