@@ -1766,12 +1766,12 @@ body{overflow-x:hidden}
           <div class="expense-row" style="margin-top:9px;gap:8px"><button class="btn btn-primary btn-small" id="smsExpenseSyncButton" type="button">↻ Scan debit SMS</button><span id="smsExpenseSyncStatus" class="planner-note" aria-live="polite">Available in the NEXORA Android companion app.</span></div>
         </div>
         <div id="quickExpenseCapture" style="margin:16px 0;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--paper)">
-          <div class="planner-section-label" style="margin:0">QUICK CAPTURE · NO FILE UPLOAD</div>
-          <h3 style="margin:6px 0">Quick transaction capture</h3>
-          <p class="planner-muted" style="margin:0 0 10px">If your payment confirmation text is copied, tap Read clipboard. Or paste the bank/GPay notification below. NEXORA will detect the amount and suggest a category.</p>
-          <textarea id="quickExpenseText" rows="3" placeholder="Paste transaction message here — e.g. Rs. 250 paid to Metro..." style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical"></textarea>
-          <div class="expense-row" style="margin-top:9px;gap:8px"><button class="btn btn-primary btn-small" id="quickExpenseClipboard" type="button">↧ Read clipboard</button><button class="btn btn-light btn-small" id="quickExpenseDetect" type="button">Detect transaction</button></div>
-          <div id="quickExpenseStatus" class="planner-note" aria-live="polite" style="margin-top:8px">No bank login, UPI PIN or OTP is requested. Clipboard access works only after you tap and approve it.</div>
+          <div class="planner-section-label" style="margin:0">SMART EXPENSE CAPTURE · TYPE OR SPEAK</div>
+          <h3 style="margin:6px 0">AI-style Smart Expense Capture</h3>
+          <p class="planner-muted" style="margin:0 0 10px">Type naturally or speak multiple daily expenses in Hindi, English or Hinglish. NEXORA separates each amount, understands dates and suggests categories — not limited to bank/GPay messages.</p>
+          <textarea id="quickExpenseText" rows="3" placeholder="Try: Aaj 33 ka milk, 40 ki sabzi aur 50 travel mein. Ya: Kal 120 lunch, 30 metro. 25 Nov ko 200 books..." style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical"></textarea>
+          <div class="expense-row" style="margin-top:9px;gap:8px;flex-wrap:wrap"><button class="btn btn-primary btn-small" id="quickExpenseMic" type="button">🎙 Speak expenses</button><button class="btn btn-light btn-small" id="quickExpenseClipboard" type="button">↧ Read clipboard</button><button class="btn btn-light btn-small" id="quickExpenseDetect" type="button">✦ Detect expenses</button></div>
+          <div id="quickExpenseStatus" class="planner-note" aria-live="polite" style="margin-top:8px">Detected entries appear in the review list below. Check dates, names and categories, then tap Save selected expenses. No expense is saved automatically.</div>
         </div>
         <div id="gpayImportPanel">
           <div class="gpay-import-head"><div><div class="planner-section-label" style="margin:0">IMPORT · REVIEW · SAVE</div><h2 style="margin-top:6px">Google Pay statement import</h2><p>Upload a Google Pay PDF statement or a transaction CSV. Check every detected payment, edit its name/category, then save it to your expense history.</p></div><span style="font-size:25px">↧</span></div>
@@ -2526,7 +2526,7 @@ renderStats();
    const d=new Date(s);if(!Number.isNaN(d.getTime()))return dayKey(d);return '';
  }
  function categoryGuess(title){
-   const t=String(title||'').toLowerCase();if(/swiggy|zomato|restaurant|cafe|food|pizza|coffee|grocery|zepto|blinkit/.test(t))return 'Food';
+   const t=String(title||'').toLowerCase();if(/milk|doodh|vegetable|veg|sabzi|grocery|fruit|food|swiggy|zomato|restaurant|cafe|pizza|coffee|zepto|blinkit/.test(t))return 'Food';
    if(/metro|uber|ola|rapido|fuel|petrol|bus|rail|irctc|parking/.test(t))return 'Transport';
    if(/amazon|flipkart|myntra|mall|store|shopping/.test(t))return 'Shopping';
    if(/college|book|course|exam|udemy|study/.test(t))return 'Study';
@@ -2576,25 +2576,51 @@ renderStats();
    e.target.value='';
  });
  $('gpayClearPreview').addEventListener('click',()=>{importState.rows=[];renderImportPreview();$('gpayImportStatus').textContent='Preview cleared.'}); 
+ function parseNaturalExpenseBatch(raw){
+   let source=String(raw||'').replace(/\\s+/g,' ').trim();if(!source)throw new Error('Type or speak your expenses first.');
+   let baseDate=dayKey(),dateMatch=source.match(/\\b(today|aaj|आज|yesterday|kal|yesterday|परसों|parso|day before yesterday)\\b/i);
+   if(dateMatch){const w=dateMatch[0].toLowerCase();const d=new Date();if(/yesterday|kal/.test(w))d.setDate(d.getDate()-1);if(/parso|परसों|day before yesterday/.test(w))d.setDate(d.getDate()-2);baseDate=dayKey(d);source=source.replace(dateMatch[0],' ')}
+   const explicit=source.match(/\\b(\\d{1,2}[/-]\\d{1,2}[/-]\\d{2,4}|\\d{4}-\\d{2}-\\d{2})\\b/);
+   if(explicit){const parsed=parseDateValue(explicit[0]);if(parsed)baseDate=parsed;source=source.replace(explicit[0],' ')}
+   const dateTokens=[...source.matchAll(/\\b(today|aaj|आज|yesterday|kal)\\b/ig)];
+   const chunks=source.split(/\\s*(?:,|;|\\band\\b|\\baur\\b|और|\\bplus\\b)\\s*/i).filter(Boolean),rows=[];
+   for(let chunk of chunks){
+     let date=baseDate,dm=chunk.match(/\\b(today|aaj|आज|yesterday|kal|\\d{1,2}[/-]\\d{1,2}[/-]\\d{2,4}|\\d{4}-\\d{2}-\\d{2})\\b/i);
+     if(dm){if(/today|aaj|आज/i.test(dm[0]))date=dayKey();else if(/yesterday|kal/i.test(dm[0])){const d=new Date();d.setDate(d.getDate()-1);date=dayKey(d)}else date=parseDateValue(dm[0])||baseDate;chunk=chunk.replace(dm[0],' ')}
+     const am=chunk.match(/(?:₹|rs\\.?\\s*|inr\\s*)?([0-9][0-9,]*(?:\\.\\d{1,2})?)\\s*(?:rupees?|rs\\.?| रुपये)?/i);
+     if(!am)continue;const amount=Number(am[1].replace(/,/g,''));if(!Number.isFinite(amount)||amount<=0)continue;
+     let title=chunk.replace(am[0],' ').replace(/\\b(?:ka|ke|ki|mein|me|for|spent|on|expense|paid|rupees?|rs\\.?|inr)\\b/ig,' ').replace(/[₹]/g,' ').replace(/\\s+/g,' ').replace(/^[-: ]+|[-: ]+$/g,'').trim();
+     if(!title)continue;
+     title=title.replace(/\\b(veg|veggies|sabzi)\\b/ig,'vegetables').replace(/\\b(doodh)\\b/ig,'milk').slice(0,90);
+     const category=categoryGuess(title);
+     rows.push(makeImportRow(date,title,amount,''));
+   }
+   if(!rows.length)throw new Error('I could not confidently find expense amounts and names. Try: “Aaj 33 ka milk, 40 ki sabzi aur 50 travel”.');
+   const seen=new Set();return rows.filter(x=>{if(!x)return false;const k=x.date+'|'+x.amount+'|'+x.title.toLowerCase();if(seen.has(k))return false;seen.add(k);return true});
+ }
  function detectQuickTransaction(raw){
-   const text=String(raw||'').replace(/\s+/g,' ').trim();if(!text)throw new Error('Paste a payment confirmation first.');
-   const amountMatch=text.match(/(?:₹|INR\s*|Rs\.?\s*)([0-9][0-9,]*(?:\.\d{1,2})?)/i)||text.match(/(?:paid|payment|debited|sent|transferred)[^0-9]{0,25}([0-9][0-9,]*(?:\.\d{1,2})?)/i);
-   if(!amountMatch)throw new Error('Could not detect the amount. Paste the full bank/GPay payment message.');
-   const amount=Number(amountMatch[1].replace(/,/g,''));if(!Number.isFinite(amount)||amount<=0)throw new Error('Detected amount is invalid.');
-   const dateMatch=text.match(/(\d{1,2}[/-]\d{1,2}[/-]\d{2,4}|\d{4}-\d{2}-\d{2})/);
-   let date=dayKey();if(dateMatch){const parsed=parseDateValue(dateMatch[1]);if(parsed)date=parsed}
-   let title=text.replace(amountMatch[0],' ').replace(/\b(?:upi|txn|transaction|ref(?:erence)?\s*(?:no|id)?|utr|rrn|id)\b[:#\s-]*[A-Z0-9-]+/ig,' ').replace(/\s+/g,' ').trim();
-   title=title.replace(/\b(?:your account|a\/c|account|debited|credited|has been|is successful|successfully|available balance|bal(?:ance)?|on)\b/ig,' ').replace(/\s+/g,' ').trim();
-   if(!title||title.length<3)title='UPI payment';
-   title=title.slice(0,90);
-   const category=categoryGuess(title);
-   return {title,amount,date,category};
+   const rows=parseNaturalExpenseBatch(raw);if(rows.length!==1)throw new Error('Multiple expenses detected. Use the batch review below.');return rows[0];
  }
  function applyQuickTransaction(){
-   try{const x=detectQuickTransaction($('quickExpenseText').value);$('expenseTitle').value=x.title;$('expenseAmount').value=x.amount;$('expenseDate').value=x.date;$('expenseCategory').value=data.categories.includes(x.category)?x.category:(data.categories.includes('Other')?'Other':data.categories[0]);$('quickExpenseStatus').textContent='Detected ₹'+x.amount.toFixed(2)+' · '+x.title+' · '+$('expenseCategory').value+'. Check the fields above, then tap Add expense to save.';$('expenseTitle').scrollIntoView({behavior:'smooth',block:'center'});notify('Transaction detected. Review and tap Add expense.')}catch(err){$('quickExpenseStatus').textContent=err.message||'Could not detect transaction.'}
+   try{
+     const rows=parseNaturalExpenseBatch($('quickExpenseText').value),known=new Set(data.items.map(x=>x.date+'|'+x.amount+'|'+String(x.title).toLowerCase()));
+     importState.rows=rows.filter(x=>!known.has(x.date+'|'+x.amount+'|'+x.title.toLowerCase()));renderImportPreview();
+     $('gpayImportStatus').textContent=importState.rows.length+' expense(s) detected from your text/voice. Review each entry and tap Save selected expenses.';
+     $('quickExpenseStatus').textContent=importState.rows.length+' expense(s) detected. Review date, name, amount and category below — nothing is saved until you confirm.';
+     $('gpayImportPreview').scrollIntoView({behavior:'smooth',block:'start'});notify(importState.rows.length+' expense(s) ready for review.');
+   }catch(err){$('quickExpenseStatus').textContent=err.message||'Could not detect expenses.'}
  }
  $('quickExpenseDetect').addEventListener('click',applyQuickTransaction);
- $('quickExpenseClipboard').addEventListener('click',async()=>{try{if(!navigator.clipboard||!navigator.clipboard.readText)throw new Error('Clipboard reading is not supported here. Paste the transaction text in the box instead.');const clip=await navigator.clipboard.readText();if(!clip.trim())throw new Error('Clipboard is empty. Copy the payment message first, then try again.');$('quickExpenseText').value=clip;applyQuickTransaction()}catch(err){$('quickExpenseStatus').textContent=err.message||'Clipboard access was blocked. Paste the message in the box instead.'}});
+ $('quickExpenseMic').addEventListener('click',()=>{
+   const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+   if(!Speech){$('quickExpenseStatus').textContent='Voice recognition is not supported in this browser. Type your expenses instead.';return}
+   const rec=new Speech();rec.lang='hi-IN';rec.interimResults=false;rec.maxAlternatives=3;
+   $('quickExpenseStatus').textContent='Listening… Speak naturally, for example: aaj 33 ka milk, 40 ki sabzi aur 50 travel.';
+   rec.onresult=e=>{$('quickExpenseText').value=e.results[0][0].transcript;applyQuickTransaction()};
+   rec.onerror=()=>{$('quickExpenseStatus').textContent='Could not capture voice. Allow microphone access and try again, or type your expenses.'};
+   rec.onend=()=>{};try{rec.start()}catch(e){$('quickExpenseStatus').textContent='Microphone permission is needed. Please allow it and try again.'}
+ });
+ $('quickExpenseClipboard').addEventListener('click',async()=>{try{if(!navigator.clipboard||!navigator.clipboard.readText)throw new Error('Clipboard reading is not supported here. Paste the text instead.');const clip=await navigator.clipboard.readText();if(!clip.trim())throw new Error('Clipboard is empty. Copy the text first.');$('quickExpenseText').value=clip;applyQuickTransaction()}catch(err){$('quickExpenseStatus').textContent=err.message||'Clipboard access was blocked. Paste the text instead.'}});
 
  function parseSmsExpenseMessage(item){
    const body=String(item.body||'').replace(/\s+/g,' ').trim();
