@@ -2649,6 +2649,8 @@ renderStats();
    const status=$('quickExpenseStatus');
    try{
      const rows=parseNaturalExpenseBatch($('quickExpenseText').value);
+     const duplicates=rows.filter(row=>data.items.some(item=>item.date===row.date&&Number(item.amount)===Number(row.amount)&&String(item.title||'').trim().toLowerCase()===row.title.trim().toLowerCase()&&String(item.paymentMethod||'')===String(row.paymentMethod||'')));
+     if(duplicates.length&&!window.confirm(duplicates.length+' possible duplicate expense(s) already exist. Save them anyway?')){status.textContent='Possible duplicate detected. Nothing new was saved.';return}
      const added=rows.map(x=>({id:Date.now().toString(36)+Math.random().toString(36).slice(2,9),title:x.title,category:x.category,amount:x.amount,date:x.date,paymentMethod:x.paymentMethod||'',source:'smart-capture'}));
      data.items.push(...added);lastSmartBatchIds=added.map(x=>x.id);save();renderAll();
      $('quickExpenseUndo').hidden=false;
