@@ -32,7 +32,7 @@ class MainActivity : Activity() {
                     if (hasSmsPermission()) replyProxy.postMessage(scanDebitMessages().toString())
                     else {
                         pendingReply = replyProxy
-                        requestPermissions(arrayOf(Manifest.permission.READ_SMS, Manifest.permission.RECEIVE_SMS), requestCodeSms)
+                        requestPermissions(arrayOf(Manifest.permission.READ_SMS), requestCodeSms)
                     }
                 }
             }
