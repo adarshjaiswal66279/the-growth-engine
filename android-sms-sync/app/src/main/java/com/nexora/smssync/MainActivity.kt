@@ -2,6 +2,10 @@ package com.nexora.smssync
 
 import android.Manifest
 import android.app.Activity
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.provider.Telephony
@@ -14,6 +18,13 @@ import org.json.JSONObject
 class MainActivity : Activity() {
     private lateinit var web: WebView
     private val requestCodeSms = 701
+    private var pendingReply: JavaScriptReplyProxy? = null
+
+    private val smsInboxUpdated = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            web.post { web.evaluateJavascript("window.dispatchEvent(new Event('nexora-sms-inbox-updated'))", null) }
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -27,13 +38,11 @@ class MainActivity : Activity() {
             web, "NexoraSmsBridge", setOf("https://adarshjaiswal66279.github.io")
         ) { _, message, _, isMainFrame, replyProxy ->
             if (!isMainFrame) return@addWebMessageListener
-            when (message.data) {
-                "scan_sms" -> {
-                    if (hasSmsPermission()) replyProxy.postMessage(scanDebitMessages().toString())
-                    else {
-                        pendingReply = replyProxy
-                        requestPermissions(arrayOf(Manifest.permission.READ_SMS), requestCodeSms)
-                    }
+            if (message.data == "scan_sms") {
+                if (hasSmsPermissions()) replyProxy.postMessage(scanDebitMessages().toString())
+                else {
+                    pendingReply = replyProxy
+                    requestPermissions(arrayOf(Manifest.permission.READ_SMS, Manifest.permission.RECEIVE_SMS), requestCodeSms)
                 }
             }
         }
@@ -41,13 +50,30 @@ class MainActivity : Activity() {
             override fun shouldOverrideUrlLoading(view: WebView, request: android.webkit.WebResourceRequest): Boolean {
                 return request.url.host != "adarshjaiswal66279.github.io"
             }
+            override fun onPageFinished(view: WebView, url: String) {
+                super.onPageFinished(view, url)
+                if (url.startsWith("https://adarshjaiswal66279.github.io/") && hasSmsPermissions()) {
+                    view.evaluateJavascript("window.dispatchEvent(new Event('nexora-sms-inbox-updated'))", null)
+                }
+            }
         }
         setContentView(web)
         web.loadUrl("https://adarshjaiswal66279.github.io/the-growth-engine/?nativeSms=1")
     }
 
-    private var pendingReply: JavaScriptReplyProxy? = null
-    private fun hasSmsPermission() = checkSelfPermission(Manifest.permission.READ_SMS) == PackageManager.PERMISSION_GRANTED
+    override fun onStart() {
+        super.onStart()
+        registerReceiver(smsInboxUpdated, IntentFilter("com.nexora.smssync.NEW_SMS"))
+    }
+
+    override fun onStop() {
+        try { unregisterReceiver(smsInboxUpdated) } catch (_: Exception) {}
+        super.onStop()
+    }
+
+    private fun hasSmsPermissions(): Boolean =
+        checkSelfPermission(Manifest.permission.READ_SMS) == PackageManager.PERMISSION_GRANTED &&
+        checkSelfPermission(Manifest.permission.RECEIVE_SMS) == PackageManager.PERMISSION_GRANTED
 
     private fun scanDebitMessages(): JSONArray {
         val rows = JSONArray()
@@ -78,13 +104,10 @@ class MainActivity : Activity() {
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode == requestCodeSms) {
-            val granted = hasSmsPermission()
-            web.post {
-                val reply = pendingReply
-                pendingReply = null
-                if (granted && reply != null) reply.postMessage(scanDebitMessages().toString())
-                else reply?.postMessage("permission_denied")
-            }
+            val reply = pendingReply
+            pendingReply = null
+            if (hasSmsPermissions() && reply != null) reply.postMessage(scanDebitMessages().toString())
+            else reply?.postMessage("permission_denied")
         }
     }
 }
