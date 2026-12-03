@@ -3274,6 +3274,70 @@ html,body{height:auto!important;min-height:100%!important;overflow-x:clip!import
   }, true);
 })();
 </script>
+<script id="nexora-revision-recovery-v1">
+/* Recovery: recreate the Revision page if its markup is missing, without overwriting saved topics. */
+(function(){
+  'use strict';
+  function boot(){
+    var main=document.querySelector('.app > main');
+    if(!main || document.getElementById('page-revision')) return;
+    var page=document.createElement('section');
+    page.id='page-revision'; page.className='page';
+    page.style.cssText='color:var(--ink);';
+    page.dataset.riReady='1'; /* the original engine must not bind to missing legacy controls */
+    page.innerHTML=`
+      <div style="border:1px solid #294766;border-radius:22px;padding:26px;background:radial-gradient(ellipse at 90% 0%,#6156a933,transparent 45%),linear-gradient(125deg,#0c1b30,#111d36 65%,#211c43);color:#eef8ff;margin-bottom:18px">
+        <div style="font-size:10px;letter-spacing:2px;color:#9baec8;font-weight:800">NEXORA • KNOWLEDGE SYSTEM</div>
+        <h1 style="margin:12px 0;background:linear-gradient(90deg,#65e2ff,#b6a4ff);background-clip:text;color:transparent">Revision Intelligence</h1>
+        <p style="color:#c1cde0;font-size:13px;max-width:650px">Save chapters, schedule your next revision, and track what you remember. Your existing revision data is kept in this browser.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px" id="nriStats">
+        <div class="panel"><small>Total topics</small><h2 id="nriTotal">0</h2></div><div class="panel"><small>Due now</small><h2 id="nriDue">0</h2></div><div class="panel"><small>Reviewed</small><h2 id="nriReviewed">0</h2></div>
+      </div>
+      <div class="panel" style="margin-bottom:16px">
+        <div class="panel-heading"><div><h2 id="nriFormTitle">＋ Add a topic</h2><p>Add a subject/chapter and decide when to revisit it.</p></div></div>
+        <form id="nriForm">
+          <input id="nriEditId" type="hidden">
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+            <label class="field">Category<select id="nriCategory"><option>College / Semester</option><option>CA Intermediate</option><option>CA Foundation</option><option>Skills</option><option>Other</option></select></label>
+            <label class="field">Subject<input id="nriSubject" placeholder="e.g. Financial Management" required></label>
+            <label class="field">Chapter / topic<input id="nriTopic" placeholder="e.g. Cost of Capital" required></label>
+            <label class="field">Studied on<input id="nriStudied" type="date" required></label>
+            <label class="field">Next revision date<input id="nriNext" type="date" required></label>
+            <label class="field">Notes<textarea id="nriNotes" rows="2" placeholder="Key formula, concept, or doubt"></textarea></label>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary" type="submit" id="nriSave">Save topic</button><button class="btn btn-light" type="button" id="nriCancel" hidden>Cancel edit</button></div>
+          <p id="nriStatus" role="status" style="font-size:12px;margin-top:10px;color:var(--muted)"></p>
+        </form>
+      </div>
+      <div class="panel">
+        <div class="panel-heading" style="flex-wrap:wrap"><div><h2>Your revision vault</h2><p>Search, edit, review, or delete a topic.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="nriSearch" placeholder="Search topics…" aria-label="Search topics" style="max-width:220px"><select id="nriFilter" aria-label="Filter topics"><option value="all">All topics</option><option value="due">Due now</option><option value="upcoming">Upcoming</option></select></div></div>
+        <div id="nriList" class="ri-topic-list"><div class="empty-state">Loading your saved topics…</div></div>
+      </div>`;
+    main.appendChild(page);
+    var $=function(id){return document.getElementById(id)};
+    var key='nexoraRevisionIntelligenceV1';
+    var data={topics:[],history:[],testSessions:[]};
+    try{var old=JSON.parse(localStorage.getItem(key)||'{}');if(old&&typeof old==='object')data=Object.assign(data,old);if(!Array.isArray(data.topics))data.topics=[];}catch(e){}
+    var today=function(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+    var esc=function(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+    $('nriStudied').value=today();$('nriNext').value=today();
+    function save(){try{localStorage.setItem(key,JSON.stringify(Object.assign({},data,{updatedAt:new Date().toISOString()})));$('nriStatus').textContent='Saved on this device.'}catch(e){$('nriStatus').textContent='Could not save locally. Check browser storage.'}}
+    function render(){
+      var q=$('nriSearch').value.trim().toLowerCase(),filter=$('nriFilter').value;
+      var topics=data.topics.filter(function(t){var match=(String(t.title||t.topic||'')+' '+String(t.subject||'')+' '+String(t.category||'')+' '+String(t.notes||t.description||'')).toLowerCase().includes(q);var due=(t.nextDate||t.nextRevision||'')<=today();return match&&(filter==='all'||(filter==='due'&&due)||(filter==='upcoming'&&!due))});
+      $('nriTotal').textContent=data.topics.length;$('nriDue').textContent=data.topics.filter(function(t){return (t.nextDate||t.nextRevision||'')<=today()}).length;$('nriReviewed').textContent=(data.history||[]).length;
+      $('nriList').innerHTML=topics.length?topics.map(function(t){var title=t.title||t.topic||'Untitled topic';return '<article class="ri-topic"><div class="ri-topic-top"><div><div class="ri-topic-subject">'+esc(t.subject||t.category||'General')+'</div><h3>'+esc(title)+'</h3><div style="font-size:11px;color:var(--muted);margin-top:6px">Next revision: '+esc(t.nextDate||t.nextRevision||'Not set')+'</div>'+(t.notes||t.description?'<p style="font-size:12px;color:var(--muted);margin-top:7px;white-space:pre-wrap">'+esc(t.notes||t.description)+'</p>':'')+'</div><span class="ri-pill">'+(((t.nextDate||t.nextRevision||'')<=today())?'Due now':'Upcoming')+'</span></div><div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:12px"><button type="button" class="btn btn-light btn-small" data-nri-review="'+esc(t.id)+'">Mark reviewed</button><button type="button" class="btn btn-light btn-small" data-nri-edit="'+esc(t.id)+'">Edit</button><button type="button" class="btn btn-light btn-small" data-nri-delete="'+esc(t.id)+'">Delete</button></div></article>'}).join(''):'<div class="empty-state">No topics match this view. Add a topic above to get started.</div>';
+    }
+    $('nriForm').addEventListener('submit',function(e){e.preventDefault();var id=$('nriEditId').value,topic={id:id||('nri-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7)),category:$('nriCategory').value,subject:$('nriSubject').value.trim(),title:$('nriTopic').value.trim(),studied:$('nriStudied').value||today(),nextDate:$('nriNext').value||today(),notes:$('nriNotes').value.trim(),updatedAt:new Date().toISOString()};var i=data.topics.findIndex(function(t){return t.id===id});if(i>=0)data.topics[i]=Object.assign({},data.topics[i],topic);else data.topics.unshift(topic);save();$('nriForm').reset();$('nriEditId').value='';$('nriStudied').value=today();$('nriNext').value=today();$('nriFormTitle').textContent='＋ Add a topic';$('nriSave').textContent='Save topic';$('nriCancel').hidden=true;render()});
+    $('nriCancel').onclick=function(){$('nriForm').reset();$('nriEditId').value='';$('nriStudied').value=today();$('nriNext').value=today();$('nriFormTitle').textContent='＋ Add a topic';$('nriSave').textContent='Save topic';$('nriCancel').hidden=true};
+    $('nriSearch').oninput=render;$('nriFilter').onchange=render;
+    $('nriList').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var id=b.dataset.nriEdit||b.dataset.nriDelete||b.dataset.nriReview,t=data.topics.find(function(x){return x.id===id});if(!t)return;if(b.dataset.nriDelete){if(!confirm('Delete this topic?'))return;data.topics=data.topics.filter(function(x){return x.id!==id});save();render();return}if(b.dataset.nriEdit){$('nriEditId').value=t.id;$('nriCategory').value=t.category||'College / Semester';$('nriSubject').value=t.subject||'';$('nriTopic').value=t.title||t.topic||'';$('nriStudied').value=t.studied||today();$('nriNext').value=t.nextDate||t.nextRevision||today();$('nriNotes').value=t.notes||t.description||'';$('nriFormTitle').textContent='Edit topic';$('nriSave').textContent='Update topic';$('nriCancel').hidden=false;$('nriForm').scrollIntoView({behavior:'smooth',block:'start'});return}t.lastReviewed=today();t.revisionCompleted=true;t.sessions=(Number(t.sessions)||0)+1;t.nextDate=today();data.history=Array.isArray(data.history)?data.history:[];data.history.unshift({id:'nri-h-'+Date.now(),topicId:t.id,title:t.title||t.topic,subject:t.subject,date:today(),rating:3});save();render()});
+    render();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+})();
+</script>
 <script id="nexora-revision-engine">
 (function(){
   const KEY='nexoraRevisionIntelligenceV1', PREF='nexoraRevisionDefaultsV1';
