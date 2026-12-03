@@ -3760,7 +3760,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    var play=textEl('button','', track.url?'▶ Play':'Open ↗');play.type='button';play.addEventListener('click',function(){if(track.url)playTrack(track);else if(track.permalink)window.open(track.permalink,'_blank','noopener,noreferrer');});
    row.appendChild(img);row.appendChild(info);row.appendChild(play);results.appendChild(row);
   }
-  function normalize(v){return (v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\\s+/g,' ').trim();}
+  function normalize(v){return (v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').split(' ').filter(Boolean).join(' ').trim();}
   function scoreTrack(t,q){
    var query=normalize(q),hay=normalize(t.title+' '+t.artist),qt=query.split(' ').filter(Boolean),ht=hay.split(' ');
    if(!query)return 0;
