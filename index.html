@@ -4268,7 +4268,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  $('nfdGoTools').onclick=$('nfdTabTools').onclick=()=>go('exMoneyTools');
  $('nfdTabHome').onclick=()=>{ $('nfdMonth').value=today().slice(0,7);render();dash.scrollIntoView({behavior:'smooth'});};
  $('nfdTabSettings').onclick=()=>go('exBackupPanel');
- const original=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){const out=original.apply(this,arguments);if(k===KEY)setTimeout(render,0);return out};
+ const original=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k===KEY){try{const incoming=JSON.parse(v||'{}'),current=JSON.parse(original.call(this,k)||'{}');if(!Array.isArray(incoming.income)&&Array.isArray(current.income))incoming.income=current.income;v=JSON.stringify(incoming)}catch(e){}}const out=original.call(this,k,v);if(k===KEY)setTimeout(render,0);return out};
  render();
 })();
 </script>
