@@ -2602,7 +2602,7 @@ renderStats();
  }
  async function parsePDFStatement(file){
    const pdfjs=await loadPdfJs(),bytes=await file.arrayBuffer(),pdf=await pdfjs.getDocument({data:bytes}).promise,lines=[];
-   for(let p=1;p<=pdf.numPages;p++){const page=await pdf.getPage(p),tc=await page.getTextContent(),groups=new Map();tc.items.forEach(it=>{const y=Math.round(it.transform[5]/3)*3;groups.set(y,(groups.get(y)||'')+it.str+' ')});[...groups.entries()].sort((a,b)=>b[0]-a[0]).forEach(x=>lines.push(x[1].replace(/\\s+/g,' ').trim()))}
+   for(let p=1;p<=pdf.numPages;p++){const page=await pdf.getPage(p),tc=await page.getTextContent(),groups=new Map();tc.items.forEach(it=>{const y=Math.round(it.transform[5]/3)*3;groups.set(y,(groups.get(y)||'')+it.str+' ')});[...groups.entries()].sort((a,b)=>b[0]-a[0]).forEach(x=>lines.push(x[1].replace(/\s+/g,' ').trim()))}
    const out=[],dateRe=/(\\d{4}[-/]\\d{1,2}[-/]\\d{1,2}|\\d{1,2}[-/]\\d{1,2}[-/]\\d{2,4}|\\d{1,2}\\s+[A-Za-z]{3,9}\\s+\\d{4})/,moneyRe=/(?:₹|INR\\s*|Rs\\.?\\s*)([0-9][0-9,]*(?:\\.\\d{1,2})?)/i;
    for(const line of lines){const dm=line.match(dateRe),am=line.match(moneyRe);if(!dm||!am)continue;const title=line.replace(dm[0],' ').replace(am[0],' ').replace(/\\b(?:debit|paid|success|successful|completed|credit|upi|google pay)\\b/ig,' ').replace(/\\s+/g,' ').trim();const row=makeImportRow(dm[0],title||'Google Pay payment',am[1],'');if(row)out.push(row)}
    const seen=new Set();return out.filter(x=>{const k=x.date+'|'+x.amount+'|'+x.title.toLowerCase();if(seen.has(k))return false;seen.add(k);return true});
