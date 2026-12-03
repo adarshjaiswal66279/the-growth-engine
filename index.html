@@ -2583,7 +2583,7 @@ renderStats();
  function makeImportRow(date,title,amount,ref){
    const d=parseDateValue(date),a=Number(String(amount??'').replace(/[₹,\\s]/g,''));
    if(!d||!Number.isFinite(a)||a<=0)return null;
-   const clean=String(title||'Google Pay payment').replace(/\\s+/g,' ').trim().slice(0,90)||'Google Pay payment';
+   const clean=String(title||'Google Pay payment').replace(/\s+/g,' ').trim().slice(0,90)||'Google Pay payment';
    const key=String(ref||'').trim()||[d,a.toFixed(2),clean.toLowerCase()].join('|');
    return {date:d,title:clean,amount:Math.round(a*100)/100,category:categoryGuess(clean),sourceKey:key,selected:true};
  }
@@ -3760,7 +3760,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    var play=textEl('button','', track.url?'▶ Play':'Open ↗');play.type='button';play.addEventListener('click',function(){if(track.url)playTrack(track);else if(track.permalink)window.open(track.permalink,'_blank','noopener,noreferrer');});
    row.appendChild(img);row.appendChild(info);row.appendChild(play);results.appendChild(row);
   }
-  function normalize(v){return (v||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\\s+/g,' ').trim();}
+  function normalize(v){return (v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\\s+/g,' ').trim();}
   function scoreTrack(t,q){
    var query=normalize(q),hay=normalize(t.title+' '+t.artist),qt=query.split(' ').filter(Boolean),ht=hay.split(' ');
    if(!query)return 0;
