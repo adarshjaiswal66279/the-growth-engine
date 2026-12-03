@@ -4181,6 +4181,98 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 #expenseTracker .ex-tool-remove{border:1px solid #344a65;background:#17263a;color:#b9d8f3;border-radius:8px;padding:5px 8px;font-size:10px;cursor:pointer}
 @media(max-width:560px){#expenseTracker .nexora-money-tool{padding:12px}}
 </style>
+
+<style id="nexora-money-manager-dashboard">
+#nexoraFinanceDash{margin:0 0 22px;padding:18px;border:1px solid rgba(89,190,255,.22);border-radius:20px;background:linear-gradient(145deg,rgba(12,26,45,.98),rgba(18,20,42,.98));box-shadow:0 14px 40px rgba(0,0,0,.2);color:#eaf4ff}
+#nexoraFinanceDash *{box-sizing:border-box}
+#nexoraFinanceDash .nfd-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+#nexoraFinanceDash .nfd-kicker{font-size:10px;letter-spacing:1.7px;color:#79dfff;font-weight:800}
+#nexoraFinanceDash h2{margin:4px 0 2px;font-size:22px;color:#f4f8ff}
+#nexoraFinanceDash .nfd-sub{font-size:12px;color:#9db1c9}
+#nexoraFinanceDash .nfd-month{border:1px solid #35516e;background:#13263c;color:#d9f3ff;border-radius:10px;padding:9px 12px;font-size:12px}
+#nexoraFinanceDash .nfd-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:17px 0}
+#nexoraFinanceDash .nfd-day{border:1px solid #293e58;border-radius:11px;text-align:center;padding:8px 2px;background:#101c2d;color:#9bb0c8;font-size:10px}
+#nexoraFinanceDash .nfd-day b{display:block;font-size:14px;color:#edf8ff;margin-top:4px}
+#nexoraFinanceDash .nfd-day.today{background:linear-gradient(145deg,#123c57,#29204f);border-color:#54cfff;box-shadow:0 0 15px #32aaff22}
+#nexoraFinanceDash .nfd-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+#nexoraFinanceDash .nfd-stat{padding:13px;border:1px solid #2b405b;border-radius:14px;background:linear-gradient(145deg,#14243a,#151b31);min-width:0}
+#nexoraFinanceDash .nfd-stat small{display:block;color:#9cb0c8;font-size:9px;letter-spacing:.8px;font-weight:800}
+#nexoraFinanceDash .nfd-stat strong{display:block;color:#f1f7ff;font-size:clamp(16px,2.3vw,22px);margin-top:7px;overflow-wrap:anywhere}
+#nexoraFinanceDash .nfd-stat.exp strong{color:#ff9d9d}#nexoraFinanceDash .nfd-stat.inc strong{color:#79e5b2}
+#nexoraFinanceDash .nfd-section{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:19px 0 10px}
+#nexoraFinanceDash .nfd-section b{font-size:13px;color:#eaf4ff}
+#nexoraFinanceDash .nfd-actions{display:flex;gap:7px;flex-wrap:wrap}
+#nexoraFinanceDash button{border:1px solid #365574;background:#152c46;color:#dff5ff;border-radius:10px;padding:9px 12px;font-size:11px;font-weight:700}
+#nexoraFinanceDash button.primary{background:linear-gradient(100deg,#087fa5,#5b4bb2);border-color:transparent;color:white}
+#nexoraFinanceDash .nfd-quick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#nexoraFinanceDash .nfd-quick button{min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:#111f32}
+#nexoraFinanceDash .nfd-quick span{font-size:18px}
+#nexoraFinanceDash .nfd-income-form{display:none;grid-template-columns:1.2fr 1fr 1fr auto;gap:8px;margin-top:10px;padding:12px;border:1px solid #35516e;border-radius:13px;background:#0d1929}
+#nexoraFinanceDash .nfd-income-form.open{display:grid}
+#nexoraFinanceDash input,#nexoraFinanceDash select{width:100%;min-width:0;background:#101f32;border:1px solid #334d69;color:#eaf4ff;border-radius:9px;padding:10px;font-size:12px}
+#nexoraFinanceDash .nfd-lower{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+#nexoraFinanceDash .nfd-panel{border:1px solid #2a405a;background:#101c2c;border-radius:14px;padding:13px;min-width:0}
+#nexoraFinanceDash .nfd-panel h3{font-size:12px;margin:0 0 10px;color:#dff2ff}
+#nexoraFinanceDash .nfd-bar{height:8px;border-radius:9px;background:#26384e;overflow:hidden;margin:9px 0}
+#nexoraFinanceDash .nfd-bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#25c5e8,#9870ff);width:0}
+#nexoraFinanceDash .nfd-recent{display:flex;flex-direction:column;gap:7px}
+#nexoraFinanceDash .nfd-tx{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #26384d;font-size:11px}
+#nexoraFinanceDash .nfd-tx:last-child{border:0}
+#nexoraFinanceDash .nfd-tx span{color:#9fb4ca;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#nexoraFinanceDash .nfd-tx strong{white-space:nowrap}
+#nexoraFinanceDash .nfd-tabs{display:flex;gap:5px;overflow:auto;margin-top:15px;padding-bottom:2px}
+#nexoraFinanceDash .nfd-tabs button{white-space:nowrap;padding:8px 11px}
+@media(max-width:650px){#nexoraFinanceDash{padding:13px}#nexoraFinanceDash .nfd-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#nexoraFinanceDash .nfd-quick{grid-template-columns:repeat(5,minmax(64px,1fr));overflow:auto}#nexoraFinanceDash .nfd-lower{grid-template-columns:1fr}#nexoraFinanceDash .nfd-income-form{grid-template-columns:1fr 1fr}#nexoraFinanceDash .nfd-income-form button{grid-column:1/-1}}
+</style>
+<script id="nexora-money-manager-dashboard-script">
+(function(){
+ const root=document.getElementById('expenseTracker');if(!root||document.getElementById('nexoraFinanceDash'))return;
+ const KEY='growthEngineExpenseTrackerV1',$=id=>document.getElementById(id);
+ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+ const money=n=>'₹'+(Number(n)||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+ const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}};
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ let state=read();if(!Array.isArray(state.income))state.income=[];try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}
+ const dash=document.createElement('section');dash.id='nexoraFinanceDash';dash.innerHTML=
+ '<div class="nfd-top"><div><div class="nfd-kicker">NEXORA · MONEY OVERVIEW</div><h2>My Money</h2><div class="nfd-sub" id="nfdMonthLabel">Your financial snapshot</div></div><input class="nfd-month" id="nfdMonth" type="month" aria-label="Choose month"></div>'+
+ '<div class="nfd-days" id="nfdDays"></div>'+
+ '<div class="nfd-grid"><div class="nfd-stat exp"><small>EXPENSES · THIS MONTH</small><strong id="nfdExpense">₹0</strong></div><div class="nfd-stat inc"><small>INCOME · THIS MONTH</small><strong id="nfdIncome">₹0</strong></div><div class="nfd-stat"><small>NET CASH FLOW</small><strong id="nfdNet">₹0</strong></div><div class="nfd-stat"><small>LIABILITIES</small><strong id="nfdLiability">₹0</strong></div></div>'+
+ '<div class="nfd-section"><b>Quick actions</b><div class="nfd-actions"><button id="nfdIncomeToggle" class="primary">＋ Add income</button><button id="nfdGoExpense">＋ Add expense</button></div></div>'+
+ '<div class="nfd-income-form" id="nfdIncomeForm"><input id="nfdIncomeTitle" placeholder="Income source (e.g. Salary)"><input id="nfdIncomeAmount" type="number" min="0.01" step="0.01" placeholder="Amount ₹"><input id="nfdIncomeDate" type="date"><button class="primary" id="nfdSaveIncome">Save income</button></div>'+
+ '<div class="nfd-quick"><button id="nfdGoReports"><span>▥</span>Reports</button><button id="nfdGoCashbook"><span>⇄</span>Cashbook</button><button id="nfdGoBudgets"><span>◎</span>Budgets</button><button id="nfdGoAccounts"><span>▣</span>Accounts</button><button id="nfdGoTools"><span>⚙</span>Tools</button></div>'+
+ '<div class="nfd-lower"><div class="nfd-panel"><h3>MONTHLY CASH FLOW</h3><div class="nfd-sub" id="nfdFlowText">Income and spending comparison</div><div class="nfd-bar"><i id="nfdFlowBar"></i></div><div class="nfd-sub" id="nfdFlowPercent">No transactions yet</div></div><div class="nfd-panel"><h3>RECENT TRANSACTIONS</h3><div class="nfd-recent" id="nfdRecent">No transactions yet</div></div></div>'+
+ '<div class="nfd-tabs"><button id="nfdTabHome">⌂ Home</button><button id="nfdTabReports">▥ Reports</button><button id="nfdTabCash">⇄ Cashbook</button><button id="nfdTabTools">⚙ Tools</button><button id="nfdTabSettings">☷ Settings</button></div>';
+ const head=root.querySelector('.expense-head');root.insertBefore(dash,head||root.firstChild);
+ const sum=(a)=>a.reduce((n,x)=>n+(Number(x.amount)||0),0);
+ function render(){
+  state=read();if(!Array.isArray(state.income))state.income=[];
+  const month=($('nfdMonth')&&$('nfdMonth').value)||today().slice(0,7),items=Array.isArray(state.items)?state.items:[],incs=state.income;
+  const ex=items.filter(x=>(x.date||'').slice(0,7)===month),inc=incs.filter(x=>(x.date||'').slice(0,7)===month);
+  const expense=sum(ex),income=sum(inc),liability=(Array.isArray(state.debts)?state.debts:[]).filter(x=>x.direction==='borrowed').reduce((n,x)=>n+(Number(x.amount)||0),0)+(Array.isArray(state.accounts)?state.accounts:[]).filter(x=>/credit/i.test(x.type||x.name||'')).reduce((n,x)=>n+(Number(x.opening)||0),0);
+  $('nfdMonthLabel').textContent=new Date(month+'-02').toLocaleDateString('en-IN',{month:'long',year:'numeric'})+' · Your financial snapshot';
+  $('nfdExpense').textContent=money(expense);$('nfdIncome').textContent=money(income);$('nfdNet').textContent=money(income-expense);$('nfdLiability').textContent=money(liability);
+  const d=new Date(),start=new Date(d.getFullYear(),d.getMonth(),d.getDate()-3),days=[];for(let i=0;i<7;i++){const x=new Date(start);x.setDate(start.getDate()+i);const k=x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');days.push('<div class="nfd-day '+(k===today()?'today':'')+'">'+x.toLocaleDateString('en-IN',{weekday:'short'})+'<b>'+x.getDate()+'</b></div>')}$('nfdDays').innerHTML=days.join('');
+  const ratio=income>0?Math.min(100,expense/income*100):0;$('nfdFlowBar').style.width=ratio+'%';$('nfdFlowText').textContent='Income '+money(income)+' · Expense '+money(expense);$('nfdFlowPercent').textContent=income?Math.round(ratio)+'% of recorded income spent':'Add income to see your spending ratio';
+  const recent=[...items.map(x=>({...x,_kind:'Expense'})),...incs.map(x=>({...x,_kind:'Income'})),...(Array.isArray(state.cashbook)?state.cashbook.map(x=>({...x,_kind:x.type==='in'?'Cash in':'Cash out'})):[])].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,5);
+  $('nfdRecent').innerHTML=recent.length?recent.map(x=>'<div class="nfd-tx"><span>'+esc(x.title||x.person||x.category||x._kind)+' · '+esc(x.date||'')+'</span><strong style="color:'+(x._kind==='Income'||x._kind==='Cash in'?'#79e5b2':'#ffaaaa')+'">'+(x._kind==='Income'||x._kind==='Cash in'?'+':'−')+money(x.amount)+'</strong></div>').join(''):'No transactions yet';
+ }
+ $('nfdMonth').value=today().slice(0,7);$('nfdIncomeDate').value=today();$('nfdMonth').addEventListener('change',render);
+ $('nfdIncomeToggle').onclick=()=>$('nfdIncomeForm').classList.toggle('open');
+ $('nfdSaveIncome').onclick=()=>{const title=$('nfdIncomeTitle').value.trim(),amount=Number($('nfdIncomeAmount').value),date=$('nfdIncomeDate').value;if(!title||!Number.isFinite(amount)||amount<=0||!date){alert('Enter income source, a valid amount and date.');return}const d=read();if(!Array.isArray(d.income))d.income=[];d.income.push({id:'inc-'+Date.now().toString(36),title,amount:Math.round(amount*100)/100,date,source:'manual'});try{localStorage.setItem(KEY,JSON.stringify(d));$('nfdIncomeTitle').value='';$('nfdIncomeAmount').value='';$('nfdIncomeForm').classList.remove('open');render();alert('Income saved.')}catch(e){alert('Could not save income in this browser.')}}
+ const go=id=>{const el=$(id);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});}};
+ $('nfdGoExpense').onclick=()=>go('expenseTitle');
+ $('nfdGoReports').onclick=$('nfdTabReports').onclick=()=>go('expenseChart');
+ $('nfdGoCashbook').onclick=$('nfdTabCash').onclick=()=>go('exCashbook');
+ $('nfdGoBudgets').onclick=()=>go('exBudgetPanel');
+ $('nfdGoAccounts').onclick=()=>go('exAccountPanel');
+ $('nfdGoTools').onclick=$('nfdTabTools').onclick=()=>go('exMoneyTools');
+ $('nfdTabHome').onclick=()=>{ $('nfdMonth').value=today().slice(0,7);render();dash.scrollIntoView({behavior:'smooth'});};
+ $('nfdTabSettings').onclick=()=>go('exBackupPanel');
+ const original=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){const out=original.apply(this,arguments);if(k===KEY)setTimeout(render,0);return out};
+ render();
+})();
+</script>
+
 </body>
 </html>
 
