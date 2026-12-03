@@ -2262,6 +2262,53 @@ renderStats();
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px"><div style="width:45px;height:45px;border-radius:13px;background:#1ed760;color:#062d16;display:grid;place-items:center;font-size:25px">♫</div><div><div class="music-eyebrow">OFFICIAL SPOTIFY PLAYER</div><h2 id="musicNowTitle" style="margin-top:4px;color:#f7fff9">Trending in India</h2></div></div>
         <div id="spotifyPlayerWrap" style="border-radius:13px;overflow:hidden;background:#101010;min-height:352px"><iframe id="spotifyPlayer" title="Spotify official music player" src="https://open.spotify.com/embed/playlist/37i9dQZEVXbLZ52XmnySJg?utm_source=generator" width="100%" height="352" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" style="display:block;border:0" allowfullscreen></iframe></div>
         <p class="music-status-note" style="margin-top:11px">Playback is provided by Spotify’s official embed. Full playback and some features depend on Spotify, your account and browser.</p>
+        <div class="panel" id="nexoraAdFreeAudio" style="margin-top:16px;padding:18px;border-radius:18px;background:linear-gradient(145deg,#101b2d,#17162b);border:1px solid #6a62d955;color:#eef5ff">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span style="font-size:24px;color:#7de8ff">♫</span><div><div class="music-eyebrow" style="color:#7de8ff">NEXORA · AD-FREE MODE</div><h2 style="margin:3px 0;color:#f5f8ff">Play your own music</h2></div><span style="margin-left:auto;font-size:10px;border:1px solid #49d7b766;color:#8ef3d0;border-radius:99px;padding:5px 9px">NO ADS IN LOCAL FILES</span></div>
+          <p style="font-size:12px;line-height:1.7;color:#b8c5d9;margin:10px 0 14px">Choose audio files already on your device to listen here without music-service ads. Your files stay on your device; Nexora does not upload them. Spotify’s own player may still show ads on free accounts.</p>
+          <label for="nexoraLocalAudioFiles" class="btn music-green-btn" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer">＋ Choose audio files<input id="nexoraLocalAudioFiles" type="file" accept="audio/*" multiple style="display:none"></label>
+          <div id="nexoraLocalAudioStatus" role="status" style="font-size:12px;color:#aebbd1;margin:12px 0 8px">No local tracks selected yet.</div>
+          <audio id="nexoraLocalAudioPlayer" controls preload="metadata" style="display:none;width:100%;margin:8px 0 12px"></audio>
+          <div id="nexoraLocalAudioQueue" style="display:grid;gap:7px"></div>
+        </div>
+        <script>
+        (function(){
+          const input=document.getElementById('nexoraLocalAudioFiles');
+          const audio=document.getElementById('nexoraLocalAudioPlayer');
+          const queue=document.getElementById('nexoraLocalAudioQueue');
+          const status=document.getElementById('nexoraLocalAudioStatus');
+          if(!input||!audio||!queue||!status||input.dataset.ready==='1')return;
+          input.dataset.ready='1';
+          let tracks=[],urls=[],active=-1;
+          function playTrack(index){
+            if(index<0||index>=tracks.length)return;
+            active=index;audio.src=urls[index];audio.style.display='block';
+            audio.play().catch(()=>{status.textContent='Track ready — press Play to start audio.';});
+            render();
+          }
+          function render(){
+            queue.replaceChildren();
+            tracks.forEach((file,index)=>{
+              const row=document.createElement('div');
+              row.style.cssText='display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid '+(index===active?'#5de1ce':'#ffffff16')+';background:'+(index===active?'#18332f':'#ffffff06')+';border-radius:12px';
+              const btn=document.createElement('button');btn.type='button';btn.textContent=(index===active?'▶':'♫')+'  '+file.name;
+              btn.style.cssText='flex:1;min-width:0;text-align:left;overflow-wrap:anywhere;background:transparent;border:0;color:#eef5ff;padding:4px;font-size:12px';
+              btn.addEventListener('click',()=>playTrack(index));
+              const size=document.createElement('span');size.textContent=(file.size/1048576).toFixed(1)+' MB';size.style.cssText='font-size:10px;color:#9eafc6;white-space:nowrap';
+              row.append(btn,size);queue.append(row);
+            });
+          }
+          input.addEventListener('change',()=>{
+            urls.forEach(url=>URL.revokeObjectURL(url));
+            tracks=Array.from(input.files||[]).filter(file=>file.type.startsWith('audio/'));
+            urls=tracks.map(file=>URL.createObjectURL(file));active=-1;
+            if(!tracks.length){audio.pause();audio.removeAttribute('src');audio.style.display='none';queue.replaceChildren();status.textContent='No audio files selected. Choose MP3, M4A, WAV or another supported audio file.';return;}
+            status.textContent=tracks.length+' track'+(tracks.length===1?'':'s')+' ready · stored only in this browser session.';
+            render();playTrack(0);
+          });
+          audio.addEventListener('ended',()=>{if(active+1<tracks.length)playTrack(active+1);});
+          window.addEventListener('pagehide',()=>urls.forEach(url=>URL.revokeObjectURL(url)),{once:true});
+        })();
+        </script>
       </div>
       <div style="display:grid;gap:13px">
         <div class="panel" style="background:#172019;border:1px solid #2c4031;border-radius:18px;padding:17px;color:#f6fff8"><div class="music-eyebrow">QUICK PICKS</div><h2 style="margin:7px 0 12px;color:#f6fff8">Set the tone</h2><div style="display:grid;gap:8px"><button class="btn music-quick" data-music-id="motivation">🚀 Motivation</button><button class="btn music-quick" data-music-id="gym">💪 Workout</button><button class="btn music-quick" data-music-id="focus">🧠 Study session</button><button class="btn music-quick" data-music-id="india">🇮🇳 Trending India</button><button class="btn music-quick" data-music-id="punjabi">🎧 Punjabi hits</button><button class="btn music-quick" data-music-id="bollywood">🎬 Bollywood</button></div></div>
