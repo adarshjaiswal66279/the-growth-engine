@@ -3739,18 +3739,25 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   if(oldConnect){oldConnect.hidden=true;oldConnect.style.display='none';}
   var card=document.createElement('section');
   card.id='nexoraFreeSpotify';
-  card.innerHTML='<div class="nfs-title">♫ Free Spotify player — no API setup</div><p class="nfs-copy">Paste a Spotify song, album, playlist, artist or podcast link. It will load in this Nexora page using Spotify’s official embed. No Client ID, Developer API or Premium API access needed.</p><div class="nfs-row"><input id="nexoraSpotifyLinkInput" type="url" inputmode="url" placeholder="Paste Spotify link here (open.spotify.com/…)" aria-label="Spotify content link"><button id="nexoraSpotifyLoadLink" class="btn btn-primary" type="button">Load in Nexora</button><a class="nfs-open" href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer">Spotify Web Player ↗</a></div><div id="nexoraSpotifyLinkStatus" class="nfs-status" role="status" aria-live="polite">Tip: open Spotify → Share → Copy link, then paste it here. Playback and full-song access are controlled by Spotify.</div>';
+  card.innerHTML='<div class="nfs-title">♫ Search music · play in Nexora</div><p class="nfs-copy">Type a song, artist or playlist to search Spotify instantly, or paste a Spotify share link to load its official player here. No Client ID or Developer API setup needed. Spotify controls playback and any ads on free accounts.</p><div class="nfs-row"><input id="nexoraSpotifyLinkInput" type="text" inputmode="search" placeholder="Search song / artist or paste Spotify link…" aria-label="Search Spotify or paste a Spotify content link"><button id="nexoraSpotifyLoadLink" class="btn btn-primary" type="button">Search / Play</button><a class="nfs-open" href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer">Spotify Web Player ↗</a></div><div id="nexoraSpotifyLinkStatus" class="nfs-status" role="status" aria-live="polite">Search opens Spotify’s official results. Choose a song, copy its Share link, then paste it here to play inside Nexora.</div>';
   wrap.parentElement.insertBefore(card,wrap);
   var input=card.querySelector('#nexoraSpotifyLinkInput');
   var button=card.querySelector('#nexoraSpotifyLoadLink');
   var status=card.querySelector('#nexoraSpotifyLinkStatus');
   function load(){
    var raw=input.value.trim();
-   if(!raw){status.textContent='First paste a Spotify song, album or playlist link.';return;}
+   if(!raw){status.textContent='Type a song or artist name, or paste a Spotify share link.';return;}
    var url;
-   try{url=new URL(raw)}catch(e){status.textContent='This link does not look valid. Paste the full Spotify share link.';return;}
-   if(url.hostname!=='open.spotify.com'&&url.hostname!=='www.open.spotify.com'){
-    status.textContent='Please paste a link from open.spotify.com. Short spotify.link URLs are not supported yet.';return;
+   try{url=new URL(raw)}catch(e){url=null;}
+   if(!url||!['open.spotify.com','www.open.spotify.com'].includes(url.hostname)){
+    if(/^https?:\/\//i.test(raw)||raw.includes('spotify.link/')){
+     status.textContent='For playback inside Nexora, paste a full open.spotify.com share link. Short links may need to be opened in Spotify first.';return;
+    }
+    var query=raw.trim();
+    var searchUrl='https://open.spotify.com/search/'+encodeURIComponent(query);
+    window.open(searchUrl,'_blank','noopener,noreferrer');
+    status.textContent='Spotify search opened for “'+query+'”. Choose the exact song, use Share → Copy link, paste that link here, then tap Search / Play to load it in Nexora.';
+    return;
    }
    var parts=url.pathname.split('/').filter(Boolean);
    if(parts[0]==='embed')parts.shift();
