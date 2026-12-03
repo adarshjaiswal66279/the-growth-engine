@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "source": "Jobicy public remote jobs API",
   "scope": "India-located roles and globally unrestricted remote roles; worldwide eligibility must be verified",
-  "generatedAt": "2026-12-03T14:37:22+00:00",
+  "generatedAt": "2026-12-03T20:15:08+00:00",
   "windowNote": "Closed listings confirmed by the source status endpoint are removed. Unknown or unavailable status is labelled unverified, not falsely marked closed.",
-  "jobCount": 13,
+  "jobCount": 11,
   "jobs": [
     {
       "id": "165136",
@@ -145,29 +145,6 @@
       "availability": "active"
     },
     {
-      "id": "165130",
-      "type": "jobs",
-      "cost": "all",
-      "title": "Early Childhood Teacher (PT)",
-      "company": "Think Academy US",
-      "desc": "Job Title: PreK / K Math Teacher Job type: Part-Time - 20-30 hours/week (W-2) Location: Remote Intended Start Date: Training and Lesson Preparation will begin ASAP. Classes are set to start in the Winter Semester. Who We Are: Think Academy US (www.TheThinkAcademy.com), a 100% owned subsidiary of TAL Education Group(NYSE: TAL), is recently established education&hellip;",
-      "source": "Jobicy",
-      "tag": "Worldwide remote · active on last check",
-      "url": "https://jobicy.com/jobs/165130-early-childhood-teacher-pt-5",
-      "location": "Anywhere",
-      "employmentType": "Contract",
-      "level": "Senior",
-      "date": "2026-12-01T08:19:04+00:00",
-      "salaryMin": 16,
-      "salaryMax": 35,
-      "salaryCurrency": "USD",
-      "salaryPeriod": "hourly",
-      "tags": [
-        "Education & E-learning"
-      ],
-      "availability": "active"
-    },
-    {
       "id": "165129",
       "type": "jobs",
       "cost": "all",
@@ -210,29 +187,6 @@
       "salaryPeriod": "",
       "tags": [
         "Software Engineering"
-      ],
-      "availability": "active"
-    },
-    {
-      "id": "165127",
-      "type": "jobs",
-      "cost": "all",
-      "title": "Early Childhood Teacher",
-      "company": "Think Academy US",
-      "desc": "Job Title: PreK / K Math Teacher Job type: Full-Time - 40 hours/week (W-2) Location: Remote Intended Start Date: Training and Lesson Preparation will begin ASAP. Classes are set to start in the Winter Semester. Who We Are: Think Academy US (www.TheThinkAcademy.com), a 100% owned subsidiary of TAL Education Group(NYSE: TAL), is recently established education&hellip;",
-      "source": "Jobicy",
-      "tag": "Worldwide remote · active on last check",
-      "url": "https://jobicy.com/jobs/165127-early-childhood-teacher-4",
-      "location": "Anywhere",
-      "employmentType": "Full-Time",
-      "level": "Senior",
-      "date": "2026-12-01T08:18:57+00:00",
-      "salaryMin": 16,
-      "salaryMax": 30,
-      "salaryCurrency": "USD",
-      "salaryPeriod": "hourly",
-      "tags": [
-        "Education & E-learning"
       ],
       "availability": "active"
     },
