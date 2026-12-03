@@ -1795,6 +1795,33 @@ body{overflow-x:hidden}
           <select id="expenseFilterPayment" aria-label="Filter by payment method" style="min-width:140px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)"><option value="">All payment methods</option><option>UPI</option><option>Cash</option><option>Debit Card</option><option>Credit Card</option><option>Bank Transfer</option><option>Wallet</option><option>Other</option></select>
         </div>
         <div id="expenseHistory" class="planner-list"><div class="planner-empty">No expenses recorded yet.</div></div>
+        <div class="planner-section-label" style="margin-top:24px">MONEY TOOLS · PLAN, REPEAT & SPLIT</div>
+        <div class="planner-layout" style="margin-top:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
+          <div class="planner-card nexora-money-tool" style="margin:0">
+            <div class="planner-card-head"><div><h2>Category budgets</h2><p class="planner-muted">Set a monthly limit for each spending category.</p></div></div>
+            <div class="expense-field"><label for="exBudgetCategory">Category</label><select id="exBudgetCategory"></select></div>
+            <div class="expense-field"><label for="exBudgetAmount">Monthly limit (₹)</label><input id="exBudgetAmount" type="number" min="1" step="1" placeholder="e.g. 1500"></div>
+            <button class="btn btn-primary" id="exSaveBudget" type="button">Save category budget</button>
+            <div id="exBudgetList" class="planner-list" style="margin-top:12px"><div class="planner-empty">No category budgets set yet.</div></div>
+          </div>
+          <div class="planner-card nexora-money-tool" style="margin:0">
+            <div class="planner-card-head"><div><h2>Recurring expenses</h2><p class="planner-muted">Rent, subscriptions or monthly bills. Added when you open NEXORA on or after the due date.</p></div></div>
+            <div class="expense-field"><label for="exRecurringTitle">Expense name</label><input id="exRecurringTitle" maxlength="70" placeholder="e.g. Mobile recharge"></div>
+            <div class="expense-field"><label for="exRecurringAmount">Amount (₹)</label><input id="exRecurringAmount" type="number" min="0.01" step=".01" placeholder="e.g. 299"></div>
+            <div class="expense-field"><label for="exRecurringCategory">Category</label><select id="exRecurringCategory"></select></div>
+            <div class="expense-field"><label for="exRecurringDay">Due day every month</label><input id="exRecurringDay" type="number" min="1" max="28" value="5"></div>
+            <button class="btn btn-primary" id="exAddRecurring" type="button">＋ Add recurring rule</button>
+            <div id="exRecurringList" class="planner-list" style="margin-top:12px"><div class="planner-empty">No recurring expenses yet.</div></div>
+          </div>
+          <div class="planner-card nexora-money-tool" style="margin:0">
+            <div class="planner-card-head"><div><h2>Split a bill</h2><p class="planner-muted">Quickly calculate an equal share with friends.</p></div></div>
+            <div class="expense-field"><label for="exSplitTotal">Total bill (₹)</label><input id="exSplitTotal" type="number" min="0" step=".01" placeholder="e.g. 1250"></div>
+            <div class="expense-field"><label for="exSplitPeople">Number of people</label><input id="exSplitPeople" type="number" min="1" max="100" value="2"></div>
+            <div class="expense-field"><label for="exSplitTip">Extra / tip (₹, optional)</label><input id="exSplitTip" type="number" min="0" step=".01" value="0"></div>
+            <button class="btn btn-primary" id="exSplitCalculate" type="button">Calculate each share</button>
+            <div id="exSplitResult" class="planner-note" style="margin-top:12px" aria-live="polite">Enter the bill to calculate each person's share.</div>
+          </div>
+        </div>
       </div>
 
 
@@ -2552,7 +2579,7 @@ renderStats();
  const defaults=['Food','Transport','Study','Shopping','Bills','Health','Entertainment','Personal','Other'];
  const dayKey=d=>{d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
  const monthKey=d=>d.slice(0,7), money=n=>'₹'+(Number(n)||0).toLocaleString('en-IN',{maximumFractionDigits:2});
- let data;try{data=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){};if(!data||!Array.isArray(data.items))data={items:[],categories:defaults.slice()};data.categories=[...new Set([...defaults,...(Array.isArray(data.categories)?data.categories:[])])];
+ let data;try{data=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){};if(!data||!Array.isArray(data.items))data={items:[],categories:defaults.slice()};data.categories=[...new Set([...defaults,...(Array.isArray(data.categories)?data.categories:[])])];data.budgets=data.budgets&&typeof data.budgets==='object'?data.budgets:{};data.recurring=Array.isArray(data.recurring)?data.recurring:[];
  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){alert('Could not save expenses. Check browser storage settings.')}};
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  function notify(msg){const t=$('toast');if(t){t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000)}else alert(msg)}
@@ -2807,8 +2834,32 @@ renderStats();
    if(!added.length){notify('No new valid transactions selected.');return}data.items.push(...added);save();importState.rows=[];renderImportPreview();renderAll();$('gpayImportStatus').textContent=added.length+' expense(s) saved to your NEXORA history.';notify(added.length+' GPay transaction(s) imported.');
  });
 
- function renderAll(){renderKpis();renderHistory();renderPastMonth();renderBreakdown();drawChart();const cat=$('expenseFilterCategory');if(cat){const selected=cat.value;cat.innerHTML='<option value="">All categories</option>'+data.categories.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('');cat.value=selected}}
- $('expenseDate').value=dayKey();renderCategories();['expenseSearch','expenseFilterCategory','expenseFilterPayment'].forEach(id=>$(id)?.addEventListener(id==='expenseSearch'?'input':'change',renderHistory));$('expenseAdd').addEventListener('click',()=>{const title=$('expenseTitle').value.trim(),category=$('expenseCategory').value,amount=Number($('expenseAmount').value),date=$('expenseDate').value;if(!Number.isFinite(amount)||amount<=0){notify('Enter an expense amount greater than ₹0.');return}if(!date){notify('Choose the date for this expense.');return}data.items.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),title:title||category,category,amount:Math.round(amount*100)/100,date,paymentMethod:$('expensePaymentMethod')?.value||'Other',source:'manual'});save();$('expenseTitle').value='';$('expenseAmount').value='';renderAll();notify('Expense saved.')});
+ function currentMonth(){return monthKey(dayKey())}
+ function renderMoneyTools(){
+   const month=currentMonth(),spent={};data.items.filter(x=>monthKey(x.date)===month).forEach(x=>spent[x.category]=(spent[x.category]||0)+Number(x.amount||0));
+   const budgetCat=$('exBudgetCategory'),recCat=$('exRecurringCategory');
+   [budgetCat,recCat].forEach(sel=>{if(!sel)return;const old=sel.value;sel.innerHTML=data.categories.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('');if(data.categories.includes(old))sel.value=old});
+   const budgetHost=$('exBudgetList'),entries=Object.entries(data.budgets[month]||{}).filter(([c,v])=>Number(v)>0);
+   budgetHost.innerHTML=entries.length?entries.map(([c,limit])=>{const used=spent[c]||0,pct=Math.min(100,used/Number(limit)*100),over=used>Number(limit);return '<div class="ex-budget-row"><div class="ex-budget-top"><strong>'+esc(c)+'</strong><span>'+money(used)+' / '+money(limit)+'</span></div><div class="ex-budget-track"><i style="width:'+pct+'%"></i></div><div class="ex-budget-bottom"><small>'+Math.round(pct)+'% used · '+(over?'Over by '+money(used-Number(limit)):money(Number(limit)-used)+' left')+'</small><button type="button" class="ex-tool-remove" data-budget-remove="'+esc(c)+'">Remove</button></div></div>'}).join(''):'<div class="planner-empty">No category budgets set yet.</div>';
+   budgetHost.querySelectorAll('[data-budget-remove]').forEach(b=>b.addEventListener('click',()=>{delete data.budgets[month][b.dataset.budgetRemove];save();renderMoneyTools()}));
+   const recurringHost=$('exRecurringList');
+   recurringHost.innerHTML=data.recurring.length?data.recurring.map(r=>'<div class="ex-recurring-row"><div><strong>'+esc(r.title)+'</strong><small>'+esc(r.category)+' · '+money(r.amount)+' · every month on day '+r.day+'</small><small>'+(r.active?'Active':'Paused')+'</small></div><button type="button" class="ex-tool-remove" data-recurring-toggle="'+esc(r.id)+'">'+(r.active?'Pause':'Resume')+'</button><button type="button" class="ex-tool-remove" data-recurring-delete="'+esc(r.id)+'">Delete</button></div>').join(''):'<div class="planner-empty">No recurring expenses yet.</div>';
+   recurringHost.querySelectorAll('[data-recurring-toggle]').forEach(b=>b.addEventListener('click',()=>{const r=data.recurring.find(x=>x.id===b.dataset.recurringToggle);if(r)r.active=!r.active;save();renderMoneyTools()}));
+   recurringHost.querySelectorAll('[data-recurring-delete]').forEach(b=>b.addEventListener('click',()=>{data.recurring=data.recurring.filter(x=>x.id!==b.dataset.recurringDelete);save();renderMoneyTools()}));
+ }
+ function applyDueRecurring(){
+   const today=dayKey(),month=currentMonth(),day=Number(today.slice(8,10));let changed=false;
+   data.recurring.forEach(r=>{if(!r.active||month<r.startMonth||day<Number(r.day)||r.lastAppliedMonth===month)return;
+     data.items.push({id:'rec-'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),title:r.title,category:r.category,amount:Number(r.amount),date:month+'-'+String(r.day).padStart(2,'0'),paymentMethod:r.paymentMethod||'Other',source:'recurring',recurringId:r.id});
+     r.lastAppliedMonth=month;changed=true;
+   });
+   if(changed)save();
+ }
+ $('exSaveBudget').addEventListener('click',()=>{const category=$('exBudgetCategory').value,amount=Number($('exBudgetAmount').value);if(!category||!Number.isFinite(amount)||amount<=0){notify('Enter a valid monthly category budget.');return}const month=currentMonth();data.budgets[month]=data.budgets[month]||{};data.budgets[month][category]=Math.round(amount*100)/100;save();$('exBudgetAmount').value='';renderMoneyTools();notify(category+' budget saved for this month.')});
+ $('exAddRecurring').addEventListener('click',()=>{const title=$('exRecurringTitle').value.trim(),amount=Number($('exRecurringAmount').value),category=$('exRecurringCategory').value,day=Number($('exRecurringDay').value);if(!title||!Number.isFinite(amount)||amount<=0||!category||!Number.isInteger(day)||day<1||day>28){notify('Enter a name, valid amount and due day from 1 to 28.');return}const today=dayKey(),month=currentMonth(),startMonth=day>=Number(today.slice(8,10))?month:(()=>{const d=new Date();d.setMonth(d.getMonth()+1);return dayKey(new Date(d.getFullYear(),d.getMonth(),1)).slice(0,7)})();data.recurring.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),title,amount:Math.round(amount*100)/100,category,day,active:true,startMonth,lastAppliedMonth:''});save();$('exRecurringTitle').value='';$('exRecurringAmount').value='';renderMoneyTools();notify('Recurring rule saved. It will be added on its due date when you open NEXORA.')});
+ $('exSplitCalculate').addEventListener('click',()=>{const total=Number($('exSplitTotal').value),people=Number($('exSplitPeople').value),tip=Number($('exSplitTip').value||0);if(!Number.isFinite(total)||total<=0||!Number.isInteger(people)||people<1||people>100||!Number.isFinite(tip)||tip<0){$('exSplitResult').textContent='Enter a valid bill, people count and extra amount.';return}$('exSplitResult').innerHTML='<strong style="color:#7fe4ff">'+money((total+tip)/people)+' per person</strong><br><small>Total including extra: '+money(total+tip)+' · '+people+' people</small>'});
+ function renderAll(){renderKpis();renderHistory();renderPastMonth();renderBreakdown();drawChart();renderMoneyTools();const cat=$('expenseFilterCategory');if(cat){const selected=cat.value;cat.innerHTML='<option value="">All categories</option>'+data.categories.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('');cat.value=selected}}
+ applyDueRecurring();$('expenseDate').value=dayKey();renderCategories();['expenseSearch','expenseFilterCategory','expenseFilterPayment'].forEach(id=>$(id)?.addEventListener(id==='expenseSearch'?'input':'change',renderHistory));$('expenseAdd').addEventListener('click',()=>{const title=$('expenseTitle').value.trim(),category=$('expenseCategory').value,amount=Number($('expenseAmount').value),date=$('expenseDate').value;if(!Number.isFinite(amount)||amount<=0){notify('Enter an expense amount greater than ₹0.');return}if(!date){notify('Choose the date for this expense.');return}data.items.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),title:title||category,category,amount:Math.round(amount*100)/100,date,paymentMethod:$('expensePaymentMethod')?.value||'Other',source:'manual'});save();$('expenseTitle').value='';$('expenseAmount').value='';renderAll();notify('Expense saved.')});
  $('expenseAddCategory').addEventListener('click',()=>{const name=$('expenseNewCategory').value.trim();if(!name){notify('Enter a category name first.');return}if(data.categories.some(c=>c.toLowerCase()===name.toLowerCase())){notify('That category already exists.');return}data.categories.push(name);save();renderCategories();$('expenseCategory').value=name;$('expenseNewCategory').value='';notify('Category created.')});$('expenseNewCategory').addEventListener('keydown',e=>{if(e.key==='Enter')$('expenseAddCategory').click()});$('expenseAmount').addEventListener('keydown',e=>{if(e.key==='Enter')$('expenseAdd').click()});$('expenseChartMode').addEventListener('change',drawChart);$('expensePastMonth').addEventListener('change',renderPastMonth);$('expenseExport').addEventListener('click',()=>{const rows=[['Date','Category','Description','Amount (INR)','Payment method'],...data.items.map(x=>[x.date,x.category,x.title,x.amount,x.paymentMethod||''])];const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='growth-engine-expenses.csv';a.click();URL.revokeObjectURL(url)});window.addEventListener('resize',drawChart);renderAll();
 })();
 </script>
@@ -4078,6 +4129,23 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 
+
+<style id="nexora-money-tools-style">
+#expenseTracker .nexora-money-tool{border:1px solid #2b4562;background:linear-gradient(145deg,#111f32,#0c1727);padding:15px;border-radius:15px}
+#expenseTracker .nexora-money-tool .expense-field{margin:9px 0}
+#expenseTracker .ex-budget-row,#expenseTracker .ex-recurring-row{padding:10px 0;border-bottom:1px solid #263b55}
+#expenseTracker .ex-budget-top,#expenseTracker .ex-budget-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#expenseTracker .ex-budget-top strong,#expenseTracker .ex-recurring-row strong{font-size:12px;color:#e8f2ff}
+#expenseTracker .ex-budget-top span{font-size:11px;color:#c8d7e9}
+#expenseTracker .ex-budget-track{height:7px;border-radius:8px;background:#26384e;overflow:hidden;margin:8px 0 5px}
+#expenseTracker .ex-budget-track i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#55dfff,#a78bfa)}
+#expenseTracker .ex-budget-bottom small,#expenseTracker .ex-recurring-row small{font-size:10px;color:#91a8c5}
+#expenseTracker .ex-recurring-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#expenseTracker .ex-recurring-row>div{flex:1;min-width:100px}
+#expenseTracker .ex-recurring-row small{display:block;margin-top:3px}
+#expenseTracker .ex-tool-remove{border:1px solid #344a65;background:#17263a;color:#b9d8f3;border-radius:8px;padding:5px 8px;font-size:10px;cursor:pointer}
+@media(max-width:560px){#expenseTracker .nexora-money-tool{padding:12px}}
+</style>
 </body>
 </html>
 
