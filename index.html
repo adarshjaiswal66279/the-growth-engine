@@ -4594,6 +4594,55 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  render();
 })();
 </script>
+
+<style id="nexora-daily-goals-intro-motion-style">
+#nexoraDailyGoalsIntroMotion{position:fixed;inset:0;z-index:100001;display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:none;opacity:0;visibility:hidden;background:radial-gradient(ellipse at 50% 45%,rgba(18,111,164,.32),transparent 39%),radial-gradient(ellipse at 50% 72%,rgba(101,75,190,.24),transparent 52%),rgba(3,10,22,.97);backdrop-filter:blur(13px)}
+#nexoraDailyGoalsIntroMotion.play{visibility:visible;animation:ndgScene 2s ease both}
+#nexoraDailyGoalsIntroMotion .ndg-orbit{position:absolute;width:210px;height:82px;border:1px solid rgba(68,213,245,.45);border-radius:50%;opacity:0}
+#nexoraDailyGoalsIntroMotion .ndg-orbit.a{transform:rotate(-32deg)}
+#nexoraDailyGoalsIntroMotion .ndg-orbit.b{width:250px;height:102px;border-color:rgba(164,132,255,.42);transform:rotate(35deg)}
+#nexoraDailyGoalsIntroMotion.play .ndg-orbit.a{animation:ndgOrbit 1.8s ease both}
+#nexoraDailyGoalsIntroMotion.play .ndg-orbit.b{animation:ndgOrbit 1.9s .05s ease both}
+#nexoraDailyGoalsIntroMotion .ndg-checkcard{position:relative;z-index:2;width:104px;height:104px;border:1px solid #70dcff;border-radius:27px;display:grid;place-items:center;background:linear-gradient(145deg,#153e61,#17234c);box-shadow:0 0 0 8px #45c9f21b,0 0 42px #37c7f45c,inset 0 1px #ffffff38;opacity:0;transform:scale(.45) rotate(-12deg)}
+#nexoraDailyGoalsIntroMotion .ndg-checkcard svg{width:58px;height:58px;filter:drop-shadow(0 0 10px #51e2ff)}
+#nexoraDailyGoalsIntroMotion.play .ndg-checkcard{animation:ndgCard 2s cubic-bezier(.2,.75,.25,1) both}
+#nexoraDailyGoalsIntroMotion .ndg-spark{position:absolute;opacity:0;color:#69e5ff;text-shadow:0 0 16px currentColor;font-weight:900}
+#nexoraDailyGoalsIntroMotion .ndg-s1{left:calc(50% - 135px);top:calc(50% - 82px);font-size:24px}
+#nexoraDailyGoalsIntroMotion .ndg-s2{left:calc(50% + 116px);top:calc(50% - 52px);font-size:21px;color:#b9a4ff}
+#nexoraDailyGoalsIntroMotion .ndg-s3{left:calc(50% - 112px);top:calc(50% + 74px);font-size:19px;color:#f6d47b}
+#nexoraDailyGoalsIntroMotion .ndg-s4{left:calc(50% + 120px);top:calc(50% + 64px);font-size:16px;color:#b9a4ff}
+#nexoraDailyGoalsIntroMotion.play .ndg-spark{animation:ndgSpark 1.65s ease both}
+#nexoraDailyGoalsIntroMotion .ndg-title{position:absolute;top:calc(50% + 88px);text-align:center;font-size:9px;letter-spacing:3px;font-weight:900;color:#81dfff;opacity:0;transform:translateY(9px)}
+#nexoraDailyGoalsIntroMotion .ndg-title b{display:block;margin-top:5px;color:#f2f8ff;font-size:18px;letter-spacing:2.5px}
+#nexoraDailyGoalsIntroMotion.play .ndg-title{animation:ndgTitle 1.8s .12s ease both}
+#nexoraDailyGoalsIntroMotion .ndg-line{position:absolute;top:calc(50% + 145px);width:132px;height:2px;background:#1c3855;overflow:hidden;opacity:0}
+#nexoraDailyGoalsIntroMotion .ndg-line i{display:block;width:100%;height:100%;background:linear-gradient(90deg,#39d5ec,#9b82ff);transform:scaleX(0);transform-origin:left}
+#nexoraDailyGoalsIntroMotion.play .ndg-line{opacity:1}
+#nexoraDailyGoalsIntroMotion.play .ndg-line i{animation:ndgProgress 1.7s linear both}
+@keyframes ndgScene{0%,82%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@keyframes ndgCard{0%{opacity:0;transform:scale(.42) rotate(-14deg)}22%{opacity:1;transform:scale(1.08) rotate(4deg)}42%,78%{opacity:1;transform:scale(1) rotate(0)}100%{opacity:0;transform:scale(.92) translateY(-8px)}}
+@keyframes ndgOrbit{0%{opacity:0;transform:scale(.55) rotate(-32deg)}25%,70%{opacity:.9}100%{opacity:0;transform:scale(1.2) rotate(24deg)}}
+@keyframes ndgSpark{0%{opacity:0;transform:translateY(13px) scale(.4)}28%,68%{opacity:1}100%{opacity:0;transform:translateY(-18px) scale(1.12)}}
+@keyframes ndgTitle{0%,15%{opacity:0;transform:translateY(9px)}34%,75%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-5px)}}
+@keyframes ndgProgress{to{transform:scaleX(1)}}
+@media(max-width:420px){#nexoraDailyGoalsIntroMotion .ndg-orbit{width:180px}#nexoraDailyGoalsIntroMotion .ndg-orbit.b{width:210px}#nexoraDailyGoalsIntroMotion .ndg-s1{left:calc(50% - 112px)}#nexoraDailyGoalsIntroMotion .ndg-s2{left:calc(50% + 95px)}#nexoraDailyGoalsIntroMotion .ndg-s3{left:calc(50% - 96px)}#nexoraDailyGoalsIntroMotion .ndg-s4{left:calc(50% + 100px)}}
+@media(prefers-reduced-motion:reduce){#nexoraDailyGoalsIntroMotion{display:none!important}}
+</style>
+<script id="nexora-daily-goals-intro-motion">
+(()=>{'use strict';
+function setup(){
+ const page=document.getElementById('page-dailygoals');if(!page||document.getElementById('nexoraDailyGoalsIntroMotion'))return;
+ const layer=document.createElement('div');layer.id='nexoraDailyGoalsIntroMotion';layer.setAttribute('aria-hidden','true');
+ layer.innerHTML='<div class="ndg-orbit a"></div><div class="ndg-orbit b"></div><div class="ndg-checkcard"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M18 9h28a5 5 0 0 1 5 5v36a5 5 0 0 1-5 5H18a5 5 0 0 1-5-5V14a5 5 0 0 1 5-5Z" stroke="#8ceaff" stroke-width="2.5"/><path d="m22 27 5 5 10-11M22 42l5 5 16-17" stroke="#65e5f5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="ndg-spark ndg-s1">✦</span><span class="ndg-spark ndg-s2">✓</span><span class="ndg-spark ndg-s3">✧</span><span class="ndg-spark ndg-s4">●</span><div class="ndg-title">NEXORA <b>DAILY GOALS</b></div><div class="ndg-line"><i></i></div>';
+ document.body.appendChild(layer);
+ let timer=null,last=0;
+ function play(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const now=Date.now();if(now-last<600)return;last=now;clearTimeout(timer);layer.classList.remove('play');void layer.offsetWidth;layer.classList.add('play');timer=setTimeout(()=>layer.classList.remove('play'),2000)}
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-page="dailygoals"],[data-goto="dailygoals"]');if(b)play()},true);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);else setup();
+})();
+</script>
+
 </body>
 </html>
 
