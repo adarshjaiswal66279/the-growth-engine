@@ -4641,6 +4641,7 @@ const scenes={
  voicelab:{title:'Voice Lab',sub:'Find your voice. Own the moment.',icon:'🎙',a:'#ff83bb',b:'#8b8cff',tags:['RECORD','LISTEN','REFINE']},
  news:{title:'News & Reports',sub:'Stay curious. See the bigger picture.',icon:'◎',a:'#55d9ff',b:'#68e6bd',tags:['DISCOVER','ANALYSE','UNDERSTAND']},
  learning:{title:'My Learning',sub:'Build skills, one lesson at a time.',icon:'▤',a:'#a78bfa',b:'#4fd8e8',tags:['LEARN','PRACTISE','GROW']},
+ revision:{title:'Revision Intelligence',sub:'Remember more. Revise smarter. Build lasting recall.',icon:'🧠',a:'#63e1ff',b:'#a99aff',tags:['SPACED REVISION','ACTIVE RECALL','MEMORY BOOST']},
  review:{title:'Mistake Notebook',sub:'Every correction makes you stronger.',icon:'✓',a:'#65e6bd',b:'#55cfff',tags:['REFLECT','CORRECT','PROGRESS']},
  path:{title:'30-Day Roadmap',sub:'Your next milestone starts now.',icon:'➤',a:'#62dfff',b:'#a88bff',tags:['DAY BY DAY','MILESTONES','FORWARD']},
  phrases:{title:'Phrase Bank',sub:'Better words. Better conversations.',icon:'❝',a:'#ffc879',b:'#a78bfa',tags:['EXPRESS','CONNECT','COMMUNICATE']},
@@ -6543,52 +6544,9 @@ function setup(){
  jump.innerHTML=links.map(([ic,label,id])=>'<button type="button" data-expense-jump="'+id+'"><span>'+ic+'</span>'+label+'</button>').join('');
  dash.after(jump);
  jump.addEventListener('click',e=>{const b=e.target.closest('[data-expense-jump]');if(!b)return;const target=$(b.dataset.expenseJump);if(target){target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});if(b.dataset.expenseJump==='expenseTitle')setTimeout(()=>target.focus({preventScroll:true}),350)}});
- const layer=document.createElement('div');layer.id='nexoraExpenseIntroMotion';layer.setAttribute('aria-hidden','true');layer.innerHTML='<div class="nem-orbit nem-orbit-a"></div><div class="nem-orbit nem-orbit-b"></div><div class="nem-coin"><span>₹</span></div><div class="nem-symbol nem-s1">₹</div><div class="nem-symbol nem-s2">₨</div><div class="nem-symbol nem-s3">✦</div><div class="nem-symbol nem-s4">●</div><div class="nem-symbol nem-s5">₹</div><div class="nem-title">NEXORA <b>EXPENSE STUDIO</b></div><div class="nem-subtitle">EVERY RUPEE, IN FOCUS</div><div class="nem-progress"><i></i></div>';
- page.appendChild(layer);
- let timer=null,last=0;
- function play(){
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const now=Date.now();if(now-last<500)return;last=now;
-  clearTimeout(timer);layer.classList.remove('play');void layer.offsetWidth;layer.classList.add('play');
-  timer=setTimeout(()=>layer.classList.remove('play'),3000);
- }
- document.addEventListener('click',e=>{const b=e.target.closest('[data-page="expenses"],[data-goto="expenses"]');if(b)play()},true);
+
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);else setup();
 })();
 </script>
-<style id="nexora-expense-intro-animation-style">
-#nexoraExpenseIntroMotion{position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;pointer-events:none;opacity:0;visibility:hidden;background:radial-gradient(ellipse at 50% 48%,rgba(28,91,139,.34),transparent 38%),radial-gradient(ellipse at 50% 70%,rgba(92,57,158,.22),transparent 52%),rgba(4,9,18,.97);backdrop-filter:blur(15px)}
-#nexoraExpenseIntroMotion.play{visibility:visible;animation:nemScene 3s ease both}
-#nexoraExpenseIntroMotion .nem-coin{position:relative;z-index:2;width:108px;height:108px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 32% 25%,#fff2ae 0%,#f4c75d 22%,#d89124 55%,#704015 100%);border:3px solid #ffe39a;box-shadow:0 0 0 8px rgba(242,189,75,.09),0 0 36px rgba(242,182,59,.35),inset 0 3px 8px rgba(255,255,255,.6),inset 0 -8px 14px rgba(75,35,4,.45);transform:scale(.45) rotateY(0deg);opacity:0}
-#nexoraExpenseIntroMotion .nem-coin span{font-size:58px;font-weight:950;color:#704313;text-shadow:0 2px 1px #fff0a2}
-#nexoraExpenseIntroMotion.play .nem-coin{animation:nemCoin 3s cubic-bezier(.2,.75,.2,1) both}
-#nexoraExpenseIntroMotion .nem-orbit{position:absolute;width:210px;height:80px;border:1px solid rgba(106,222,255,.38);border-radius:50%;opacity:0}
-#nexoraExpenseIntroMotion .nem-orbit-a{transform:rotate(-28deg)}
-#nexoraExpenseIntroMotion .nem-orbit-b{width:250px;height:100px;border-color:rgba(172,139,255,.35);transform:rotate(38deg)}
-#nexoraExpenseIntroMotion.play .nem-orbit-a{animation:nemOrbit 2.7s ease both}
-#nexoraExpenseIntroMotion.play .nem-orbit-b{animation:nemOrbit 2.9s .12s ease both}
-#nexoraExpenseIntroMotion .nem-symbol{position:absolute;color:#83e8ff;font-weight:900;text-shadow:0 0 18px #52dfff;opacity:0}
-#nexoraExpenseIntroMotion .nem-s1{font-size:27px;left:calc(50% - 135px);top:calc(50% - 95px)}
-#nexoraExpenseIntroMotion .nem-s2{font-size:22px;left:calc(50% + 112px);top:calc(50% - 55px);color:#b9a1ff}
-#nexoraExpenseIntroMotion .nem-s3{font-size:25px;left:calc(50% - 115px);top:calc(50% + 72px);color:#f6d47b}
-#nexoraExpenseIntroMotion .nem-s4{font-size:16px;left:calc(50% + 126px);top:calc(50% + 76px);color:#a98dff}
-#nexoraExpenseIntroMotion .nem-s5{font-size:19px;left:calc(50% + 5px);top:calc(50% - 135px);color:#f6d47b}
-#nexoraExpenseIntroMotion.play .nem-symbol{animation:nemFloat 2.5s ease both}
-#nexoraExpenseIntroMotion .nem-title{position:absolute;top:calc(50% + 92px);font-size:12px;letter-spacing:4px;font-weight:900;color:#a9eaff;opacity:0;transform:translateY(12px)}
-#nexoraExpenseIntroMotion .nem-title b{color:#fff;display:block;text-align:center;font-size:19px;letter-spacing:3px;margin-top:6px}
-#nexoraExpenseIntroMotion.play .nem-title{animation:nemTitle 2.8s .25s ease both}
-#nexoraExpenseIntroMotion .nem-subtitle{position:absolute;top:calc(50% + 157px);font-size:8px;letter-spacing:3px;color:#9aabc5;opacity:0}
-#nexoraExpenseIntroMotion.play .nem-subtitle{animation:nemTitle 2.5s .45s ease both}
-#nexoraExpenseIntroMotion .nem-progress{position:absolute;top:calc(50% + 190px);width:150px;height:2px;background:#24364d;overflow:hidden;opacity:0}
-#nexoraExpenseIntroMotion .nem-progress i{display:block;width:100%;height:100%;background:linear-gradient(90deg,#54ddff,#a88bff);transform:scaleX(0);transform-origin:left}
-#nexoraExpenseIntroMotion.play .nem-progress{opacity:1}
-#nexoraExpenseIntroMotion.play .nem-progress i{animation:nemProgress 2.75s linear both}
-@keyframes nemScene{0%,88%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
-@keyframes nemCoin{0%{opacity:0;transform:scale(.35) rotateY(0deg)}18%{opacity:1;transform:scale(1.08) rotateY(180deg)}40%{transform:scale(1) rotateY(360deg)}78%{opacity:1;transform:scale(1) rotateY(720deg)}100%{opacity:0;transform:scale(.9) rotateY(900deg)}}
-@keyframes nemOrbit{0%{opacity:0;transform:scale(.5) rotate(-28deg)}25%,72%{opacity:.9}100%{opacity:0;transform:scale(1.25) rotate(25deg)}}
-@keyframes nemFloat{0%{opacity:0;transform:translateY(18px) scale(.5)}25%,70%{opacity:.9}100%{opacity:0;transform:translateY(-24px) scale(1.15)}}
-@keyframes nemTitle{0%,12%{opacity:0;transform:translateY(12px)}32%,78%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-7px)}}
-@keyframes nemProgress{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
-@media(prefers-reduced-motion:reduce){#nexoraExpenseIntroMotion{display:none!important}}
-</style>
+
