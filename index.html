@@ -4273,6 +4273,87 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 
+<style id="nexora-money-layout-date-tools-v1">
+/* Reliable, visible native date controls across the money workspace. */
+#expenseTracker input[type="date"],#expenseTracker input[type="month"],#nexoraFinanceDash input[type="date"],#nexoraFinanceDash input[type="month"],#studentMoneyHub input[type="date"]{
+  position:relative!important;z-index:2!important;display:block!important;width:100%!important;min-height:46px!important;
+  cursor:pointer!important;pointer-events:auto!important;touch-action:manipulation;color-scheme:dark!important;
+  -webkit-appearance:auto!important;appearance:auto!important;padding-right:12px!important;
+}
+#expenseTracker input[type="date"]::-webkit-calendar-picker-indicator,
+#nexoraFinanceDash input[type="date"]::-webkit-calendar-picker-indicator,
+#studentMoneyHub input[type="date"]::-webkit-calendar-picker-indicator,
+#nexoraFinanceDash input[type="month"]::-webkit-calendar-picker-indicator{
+  opacity:1!important;display:block!important;cursor:pointer!important;filter:invert(.82) sepia(.25) saturate(2) hue-rotate(165deg);
+}
+#nexoraToolsDropdown{margin-top:12px;border:1px solid rgba(92,205,255,.25);border-radius:17px;overflow:hidden;background:linear-gradient(145deg,rgba(16,31,51,.98),rgba(12,19,36,.98));box-shadow:0 12px 34px rgba(0,0,0,.16)}
+#nexoraToolsDropdown>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 16px;cursor:pointer;list-style:none;color:#eaf5ff;font-size:13px;font-weight:850;letter-spacing:.35px;background:radial-gradient(ellipse at 90% 0%,rgba(145,112,255,.18),transparent 42%),linear-gradient(105deg,rgba(27,105,133,.22),rgba(73,57,130,.16))}
+#nexoraToolsDropdown>summary::-webkit-details-marker,.nexora-tool-accordion>summary::-webkit-details-marker{display:none}
+#nexoraToolsDropdown>summary:after{content:"＋";color:#78e6ff;font-size:20px;transition:transform .22s}
+#nexoraToolsDropdown[open]>summary:after{content:"−";transform:rotate(180deg)}
+#nexoraToolsDropdown>summary .ntd-kicker{display:block;margin-top:4px;color:#93aac6;font-size:10px;font-weight:500;letter-spacing:0}
+#nexoraToolsDropdown #exMoneyTools{padding:12px;gap:10px}
+#exMoneyTools .nexora-tool-accordion{border:1px solid rgba(115,160,205,.2);border-radius:13px;overflow:hidden;background:linear-gradient(145deg,#142840,#0c192a)}
+#exMoneyTools .nexora-tool-accordion>summary{display:flex;align-items:center;gap:10px;padding:13px;cursor:pointer;list-style:none;color:#eaf4ff}
+#exMoneyTools .nexora-tool-accordion>summary:before{content:attr(data-icon);display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:11px;background:rgba(84,213,255,.12);color:#78e5ff;font-size:17px}
+#exMoneyTools .nexora-tool-accordion:nth-child(2) .nexora-tool-accordion>summary:before{color:#b69bff}
+#exMoneyTools .nexora-tool-accordion>summary:after{content:"⌄";margin-left:auto;color:#83dfff;font-size:17px;transition:transform .2s}
+#exMoneyTools .nexora-tool-accordion[open]>summary:after{transform:rotate(180deg)}
+#exMoneyTools .nexora-tool-accordion>summary .nta-copy{display:grid;gap:3px;min-width:0}
+#exMoneyTools .nexora-tool-accordion>summary strong{font-size:12px}
+#exMoneyTools .nexora-tool-accordion>summary small{font-size:10px;color:#93aac6;font-weight:450;line-height:1.45}
+#exMoneyTools .nexora-tool-body{padding:0 13px 14px;animation:ntaReveal .22s ease both}
+#exMoneyTools .nexora-tool-body .expense-field{margin:9px 0}
+#exMoneyTools .nexora-tool-body .btn{margin-top:4px}
+@keyframes ntaReveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+#nexoraToolsDropdown>summary:focus-visible,#exMoneyTools .nexora-tool-accordion>summary:focus-visible{outline:2px solid #64dcff;outline-offset:-3px}
+@media(prefers-reduced-motion:reduce){#exMoneyTools .nexora-tool-body{animation:none!important}#nexoraToolsDropdown>summary:after,#exMoneyTools .nexora-tool-accordion>summary:after{transition:none!important}}
+</style>
+<script id="nexora-money-layout-date-tools-v1-script">
+(function(){
+  const $=id=>document.getElementById(id);
+  const grid=$('exMoneyTools');
+  if(grid&&!$('nexoraToolsDropdown')){
+    const wrap=document.createElement('details');wrap.id='nexoraToolsDropdown';
+    const summary=document.createElement('summary');
+    summary.innerHTML='<span>⚙ MORE MONEY TOOLS <span class="ntd-kicker">Tap to explore accounts, cashbook, debt, backup and calculator</span></span>';
+    grid.parentNode.insertBefore(wrap,grid);wrap.append(summary);wrap.append(grid);
+    const icons=['▣','⇄','↗','▤','＋'];
+    [...grid.children].forEach((card,index)=>{
+      if(!card.classList.contains('nexora-money-tool'))return;
+      const heading=card.querySelector(':scope > h2')||card.querySelector('h2');
+      const description=heading?.nextElementSibling?.matches('p')?heading.nextElementSibling:null;
+      const title=heading?.textContent?.trim()||'Money tool';
+      const desc=description?.textContent?.trim()||'Open to use this tool';
+      const details=document.createElement('details');details.className='nexora-tool-accordion';
+      const head=document.createElement('summary');head.dataset.icon=icons[index]||'₹';
+      head.innerHTML='<span class="nta-copy"><strong></strong><small></small></span>';
+      head.querySelector('strong').textContent=title;head.querySelector('small').textContent=desc;
+      const body=document.createElement('div');body.className='nexora-tool-body';
+      [...card.childNodes].forEach(node=>{if(node===heading||node===description)return;body.appendChild(node)});
+      heading?.remove();description?.remove();
+      details.append(head,body);card.append(details);
+    });
+  }
+  // Open the outer Tools drawer before scrolling to it from any shortcut.
+  document.addEventListener('click',function(e){
+    const b=e.target.closest('button');
+    if(!b)return;
+    const label=(b.textContent||'').trim().toLowerCase();
+    if(b.id==='nfdGoTools'||b.id==='nfdTabTools'||(b.closest('#nexoraExpenseJump')&&label.includes('tools'))){
+      const drawer=$('nexoraToolsDropdown');if(drawer)drawer.open=true;
+    }
+  },true);
+  // Ask Chromium to show its native calendar on a direct tap; browsers without
+  // showPicker keep their normal native input behaviour.
+  document.addEventListener('click',function(e){
+    const field=e.target.closest('#expenseTracker input[type="date"],#expenseTracker input[type="month"],#nexoraFinanceDash input[type="date"],#nexoraFinanceDash input[type="month"],#studentMoneyHub input[type="date"]');
+    if(!field)return;
+    field.removeAttribute('readonly');field.disabled=false;
+    if(typeof field.showPicker==='function'){try{field.showPicker()}catch(_){/* native picker may already be opening */}}
+  });
+})();
+</script>
 </body>
 </html>
 
@@ -6187,86 +6268,3 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 @keyframes nemProgress{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){#nexoraExpenseIntroMotion{display:none!important}}
 </style>
-
-
-<style id="nexora-money-layout-date-tools-v1">
-/* Reliable, visible native date controls across the money workspace. */
-#expenseTracker input[type="date"],#expenseTracker input[type="month"],#nexoraFinanceDash input[type="date"],#nexoraFinanceDash input[type="month"],#studentMoneyHub input[type="date"]{
-  position:relative!important;z-index:2!important;display:block!important;width:100%!important;min-height:46px!important;
-  cursor:pointer!important;pointer-events:auto!important;touch-action:manipulation;color-scheme:dark!important;
-  -webkit-appearance:auto!important;appearance:auto!important;padding-right:12px!important;
-}
-#expenseTracker input[type="date"]::-webkit-calendar-picker-indicator,
-#nexoraFinanceDash input[type="date"]::-webkit-calendar-picker-indicator,
-#studentMoneyHub input[type="date"]::-webkit-calendar-picker-indicator,
-#nexoraFinanceDash input[type="month"]::-webkit-calendar-picker-indicator{
-  opacity:1!important;display:block!important;cursor:pointer!important;filter:invert(.82) sepia(.25) saturate(2) hue-rotate(165deg);
-}
-#nexoraToolsDropdown{margin-top:12px;border:1px solid rgba(92,205,255,.25);border-radius:17px;overflow:hidden;background:linear-gradient(145deg,rgba(16,31,51,.98),rgba(12,19,36,.98));box-shadow:0 12px 34px rgba(0,0,0,.16)}
-#nexoraToolsDropdown>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 16px;cursor:pointer;list-style:none;color:#eaf5ff;font-size:13px;font-weight:850;letter-spacing:.35px;background:radial-gradient(ellipse at 90% 0%,rgba(145,112,255,.18),transparent 42%),linear-gradient(105deg,rgba(27,105,133,.22),rgba(73,57,130,.16))}
-#nexoraToolsDropdown>summary::-webkit-details-marker,.nexora-tool-accordion>summary::-webkit-details-marker{display:none}
-#nexoraToolsDropdown>summary:after{content:"＋";color:#78e6ff;font-size:20px;transition:transform .22s}
-#nexoraToolsDropdown[open]>summary:after{content:"−";transform:rotate(180deg)}
-#nexoraToolsDropdown>summary .ntd-kicker{display:block;margin-top:4px;color:#93aac6;font-size:10px;font-weight:500;letter-spacing:0}
-#nexoraToolsDropdown #exMoneyTools{padding:12px;gap:10px}
-#exMoneyTools .nexora-tool-accordion{border:1px solid rgba(115,160,205,.2);border-radius:13px;overflow:hidden;background:linear-gradient(145deg,#142840,#0c192a)}
-#exMoneyTools .nexora-tool-accordion>summary{display:flex;align-items:center;gap:10px;padding:13px;cursor:pointer;list-style:none;color:#eaf4ff}
-#exMoneyTools .nexora-tool-accordion>summary:before{content:attr(data-icon);display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:11px;background:rgba(84,213,255,.12);color:#78e5ff;font-size:17px}
-#exMoneyTools .nexora-tool-accordion:nth-child(2) .nexora-tool-accordion>summary:before{color:#b69bff}
-#exMoneyTools .nexora-tool-accordion>summary:after{content:"⌄";margin-left:auto;color:#83dfff;font-size:17px;transition:transform .2s}
-#exMoneyTools .nexora-tool-accordion[open]>summary:after{transform:rotate(180deg)}
-#exMoneyTools .nexora-tool-accordion>summary .nta-copy{display:grid;gap:3px;min-width:0}
-#exMoneyTools .nexora-tool-accordion>summary strong{font-size:12px}
-#exMoneyTools .nexora-tool-accordion>summary small{font-size:10px;color:#93aac6;font-weight:450;line-height:1.45}
-#exMoneyTools .nexora-tool-body{padding:0 13px 14px;animation:ntaReveal .22s ease both}
-#exMoneyTools .nexora-tool-body .expense-field{margin:9px 0}
-#exMoneyTools .nexora-tool-body .btn{margin-top:4px}
-@keyframes ntaReveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
-#nexoraToolsDropdown>summary:focus-visible,#exMoneyTools .nexora-tool-accordion>summary:focus-visible{outline:2px solid #64dcff;outline-offset:-3px}
-@media(prefers-reduced-motion:reduce){#exMoneyTools .nexora-tool-body{animation:none!important}#nexoraToolsDropdown>summary:after,#exMoneyTools .nexora-tool-accordion>summary:after{transition:none!important}}
-</style>
-<script id="nexora-money-layout-date-tools-v1-script">
-(function(){
-  const $=id=>document.getElementById(id);
-  const grid=$('exMoneyTools');
-  if(grid&&!$('nexoraToolsDropdown')){
-    const wrap=document.createElement('details');wrap.id='nexoraToolsDropdown';
-    const summary=document.createElement('summary');
-    summary.innerHTML='<span>⚙ MORE MONEY TOOLS <span class="ntd-kicker">Tap to explore accounts, cashbook, debt, backup and calculator</span></span>';
-    grid.parentNode.insertBefore(wrap,grid);wrap.append(summary);wrap.append(grid);
-    const icons=['▣','⇄','↗','▤','＋'];
-    [...grid.children].forEach((card,index)=>{
-      if(!card.classList.contains('nexora-money-tool'))return;
-      const heading=card.querySelector(':scope > h2')||card.querySelector('h2');
-      const description=heading?.nextElementSibling?.matches('p')?heading.nextElementSibling:null;
-      const title=heading?.textContent?.trim()||'Money tool';
-      const desc=description?.textContent?.trim()||'Open to use this tool';
-      const details=document.createElement('details');details.className='nexora-tool-accordion';
-      const head=document.createElement('summary');head.dataset.icon=icons[index]||'₹';
-      head.innerHTML='<span class="nta-copy"><strong></strong><small></small></span>';
-      head.querySelector('strong').textContent=title;head.querySelector('small').textContent=desc;
-      const body=document.createElement('div');body.className='nexora-tool-body';
-      [...card.childNodes].forEach(node=>{if(node===heading||node===description)return;body.appendChild(node)});
-      heading?.remove();description?.remove();
-      details.append(head,body);card.append(details);
-    });
-  }
-  // Open the outer Tools drawer before scrolling to it from any shortcut.
-  document.addEventListener('click',function(e){
-    const b=e.target.closest('button');
-    if(!b)return;
-    const label=(b.textContent||'').trim().toLowerCase();
-    if(b.id==='nfdGoTools'||b.id==='nfdTabTools'||(b.closest('#nexoraExpenseJump')&&label.includes('tools'))){
-      const drawer=$('nexoraToolsDropdown');if(drawer)drawer.open=true;
-    }
-  },true);
-  // Ask Chromium to show its native calendar on a direct tap; browsers without
-  // showPicker keep their normal native input behaviour.
-  document.addEventListener('click',function(e){
-    const field=e.target.closest('#expenseTracker input[type="date"],#expenseTracker input[type="month"],#nexoraFinanceDash input[type="date"],#nexoraFinanceDash input[type="month"],#studentMoneyHub input[type="date"]');
-    if(!field)return;
-    field.removeAttribute('readonly');field.disabled=false;
-    if(typeof field.showPicker==='function'){try{field.showPicker()}catch(_){/* native picker may already be opening */}}
-  });
-})();
-</script>
