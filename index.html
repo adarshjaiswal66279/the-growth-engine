@@ -1797,7 +1797,7 @@ body{overflow-x:hidden}
         <div id="expenseHistory" class="planner-list"><div class="planner-empty">No expenses recorded yet.</div></div>
         <div class="planner-section-label" style="margin-top:24px">MONEY TOOLS · PLAN, REPEAT & SPLIT</div>
         <div class="planner-layout" style="margin-top:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
-          <div class="planner-card nexora-money-tool" style="margin:0">
+        <div class="planner-card nexora-money-tool" id="exBudgetPanel" style="margin:0;scroll-margin-top:24px">
             <div class="planner-card-head"><div><h2>Category budgets</h2><p class="planner-muted">Set a monthly limit for each spending category.</p></div></div>
             <div class="expense-field"><label for="exBudgetCategory">Category</label><select id="exBudgetCategory"></select></div>
             <div class="expense-field"><label for="exBudgetAmount">Monthly limit (₹)</label><input id="exBudgetAmount" type="number" min="1" step="1" placeholder="e.g. 1500"></div>
@@ -1823,14 +1823,14 @@ body{overflow-x:hidden}
           </div>
         </div>
         <div class="planner-section-label" style="margin-top:24px">MORE MONEY TOOLS</div>
-        <div class="planner-layout" style="margin-top:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
-          <div class="planner-card nexora-money-tool" style="margin:0"><h2>Accounts & net worth</h2><p class="planner-muted">Track opening balances for your cash, bank and card accounts.</p>
+        <div class="planner-layout" id="exMoneyTools" style="margin-top:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));scroll-margin-top:24px">
+          <div class="planner-card nexora-money-tool" id="exAccountPanel" style="margin:0;scroll-margin-top:24px"><h2>Accounts & net worth</h2><p class="planner-muted">Track opening balances for your cash, bank and card accounts.</p>
             <div class="expense-field"><label for="exAccountName">Account name</label><input id="exAccountName" placeholder="e.g. SBI Savings" maxlength="40"></div>
             <div class="expense-field"><label for="exAccountType">Type</label><select id="exAccountType"><option>Cash</option><option>Bank</option><option>UPI</option><option>Credit Card</option><option>Savings</option><option>Other Asset</option></select></div>
             <div class="expense-field"><label for="exAccountOpening">Opening balance (₹)</label><input id="exAccountOpening" type="number" step=".01" value="0"></div>
             <button class="btn btn-primary" id="exAddAccount" type="button">＋ Add account</button><div id="exAccountList" class="planner-list"></div><div id="exNetWorth" class="planner-note">Net worth: ₹0</div>
           </div>
-          <div class="planner-card nexora-money-tool" style="margin:0"><h2>Cashbook</h2><p class="planner-muted">Record money received or paid.</p>
+          <div class="planner-card nexora-money-tool" id="exCashbook" style="margin:0;scroll-margin-top:24px"><h2>Cashbook</h2><p class="planner-muted">Record money received or paid.</p>
             <div class="expense-field"><label for="exCashTitle">Description</label><input id="exCashTitle" maxlength="70"></div><div class="expense-field"><label for="exCashAmount">Amount (₹)</label><input id="exCashAmount" type="number" min=".01" step=".01"></div><div class="expense-field"><label for="exCashType">Entry</label><select id="exCashType"><option value="in">Money received</option><option value="out">Money paid</option></select></div><div class="expense-field"><label for="exCashDate">Date</label><input id="exCashDate" type="date"></div>
             <button class="btn btn-primary" id="exCashAdd" type="button">＋ Save entry</button><div id="exCashList" class="planner-list"></div>
           </div>
@@ -1838,7 +1838,7 @@ body{overflow-x:hidden}
             <div class="expense-field"><label for="exDebtPerson">Person / note</label><input id="exDebtPerson" maxlength="60"></div><div class="expense-field"><label for="exDebtAmount">Amount (₹)</label><input id="exDebtAmount" type="number" min=".01" step=".01"></div><div class="expense-field"><label for="exDebtDirection">Type</label><select id="exDebtDirection"><option value="lent">They owe me</option><option value="borrowed">I owe them</option></select></div><div class="expense-field"><label for="exDebtDue">Due date</label><input id="exDebtDue" type="date"></div>
             <button class="btn btn-primary" id="exDebtAdd" type="button">＋ Add record</button><div id="exDebtList" class="planner-list"></div>
           </div>
-          <div class="planner-card nexora-money-tool" style="margin:0"><h2>Backup & restore</h2><p class="planner-muted">Keep a copy of your expense tracker data.</p><button class="btn btn-primary" id="exBackup" type="button">↓ Download full backup</button><div class="expense-field" style="margin-top:12px"><label for="exRestoreFile">Select backup (.json)</label><input id="exRestoreFile" type="file" accept=".json,application/json"></div><button class="btn btn-light" id="exRestore" type="button">Restore backup</button><small class="planner-muted">Restoring replaces current tracker data. Export first.</small></div>
+          <div class="planner-card nexora-money-tool" id="exBackupPanel" style="margin:0;scroll-margin-top:24px"><h2>Backup & restore</h2><p class="planner-muted">Keep a copy of your expense tracker data.</p><button class="btn btn-primary" id="exBackup" type="button">↓ Download full backup</button><div class="expense-field" style="margin-top:12px"><label for="exRestoreFile">Select backup (.json)</label><input id="exRestoreFile" type="file" accept=".json,application/json"></div><button class="btn btn-light" id="exRestore" type="button">Restore backup</button><small class="planner-muted">Restoring replaces current tracker data. Export first.</small></div>
           <div class="planner-card nexora-money-tool" style="margin:0"><h2>Quick calculator</h2><p class="planner-muted">Basic calculations in your money dashboard.</p><div class="expense-field"><label for="exCalcExpression">Expression</label><input id="exCalcExpression" inputmode="decimal" placeholder="1250 / 3 + 50"></div><button class="btn btn-primary" id="exCalc" type="button">Calculate</button><div id="exCalcResult" class="planner-note">Result appears here.</div></div>
         </div>
       </div>
