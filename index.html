@@ -4354,6 +4354,110 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   });
 })();
 </script>
+
+<style id="nexora-expense-dashboard-refresh-v2">
+/* NEXORA money dashboard: clearer hierarchy, meaningful colour, restrained motion. */
+#page-expenses{--money-cyan:#42d9f5;--money-violet:#a78bfa;--money-green:#45dfa0;--money-amber:#ffc66d;--money-rose:#ff829e}
+#page-expenses .page-heading .eyebrow{color:var(--money-cyan)}
+#page-expenses #expenseTracker{position:relative;overflow:hidden;border:1px solid rgba(78,205,245,.22);background:radial-gradient(ellipse at 8% 0%,rgba(37,180,214,.13),transparent 34%),radial-gradient(ellipse at 100% 10%,rgba(143,102,255,.13),transparent 33%),linear-gradient(145deg,#101c30,#0c1424 68%);box-shadow:0 18px 55px rgba(0,0,0,.22)}
+#page-expenses #expenseTracker:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--money-cyan),var(--money-violet),var(--money-green),var(--money-amber));background-size:220% 100%;animation:nexMoneyFlow 8s linear infinite}
+#page-expenses #expenseTracker>.expense-head{position:relative;padding:5px 0 17px}
+#page-expenses #expenseTracker>.expense-head h2{font-size:clamp(22px,3vw,29px);letter-spacing:-.7px}
+#page-expenses .expense-kpis{gap:11px}
+#page-expenses .expense-kpi{position:relative;overflow:hidden;border:1px solid rgba(123,169,213,.17);background:linear-gradient(145deg,rgba(26,48,72,.94),rgba(15,27,44,.96));box-shadow:inset 0 1px rgba(255,255,255,.035);transition:transform .25s,border-color .25s,box-shadow .25s;animation:nexMoneyRise .55s both}
+#page-expenses .expense-kpi:nth-child(2){animation-delay:.06s}
+#page-expenses .expense-kpi:nth-child(3){animation-delay:.12s}
+#page-expenses .expense-kpi:nth-child(4){animation-delay:.18s}
+#page-expenses .expense-kpi:after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--money-cyan);opacity:.9}
+#page-expenses .expense-kpi:nth-child(2):after{background:var(--money-violet)}
+#page-expenses .expense-kpi:nth-child(3):after{background:var(--money-green)}
+#page-expenses .expense-kpi:nth-child(4):after{background:var(--money-amber)}
+#page-expenses .expense-kpi:hover{transform:translateY(-3px);border-color:rgba(90,215,246,.48);box-shadow:0 10px 25px rgba(0,0,0,.18)}
+#page-expenses .expense-kpi small{color:#9eb6d2;letter-spacing:.65px}
+#page-expenses .expense-kpi strong{font-variant-numeric:tabular-nums;color:#f2f8ff}
+#page-expenses .planner-section-label{color:#69dff5;letter-spacing:1.05px}
+#page-expenses .expense-form{gap:13px}
+#page-expenses .expense-field label{color:#b8cbe0;font-weight:650}
+#page-expenses .expense-field input,#page-expenses .expense-field select,#page-expenses #quickExpenseText,#page-expenses #expenseSearch,#page-expenses #expenseFilterCategory,#page-expenses #expenseFilterPayment{border-color:rgba(124,165,207,.26);background:rgba(8,18,32,.86);transition:border-color .2s,box-shadow .2s}
+#page-expenses .expense-field input:focus,#page-expenses .expense-field select:focus,#page-expenses #quickExpenseText:focus,#page-expenses #expenseSearch:focus{outline:none;border-color:var(--money-cyan);box-shadow:0 0 0 3px rgba(66,217,245,.12)}
+#page-expenses #expenseAdd{background:linear-gradient(105deg,#087f9e,#6352c8);border:0;box-shadow:0 7px 20px rgba(37,153,206,.2)}
+#page-expenses #quickExpenseCapture,#page-expenses #gpayImportPanel{position:relative;border-color:rgba(123,160,210,.2)!important;background:linear-gradient(145deg,rgba(22,39,62,.95),rgba(12,22,38,.96))!important}
+#page-expenses #quickExpenseCapture{border-left:3px solid var(--money-violet)!important}
+#page-expenses #gpayImportPanel{border-left:3px solid var(--money-green)!important}
+#page-expenses #quickExpenseCapture h3,#page-expenses #gpayImportPanel h2{color:#edf6ff}
+#page-expenses .planner-card-head h2{letter-spacing:-.25px}
+#page-expenses .expense-chart{border:1px solid rgba(109,164,212,.16);border-radius:15px;background:linear-gradient(145deg,rgba(17,34,55,.72),rgba(10,19,32,.72));padding:8px}
+#page-expenses .planner-list>*,#page-expenses .gpay-preview-row{transition:transform .2s,border-color .2s,background .2s}
+#page-expenses .planner-list>*:hover{border-color:rgba(77,213,240,.34)}
+#page-expenses .nexora-date-shell{position:relative;width:100%;min-width:0}
+#page-expenses .nexora-date-shell>input{width:100%!important;min-height:46px!important;padding-right:48px!important;position:relative!important;z-index:1!important;pointer-events:auto!important;cursor:pointer!important;color-scheme:dark!important;-webkit-appearance:auto!important;appearance:auto!important}
+#page-expenses .nexora-date-open{position:absolute;z-index:3;right:5px;top:50%;transform:translateY(-50%);width:36px;height:36px;display:grid;place-items:center;border:1px solid rgba(78,209,241,.24);border-radius:10px;background:linear-gradient(145deg,rgba(37,145,176,.24),rgba(115,84,197,.22));color:#8ceaff;font-size:17px;cursor:pointer;touch-action:manipulation}
+#page-expenses .nexora-date-open:active{transform:translateY(-50%) scale(.93);background:rgba(64,192,224,.28)}
+#page-expenses .nexora-date-open:focus-visible{outline:2px solid var(--money-cyan);outline-offset:2px}
+#page-expenses #smsExpenseSync{display:none!important}
+#page-expenses #exMoneyTools .nexora-tool-accordion,#page-expenses .nexora-extra-tool{border:1px solid rgba(116,158,206,.2);border-radius:15px;overflow:hidden;background:linear-gradient(145deg,#182b43,#101b2d);box-shadow:0 8px 22px rgba(0,0,0,.12);transition:border-color .2s,transform .2s}
+#page-expenses #exMoneyTools .nexora-tool-accordion:hover,#page-expenses .nexora-extra-tool:hover{border-color:rgba(93,213,240,.45);transform:translateY(-2px)}
+#page-expenses .nexora-extra-tool>summary{display:flex;align-items:center;gap:10px;padding:14px;color:#eaf5ff;cursor:pointer;list-style:none;font-size:13px;font-weight:800}
+#page-expenses .nexora-extra-tool>summary:after{content:"＋";margin-left:auto;color:#76e5fa;font-size:18px}
+#page-expenses .nexora-extra-tool[open]>summary:after{content:"−"}
+#page-expenses .nexora-extra-tool .nexora-extra-body{padding:0 14px 14px;animation:nexMoneyRise .24s both}
+#page-expenses #nexoraToolsDropdown{margin-top:12px;border-color:rgba(121,142,255,.3);box-shadow:0 12px 32px rgba(0,0,0,.2)}
+#page-expenses #nexoraToolsDropdown>summary{color:#f3f4ff}
+@keyframes nexMoneyFlow{to{background-position:220% 0}}
+@keyframes nexMoneyRise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:680px){#page-expenses #expenseTracker{padding:14px}#page-expenses .expense-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}#page-expenses .expense-form{grid-template-columns:1fr!important}#page-expenses .expense-chart{max-width:100%}}
+@media(prefers-reduced-motion:reduce){#page-expenses #expenseTracker:before,#page-expenses .expense-kpi,#page-expenses .nexora-extra-tool .nexora-extra-body{animation:none!important}#page-expenses .expense-kpi,#page-expenses .nexora-extra-tool{transition:none!important}}
+</style>
+<script id="nexora-expense-dashboard-refresh-v2-script">
+(function(){
+ const root=document.getElementById('page-expenses');if(!root||root.dataset.moneyRefreshV2)return;root.dataset.moneyRefreshV2='1';
+ // Give every date/month field a dedicated, directly tapped calendar control.
+ root.querySelectorAll('#expenseTracker input[type="date"],#expenseTracker input[type="month"],#studentMoneyHub input[type="date"],#nexoraFinanceDash input[type="date"],#nexoraFinanceDash input[type="month"]').forEach(input=>{
+   if(input.closest('.nexora-date-shell'))return;
+   const shell=document.createElement('div');shell.className='nexora-date-shell';
+   input.parentNode.insertBefore(shell,input);shell.appendChild(input);
+   const button=document.createElement('button');button.type='button';button.className='nexora-date-open';button.setAttribute('aria-label','Open calendar');button.title='Open calendar';button.textContent='▦';
+   button.addEventListener('click',()=>{
+     input.removeAttribute('readonly');input.disabled=false;
+     try{if(typeof input.showPicker==='function')input.showPicker();else{input.focus();input.click()}}catch(_){input.focus();input.click()}
+   });
+   shell.appendChild(button);
+ });
+ // Convert every remaining tool card, including cards missed by the previous pass, into compact accordions.
+ function compactCard(card,icon){
+   if(!card||card.dataset.compactedTool==='1')return;card.dataset.compactedTool='1';
+   const h=card.querySelector(':scope > h2')||card.querySelector('h2');
+   const p=h&&h.nextElementSibling&&h.nextElementSibling.matches('p')?h.nextElementSibling:null;
+   const title=(h?.textContent||'Money tool').trim(),desc=(p?.textContent||'Tap to open this tool').trim();
+   const d=document.createElement('details');d.className='nexora-extra-tool';
+   const s=document.createElement('summary');s.textContent=icon+' '+title;
+   const body=document.createElement('div');body.className='nexora-extra-body';
+   [...card.childNodes].forEach(n=>{if(n===h||n===p)return;body.appendChild(n)});
+   if(p&&desc){const small=document.createElement('div');small.className='planner-muted';small.style.cssText='padding:0 14px 10px;font-size:11px';small.textContent=desc;d.appendChild(s);d.appendChild(small)}else d.appendChild(s);
+   h?.remove();p?.remove();d.appendChild(body);card.replaceWith(d);
+ }
+ const tools=root.querySelector('#exMoneyTools');
+ if(tools){
+   [...tools.children].forEach((card,i)=>{
+     if(card.matches('.planner-card')&&!card.querySelector('.nexora-tool-accordion'))compactCard(card,['▣','⇄','↗','▤','＋'][i]||'₹');
+   });
+ }
+ // Keep category budgets visible; tuck recurring and bill-splitting into one compact group.
+ const budget=root.querySelector('#exBudgetPanel');
+ const topGrid=budget?.parentElement;
+ if(topGrid&&!topGrid.querySelector('.nexora-recurring-split-group')){
+   const cards=[...topGrid.children].filter(el=>el!==budget&&el.classList.contains('planner-card'));
+   if(cards.length){
+     const group=document.createElement('details');group.className='nexora-extra-tool nexora-recurring-split-group';
+     const summary=document.createElement('summary');summary.textContent='↻ Recurring bills & bill splitter';
+     const body=document.createElement('div');body.className='nexora-extra-body';body.style.cssText='display:grid;gap:10px';
+     cards.forEach((card,i)=>{const h=card.querySelector('h2');const p=h?.nextElementSibling?.matches('p')?h.nextElementSibling:null;const d=document.createElement('details');d.className='nexora-extra-tool';const s=document.createElement('summary');s.textContent=(i===0?'↻ ':'÷ ')+(h?.textContent||'Money tool');const b=document.createElement('div');b.className='nexora-extra-body';[...card.childNodes].forEach(n=>{if(n===h||n===p)return;b.appendChild(n)});h?.remove();p?.remove();d.append(s,b);body.appendChild(d);card.remove()});
+     group.append(summary,body);budget.after(group);
+   }
+ }
+})();
+</script>
+
 </body>
 </html>
 
