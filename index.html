@@ -6041,3 +6041,149 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  #nexoraYouTubeHub.nexora-mini-open #nexoraYTResults{max-height:145px!important}
 }
 </style>
+
+
+
+<style id="nexora-expense-premium-design-v1">
+/* NEXORA Expense Studio — visual refresh; existing data and controls remain intact */
+#page-expenses{--fin-cyan:#63e4ff;--fin-violet:#a58bff;--fin-green:#70e2b0;--fin-panel:#101c2d;--fin-line:rgba(127,174,218,.17)}
+#page-expenses>.page-heading{margin-bottom:15px}
+#page-expenses .expense-workspace-note{display:none!important}
+#nexoraFinanceDash{position:relative;overflow:hidden;margin:0 0 18px;padding:clamp(16px,2.4vw,26px);border:1px solid rgba(91,205,255,.24);border-radius:23px;background:radial-gradient(ellipse at 92% 0%,rgba(105,89,255,.17),transparent 34%),radial-gradient(ellipse at 0% 100%,rgba(39,192,224,.11),transparent 38%),linear-gradient(145deg,#101e32 0%,#0b1423 70%,#10182b 100%);box-shadow:0 18px 55px rgba(0,0,0,.19),inset 0 1px rgba(255,255,255,.045)}
+#nexoraFinanceDash:before{content:"₹";position:absolute;right:5%;top:-32px;font-size:clamp(110px,18vw,205px);font-weight:900;line-height:1;color:rgba(112,211,255,.045);transform:rotate(-13deg);pointer-events:none}
+#nexoraFinanceDash .nfd-top{position:relative;z-index:1;align-items:center;gap:12px;margin-bottom:18px}
+#nexoraFinanceDash .nfd-kicker{font-size:9px;letter-spacing:2.2px;color:#70ddff;font-weight:900}
+#nexoraFinanceDash .nfd-top h2{font-size:clamp(24px,3.4vw,34px);letter-spacing:-1.1px;margin:5px 0;color:#f3f8ff}
+#nexoraFinanceDash .nfd-sub{font-size:11px;color:#94abc7;line-height:1.55}
+#nexoraFinanceDash .nfd-month{width:auto;min-width:145px;max-width:180px;border:1px solid #34516d;border-radius:12px;background:#0a1728;color:#eaf5ff;padding:10px 12px}
+#nexoraFinanceDash .nfd-days{position:relative;z-index:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin:0 0 14px}
+#nexoraFinanceDash .nfd-day{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border:1px solid rgba(123,160,199,.12);border-radius:12px;background:rgba(7,16,29,.42);color:#7f97b5;font-size:9px}
+#nexoraFinanceDash .nfd-day b{font-size:14px;color:#e2efff}
+#nexoraFinanceDash .nfd-day.today{border-color:rgba(91,220,255,.55);background:linear-gradient(145deg,rgba(31,128,164,.23),rgba(90,77,170,.18));box-shadow:0 0 18px rgba(72,203,255,.09)}
+#nexoraFinanceDash .nfd-grid{position:relative;z-index:1;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#nexoraFinanceDash .nfd-stat{min-width:0;padding:14px;border-radius:15px;border:1px solid var(--fin-line);background:linear-gradient(145deg,rgba(23,43,65,.94),rgba(12,24,40,.96));box-shadow:inset 0 1px rgba(255,255,255,.035)}
+#nexoraFinanceDash .nfd-stat small{font-size:9px;letter-spacing:.8px;color:#9ab0ca;line-height:1.4}
+#nexoraFinanceDash .nfd-stat strong{display:block;margin-top:7px;font-size:clamp(17px,2.5vw,25px);line-height:1.2;color:#f2f8ff;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#nexoraFinanceDash .nfd-stat.exp strong{color:#ffb2bd}
+#nexoraFinanceDash .nfd-stat.inc strong{color:#83e9bf}
+#nexoraFinanceDash .nfd-section{margin-top:17px}
+#nexoraFinanceDash .nfd-section>b{font-size:11px;color:#dcecff;letter-spacing:.4px}
+#nexoraFinanceDash .nfd-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+#nexoraFinanceDash .nfd-actions button,#nexoraFinanceDash .nfd-quick button,#nexoraFinanceDash .nfd-tabs button{border:1px solid #2d4965;border-radius:11px;background:rgba(20,39,60,.9);color:#c9ddf2;padding:10px 13px;font-size:11px;font-weight:750;cursor:pointer;transition:transform .18s,border-color .18s,background .18s}
+#nexoraFinanceDash button:hover{transform:translateY(-1px);border-color:#65dfff;background:#18334b}
+#nexoraFinanceDash .nfd-actions button.primary{background:linear-gradient(110deg,#1a9fc1,#6356c9);border-color:transparent;color:white}
+#nexoraFinanceDash .nfd-income-form{gap:8px;margin-top:10px;padding:12px;border:1px solid var(--fin-line);border-radius:14px;background:rgba(5,14,25,.55)}
+#nexoraFinanceDash .nfd-income-form input{min-width:0;width:100%;border:1px solid #2b4560;border-radius:10px;background:#091626;color:#e9f5ff;padding:10px;font-size:12px}
+#nexoraFinanceDash .nfd-quick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:15px}
+#nexoraFinanceDash .nfd-quick button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:11px 5px;min-width:0}
+#nexoraFinanceDash .nfd-quick button span{font-size:19px;color:#76e3ff}
+#nexoraFinanceDash .nfd-lower{gap:10px;margin-top:12px}
+#nexoraFinanceDash .nfd-panel{padding:14px;border:1px solid var(--fin-line);border-radius:15px;background:rgba(7,17,30,.68);min-width:0}
+#nexoraFinanceDash .nfd-panel h3{font-size:9px;letter-spacing:1.2px;color:#7fddf7}
+#nexoraFinanceDash .nfd-bar{height:9px;border-radius:20px;background:#26384d;overflow:hidden;margin:13px 0 8px}
+#nexoraFinanceDash .nfd-bar i{height:100%;border-radius:20px;background:linear-gradient(90deg,#4ed9ee,#a28aff);box-shadow:0 0 14px #65dfff66}
+#nexoraFinanceDash .nfd-tabs{border-top:1px solid var(--fin-line);padding-top:12px;margin-top:14px}
+#nexoraFinanceDash .nfd-tabs button{padding:8px 11px}
+#expenseTracker{margin-top:0;padding:clamp(14px,2vw,22px);border:1px solid rgba(116,166,211,.16);border-radius:21px;background:linear-gradient(145deg,rgba(15,27,44,.96),rgba(9,17,29,.98));box-shadow:0 15px 45px rgba(0,0,0,.13)}
+#expenseTracker>.expense-head{display:none}
+#expenseTracker .planner-section-label{font-size:9px;letter-spacing:1.6px;color:#77dfff;font-weight:900;margin:18px 0 10px}
+#expenseTracker .expense-kpi{border:1px solid var(--fin-line);border-radius:15px;background:linear-gradient(145deg,#172941,#101b2c);padding:14px;transition:transform .2s,border-color .2s}
+#expenseTracker .expense-kpi:hover{transform:translateY(-2px);border-color:rgba(97,220,255,.4)}
+#expenseTracker .expense-kpi small{font-size:9px;letter-spacing:.75px;color:#9bb2cc;line-height:1.5}
+#expenseTracker .expense-kpi strong{font-size:clamp(18px,2.5vw,25px);color:#f0f7ff;letter-spacing:-.4px}
+#expenseTracker .expense-form{gap:10px;margin-top:8px;padding:14px;border:1px solid var(--fin-line);border-radius:15px;background:rgba(5,14,25,.45);grid-template-columns:1.25fr 1fr .8fr 1fr 1fr}
+#expenseTracker .expense-field label{font-size:10px;color:#a9bfd7}
+#expenseTracker input,#expenseTracker select,#expenseTracker textarea{border:1px solid #2b4560!important;border-radius:10px!important;background:#091626!important;color:#eaf4ff!important;padding:10px 11px!important;font-size:12px!important;min-height:40px}
+#expenseTracker input:focus,#expenseTracker select:focus,#expenseTracker textarea:focus{outline:2px solid rgba(87,213,255,.2);border-color:#5bdcff!important}
+#expenseTracker .btn{border-radius:10px;font-weight:800;letter-spacing:.1px}
+#expenseTracker .btn-primary{background:linear-gradient(110deg,#168eaf,#6858c8);border:0;box-shadow:0 5px 16px rgba(44,165,204,.14)}
+#expenseTracker .expense-chart{height:260px;border-radius:15px;border:1px solid var(--fin-line);background:linear-gradient(145deg,#0b1727,#0d1a2c)}
+#expenseTracker .planner-layout{gap:13px}
+#expenseTracker .planner-card{border:1px solid var(--fin-line);border-radius:16px;background:linear-gradient(145deg,#122238,#0e1929);padding:15px;min-width:0}
+#expenseTracker .planner-card-head h2,#expenseTracker h2{font-size:16px;letter-spacing:-.25px;color:#eaf4ff}
+#expenseTracker .planner-muted,#expenseTracker .planner-note{font-size:11px;line-height:1.65;color:#91a9c4}
+#expenseTracker .expense-entry{border:1px solid rgba(125,164,204,.13);background:rgba(17,31,49,.88);border-radius:12px;padding:11px}
+#expenseTracker .nexora-money-tool{border:1px solid var(--fin-line)!important;background:linear-gradient(145deg,#14263d,#0d1929)!important;box-shadow:0 8px 25px rgba(0,0,0,.1)}
+#expenseTracker .ex-budget-track{height:9px;background:#24384e;border-radius:20px}
+#expenseTracker .ex-budget-track i{background:linear-gradient(90deg,#4ed9ef,#9b82ff);box-shadow:0 0 12px #62dfff55}
+#expenseTracker #quickExpenseCapture,#expenseTracker #gpayImportPanel,#expenseTracker #smsExpenseSync{border:1px solid var(--fin-line)!important;border-radius:16px!important;background:linear-gradient(145deg,#112139,#0b1728)!important;padding:15px!important}
+#expenseTracker #quickExpenseCapture h3,#expenseTracker #smsExpenseSync h3{font-size:15px;color:#e8f5ff}
+#expenseTracker #expenseHistory,#expenseTracker #expensePastHistory,#expenseTracker #expensePastCategories{display:grid;gap:8px}
+#expenseTracker [id^="ex"]{scroll-margin-top:20px}
+#nexoraExpenseJump{position:sticky;top:8px;z-index:20;display:flex;gap:7px;overflow-x:auto;padding:8px;margin:0 0 15px;border:1px solid rgba(96,174,220,.16);border-radius:14px;background:rgba(8,17,29,.91);backdrop-filter:blur(14px);scrollbar-width:none}
+#nexoraExpenseJump::-webkit-scrollbar{display:none}
+#nexoraExpenseJump button{flex:0 0 auto;border:1px solid #2a4560;border-radius:10px;background:#12243a;color:#c5d9ee;padding:9px 12px;font-size:10px;font-weight:800;cursor:pointer}
+#nexoraExpenseJump button span{color:#70e0ff;margin-right:5px}
+#nexoraExpenseJump button:active{background:#1b3a56}
+#nexoraExpenseIntro{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:12px 14px;border:1px solid rgba(101,220,255,.15);border-radius:14px;background:linear-gradient(100deg,rgba(24,82,110,.18),rgba(92,72,154,.13))}
+#nexoraExpenseIntro .nei-coin{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border-radius:50%;font-size:21px;font-weight:900;color:#fff1b7;background:radial-gradient(circle at 32% 28%,#fff0a7,#d99a2d 48%,#774519 100%);box-shadow:0 0 0 4px rgba(232,183,81,.08),0 0 22px rgba(237,176,62,.18)}
+#nexoraExpenseIntro strong{display:block;font-size:12px;color:#eaf5ff}
+#nexoraExpenseIntro small{display:block;margin-top:3px;font-size:10px;line-height:1.5;color:#91a9c4}
+#nexoraFinanceDash .nfd-stat,#expenseTracker .expense-kpi,#expenseTracker .planner-card{backdrop-filter:blur(8px)}
+@media(max-width:760px){#expenseTracker .expense-form{grid-template-columns:1fr 1fr}#expenseTracker .expense-kpis{grid-template-columns:1fr 1fr}#nexoraFinanceDash .nfd-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){#nexoraFinanceDash{padding:13px;border-radius:17px}#nexoraFinanceDash .nfd-top h2{font-size:24px}#nexoraFinanceDash .nfd-month{min-width:125px;font-size:11px;padding:8px}#nexoraFinanceDash .nfd-days{gap:4px}#nexoraFinanceDash .nfd-day{padding:7px 2px;font-size:8px}#nexoraFinanceDash .nfd-day b{font-size:12px}#nexoraFinanceDash .nfd-stat{padding:11px}#nexoraFinanceDash .nfd-quick{gap:5px}#nexoraFinanceDash .nfd-quick button{font-size:9px;padding:9px 3px}#nexoraFinanceDash .nfd-quick button span{font-size:16px}#expenseTracker{padding:11px;border-radius:16px}#expenseTracker .expense-form{grid-template-columns:1fr 1fr;padding:10px}#expenseTracker .expense-form .expense-field:first-child{grid-column:1/-1}#expenseTracker .expense-kpis{gap:7px}#expenseTracker .expense-kpi{padding:10px}#expenseTracker .expense-kpi strong{font-size:18px}#nexoraExpenseJump{top:4px}}
+@media(prefers-reduced-motion:reduce){#nexoraFinanceDash *,#expenseTracker *{scroll-behavior:auto!important;transition:none!important}}
+</style>
+
+<script id="nexora-expense-studio-experience-v1">
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+function setup(){
+ const page=$('page-expenses'),root=$('expenseTracker'),dash=$('nexoraFinanceDash');
+ if(!page||!root||!dash||$('nexoraExpenseJump'))return;
+ const intro=document.createElement('div');intro.id='nexoraExpenseIntro';intro.innerHTML='<div class="nei-coin">₹</div><div><strong>Your money. Your clarity.</strong><small>Track spending, plan budgets and understand where every rupee goes.</small></div>';
+ dash.insertBefore(intro,dash.querySelector('.nfd-days'));
+ const jump=document.createElement('nav');jump.id='nexoraExpenseJump';jump.setAttribute('aria-label','Expense tracker shortcuts');
+ const links=[['⌂','Overview','nexoraFinanceDash'],['＋','Add expense','expenseTitle'],['▤','History','expenseHistory'],['◎','Budgets','exBudgetPanel'],['⇄','Cashbook','exCashbook'],['⚙','Tools','exMoneyTools'],['↧','Import','gpayImportPanel']];
+ jump.innerHTML=links.map(([ic,label,id])=>'<button type="button" data-expense-jump="'+id+'"><span>'+ic+'</span>'+label+'</button>').join('');
+ dash.after(jump);
+ jump.addEventListener('click',e=>{const b=e.target.closest('[data-expense-jump]');if(!b)return;const target=$(b.dataset.expenseJump);if(target){target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});if(b.dataset.expenseJump==='expenseTitle')setTimeout(()=>target.focus({preventScroll:true}),350)}});
+ const layer=document.createElement('div');layer.id='nexoraExpenseIntroMotion';layer.setAttribute('aria-hidden','true');layer.innerHTML='<div class="nem-orbit nem-orbit-a"></div><div class="nem-orbit nem-orbit-b"></div><div class="nem-coin"><span>₹</span></div><div class="nem-symbol nem-s1">₹</div><div class="nem-symbol nem-s2">₨</div><div class="nem-symbol nem-s3">✦</div><div class="nem-symbol nem-s4">●</div><div class="nem-symbol nem-s5">₹</div><div class="nem-title">NEXORA <b>EXPENSE STUDIO</b></div><div class="nem-subtitle">EVERY RUPEE, IN FOCUS</div><div class="nem-progress"><i></i></div>';
+ page.appendChild(layer);
+ let timer=null,last=0;
+ function play(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const now=Date.now();if(now-last<500)return;last=now;
+  clearTimeout(timer);layer.classList.remove('play');void layer.offsetWidth;layer.classList.add('play');
+  timer=setTimeout(()=>layer.classList.remove('play'),3000);
+ }
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-page="expenses"],[data-goto="expenses"]');if(b)play()},true);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);else setup();
+})();
+</script>
+<style id="nexora-expense-intro-animation-style">
+#nexoraExpenseIntroMotion{position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;pointer-events:none;opacity:0;visibility:hidden;background:radial-gradient(ellipse at 50% 48%,rgba(28,91,139,.34),transparent 38%),radial-gradient(ellipse at 50% 70%,rgba(92,57,158,.22),transparent 52%),rgba(4,9,18,.97);backdrop-filter:blur(15px)}
+#nexoraExpenseIntroMotion.play{visibility:visible;animation:nemScene 3s ease both}
+#nexoraExpenseIntroMotion .nem-coin{position:relative;z-index:2;width:108px;height:108px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 32% 25%,#fff2ae 0%,#f4c75d 22%,#d89124 55%,#704015 100%);border:3px solid #ffe39a;box-shadow:0 0 0 8px rgba(242,189,75,.09),0 0 36px rgba(242,182,59,.35),inset 0 3px 8px rgba(255,255,255,.6),inset 0 -8px 14px rgba(75,35,4,.45);transform:scale(.45) rotateY(0deg);opacity:0}
+#nexoraExpenseIntroMotion .nem-coin span{font-size:58px;font-weight:950;color:#704313;text-shadow:0 2px 1px #fff0a2}
+#nexoraExpenseIntroMotion.play .nem-coin{animation:nemCoin 3s cubic-bezier(.2,.75,.2,1) both}
+#nexoraExpenseIntroMotion .nem-orbit{position:absolute;width:210px;height:80px;border:1px solid rgba(106,222,255,.38);border-radius:50%;opacity:0}
+#nexoraExpenseIntroMotion .nem-orbit-a{transform:rotate(-28deg)}
+#nexoraExpenseIntroMotion .nem-orbit-b{width:250px;height:100px;border-color:rgba(172,139,255,.35);transform:rotate(38deg)}
+#nexoraExpenseIntroMotion.play .nem-orbit-a{animation:nemOrbit 2.7s ease both}
+#nexoraExpenseIntroMotion.play .nem-orbit-b{animation:nemOrbit 2.9s .12s ease both}
+#nexoraExpenseIntroMotion .nem-symbol{position:absolute;color:#83e8ff;font-weight:900;text-shadow:0 0 18px #52dfff;opacity:0}
+#nexoraExpenseIntroMotion .nem-s1{font-size:27px;left:calc(50% - 135px);top:calc(50% - 95px)}
+#nexoraExpenseIntroMotion .nem-s2{font-size:22px;left:calc(50% + 112px);top:calc(50% - 55px);color:#b9a1ff}
+#nexoraExpenseIntroMotion .nem-s3{font-size:25px;left:calc(50% - 115px);top:calc(50% + 72px);color:#f6d47b}
+#nexoraExpenseIntroMotion .nem-s4{font-size:16px;left:calc(50% + 126px);top:calc(50% + 76px);color:#a98dff}
+#nexoraExpenseIntroMotion .nem-s5{font-size:19px;left:calc(50% + 5px);top:calc(50% - 135px);color:#f6d47b}
+#nexoraExpenseIntroMotion.play .nem-symbol{animation:nemFloat 2.5s ease both}
+#nexoraExpenseIntroMotion .nem-title{position:absolute;top:calc(50% + 92px);font-size:12px;letter-spacing:4px;font-weight:900;color:#a9eaff;opacity:0;transform:translateY(12px)}
+#nexoraExpenseIntroMotion .nem-title b{color:#fff;display:block;text-align:center;font-size:19px;letter-spacing:3px;margin-top:6px}
+#nexoraExpenseIntroMotion.play .nem-title{animation:nemTitle 2.8s .25s ease both}
+#nexoraExpenseIntroMotion .nem-subtitle{position:absolute;top:calc(50% + 157px);font-size:8px;letter-spacing:3px;color:#9aabc5;opacity:0}
+#nexoraExpenseIntroMotion.play .nem-subtitle{animation:nemTitle 2.5s .45s ease both}
+#nexoraExpenseIntroMotion .nem-progress{position:absolute;top:calc(50% + 190px);width:150px;height:2px;background:#24364d;overflow:hidden;opacity:0}
+#nexoraExpenseIntroMotion .nem-progress i{display:block;width:100%;height:100%;background:linear-gradient(90deg,#54ddff,#a88bff);transform:scaleX(0);transform-origin:left}
+#nexoraExpenseIntroMotion.play .nem-progress{opacity:1}
+#nexoraExpenseIntroMotion.play .nem-progress i{animation:nemProgress 2.75s linear both}
+@keyframes nemScene{0%,88%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@keyframes nemCoin{0%{opacity:0;transform:scale(.35) rotateY(0deg)}18%{opacity:1;transform:scale(1.08) rotateY(180deg)}40%{transform:scale(1) rotateY(360deg)}78%{opacity:1;transform:scale(1) rotateY(720deg)}100%{opacity:0;transform:scale(.9) rotateY(900deg)}}
+@keyframes nemOrbit{0%{opacity:0;transform:scale(.5) rotate(-28deg)}25%,72%{opacity:.9}100%{opacity:0;transform:scale(1.25) rotate(25deg)}}
+@keyframes nemFloat{0%{opacity:0;transform:translateY(18px) scale(.5)}25%,70%{opacity:.9}100%{opacity:0;transform:translateY(-24px) scale(1.15)}}
+@keyframes nemTitle{0%,12%{opacity:0;transform:translateY(12px)}32%,78%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-7px)}}
+@keyframes nemProgress{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){#nexoraExpenseIntroMotion{display:none!important}}
+</style>
