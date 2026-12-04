@@ -4705,20 +4705,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .app > .sidebar{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 .app > .sidebar .nav-btn:focus-visible{outline:2px solid #57d7ff !important;outline-offset:2px;background:linear-gradient(100deg,rgba(87,215,255,.18),rgba(155,140,255,.12)) !important;color:#fff !important;box-shadow:0 0 0 3px rgba(87,215,255,.10),0 0 18px rgba(87,215,255,.12)}
 .app > .sidebar .nav-btn{scroll-margin:16px}
-#nexoraKeyboardHint{display:flex;align-items:center;gap:7px;margin:8px 4px 0;padding:8px 10px;border:1px solid rgba(87,215,255,.16);border-radius:9px;background:rgba(87,215,255,.045);color:#9eb6ce;font-size:10px;line-height:1.45}
-#nexoraKeyboardHint kbd{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 4px;border:1px solid rgba(160,190,220,.3);border-radius:5px;background:rgba(255,255,255,.07);color:#e5f5ff;font:600 10px ui-monospace,monospace}
-@media(max-width:760px){#nexoraKeyboardHint{display:none}}
 </style>
 <script id="nexora-command-deck-keyboard-v1">
 (()=>{
  const nav=document.querySelector('.app > .sidebar nav.nav');
  if(!nav)return;
- const label=document.querySelector('.app > .sidebar .nav-label');
- if(label&&!document.getElementById('nexoraKeyboardHint')){
-   const hint=document.createElement('div');hint.id='nexoraKeyboardHint';
-   hint.innerHTML='<span><kbd>↑</kbd> <kbd>↓</kbd></span><span>Move through Command Deck when a menu item is focused. Use <kbd>Enter</kbd> to open.</span>';
-   label.insertAdjacentElement('afterend',hint);
- }
  const isVisible=el=>!!(el.offsetWidth||el.offsetHeight||el.getClientRects().length)&&getComputedStyle(el).visibility!=='hidden';
  const getItems=()=>Array.from(nav.querySelectorAll('.nav-btn')).filter(isVisible);
  nav.addEventListener('keydown',e=>{
