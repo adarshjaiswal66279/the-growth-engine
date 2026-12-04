@@ -4595,68 +4595,84 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 
-<style id="nexora-daily-goals-intro-motion-style">
-#nexoraDailyGoalsIntroMotion{position:fixed;inset:0;z-index:100001;display:grid;place-items:center;overflow:hidden;pointer-events:none;opacity:0;visibility:hidden;background:radial-gradient(ellipse at 50% 43%,rgba(24,139,208,.34),transparent 38%),radial-gradient(ellipse at 50% 75%,rgba(116,72,226,.28),transparent 48%),rgba(3,9,21,.97);backdrop-filter:blur(15px)}
-#nexoraDailyGoalsIntroMotion:before,#nexoraDailyGoalsIntroMotion:after{content:"";position:absolute;width:140vw;height:1px;top:50%;left:-20vw;background:linear-gradient(90deg,transparent,#3bd7f5a8,#a78bfa99,transparent);opacity:0;transform:rotate(-17deg) scaleX(.2)}
-#nexoraDailyGoalsIntroMotion:after{transform:rotate(17deg) scaleX(.2);background:linear-gradient(90deg,transparent,#a78bfa88,#43d9f5a8,transparent)}
-#nexoraDailyGoalsIntroMotion.play{visibility:visible;animation:ndgScene 2s ease both}
-#nexoraDailyGoalsIntroMotion.play:before{animation:ndgBeam 1.45s .08s ease-out both}
-#nexoraDailyGoalsIntroMotion.play:after{animation:ndgBeam 1.5s .16s ease-out both}
-#nexoraDailyGoalsIntroMotion .ndg-card{position:relative;z-index:2;width:min(282px,82vw);padding:17px 17px 15px;border:1px solid rgba(93,213,247,.46);border-radius:21px;background:linear-gradient(145deg,rgba(18,48,77,.98),rgba(10,23,47,.98) 68%,rgba(31,27,67,.98));box-shadow:0 0 0 1px #a8eaff0b,0 22px 70px #0009,0 0 46px #25bce83b,inset 0 1px #ffffff22;opacity:0;transform:translateY(25px) scale(.78) rotateX(14deg);transform-style:preserve-3d}
-#nexoraDailyGoalsIntroMotion.play .ndg-card{animation:ndgCard 2s cubic-bezier(.18,.78,.2,1) both}
-#nexoraDailyGoalsIntroMotion .ndg-card:before{content:"";position:absolute;inset:0 12% auto;height:2px;border-radius:50%;background:linear-gradient(90deg,transparent,#58e4ff,#b49aff,transparent);box-shadow:0 0 18px #4bdcff;opacity:.9}
-#nexoraDailyGoalsIntroMotion .ndg-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
-#nexoraDailyGoalsIntroMotion .ndg-brand{font-size:9px;font-weight:900;letter-spacing:2px;color:#a5dfff}
-#nexoraDailyGoalsIntroMotion .ndg-streak{display:flex;align-items:center;gap:4px;padding:4px 8px;border:1px solid #8d6a3d88;border-radius:99px;background:#49351d77;color:#ffd28a;font-size:9px;font-weight:900;opacity:0;transform:scale(.5)}
-#nexoraDailyGoalsIntroMotion.play .ndg-streak{animation:ndgStreak .55s .72s cubic-bezier(.2,1.5,.4,1) both}
-#nexoraDailyGoalsIntroMotion .ndg-main{display:flex;align-items:center;gap:13px}
-#nexoraDailyGoalsIntroMotion .ndg-ring{width:76px;height:76px;flex:0 0 76px;position:relative;display:grid;place-items:center}
-#nexoraDailyGoalsIntroMotion .ndg-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
-#nexoraDailyGoalsIntroMotion .ndg-ring circle{fill:none;stroke-width:5}
-#nexoraDailyGoalsIntroMotion .ndg-ring .track{stroke:#27425f}
-#nexoraDailyGoalsIntroMotion .ndg-ring .fill{stroke:url(#ndgGrad);stroke-linecap:round;stroke-dasharray:188.5;stroke-dashoffset:188.5;filter:drop-shadow(0 0 5px #40d7ff)}
-#nexoraDailyGoalsIntroMotion.play .ndg-ring .fill{animation:ndgRing 1.15s .28s cubic-bezier(.2,.7,.2,1) forwards}
-#nexoraDailyGoalsIntroMotion .ndg-ring strong{font-size:18px;color:#f4fbff;text-shadow:0 0 14px #52dafa77}
-#nexoraDailyGoalsIntroMotion .ndg-copy small{display:block;font-size:8px;letter-spacing:1.4px;color:#73d9f6;font-weight:900;margin-bottom:4px}
-#nexoraDailyGoalsIntroMotion .ndg-copy b{display:block;font-size:17px;line-height:1.12;letter-spacing:-.3px;color:#f4f8ff}
-#nexoraDailyGoalsIntroMotion .ndg-copy span{display:block;margin-top:5px;font-size:9px;color:#9bb5d1}
-#nexoraDailyGoalsIntroMotion .ndg-tasks{display:grid;gap:6px;margin-top:14px}
-#nexoraDailyGoalsIntroMotion .ndg-task{height:24px;display:flex;align-items:center;gap:8px;padding:0 8px;border:1px solid #31506d88;border-radius:8px;background:#07182c99;color:#bdd0e5;font-size:9px;opacity:0;transform:translateX(-12px)}
-#nexoraDailyGoalsIntroMotion .ndg-task i{width:12px;height:12px;display:grid;place-items:center;border:1px solid #52738f;border-radius:4px;color:#062034;font-size:9px;font-style:normal}
-#nexoraDailyGoalsIntroMotion .ndg-task:nth-child(1){--delay:.38s}
-#nexoraDailyGoalsIntroMotion .ndg-task:nth-child(2){--delay:.55s}
-#nexoraDailyGoalsIntroMotion .ndg-task:nth-child(3){--delay:.72s}
-#nexoraDailyGoalsIntroMotion.play .ndg-task{animation:ndgTask .65s var(--delay) cubic-bezier(.2,.8,.2,1) both}
-#nexoraDailyGoalsIntroMotion.play .ndg-task i{animation:ndgTick .35s calc(var(--delay) + .22s) ease both}
-#nexoraDailyGoalsIntroMotion .ndg-foot{display:flex;justify-content:space-between;align-items:center;margin-top:11px;padding-top:9px;border-top:1px solid #29435e;color:#8ba8c7;font-size:8px;letter-spacing:.7px}
-#nexoraDailyGoalsIntroMotion .ndg-foot b{color:#76e8c1;font-size:9px}
-#nexoraDailyGoalsIntroMotion .ndg-spark{position:absolute;z-index:1;color:#8beaff;text-shadow:0 0 14px currentColor;opacity:0}
-#nexoraDailyGoalsIntroMotion .ndg-s1{left:calc(50% - 166px);top:calc(50% - 104px);font-size:25px}
-#nexoraDailyGoalsIntroMotion .ndg-s2{left:calc(50% + 143px);top:calc(50% - 75px);font-size:19px;color:#c2a7ff}
-#nexoraDailyGoalsIntroMotion .ndg-s3{left:calc(50% - 151px);top:calc(50% + 113px);font-size:17px;color:#ffd28a}
-#nexoraDailyGoalsIntroMotion .ndg-s4{left:calc(50% + 155px);top:calc(50% + 105px);font-size:20px;color:#80f0d0}
-#nexoraDailyGoalsIntroMotion.play .ndg-spark{animation:ndgSpark 1.25s .28s ease-out both}
-@keyframes ndgScene{0%,83%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
-@keyframes ndgBeam{0%{opacity:0;transform:rotate(-17deg) scaleX(.1)}35%{opacity:.8}100%{opacity:0;transform:rotate(-17deg) scaleX(1.3)}}
-@keyframes ndgCard{0%{opacity:0;transform:translateY(25px) scale(.78) rotateX(14deg)}24%{opacity:1;transform:translateY(-4px) scale(1.025) rotateX(0)}40%,78%{opacity:1;transform:translateY(0) scale(1) rotateX(0)}100%{opacity:0;transform:translateY(-9px) scale(.97)}}
-@keyframes ndgRing{to{stroke-dashoffset:0}}
-@keyframes ndgTask{to{opacity:1;transform:translateX(0)}}
-@keyframes ndgTick{0%{background:transparent;border-color:#52738f;color:transparent;transform:scale(.6)}70%{transform:scale(1.22)}100%{background:#5be6d1;border-color:#5be6d1;color:#082239;transform:scale(1)}}
-@keyframes ndgStreak{to{opacity:1;transform:scale(1)}}
-@keyframes ndgSpark{0%{opacity:0;transform:translateY(12px) scale(.4) rotate(-25deg)}35%,70%{opacity:1}100%{opacity:0;transform:translateY(-18px) scale(1.15) rotate(25deg)}}
-@media(max-width:420px){#nexoraDailyGoalsIntroMotion .ndg-card{width:min(270px,84vw);padding:15px}#nexoraDailyGoalsIntroMotion .ndg-s1{left:calc(50% - 145px)}#nexoraDailyGoalsIntroMotion .ndg-s2{left:calc(50% + 126px)}#nexoraDailyGoalsIntroMotion .ndg-s3{left:calc(50% - 136px)}#nexoraDailyGoalsIntroMotion .ndg-s4{left:calc(50% + 136px)}}
-@media(prefers-reduced-motion:reduce){#nexoraDailyGoalsIntroMotion{display:none!important}}
+<style id="nexora-section-intro-motion-style">
+#nexoraSectionIntro{--si-a:#45d8f4;--si-b:#9c83ff;position:fixed;inset:0;z-index:100001;display:grid;place-items:center;overflow:hidden;pointer-events:none;opacity:0;visibility:hidden;background:radial-gradient(ellipse at 50% 43%,color-mix(in srgb,var(--si-a) 25%,transparent),transparent 38%),radial-gradient(ellipse at 50% 75%,color-mix(in srgb,var(--si-b) 22%,transparent),transparent 48%),rgba(3,9,21,.97);backdrop-filter:blur(15px)}
+#nexoraSectionIntro.play{visibility:visible;animation:siScene 2s ease both}
+#nexoraSectionIntro:before,#nexoraSectionIntro:after{content:"";position:absolute;width:140vw;height:1px;top:50%;left:-20vw;background:linear-gradient(90deg,transparent,var(--si-a),var(--si-b),transparent);opacity:0}
+#nexoraSectionIntro.play:before{animation:siBeam 1.5s .05s ease-out both;transform:rotate(-17deg)}
+#nexoraSectionIntro.play:after{animation:siBeam 1.5s .12s ease-out both;transform:rotate(17deg)}
+#nexoraSectionIntro .si-orbit{position:absolute;width:245px;height:245px;border:1px solid color-mix(in srgb,var(--si-a) 38%,transparent);border-radius:50%;opacity:0;box-shadow:0 0 0 22px color-mix(in srgb,var(--si-a) 4%,transparent),0 0 0 48px color-mix(in srgb,var(--si-b) 4%,transparent)}
+#nexoraSectionIntro .si-orbit:before,#nexoraSectionIntro .si-orbit:after{content:"";position:absolute;width:8px;height:8px;top:22px;left:31px;border-radius:50%;background:var(--si-a);box-shadow:0 0 16px var(--si-a)}
+#nexoraSectionIntro .si-orbit:after{top:auto;left:auto;right:20px;bottom:48px;width:5px;height:5px;background:var(--si-b);box-shadow:0 0 15px var(--si-b)}
+#nexoraSectionIntro.play .si-orbit{animation:siOrbit 1.8s ease both}
+#nexoraSectionIntro .si-panel{position:relative;z-index:2;width:min(300px,84vw);padding:22px 20px 17px;border:1px solid color-mix(in srgb,var(--si-a) 48%,transparent);border-radius:24px;background:linear-gradient(145deg,#142d49f5,#0a1930f7 68%,#1b2045f5);box-shadow:0 24px 75px #0009,0 0 48px color-mix(in srgb,var(--si-a) 20%,transparent),inset 0 1px #ffffff20;text-align:center;opacity:0;transform:translateY(24px) scale(.78) rotateX(12deg)}
+#nexoraSectionIntro.play .si-panel{animation:siPanel 2s cubic-bezier(.18,.78,.2,1) both}
+#nexoraSectionIntro .si-kicker{font-size:8px;letter-spacing:2.5px;font-weight:900;color:var(--si-a);margin-bottom:13px}
+#nexoraSectionIntro .si-icon{width:86px;height:86px;margin:0 auto 13px;display:grid;place-items:center;border-radius:25px;border:1px solid color-mix(in srgb,var(--si-a) 60%,transparent);background:radial-gradient(circle at 35% 25%,color-mix(in srgb,var(--si-a) 30%,transparent),transparent 65%),linear-gradient(145deg,#1a3b5a,#182344);box-shadow:0 0 0 7px color-mix(in srgb,var(--si-a) 7%,transparent),0 0 35px color-mix(in srgb,var(--si-a) 30%,transparent),inset 0 1px #ffffff30;font-size:43px;text-shadow:0 0 22px var(--si-a);animation:siIconFloat 1.6s ease-in-out infinite}
+#nexoraSectionIntro .si-title{font-size:22px;line-height:1.1;letter-spacing:-.6px;font-weight:850;color:#f5f8ff}
+#nexoraSectionIntro .si-subtitle{margin-top:7px;font-size:10px;color:#a7bdd7;letter-spacing:.25px}
+#nexoraSectionIntro .si-chips{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:16px}
+#nexoraSectionIntro .si-chip{padding:6px 9px;border-radius:99px;border:1px solid color-mix(in srgb,var(--si-a) 30%,transparent);background:color-mix(in srgb,var(--si-a) 9%,transparent);font-size:8px;font-weight:800;letter-spacing:.45px;color:#d9f3ff;opacity:0;transform:translateY(8px)}
+#nexoraSectionIntro.play .si-chip{animation:siChip .5s calc(.38s + var(--i)*.12s) ease both}
+#nexoraSectionIntro .si-progress{height:2px;width:145px;margin:16px auto 0;background:#ffffff15;border-radius:9px;overflow:hidden}
+#nexoraSectionIntro .si-progress i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--si-a),var(--si-b));transform:scaleX(0);transform-origin:left}
+#nexoraSectionIntro.play .si-progress i{animation:siProgress 1.65s linear both}
+#nexoraSectionIntro .si-spark{position:absolute;color:var(--si-a);font-size:22px;text-shadow:0 0 16px currentColor;opacity:0}
+#nexoraSectionIntro .si-spark.one{left:calc(50% - 160px);top:calc(50% - 110px)}
+#nexoraSectionIntro .si-spark.two{left:calc(50% + 140px);top:calc(50% - 70px);color:var(--si-b)}
+#nexoraSectionIntro .si-spark.three{left:calc(50% - 145px);top:calc(50% + 115px);color:#ffd48b}
+#nexoraSectionIntro.play .si-spark{animation:siSpark 1.4s .25s ease-out both}
+@keyframes siScene{0%,82%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@keyframes siPanel{0%{opacity:0;transform:translateY(24px) scale(.78) rotateX(12deg)}24%{opacity:1;transform:translateY(-4px) scale(1.025) rotateX(0)}40%,78%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-9px) scale(.97)}}
+@keyframes siBeam{0%{opacity:0;scale:.1 1}35%{opacity:.8}100%{opacity:0;scale:1.3 1}}
+@keyframes siOrbit{0%{opacity:0;transform:scale(.65) rotate(-35deg)}28%,72%{opacity:.8}100%{opacity:0;transform:scale(1.16) rotate(28deg)}}
+@keyframes siIconFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+@keyframes siChip{to{opacity:1;transform:translateY(0)}}
+@keyframes siProgress{to{transform:scaleX(1)}}
+@keyframes siSpark{0%{opacity:0;transform:translateY(12px) scale(.4) rotate(-25deg)}35%,70%{opacity:1}100%{opacity:0;transform:translateY(-18px) scale(1.15) rotate(25deg)}}
+@media(max-width:420px){#nexoraSectionIntro .si-orbit{width:210px;height:210px}#nexoraSectionIntro .si-panel{width:min(280px,86vw);padding:19px 15px 15px}#nexoraSectionIntro .si-spark.one{left:calc(50% - 137px)}#nexoraSectionIntro .si-spark.two{left:calc(50% + 120px)}#nexoraSectionIntro .si-spark.three{left:calc(50% - 128px)}}
+@media(prefers-reduced-motion:reduce){#nexoraSectionIntro{display:none!important}}
 </style>
-<script id="nexora-daily-goals-intro-motion">
+<script id="nexora-section-intro-motion">
 (()=>{'use strict';
+const scenes={
+ dashboard:{title:'Your Command Center',sub:'Everything starts here.',icon:'◈',a:'#55d9ff',b:'#9b8cff,tags:['OVERVIEW','YOUR MOMENTUM','NEXT MOVE']},
+ practice:{title:'Practice Studio',sub:'Train your mind. Sharpen your edge.',icon:'✦',a:'#b18aff',b:'#53dfff',tags:['SPEAK','THINK','IMPROVE']},
+ voicelab:{title:'Voice Lab',sub:'Find your voice. Own the moment.',icon:'🎙',a:'#ff83bb',b:'#8b8cff',tags:['RECORD','LISTEN','REFINE']},
+ news:{title:'News & Reports',sub:'Stay curious. See the bigger picture.',icon:'◎',a:'#55d9ff',b:'#68e6bd',tags:['DISCOVER','ANALYSE','UNDERSTAND']},
+ learning:{title:'My Learning',sub:'Build skills, one lesson at a time.',icon:'▤',a:'#a78bfa',b:'#4fd8e8',tags:['LEARN','PRACTISE','GROW']},
+ review:{title:'Mistake Notebook',sub:'Every correction makes you stronger.',icon:'✓',a:'#65e6bd',b:'#55cfff',tags:['REFLECT','CORRECT','PROGRESS']},
+ path:{title:'30-Day Roadmap',sub:'Your next milestone starts now.',icon:'➤',a:'#62dfff',b:'#a88bff',tags:['DAY BY DAY','MILESTONES','FORWARD']},
+ phrases:{title:'Phrase Bank',sub:'Better words. Better conversations.',icon:'❝',a:'#ffc879',b:'#a78bfa',tags:['EXPRESS','CONNECT','COMMUNICATE']},
+ journal:{title:'My Journal',sub:'Capture thoughts. Track your journey.',icon:'✎',a:'#a78bfa',b:'#64d9ff',tags:['THOUGHTS','IDEAS','REFLECTIONS']},
+ talkcoach:{title:'Communication Coach',sub:'Speak clearly. Connect confidently.',icon:'☏',a:'#63e8d1',b:'#6b9dff',tags:['CONFIDENCE','CLARITY','CONNECTION']},
+ dailygoals:{title:'My Daily Goals',sub:'Make today count. One task at a time.',icon:'☑',a:'#55d9ff',b:'#9b8cff',tags:['DAILY PLAN','STREAK ON','SMALL WINS']},
+ productivity:{title:'Focus & Planner',sub:'Enter focus mode. Get things done.',icon:'◷',a:'#65d9ff',b:'#8b8cff',tags:['DEEP FOCUS','PLAN','EXECUTE']},
+ expenses:{title:'Expense Tracker',sub:'Know your money. Own your choices.',icon:'₹',a:'#5ce2ae',b:'#55cfff',tags:['SPENDING','BUDGET','SAVINGS']},
+ opportunities:{title:'Career & Opportunities',sub:'Discover what could be next.',icon:'↗',a:'#ffc477',b:'#65d9ff',tags:['EXPLORE','CONNECT','ADVANCE']},
+ games:{title:'Games Arcade',sub:'Challenge your brain. Play smart.',icon:'🎮',a:'#ff83b5',b:'#9c83ff',tags:['CHALLENGE','THINK FAST','HAVE FUN']},
+ music:{title:'Music Lounge',sub:'Find your rhythm. Set your mood.',icon:'♫',a:'#55e28c',b:'#9b8cff',tags:['YOUR SOUND','YOUR VIBE','PLAY ON']}
+};
 function setup(){
- const page=document.getElementById('page-dailygoals');if(!page||document.getElementById('nexoraDailyGoalsIntroMotion'))return;
- const layer=document.createElement('div');layer.id='nexoraDailyGoalsIntroMotion';layer.setAttribute('aria-hidden','true');
- layer.innerHTML='<span class="ndg-spark ndg-s1">✦</span><span class="ndg-spark ndg-s2">✧</span><span class="ndg-spark ndg-s3">✦</span><span class="ndg-spark ndg-s4">✧</span><div class="ndg-card"><div class="ndg-top"><span class="ndg-brand">NEXORA / DAILY PLAN</span><span class="ndg-streak">🔥  STREAK ON</span></div><div class="ndg-main"><div class="ndg-ring"><svg viewBox="0 0 76 76" aria-hidden="true"><defs><linearGradient id="ndgGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#42e4ed"/><stop offset="1" stop-color="#9b83ff"/></linearGradient></defs><circle class="track" cx="38" cy="38" r="30"/><circle class="fill" cx="38" cy="38" r="30"/></svg><strong>100%</strong></div><div class="ndg-copy"><small>YOUR DAY. YOUR WIN.</small><b>Make today<br>count.</b><span>One task at a time.</span></div></div><div class="ndg-tasks"><div class="ndg-task"><i>✓</i> Plan your priorities</div><div class="ndg-task"><i>✓</i> Focus on what matters</div><div class="ndg-task"><i>✓</i> Finish stronger today</div></div><div class="ndg-foot"><span>SMALL STEPS. BIG WINS.</span><b>LET’S GO ↗</b></div></div>';
+ if(document.getElementById('nexoraSectionIntro'))return;
+ const layer=document.createElement('div');layer.id='nexoraSectionIntro';layer.setAttribute('aria-hidden','true');
+ layer.innerHTML='<div class="si-orbit"></div><span class="si-spark one">✦</span><span class="si-spark two">✧</span><span class="si-spark three">✦</span><div class="si-panel"><div class="si-kicker">N E X O R A&nbsp; / &nbsp; YOUR SPACE</div><div class="si-icon"></div><div class="si-title"></div><div class="si-subtitle"></div><div class="si-chips"><span class="si-chip" style="--i:0"></span><span class="si-chip" style="--i:1"></span><span class="si-chip" style="--i:2"></span></div><div class="si-progress"><i></i></div></div>';
  document.body.appendChild(layer);
- let timer=null,last=0;
- function play(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const now=Date.now();if(now-last<600)return;last=now;clearTimeout(timer);layer.classList.remove('play');void layer.offsetWidth;layer.classList.add('play');timer=setTimeout(()=>layer.classList.remove('play'),2000)}
- document.addEventListener('click',e=>{const b=e.target.closest('[data-page="dailygoals"],[data-goto="dailygoals"]');if(b)play()},true);
+ const icon=layer.querySelector('.si-icon'),title=layer.querySelector('.si-title'),sub=layer.querySelector('.si-subtitle'),chips=[...layer.querySelectorAll('.si-chip')];
+ let timer=null,lastId='',last=0;
+ function play(id){
+  const sc=scenes[id];if(!sc||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const now=Date.now();if(now-last<450&&id===lastId)return;last=now;lastId=id;
+  layer.style.setProperty('--si-a',sc.a);layer.style.setProperty('--si-b',sc.b);
+  icon.textContent=sc.icon;title.textContent=sc.title;sub.textContent=sc.sub;
+  chips.forEach((el,i)=>el.textContent=sc.tags[i]||'');
+  clearTimeout(timer);layer.classList.remove('play');void layer.offsetWidth;layer.classList.add('play');
+  timer=setTimeout(()=>layer.classList.remove('play'),2000);
+ }
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-page],[data-goto]');if(!b)return;
+  const id=b.getAttribute('data-page')||b.getAttribute('data-goto');if(scenes[id])play(id);
+ },true);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);else setup();
 })();
