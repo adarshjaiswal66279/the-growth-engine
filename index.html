@@ -1798,7 +1798,7 @@ body{overflow-x:hidden}
           <h3 style="margin:6px 0">AI-style Smart Expense Capture</h3>
           <p class="planner-muted" style="margin:0 0 10px">Type naturally or speak multiple daily expenses in Hindi, English or Hinglish. NEXORA separates each amount, understands dates and suggests categories — not limited to bank/GPay messages.</p>
           <textarea id="quickExpenseText" rows="3" placeholder="Try: Aaj 33 ka milk, 40 ki sabzi aur 50 travel mein. Ya: Kal 120 lunch, 30 metro. 25/11/2026 ko 200 books..." style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical"></textarea>
-          <div class="expense-row" style="margin-top:9px;gap:8px;flex-wrap:wrap"><button class="btn btn-primary btn-small" id="quickExpenseMic" type="button">🎙 Speak expenses</button><button class="btn btn-light btn-small" id="quickExpenseClipboard" type="button">↧ Read clipboard</button><button class="btn btn-light btn-small" id="quickExpenseDetect" type="button">✦ Detect expenses</button></div>
+          <div class="expense-row" style="margin-top:9px;gap:8px;flex-wrap:wrap"><select id="quickExpenseLanguage" aria-label="Voice language" class="btn btn-light btn-small" style="min-width:145px"><option value="auto">Auto · English / Hindi</option><option value="en">English / Hinglish</option><option value="hi">Hindi</option></select><button class="btn btn-primary btn-small" id="quickExpenseMic" type="button">🎙 Speak expenses</button><button class="btn btn-light btn-small" id="quickExpenseClipboard" type="button">↧ Read clipboard</button><button class="btn btn-light btn-small" id="quickExpenseDetect" type="button">✦ Detect expenses</button></div>
           <div id="quickExpenseStatus" class="planner-note" aria-live="polite" style="margin-top:8px">Understands Hinglish, multiple expenses, dates and payment modes. Recognized expenses are saved directly to Expense History; edit them there anytime.</div><button class="btn btn-light btn-small" id="quickExpenseUndo" type="button" hidden style="margin-top:8px">↶ Undo last batch</button>
         </div>
         <div id="gpayImportPanel">
@@ -2744,8 +2744,14 @@ renderStats();
    for(const [name,re] of rules)if(re.test(t)){const match=(data.categories||[]).find(c=>String(c).toLowerCase()===name.toLowerCase());return match||name}
    return (data.categories||[]).find(c=>String(c).toLowerCase()==='other')||'Other';
  }
+ function normalizeSmartExpenseSpeech(value){
+   let text=String(value||'').replace(/[०-९]/g,d=>'०१२३४५६७८९'.indexOf(d)).replace(/\s+/g,' ').trim();
+   const hindiNumbers={'शून्य':'0','एक':'1','दो':'2','तीन':'3','चार':'4','पांच':'5','पाँच':'5','छह':'6','छः':'6','सात':'7','आठ':'8','नौ':'9','दस':'10','ग्यारह':'11','बारह':'12','तेरह':'13','चौदह':'14','पंद्रह':'15','सोलह':'16','सत्रह':'17','अठारह':'18','उन्नीस':'19','बीस':'20','इक्कीस':'21','बाईस':'22','तेईस':'23','चौबीस':'24','पच्चीस':'25','छब्बीस':'26','सत्ताईस':'27','अट्ठाईस':'28','उनतीस':'29','तीस':'30','चालीस':'40','पचास':'50','साठ':'60','सत्तर':'70','अस्सी':'80','नब्बे':'90','सौ':'100','डेढ़ सौ':'150','दो सौ':'200','तीन सौ':'300','चार सौ':'400','पांच सौ':'500','पाँच सौ':'500','हजार':'1000'};
+   Object.keys(hindiNumbers).sort((a,b)=>b.length-a.length).forEach(word=>{text=text.replace(new RegExp('(?:^|\\s)'+word+'(?=\\s|$)','g'),' '+hindiNumbers[word])});
+   return text.replace(/\s+/g,' ').trim();
+ }
  function parseNaturalExpenseBatch(raw){
-   const input=String(raw||'').replace(/\n/g,' , ').replace(/\s+/g,' ').trim();
+   const input=normalizeSmartExpenseSpeech(raw).replace(/\n/g,' , ').replace(/\s+/g,' ').trim();
    if(!input)throw new Error('Pehle expense type karo ya mic se bolo.');
    const chunks=input.split(/\s*(?:,|;|\band\b|\baur\b|और|\bplus\b|\bthen\b|\bphir\b|फिर)\s*/i).map(x=>x.trim()).filter(Boolean);
    const rows=[];let currentDate=dayKey();
@@ -2799,11 +2805,26 @@ renderStats();
  $('quickExpenseMic').addEventListener('click',()=>{
    const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
    if(!Speech){$('quickExpenseStatus').textContent='Voice recognition is not supported in this browser. Type your expenses instead.';return}
-   const rec=new Speech();rec.lang='hi-IN';rec.interimResults=false;rec.maxAlternatives=3;
-   $('quickExpenseStatus').textContent='Listening… Speak naturally: aaj 33 ka milk, 40 ki sabzi aur 50 travel.';
-   rec.onresult=e=>{$('quickExpenseText').value=e.results[0][0].transcript;applyQuickTransaction()};
-   rec.onerror=()=>{$('quickExpenseStatus').textContent='Could not capture voice. Allow microphone access and try again, or type your expenses.'};
-   try{rec.start()}catch(e){$('quickExpenseStatus').textContent='Microphone permission is needed. Please allow it and try again.'}
+   const mode=$('quickExpenseLanguage')?.value||'auto';
+   const runRecognition=(lang,allowFallback)=>{
+     const rec=new Speech();rec.lang=lang;rec.interimResults=false;rec.maxAlternatives=5;
+     $('quickExpenseStatus').textContent='Listening in '+(lang==='en-IN'?'English / Hinglish':'Hindi')+'… Speak naturally.';
+     rec.onresult=e=>{
+       const alternatives=Array.from(e.results[0]||[]).map(x=>x.transcript).filter(Boolean);
+       const transcript=alternatives.sort((a,b)=>b.length-a.length)[0]||'';
+       if(!transcript.trim()&&allowFallback){runRecognition('hi-IN',false);return}
+       $('quickExpenseText').value=transcript;
+       applyQuickTransaction();
+       if($('quickExpenseStatus').textContent.startsWith('Expense samajh nahi aaya')&&allowFallback){
+         $('quickExpenseStatus').textContent='Trying Hindi recognition…';
+         runRecognition('hi-IN',false);
+       }
+     };
+     rec.onerror=()=>{if(allowFallback){runRecognition('hi-IN',false)}else $('quickExpenseStatus').textContent='Voice capture failed. Check microphone permission, or type your expenses.'};
+     rec.onnomatch=()=>{if(allowFallback)runRecognition('hi-IN',false);else $('quickExpenseStatus').textContent='Could not recognise speech. Try selecting English or Hindi, or type it.'};
+     try{rec.start()}catch(e){if(allowFallback)runRecognition('hi-IN',false);else $('quickExpenseStatus').textContent='Microphone permission is needed. Please allow it and try again.'}
+   };
+   runRecognition(mode==='hi'?'hi-IN':'en-IN',mode==='auto');
  });
  $('quickExpenseClipboard').addEventListener('click',async()=>{
    try{
