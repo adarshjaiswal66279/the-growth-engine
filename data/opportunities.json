@@ -2,10 +2,56 @@
   "schemaVersion": 1,
   "source": "Jobicy public remote jobs API",
   "scope": "India-located roles and globally unrestricted remote roles; worldwide eligibility must be verified",
-  "generatedAt": "2026-12-08T01:37:31+00:00",
+  "generatedAt": "2026-12-08T07:39:59+00:00",
   "windowNote": "Closed listings confirmed by the source status endpoint are removed. Unknown or unavailable status is labelled unverified, not falsely marked closed.",
-  "jobCount": 59,
+  "jobCount": 61,
   "jobs": [
+    {
+      "id": "154773",
+      "type": "jobs",
+      "cost": "all",
+      "title": "Senior Product Designer, Design Systems",
+      "company": "DuckDuckGo",
+      "desc": "Who We Are Hi, we're DuckDuckGo, the online protection company and remote-first team of 300+ on a mission to raise the standard of trust online. Founded in 2008 and profitable since 2014, annual revenue now exceeds $100m USD and millions use our browser on on Mac, Windows, iOS, and Android, our search engine, and the&hellip;",
+      "source": "Jobicy",
+      "tag": "Worldwide remote · active on last check",
+      "url": "https://jobicy.com/jobs/154773-senior-product-designer-design-systems",
+      "location": "Anywhere",
+      "employmentType": "Full-Time",
+      "level": "Senior",
+      "date": "2026-12-08T03:03:43+00:00",
+      "salaryMin": 178500,
+      "salaryMax": 178500,
+      "salaryCurrency": "USD",
+      "salaryPeriod": "yearly",
+      "tags": [
+        "Web, UI & UX Design"
+      ],
+      "availability": "active"
+    },
+    {
+      "id": "152574",
+      "type": "jobs",
+      "cost": "all",
+      "title": "Solution Engineer",
+      "company": "RelationalAI",
+      "desc": "Who We Are At RelationalAI, we’re solving one of the most important challenges in artificial intelligence: how to teach large language models the logic, semantics, and business context of the modern enterprise. Frontier models are trained almost entirely on public data — they can speak about the world, but they don’t understand your business. We&hellip;",
+      "source": "Jobicy",
+      "tag": "Worldwide remote · active on last check",
+      "url": "https://jobicy.com/jobs/152574-solution-engineer-3",
+      "location": "Anywhere",
+      "employmentType": "Full-Time",
+      "level": "Director",
+      "date": "2026-12-08T03:03:15+00:00",
+      "salaryMin": 170000,
+      "salaryMax": 200000,
+      "salaryCurrency": "USD",
+      "salaryPeriod": "yearly",
+      "tags": [
+        "Software Engineering"
+      ],
+      "availability": "active"
+    },
     {
       "id": "159382",
       "type": "jobs",
