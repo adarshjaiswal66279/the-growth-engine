@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "source": "Jobicy public remote jobs API",
   "scope": "India-located roles and globally unrestricted remote roles; worldwide eligibility must be verified",
-  "generatedAt": "2026-12-10T14:07:47+00:00",
+  "generatedAt": "2026-12-10T19:46:19+00:00",
   "windowNote": "Closed listings confirmed by the source status endpoint are removed. Unknown or unavailable status is labelled unverified, not falsely marked closed.",
-  "jobCount": 61,
+  "jobCount": 60,
   "jobs": [
     {
       "id": "154773",
@@ -72,29 +72,6 @@
       "salaryPeriod": "",
       "tags": [
         "Product & Operations"
-      ],
-      "availability": "active"
-    },
-    {
-      "id": "159380",
-      "type": "jobs",
-      "cost": "all",
-      "title": "OrioleDB Deployment Engineer",
-      "company": "Supabase",
-      "desc": "About Supabase Supabase is the Postgres development platform, built by developers for developers. We provide a complete backend solution including Database, Auth, Storage, Edge Functions, Realtime, and Vector Search. All services are deeply integrated and designed for growth. About the Role We’re looking for a OrioleDB Deployment Engineer to join our OrioleDB Team and help&hellip;",
-      "source": "Jobicy",
-      "tag": "Worldwide remote · active on last check",
-      "url": "https://jobicy.com/jobs/159380-orioledb-deployment-engineer",
-      "location": "Anywhere",
-      "employmentType": "Full-Time",
-      "level": "Any",
-      "date": "2026-12-07T04:04:50+00:00",
-      "salaryMin": null,
-      "salaryMax": null,
-      "salaryCurrency": "",
-      "salaryPeriod": "",
-      "tags": [
-        "DevOps & Infrastructure"
       ],
       "availability": "active"
     },
