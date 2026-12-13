@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "source": "Jobicy public remote jobs API",
   "scope": "India-located roles and globally unrestricted remote roles; worldwide eligibility must be verified",
-  "generatedAt": "2026-12-12T19:31:49+00:00",
+  "generatedAt": "2026-12-13T01:59:24+00:00",
   "windowNote": "Closed listings confirmed by the source status endpoint are removed. Unknown or unavailable status is labelled unverified, not falsely marked closed.",
-  "jobCount": 72,
+  "jobCount": 70,
   "jobs": [
     {
       "id": "168506",
@@ -306,29 +306,6 @@
       "availability": "active"
     },
     {
-      "id": "154773",
-      "type": "jobs",
-      "cost": "all",
-      "title": "Senior Product Designer, Design Systems",
-      "company": "DuckDuckGo",
-      "desc": "Who We Are Hi, we're DuckDuckGo, the online protection company and remote-first team of 300+ on a mission to raise the standard of trust online. Founded in 2008 and profitable since 2014, annual revenue now exceeds $100m USD and millions use our browser on on Mac, Windows, iOS, and Android, our search engine, and the&hellip;",
-      "source": "Jobicy",
-      "tag": "Worldwide remote · active on last check",
-      "url": "https://jobicy.com/jobs/154773-senior-product-designer-design-systems",
-      "location": "Anywhere",
-      "employmentType": "Full-Time",
-      "level": "Senior",
-      "date": "2026-12-08T03:03:43+00:00",
-      "salaryMin": 178500,
-      "salaryMax": 178500,
-      "salaryCurrency": "USD",
-      "salaryPeriod": "yearly",
-      "tags": [
-        "Web, UI & UX Design"
-      ],
-      "availability": "active"
-    },
-    {
       "id": "159382",
       "type": "jobs",
       "cost": "all",
@@ -463,29 +440,6 @@
       "salaryPeriod": "",
       "tags": [
         "Marketing & Sales"
-      ],
-      "availability": "active"
-    },
-    {
-      "id": "154674",
-      "type": "jobs",
-      "cost": "all",
-      "title": "Lead Product Management",
-      "company": "Carrot",
-      "desc": "About Carrot: Carrot is the leading global fertility and family care platform, built on intelligent care orchestration: the right clinical guidance, at the right moment, in the context of each member’s life. More than a thousand multinational employers, health plans, and health systems trust Carrot to support millions of members across 195 countries – from&hellip;",
-      "source": "Jobicy",
-      "tag": "Worldwide remote · active on last check",
-      "url": "https://jobicy.com/jobs/154674-lead-product-management",
-      "location": "Anywhere",
-      "employmentType": "Full-Time",
-      "level": "Director",
-      "date": "2026-12-07T04:02:06+00:00",
-      "salaryMin": 168000,
-      "salaryMax": 198000,
-      "salaryCurrency": "USD",
-      "salaryPeriod": "yearly",
-      "tags": [
-        "Product & Operations"
       ],
       "availability": "active"
     },
