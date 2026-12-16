@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "source": "Jobicy public remote jobs API",
   "scope": "India-located roles and globally unrestricted remote roles; worldwide eligibility must be verified",
-  "generatedAt": "2026-12-16T13:14:43+00:00",
+  "generatedAt": "2026-12-16T18:59:03+00:00",
   "windowNote": "Closed listings confirmed by the source status endpoint are removed. Unknown or unavailable status is labelled unverified, not falsely marked closed.",
-  "jobCount": 90,
+  "jobCount": 89,
   "jobs": [
     {
       "id": "155391",
@@ -808,29 +808,6 @@
       "salaryPeriod": "",
       "tags": [
         "Marketing & Sales"
-      ],
-      "availability": "active"
-    },
-    {
-      "id": "159374",
-      "type": "jobs",
-      "cost": "all",
-      "title": "SDK Engineer - Python",
-      "company": "Supabase",
-      "desc": "About Supabase Supabase is the Postgres development platform, built by developers for developers. We provide a complete backend solution including Database, Auth, Storage, Edge Functions, Realtime, and Vector Search. All services are deeply integrated and designed for growth. About the Role We're looking for a SDK Engineer - Python to join our SDK team and&hellip;",
-      "source": "Jobicy",
-      "tag": "Worldwide remote · active on last check",
-      "url": "https://jobicy.com/jobs/159374-sdk-engineer-python",
-      "location": "Anywhere",
-      "employmentType": "Full-Time",
-      "level": "Any",
-      "date": "2026-12-07T04:04:43+00:00",
-      "salaryMin": null,
-      "salaryMax": null,
-      "salaryCurrency": "",
-      "salaryPeriod": "",
-      "tags": [
-        "Software Engineering"
       ],
       "availability": "active"
     },
