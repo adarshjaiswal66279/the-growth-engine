@@ -2,10 +2,33 @@
   "schemaVersion": 1,
   "source": "Jobicy public remote jobs API",
   "scope": "India-located roles and globally unrestricted remote roles; worldwide eligibility must be verified",
-  "generatedAt": "2026-12-18T01:16:47+00:00",
+  "generatedAt": "2026-12-18T07:22:26+00:00",
   "windowNote": "Closed listings confirmed by the source status endpoint are removed. Unknown or unavailable status is labelled unverified, not falsely marked closed.",
-  "jobCount": 89,
+  "jobCount": 90,
   "jobs": [
+    {
+      "id": "162979",
+      "type": "jobs",
+      "cost": "all",
+      "title": "Platform Engineer - Compute",
+      "company": "Supabase",
+      "desc": "About the Role We are seeking a platform engineer to join our Compute team. This team owns the critical systems that power project provisioning, scaling, and the compute that our users rely on every day. You’ll work on the core platform that ensures Supabase can seamlessly scaleacross multiple regions, handle high-volume workloads, and providelow-latency, highly&hellip;",
+      "source": "Jobicy",
+      "tag": "Worldwide remote · active on last check",
+      "url": "https://jobicy.com/jobs/162979-platform-engineer-compute",
+      "location": "Anywhere",
+      "employmentType": "Full-Time",
+      "level": "Any",
+      "date": "2026-12-18T02:30:41+00:00",
+      "salaryMin": null,
+      "salaryMax": null,
+      "salaryCurrency": "",
+      "salaryPeriod": "",
+      "tags": [
+        "DevOps & Infrastructure"
+      ],
+      "availability": "active"
+    },
     {
       "id": "155391",
       "type": "jobs",
