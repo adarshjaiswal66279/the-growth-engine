@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "source": "Jobicy public remote jobs API",
   "scope": "India-located roles and globally unrestricted remote roles; worldwide eligibility must be verified",
-  "generatedAt": "2026-12-24T07:26:08+00:00",
+  "generatedAt": "2026-12-24T13:16:00+00:00",
   "windowNote": "Closed listings confirmed by the source status endpoint are removed. Unknown or unavailable status is labelled unverified, not falsely marked closed.",
-  "jobCount": 104,
+  "jobCount": 103,
   "jobs": [
     {
       "id": "170902",
@@ -808,29 +808,6 @@
       "salaryPeriod": "",
       "tags": [
         "Technical Support"
-      ],
-      "availability": "active"
-    },
-    {
-      "id": "150397",
-      "type": "jobs",
-      "cost": "all",
-      "title": "Enterprise Sales VP, Labor and Trust",
-      "company": "Garner Health",
-      "desc": "What you’ll be part of Garner is on a mission to transform the U.S. healthcare system — and we’re the only proven player doing exactly that. We partner with employers to redesign how healthcare works: applying 550+ proprietary clinical metrics across 80+ specialties to a dataset of 320M+ patients to identify the best-performing doctors, then&hellip;",
-      "source": "Jobicy",
-      "tag": "Worldwide remote · active on last check",
-      "url": "https://jobicy.com/jobs/150397-enterprise-sales-vp-labor-and-trust",
-      "location": "Anywhere",
-      "employmentType": "Full-Time",
-      "level": "Director",
-      "date": "2026-12-13T03:27:45+00:00",
-      "salaryMin": 425000,
-      "salaryMax": 475000,
-      "salaryCurrency": "USD",
-      "salaryPeriod": "yearly",
-      "tags": [
-        "Sales"
       ],
       "availability": "active"
     },
