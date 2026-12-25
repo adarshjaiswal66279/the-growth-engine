@@ -2,10 +2,33 @@
   "schemaVersion": 1,
   "source": "Jobicy public remote jobs API",
   "scope": "India-located roles and globally unrestricted remote roles; worldwide eligibility must be verified",
-  "generatedAt": "2026-12-25T13:07:47+00:00",
+  "generatedAt": "2026-12-25T18:59:36+00:00",
   "windowNote": "Closed listings confirmed by the source status endpoint are removed. Unknown or unavailable status is labelled unverified, not falsely marked closed.",
-  "jobCount": 103,
+  "jobCount": 104,
   "jobs": [
+    {
+      "id": "171502",
+      "type": "jobs",
+      "cost": "all",
+      "title": "Business Development Representative",
+      "company": "Canonical",
+      "desc": "Canonical is a leading provider of open source software and operating systems to the global enterprise and technology markets. Our platform, Ubuntu, is very widely used in breakthrough enterprise initiatives such as public cloud, data science, AI, engineering innovation, and IoT. Our customers include the world's leading public cloud and silicon providers, and industry leaders&hellip;",
+      "source": "Jobicy",
+      "tag": "Worldwide remote · active on last check",
+      "url": "https://jobicy.com/jobs/171502-business-development-representative-32",
+      "location": "Anywhere",
+      "employmentType": "Full-Time",
+      "level": "Director",
+      "date": "2026-12-25T12:15:38+00:00",
+      "salaryMin": null,
+      "salaryMax": null,
+      "salaryCurrency": "",
+      "salaryPeriod": "",
+      "tags": [
+        "Business Development"
+      ],
+      "availability": "active"
+    },
     {
       "id": "170902",
       "type": "jobs",
