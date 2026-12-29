@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "source": "Jobicy public remote jobs API",
   "scope": "India-located roles and globally unrestricted remote roles; worldwide eligibility must be verified",
-  "generatedAt": "2026-12-29T02:03:52+00:00",
+  "generatedAt": "2026-12-29T07:37:18+00:00",
   "windowNote": "Closed listings confirmed by the source status endpoint are removed. Unknown or unavailable status is labelled unverified, not falsely marked closed.",
-  "jobCount": 106,
+  "jobCount": 105,
   "jobs": [
     {
       "id": "171844",
@@ -578,29 +578,6 @@
       "salaryPeriod": "",
       "tags": [
         "Software Engineering"
-      ],
-      "availability": "active"
-    },
-    {
-      "id": "168872",
-      "type": "jobs",
-      "cost": "all",
-      "title": "Head of New Media",
-      "company": "Supabase",
-      "desc": "About Supabase Supabase is the Postgres development platform, built by developers for developers. We provide a complete backend solution including Database, Auth, Storage, Edge Functions, Realtime, and Vector Search. All services are deeply integrated and designed for growth. About the Role Traditional PR is fading — we go directly to our audience. This role brings&hellip;",
-      "source": "Jobicy",
-      "tag": "Worldwide remote · active on last check",
-      "url": "https://jobicy.com/jobs/168872-head-of-new-media",
-      "location": "Anywhere",
-      "employmentType": "Full-Time",
-      "level": "Senior",
-      "date": "2026-12-14T08:24:59+00:00",
-      "salaryMin": null,
-      "salaryMax": null,
-      "salaryCurrency": "",
-      "salaryPeriod": "",
-      "tags": [
-        "Marketing & Sales"
       ],
       "availability": "active"
     },
