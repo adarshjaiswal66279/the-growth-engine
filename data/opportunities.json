@@ -2,10 +2,33 @@
   "schemaVersion": 1,
   "source": "Jobicy public remote jobs API",
   "scope": "India-located roles and globally unrestricted remote roles; worldwide eligibility must be verified",
-  "generatedAt": "2026-12-30T14:26:41+00:00",
+  "generatedAt": "2026-12-30T23:40:22+00:00",
   "windowNote": "Closed listings confirmed by the source status endpoint are removed. Unknown or unavailable status is labelled unverified, not falsely marked closed.",
-  "jobCount": 105,
+  "jobCount": 106,
   "jobs": [
+    {
+      "id": "173561",
+      "type": "jobs",
+      "cost": "all",
+      "title": "Cloud Field Engineer",
+      "company": "Canonical",
+      "desc": "Help global companies embrace the latest private cloud infrastructure, Linux and cloud native operations, and open source applications. Our team applies expert insights to real-world customer problems, enabling the enterprise adoption of Linux Ubuntu, OpenStack, Kubernetes and a wide range of associated technology. This role has very diverse responsibilities. The team members are Linux and&hellip;",
+      "source": "Jobicy",
+      "tag": "Worldwide remote · active on last check",
+      "url": "https://jobicy.com/jobs/173561-cloud-field-engineer-2",
+      "location": "Anywhere",
+      "employmentType": "Full-Time",
+      "level": "Any",
+      "date": "2026-12-30T19:50:24+00:00",
+      "salaryMin": null,
+      "salaryMax": null,
+      "salaryCurrency": "",
+      "salaryPeriod": "",
+      "tags": [
+        "DevOps & Infrastructure"
+      ],
+      "availability": "active"
+    },
     {
       "id": "173461",
       "type": "jobs",
