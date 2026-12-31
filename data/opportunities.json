@@ -2,10 +2,33 @@
   "schemaVersion": 1,
   "source": "Jobicy public remote jobs API",
   "scope": "India-located roles and globally unrestricted remote roles; worldwide eligibility must be verified",
-  "generatedAt": "2026-12-30T23:40:22+00:00",
+  "generatedAt": "2026-12-31T06:33:06+00:00",
   "windowNote": "Closed listings confirmed by the source status endpoint are removed. Unknown or unavailable status is labelled unverified, not falsely marked closed.",
-  "jobCount": 106,
+  "jobCount": 102,
   "jobs": [
+    {
+      "id": "173676",
+      "type": "jobs",
+      "cost": "all",
+      "title": "HR Business Partner",
+      "company": "KnowBe4, Inc.",
+      "desc": "KnowBe4 empowers the modern workforce to make smarter security decisions every day. Trusted by more than 70,000 organizations worldwide, KnowBe4 is the pioneer of digital workforce security, securing both AI agents and humans. The KnowBe4 Platform provides attack simulation and training, collaboration security, and agent security powered by AIDA (Artificial Intelligence Defense Agents) and a&hellip;",
+      "source": "Jobicy",
+      "tag": "Worldwide remote · active on last check",
+      "url": "https://jobicy.com/jobs/173676-hr-business-partner",
+      "location": "Anywhere",
+      "employmentType": "Full-Time",
+      "level": "Director",
+      "date": "2026-12-31T01:51:50+00:00",
+      "salaryMin": 120000,
+      "salaryMax": 130000,
+      "salaryCurrency": "USD",
+      "salaryPeriod": "yearly",
+      "tags": [
+        "HR & Recruiting"
+      ],
+      "availability": "active"
+    },
     {
       "id": "173561",
       "type": "jobs",
@@ -1778,52 +1801,6 @@
       "availability": "active"
     },
     {
-      "id": "158809",
-      "type": "jobs",
-      "cost": "all",
-      "title": "AI Trainers Network - Welsh",
-      "company": "Welo Global",
-      "desc": "Welo Data, part of Welocalize, is a global AI data company with 500,000+ contributors delivering high-quality, ethical data to train the world’s most advanced AI systems. We’re building smarter, more human AI with a diverse community in 100+ countries. At Welo Data, Limitless AI. Limitless You. isn’t just a slogan—it’s our promise. We build smarter&hellip;",
-      "source": "Jobicy",
-      "tag": "Worldwide remote · active on last check",
-      "url": "https://jobicy.com/jobs/158809-ai-trainers-network-welsh",
-      "location": "Anywhere",
-      "employmentType": "Full-Time",
-      "level": "Any",
-      "date": "2026-12-04T03:29:23+00:00",
-      "salaryMin": null,
-      "salaryMax": null,
-      "salaryCurrency": "",
-      "salaryPeriod": "",
-      "tags": [
-        "Data Science & Analytics"
-      ],
-      "availability": "active"
-    },
-    {
-      "id": "158788",
-      "type": "jobs",
-      "cost": "all",
-      "title": "AI Trainers Network - Maori",
-      "company": "Welo Global",
-      "desc": "Welo Data, part of Welocalize, is a global AI data company with 500,000+ contributors delivering high-quality, ethical data to train the world’s most advanced AI systems. We’re building smarter, more human AI with a diverse community in 100+ countries. At Welo Data, Limitless AI. Limitless You. isn’t just a slogan—it’s our promise. We build smarter&hellip;",
-      "source": "Jobicy",
-      "tag": "Worldwide remote · active on last check",
-      "url": "https://jobicy.com/jobs/158788-ai-trainers-network-maori",
-      "location": "Anywhere",
-      "employmentType": "Full-Time",
-      "level": "Any",
-      "date": "2026-12-04T03:29:21+00:00",
-      "salaryMin": null,
-      "salaryMax": null,
-      "salaryCurrency": "",
-      "salaryPeriod": "",
-      "tags": [
-        "Data Science & Analytics"
-      ],
-      "availability": "active"
-    },
-    {
       "id": "158787",
       "type": "jobs",
       "cost": "all",
@@ -1985,29 +1962,6 @@
       "availability": "active"
     },
     {
-      "id": "158791",
-      "type": "jobs",
-      "cost": "all",
-      "title": "AI Trainers Network - Persian",
-      "company": "Welo Global",
-      "desc": "Welo Data, part of Welocalize, is a global AI data company with 500,000+ contributors delivering high-quality, ethical data to train the world’s most advanced AI systems. We’re building smarter, more human AI with a diverse community in 100+ countries. At Welo Data, Limitless AI. Limitless You. isn’t just a slogan—it’s our promise. We build smarter&hellip;",
-      "source": "Jobicy",
-      "tag": "Worldwide remote · active on last check",
-      "url": "https://jobicy.com/jobs/158791-ai-trainers-network-persian",
-      "location": "Anywhere",
-      "employmentType": "Full-Time",
-      "level": "Any",
-      "date": "2026-12-04T03:29:00+00:00",
-      "salaryMin": null,
-      "salaryMax": null,
-      "salaryCurrency": "",
-      "salaryPeriod": "",
-      "tags": [
-        "Data Science & Analytics"
-      ],
-      "availability": "active"
-    },
-    {
       "id": "158790",
       "type": "jobs",
       "cost": "all",
@@ -2054,29 +2008,6 @@
       "availability": "active"
     },
     {
-      "id": "158799",
-      "type": "jobs",
-      "cost": "all",
-      "title": "AI Trainers Network - Southeast Asia Talent Hub (Ex-Singapore Residents)",
-      "company": "Welo Global",
-      "desc": "Welo Data, part of Welocalize, is a global AI data company with 500,000+ contributors delivering high-quality, ethical data to train the world’s most advanced AI systems. We’re building smarter, more human AI with a diverse community in 100+ countries. At Welo Data, Limitless AI. Limitless You. isn’t just a slogan—it’s our promise. We build smarter&hellip;",
-      "source": "Jobicy",
-      "tag": "Worldwide remote · active on last check",
-      "url": "https://jobicy.com/jobs/158799-ai-trainers-network-southeast-asia-talent-hub-ex-singapore-residents",
-      "location": "Anywhere",
-      "employmentType": "Full-Time",
-      "level": "Any",
-      "date": "2026-12-04T03:28:48+00:00",
-      "salaryMin": null,
-      "salaryMax": null,
-      "salaryCurrency": "",
-      "salaryPeriod": "",
-      "tags": [
-        "Data Science & Analytics"
-      ],
-      "availability": "active"
-    },
-    {
       "id": "158743",
       "type": "jobs",
       "cost": "all",
@@ -2090,29 +2021,6 @@
       "employmentType": "Full-Time",
       "level": "Any",
       "date": "2026-12-04T03:28:22+00:00",
-      "salaryMin": null,
-      "salaryMax": null,
-      "salaryCurrency": "",
-      "salaryPeriod": "",
-      "tags": [
-        "Data Science & Analytics"
-      ],
-      "availability": "active"
-    },
-    {
-      "id": "158741",
-      "type": "jobs",
-      "cost": "all",
-      "title": "AI Trainers Network - Lao",
-      "company": "Welo Global",
-      "desc": "Welo Data, part of Welocalize, is a global AI data company with 500,000+ contributors delivering high-quality, ethical data to train the world’s most advanced AI systems. We’re building smarter, more human AI with a diverse community in 100+ countries. At Welo Data, Limitless AI. Limitless You. isn’t just a slogan—it’s our promise. We build smarter&hellip;",
-      "source": "Jobicy",
-      "tag": "Worldwide remote · active on last check",
-      "url": "https://jobicy.com/jobs/158741-ai-trainers-network-lao",
-      "location": "Anywhere",
-      "employmentType": "Full-Time",
-      "level": "Any",
-      "date": "2026-12-04T03:28:20+00:00",
       "salaryMin": null,
       "salaryMax": null,
       "salaryCurrency": "",
