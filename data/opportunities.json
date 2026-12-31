@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "source": "Jobicy public remote jobs API",
   "scope": "India-located roles and globally unrestricted remote roles; worldwide eligibility must be verified",
-  "generatedAt": "2026-12-31T06:33:06+00:00",
+  "generatedAt": "2026-12-31T19:54:56+00:00",
   "windowNote": "Closed listings confirmed by the source status endpoint are removed. Unknown or unavailable status is labelled unverified, not falsely marked closed.",
-  "jobCount": 102,
+  "jobCount": 100,
   "jobs": [
     {
       "id": "173676",
@@ -789,29 +789,6 @@
       "availability": "active"
     },
     {
-      "id": "161687",
-      "type": "jobs",
-      "cost": "all",
-      "title": "Senior Engineering Manager, Consumer / New Verticals",
-      "company": "Flex",
-      "desc": "Flex is a growth-stage, NYC headquartered FinTech company that is building the payment layer for life's financial obligations, giving households one place to see, split, and pay their bills around how they live and get paid. By offering greater choice over how and when payments are made and allowing eligible on time payments to help&hellip;",
-      "source": "Jobicy",
-      "tag": "Worldwide remote · active on last check",
-      "url": "https://jobicy.com/jobs/161687-senior-engineering-manager-consumer-new-verticals",
-      "location": "Anywhere",
-      "employmentType": "Full-Time",
-      "level": "Senior",
-      "date": "2026-12-13T03:32:27+00:00",
-      "salaryMin": 200000,
-      "salaryMax": 300000,
-      "salaryCurrency": "USD",
-      "salaryPeriod": "yearly",
-      "tags": [
-        "Software Engineering"
-      ],
-      "availability": "active"
-    },
-    {
       "id": "161685",
       "type": "jobs",
       "cost": "all",
@@ -1222,29 +1199,6 @@
       "salaryPeriod": "",
       "tags": [
         "Product & Operations"
-      ],
-      "availability": "active"
-    },
-    {
-      "id": "159377",
-      "type": "jobs",
-      "cost": "all",
-      "title": "AWS Partner Marketing Manager",
-      "company": "Supabase",
-      "desc": "About Supabase Supabase is the Postgres development platform, built by developers for developers. We provide a complete backend solution including Database, Auth, Storage, Edge Functions, Realtime, and Vector Search. All services are deeply integrated and designed for growth. About the role This role sits within the AWS partnership team and drives Supabase's and AWS's joint&hellip;",
-      "source": "Jobicy",
-      "tag": "Worldwide remote · active on last check",
-      "url": "https://jobicy.com/jobs/159377-aws-partner-marketing-manager",
-      "location": "Anywhere",
-      "employmentType": "Full-Time",
-      "level": "Director",
-      "date": "2026-12-07T04:04:46+00:00",
-      "salaryMin": null,
-      "salaryMax": null,
-      "salaryCurrency": "",
-      "salaryPeriod": "",
-      "tags": [
-        "Marketing & Sales"
       ],
       "availability": "active"
     },
