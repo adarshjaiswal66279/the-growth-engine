@@ -2,10 +2,56 @@
   "schemaVersion": 1,
   "source": "Jobicy public remote jobs API",
   "scope": "India-located roles and globally unrestricted remote roles; worldwide eligibility must be verified",
-  "generatedAt": "2027-01-01T19:55:52+00:00",
+  "generatedAt": "2027-01-02T06:32:13+00:00",
   "windowNote": "Closed listings confirmed by the source status endpoint are removed. Unknown or unavailable status is labelled unverified, not falsely marked closed.",
   "jobCount": 92,
   "jobs": [
+    {
+      "id": "174452",
+      "type": "jobs",
+      "cost": "all",
+      "title": "Sr. Security Operations Manager",
+      "company": "Carrot",
+      "desc": "About Carrot: Carrot is the leading global fertility and family care platform, built on intelligent care orchestration: the right clinical guidance, at the right moment, in the context of each member’s life. More than a thousand multinational employers, health plans, and health systems trust Carrot to support millions of members across 195 countries – from&hellip;",
+      "source": "Jobicy",
+      "tag": "Worldwide remote · active on last check",
+      "url": "https://jobicy.com/jobs/174452-sr-security-operations-manager-2",
+      "location": "Anywhere",
+      "employmentType": "Full-Time",
+      "level": "Director",
+      "date": "2027-01-02T00:07:57+00:00",
+      "salaryMin": 167000,
+      "salaryMax": 187000,
+      "salaryCurrency": "USD",
+      "salaryPeriod": "yearly",
+      "tags": [
+        "Cybersecurity"
+      ],
+      "availability": "active"
+    },
+    {
+      "id": "174448",
+      "type": "jobs",
+      "cost": "all",
+      "title": "Product Design Lead",
+      "company": "Carrot",
+      "desc": "About Carrot: Carrot is the leading global fertility and family care platform, built on intelligent care orchestration: the right clinical guidance, at the right moment, in the context of each member’s life. More than a thousand multinational employers, health plans, and health systems trust Carrot to support millions of members across 195 countries – from&hellip;",
+      "source": "Jobicy",
+      "tag": "Worldwide remote · active on last check",
+      "url": "https://jobicy.com/jobs/174448-product-design-lead-2",
+      "location": "Anywhere",
+      "employmentType": "Full-Time",
+      "level": "Senior",
+      "date": "2027-01-02T00:07:50+00:00",
+      "salaryMin": 145000,
+      "salaryMax": 170000,
+      "salaryCurrency": "USD",
+      "salaryPeriod": "yearly",
+      "tags": [
+        "Web, UI & UX Design"
+      ],
+      "availability": "active"
+    },
     {
       "id": "173676",
       "type": "jobs",
@@ -2073,52 +2119,6 @@
       "salaryPeriod": "",
       "tags": [
         "Data Science & Analytics"
-      ],
-      "availability": "active"
-    },
-    {
-      "id": "154189",
-      "type": "jobs",
-      "cost": "all",
-      "title": "Director of Creative Strategy",
-      "company": "Superside",
-      "desc": "Superside is hiring a Director of Creative Strategy to lead and evolve our Strategy function. You'll shape how strategy drives creative excellence across the business, leading a team of strategists while partnering with executive customers and internal leaders to solve complex business challenges through insight-driven creativity. You'll define the future of strategy at Superside, building&hellip;",
-      "source": "Jobicy",
-      "tag": "Worldwide remote · active on last check",
-      "url": "https://jobicy.com/jobs/154189-director-of-creative-strategy",
-      "location": "Anywhere",
-      "employmentType": "Full-Time",
-      "level": "Director",
-      "date": "2026-12-01T02:51:07+00:00",
-      "salaryMin": null,
-      "salaryMax": null,
-      "salaryCurrency": "",
-      "salaryPeriod": "",
-      "tags": [
-        "Marketing & Sales"
-      ],
-      "availability": "active"
-    },
-    {
-      "id": "152057",
-      "type": "jobs",
-      "cost": "all",
-      "title": "Multigres Engineer",
-      "company": "Supabase",
-      "desc": "Supabase is the Postgres development platform, built by developers for developers. We provide a complete backend solution including Database, Auth, Storage, Edge Functions, Realtime, and Vector Search. All services are deeply integrated and designed for growth. We're looking for an engineer to help build the future of distributed Postgres. You'll work on Multigres, our open-source&hellip;",
-      "source": "Jobicy",
-      "tag": "Worldwide remote · active on last check",
-      "url": "https://jobicy.com/jobs/152057-multigres-engineer",
-      "location": "Anywhere",
-      "employmentType": "Full-Time",
-      "level": "Any",
-      "date": "2026-12-01T02:50:13+00:00",
-      "salaryMin": null,
-      "salaryMax": null,
-      "salaryCurrency": "",
-      "salaryPeriod": "",
-      "tags": [
-        "Software Engineering"
       ],
       "availability": "active"
     }
